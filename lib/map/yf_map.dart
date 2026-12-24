@@ -223,14 +223,3 @@ const mapFonts = [
   ),
   ml.FontFace.asset('assets/fonts/NotoSans-Regular.ttf', unicodeRange: ['U+0250-052F', 'U+1F00-1FFF']),
 ];
-
-/// For a page that draws on the map: [map] is there from the start, so it is still at hand when the page is closed.
-mixin OnMap<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  late final MapHands map;
-
-  @override
-  void initState() {
-    super.initState();
-    map = ref.read(mapProvider);
-  }
-}

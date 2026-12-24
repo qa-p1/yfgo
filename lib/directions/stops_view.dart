@@ -10,7 +10,7 @@ import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../search/search.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
@@ -100,8 +100,18 @@ class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
   @override
   void dispose() {
     _latest.stop();
-    map.wipe(['route', 'pins', 'alts']);
     super.dispose();
+  }
+
+  @override
+  List<String> get overlays => const ['route', 'alts', 'dots', 'pins'];
+
+  @override
+  void drawOnMap() {
+    final way = _way;
+    if (way == null) return;
+    drawWays(hands, context.yf, way: way, stops: [for (final s in _stops) s.spot]);
+    hands.fit(way.line);
   }
 
   YfBy get _by {
@@ -141,8 +151,7 @@ class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
         _now = way.first.seconds;
         _busy = false;
       });
-      drawWays(map, context.yf, way: _way, stops: [for (final s in _stops) s.spot]);
-      map.fit(_way!.line);
+      redraw();
     } on AppFailure catch (e) {
       if (e.stopped || !mounted) return;
       setState(() {

@@ -17,7 +17,7 @@ import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../place/place.dart';
 import '../world/files.dart';
 import '../world/regions.dart';
@@ -128,6 +128,27 @@ class FilePage extends ConsumerStatefulWidget {
 }
 
 class _FilePageState extends ConsumerState<FilePage> with OnMap {
+  ({List<List<Point>> lines, List<(Point, String)> marks})? _parts;
+
+  @override
+  List<String> get overlays => const ['lines', 'pins'];
+
+  @override
+  void drawOnMap() {
+    final parts = _parts;
+    if (parts == null) return;
+    hands
+      ..put(
+        'lines',
+        collection([
+          for (final x in parts.lines)
+            if (x.length > 1) lineOf(x, {'w': 5}),
+        ]),
+      )
+      ..mark([for (final (i, x) in _marks.take(400).indexed) Pin((x.lon, x.lat), id: 'mark $i')])
+      ..fit([for (final x in parts.lines) ...x, for (final x in _marks) (x.lon, x.lat)]);
+  }
+
   YfLayer? _layer;
   List<YfLineAbout> _lines = const [];
   List<YfMark> _marks = const [];
@@ -144,7 +165,6 @@ class _FilePageState extends ConsumerState<FilePage> with OnMap {
   @override
   void dispose() {
     _latest.stop();
-    map.wipe(['lines', 'pins']);
     super.dispose();
   }
 
@@ -160,17 +180,9 @@ class _FilePageState extends ConsumerState<FilePage> with OnMap {
         _layer = l;
         _lines = lines;
         _marks = marks;
+        _parts = parts;
       });
-      map
-        ..put(
-          'lines',
-          collection([
-            for (final x in parts.lines)
-              if (x.length > 1) lineOf(x, {'w': 5}),
-          ]),
-        )
-        ..mark([for (final (i, x) in marks.take(400).indexed) Pin((x.lon, x.lat), id: 'mark $i')])
-        ..fit([for (final x in parts.lines) ...x, for (final x in marks) (x.lon, x.lat)]);
+      redraw();
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     }

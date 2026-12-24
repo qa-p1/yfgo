@@ -9,7 +9,7 @@ import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../world/ways.dart';
 import 'heights_card.dart';
 import 'steps_card.dart';
@@ -26,7 +26,6 @@ class WayPage extends ConsumerStatefulWidget {
 }
 
 class _WayPageState extends ConsumerState<WayPage> with OnMap {
-
   bool get _round => metresBetween(widget.way.line.first, widget.way.line.last) < 60;
   Spot get _end => Spot(
     at: widget.way.line.last,
@@ -34,22 +33,13 @@ class _WayPageState extends ConsumerState<WayPage> with OnMap {
     source: 'you',
   );
 
-  void _draw() {
-    if (!mounted) return;
-    drawWays(map, context.yf, way: widget.way, to: _end);
-    map.fit(widget.way.line);
-  }
+  @override
+  List<String> get overlays => const ['route', 'alts', 'dots', 'pins', 'lines'];
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _draw());
-  }
-
-  @override
-  void dispose() {
-    map.wipe(['route', 'alts', 'dots', 'pins', 'lines']);
-    super.dispose();
+  void drawOnMap() {
+    drawWays(hands, context.yf, way: widget.way, to: _end);
+    hands.fit(widget.way.line);
   }
 
   Future<void> _start() async {
@@ -59,7 +49,6 @@ class _WayPageState extends ConsumerState<WayPage> with OnMap {
       '/guide',
       extra: Going(way: widget.way, to: _end, home: _round),
     );
-    _draw();
   }
 
   @override
@@ -84,7 +73,7 @@ class _WayPageState extends ConsumerState<WayPage> with OnMap {
         onTap: _start,
       ),
       children: [
-        WayCard(way: way, on: true, onTap: _draw, name: title),
+        WayCard(way: way, on: true, onTap: drawOnMap, name: title),
         HeightsCard(way: way),
         StepsCard(way: way),
       ],

@@ -64,7 +64,10 @@ void main() {
     int h(int x, int y) => DateTime(day.year, day.month, day.day, x, y).millisecondsSinceEpoch ~/ 1000;
     final late = aboutHours(YfAdvice(kind: YfAdviceKind.late_, at: h(17, 30), minutes: 0), h(17, 41), m)!;
     expect(late.text, 'Closes at ${m.hour(h(17, 30))}, you arrive at ${m.hour(h(17, 41))}.');
-    expect(aboutHours(const YfAdvice(kind: YfAdviceKind.closed, minutes: 0), h(17, 41), m)!.text, 'Closed when you arrive.');
+    expect(
+      aboutHours(const YfAdvice(kind: YfAdviceKind.closed, minutes: 0), h(17, 41), m)!.text,
+      'Closed when you arrive.',
+    );
     expect(aboutHours(const YfAdvice(kind: YfAdviceKind.fine, minutes: 0), h(17, 41), m), isNull);
   });
 
@@ -100,7 +103,14 @@ void main() {
     });
     test('the question has what was chosen', () {
       final q = RideFinder.planUri(
-        RideAsk(from: a, to: b, when: at('2026-12-24T10:00:00Z'), arriveBy: true, firstByBike: true, without: [YfClass.bus]),
+        RideAsk(
+          from: a,
+          to: b,
+          when: at('2026-12-24T10:00:00Z'),
+          arriveBy: true,
+          firstByBike: true,
+          without: [YfClass.bus],
+        ),
       ).queryParameters;
       expect(q['fromPlace'], '28.63150,77.21670');
       expect(q['time'], '2026-12-24T10:00:00Z');
@@ -138,7 +148,9 @@ void main() {
   });
 
   test('a stop is put where the round is short when there are no streets', () {
-    final l = roughOrder([for (final x in [0.0, 5, 1, 4, 2, 3]) (77 + x / 100, 28.0)], List.filled(6, false));
+    final l = roughOrder([
+      for (final x in [0.0, 5, 1, 4, 2, 3]) (77 + x / 100, 28.0),
+    ], List.filled(6, false));
     expect(l, [0, 2, 4, 5, 3, 1]);
   });
 
@@ -155,7 +167,10 @@ void main() {
     }
   });
   test('a trip keeps its things when one changes', () {
-    const v = TripView(to: Spot(at: b, name: 'Red Fort', kind: 'sight', source: 'you'), stops: [TripStop(Spot(at: a, kind: 'place', source: 'you'))]);
+    const v = TripView(
+      to: Spot(at: b, name: 'Red Fort', kind: 'sight', source: 'you'),
+      stops: [TripStop(Spot(at: a, kind: 'place', source: 'you'))],
+    );
     expect(v.copy(travel: Travel.walk).stops, hasLength(1));
     expect(delhi, a);
   });

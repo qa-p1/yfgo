@@ -51,7 +51,9 @@ final directionsPart = PartOfApp(
     }),
     yfRoute('/directions/fare', (context, state) {
       final x = state.extra;
-      return x is (Way, String, Point) ? FarePage(way: x.$1, to: x.$2, from: x.$3) : const AskTarget(then: '/directions/fare');
+      return x is (Way, String, Point)
+          ? FarePage(way: x.$1, to: x.$2, from: x.$3)
+          : const AskTarget(then: '/directions/fare');
     }),
     yfRoute('/directions/files', (context, state) {
       final x = state.extra;
@@ -139,6 +141,10 @@ class _AskTargetState extends State<AskTarget> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      _to == null ? const SizedBox.shrink() : DirectionsPage(ask: DirectionsAsk(to: _to!), then: widget.then);
+  Widget build(BuildContext context) => _to == null
+      ? const SizedBox.shrink()
+      : DirectionsPage(
+          ask: DirectionsAsk(to: _to!),
+          then: widget.then,
+        );
 }

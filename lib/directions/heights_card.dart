@@ -8,6 +8,7 @@ import '../core/bridge/api/route.dart';
 import '../core/settings.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
+import '../map/hands.dart';
 import '../map/looks/way_colours.dart';
 import '../map/style.dart';
 import '../map/yf_map.dart';
@@ -21,7 +22,29 @@ class HeightsCard extends ConsumerStatefulWidget {
   ConsumerState<HeightsCard> createState() => _HeightsCardState();
 }
 
-class _HeightsCardState extends ConsumerState<HeightsCard> with OnMap {
+class _HeightsCardState extends ConsumerState<HeightsCard> {
+  late final MapHands map;
+  bool _top = true;
+
+  @override
+  void initState() {
+    super.initState();
+    map = ref.read(mapProvider);
+  }
+
+  /// The page came back to the top: what this card draws is drawn again, after the page has drawn.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final top = ModalRoute.isCurrentOf(context) ?? true;
+    if (top && !_top) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => mounted && _colours > 0 ? _paint(_colours) : null);
+      });
+    }
+    _top = top;
+  }
+
   static const points = 80;
   late List<double> _profile = _heights();
   double _at = 0;
@@ -46,7 +69,7 @@ class _HeightsCardState extends ConsumerState<HeightsCard> with OnMap {
 
   @override
   void dispose() {
-    map.wipe(['dots', 'lines']);
+    if (_top) map.wipe(['dots', 'lines']);
     super.dispose();
   }
 

@@ -11,7 +11,7 @@ import '../core/sheet/map_sheet.dart';
 import '../core/words/words.dart';
 import '../map/finger.dart';
 import '../map/geo.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../world/ways.dart';
 import 'trip.dart';
 
@@ -48,7 +48,7 @@ class _AvoidPageState extends ConsumerState<AvoidPage> with OnMap {
           for (final p in a) [p.$1, p.$2],
         ],
     ]);
-    _show();
+    redraw();
     _again();
   }
 
@@ -56,7 +56,11 @@ class _AvoidPageState extends ConsumerState<AvoidPage> with OnMap {
     if (widget.trip case final t?) ref.read(tripProvider(t).notifier).find();
   }
 
-  void _show() => map.put(
+  @override
+  List<String> get overlays => const ['area', 'lines'];
+
+  @override
+  void drawOnMap() => hands.put(
     'area',
     collection([
       for (final a in _areas)
@@ -65,20 +69,13 @@ class _AvoidPageState extends ConsumerState<AvoidPage> with OnMap {
   );
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _show() : null);
-  }
-
-  @override
   void dispose() {
-    map.wipe(['area', 'lines']);
     _sheet.dispose();
     super.dispose();
   }
 
   Future<void> _drawn(List<Point> line) async {
-    map.wipe(['lines']);
+    hands.wipe(['lines']);
     setState(() => _drawing = false);
     _sheet.go(SheetRest.half);
     if (line.length < 6) {
@@ -98,7 +95,7 @@ class _AvoidPageState extends ConsumerState<AvoidPage> with OnMap {
     if (widget.trip case final t?) ref.watch(tripProvider(t));
     return MapPage(
       controller: _sheet,
-      onMap: _drawing ? FingerLine(map: map, onMove: (l) => map.line('lines', l, width: 5), onLine: _drawn) : null,
+      onMap: _drawing ? FingerLine(map: hands, onMove: (l) => hands.line('lines', l, width: 5), onLine: _drawn) : null,
       head: PageTop(w('Avoid')),
       children: [
         YfCard.rows([

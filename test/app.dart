@@ -55,6 +55,8 @@ Future<ProviderContainer> pumpApp(
     }
     await _letters();
     MeNow.testAt = at;
+    // Files that a test before asked for would never come in the time of this one.
+    rootBundle.clear();
     YfMap.plain = true;
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     await startYfgo(core: coreLibrary);
@@ -142,25 +144,30 @@ String wordsOf(WidgetTester tester) => [
 Future<void> see(WidgetTester tester, Finder what) async {
   final list = find.byWidgetPredicate((x) => x is Scrollable && x.axisDirection == AxisDirection.down).last;
   final h = tester.view.physicalSize.height / tester.view.devicePixelRatio;
-  Future<void> pull(double y) {
+  Future<void> pull(double y) async {
     // The list goes on below the screen while the sheet is low.
     final box = tester.getRect(list);
-    final from = Offset(box.center.dx, (box.top + box.bottom.clamp(0, h)) / 2);
-    return tester.dragFrom(from, Offset(0, y));
+    final from = Offset(box.center.dx, box.top + 40);
+    await tester.dragFrom(from, Offset(0, y));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 40));
+    }
   }
 
+  // From half height the sheet goes up first.
+  if (what.evaluate().isEmpty || tester.getCenter(what.first).dy > h * 0.8) {
+    await pull(-h * 0.45);
+  }
   for (var i = 0; i < 60; i++) {
     if (what.evaluate().isNotEmpty) {
       final y = tester.getCenter(what.first).dy;
       if (y > h * 0.35 && y < h * 0.8) return;
       if (y <= h * 0.35 && i > 0) {
         await pull(60);
-        await tester.pump(const Duration(milliseconds: 300));
         continue;
       }
     }
     await pull(-110);
-    await tester.pump(const Duration(milliseconds: 300));
   }
   if (what.evaluate().isEmpty) fail('Not on the page: $what. Seen: ${wordsOf(tester)}');
 }
