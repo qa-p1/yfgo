@@ -14,6 +14,8 @@ xvfb-run -a -s "-screen 0 ${size}x24" sh -c '
       key:*) xdotool key "${c#key:}" ;;
       wait:*) sleep "${c#wait:}" ;;
       shot:*) import -window root "${c#shot:}" ;;
+      hold:*) set -- $(echo "${c#hold:}" | tr "," "\n"); x=$(echo ${c#hold:} | cut -d, -f1) y=$(echo ${c#hold:} | cut -d, -f2) a=$(echo ${c#hold:} | cut -d, -f3) b=$(echo ${c#hold:} | cut -d, -f4)
+        xdotool mousemove $x $y mousedown 1; sleep 0.7; i=0; while [ $i -lt 10 ]; do i=$((i+1)); xdotool mousemove $((x+(a-x)*i/10)) $((y+(b-y)*i/10)); sleep 0.02; done; xdotool mouseup 1; sleep 0.6 ;;
       drag:*) set -- $(echo "${c#drag:}" | tr "," "\n"); x=$(echo ${c#drag:} | cut -d, -f1) y=$(echo ${c#drag:} | cut -d, -f2) a=$(echo ${c#drag:} | cut -d, -f3) b=$(echo ${c#drag:} | cut -d, -f4)
         xdotool mousemove $x $y mousedown 1; i=0; while [ $i -lt 10 ]; do i=$((i+1)); xdotool mousemove $((x+(a-x)*i/10)) $((y+(b-y)*i/10)); sleep 0.02; done; xdotool mouseup 1; sleep 0.6 ;;
       *) xdotool mousemove ${c%,*} ${c#*,} click 1; sleep 0.8 ;;

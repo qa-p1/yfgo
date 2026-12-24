@@ -87,6 +87,11 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
   /// A tap on a grey line takes that way.
   @override
   bool onMapTap(MapTap t) {
+    // Held on the line, a finger pulls it and drops no pin.
+    if (t.long) {
+      final way = ref.read(tripProvider(_key)).way, o = hands.onScreen(t.at);
+      return way != null && o != null && overLine(hands, way, o);
+    }
     for (final x in t.what) {
       if (x.layer == 'alts' && x.about['i'] is num) {
         _trip.choose((x.about['i']! as num).toInt());
@@ -227,7 +232,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
                   child: YfPrimaryButton(
                     label: v.ride != null ? w('Go, and wake me') : w('Start'),
                     icon: v.ride != null ? Ph.bell : PhFill.navigationArrow,
-                    trailing: w('there at {time}', {'time': m.hour(leave! + seconds.round())}),
+                    trailing: w('there at {time}', {'time': m.hour(v.ride?.arrive ?? leave! + seconds.round())}),
                     onTap: () => _start(v),
                   ),
                 ),

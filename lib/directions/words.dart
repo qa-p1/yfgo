@@ -66,13 +66,6 @@ double burnt(YfWayAbout a) => switch (travelOf(a.by)) {
 
 /// How much traffic one breathes beside: 0 good, 1 some, 2 much. Inside a car it is not less.
 int breath(YfWayAbout a) => a.loud < 0.22 ? 0 : (a.loud < 0.48 ? 1 : 2);
-String breathWords(int b) => switch (b) {
-  0 => w('Good air on this way'),
-  1 => w('Some traffic beside you'),
-  _ => w('Much traffic to breathe'),
-};
-
-/// The same in short, for a list of facts.
 String breathShort(int b) => switch (b) {
   0 => w('good air'),
   1 => w('some traffic air'),

@@ -200,7 +200,7 @@ class WayCard extends ConsumerWidget {
     final price = costWords(a, cost, v, ref.watch(moneyProvider), m);
     final more = [
       if (a.climb >= 15) w('{height} up', {'height': m.height(a.climb)}),
-      if (!motor && way.from.isEmpty) breathWords(breath(a)),
+      if (!motor && way.from.isEmpty) breathShort(breath(a)),
     ];
     return ChoiceCard(
       on: on,
@@ -223,7 +223,7 @@ class WayCard extends ConsumerWidget {
             ),
           ),
           Text(wayWhy(a, m), style: YfType.caption.copyWith(color: p.inkSoft)),
-          if (more.isNotEmpty) Text(more.join(', '), style: YfType.caption.copyWith(color: p.inkSoft)),
+          if (more.isNotEmpty) Text(large(more.join(', ')), style: YfType.caption.copyWith(color: p.inkSoft)),
         ],
       ),
     );
@@ -242,7 +242,7 @@ class RideCard extends ConsumerWidget {
     final first = r.rides.firstOrNull;
     final facts = [
       r.changes == 0 ? w('No change') : wn(r.changes, '{n} change', '{n} changes'),
-      w('{way} on foot', {'way': m.way(r.walkMetres)}),
+      r.walkMetres < 20 ? w('no walking') : w('{way} on foot', {'way': m.way(r.walkMetres)}),
       if (r.price case final v?) w('about {price}', {'price': Money(r.currency).say(v, m)}),
     ];
     return ChoiceCard(
@@ -306,7 +306,7 @@ class SideBySide extends ConsumerWidget {
           ride!.price == null
               ? w('the fare is not public')
               : w('about {price}', {'price': Money(ride.currency).say(ride.price!, m)}),
-          w('{way} on foot', {'way': m.way(ride.walkMetres)}),
+          ride.walkMetres < 20 ? w('no walking') : w('{way} on foot', {'way': m.way(ride.walkMetres)}),
         ]);
       }
       rows.add(
