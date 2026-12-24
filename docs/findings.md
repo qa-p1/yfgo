@@ -132,3 +132,5 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 - `qr` 4.0.1 (BSD-3) makes the squares to scan. `image_picker` 1.2.4 (BSD-3) takes a picture.
 - `connectivity_plus` 7.3.1 (BSD-3) tells Wi-Fi from mobile data, so large things wait for Wi-Fi.
 - `p256` 0.13 (Apache-2.0 or MIT) in the core signs reviews for Mangrove.
+- `flutter_blue_plus` 2 has a licence of its own: free for persons and for those who earn nothing with it, paid for companies. yfgo uses
+  it as `License.nonprofit`. Whoever sells a copy of yfgo needs their own licence for it.

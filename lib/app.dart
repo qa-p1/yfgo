@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import 'bike/record_page.dart';
 import 'core/entries.dart';
 import 'core/net/sources.dart';
 import 'core/fake.dart';
@@ -53,7 +54,7 @@ String? shortcut(String text) {
 /// What the providers of the app start with. Tests add theirs.
 final appOverrides = [
   partsProvider.overrideWithValue(parts),
-  homeCards.overrideWith((ref) => const [GuideRuns(), TalesRun()]),
+  homeCards.overrideWith((ref) => const [GuideRuns(), TalesRun(), RecordRuns()]),
 ];
 
 class YfgoApp extends ConsumerStatefulWidget {

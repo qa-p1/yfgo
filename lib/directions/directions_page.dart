@@ -340,6 +340,23 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
             },
           ),
         if (v.travel == Travel.metro) _RideWishes(onChanged: _trip.find),
+        if (v.travel == Travel.bike)
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final r in riders)
+                MapChip(
+                  icon: r.icon,
+                  label: r.name,
+                  on: ref.watch(setting(bikeSetting)) == r.id,
+                  onTap: () {
+                    ref.read(settingsProvider.notifier).put(bikeSetting, r.id);
+                    _trip.find();
+                  },
+                ),
+            ],
+          ),
         if (v.travel == Travel.walk || v.travel == Travel.bike) _Wishes(trip: v, onWish: (x) => _trip.wish(x)),
         if (v.way case final way?) ...[HeightsCard(way: way), StepsCard(way: way, shade: shade ?? const [])],
         if (v.ride case final ride?)
