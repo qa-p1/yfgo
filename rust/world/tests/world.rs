@@ -583,6 +583,18 @@ fn a_whole_month() {
             Ok(out)
         }
     }
+    // The little world of the app's own tests (test/data/world): YFGO_KEEP=../../test/data/world cargo test a_whole_month
+    if let Ok(keep) = std::env::var("YFGO_KEEP") {
+        std::fs::create_dir_all(&keep).unwrap();
+        for n in to
+            .list()
+            .unwrap()
+            .keys()
+            .filter(|n| n.starts_with("places.") || n.starts_with("map.sums."))
+        {
+            std::fs::write(Path::new(&keep).join(n), to.read(n).unwrap().unwrap()).unwrap();
+        }
+    }
     let shape = Shape::square(77.21, 28.625, 77.23, 28.64);
     let mut from = Parts(&to, part);
     let got = yfgo_core::area::kept::until(&mut kept, &mut from, &mut |k: &mut Kept| k.pieces(&shape, 15)).unwrap();

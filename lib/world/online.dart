@@ -406,6 +406,7 @@ class Ahead {
   void _change() {
     if (!_stop.isCompleted) _stop.complete();
     _soon?.cancel();
+    if (YfMap.plain) return; // no map, nothing to load ahead
     _soon = Timer(const Duration(milliseconds: 700), _go);
   }
 

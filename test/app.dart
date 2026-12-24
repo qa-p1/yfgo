@@ -10,12 +10,15 @@ import 'package:yfgo/app.dart';
 import 'package:yfgo/core/db/db.dart' show Table, dbProvider;
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/location.dart';
+import 'package:yfgo/core/net/line.dart';
 import 'package:yfgo/core/point.dart';
 import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/router.dart';
 import 'package:yfgo/world/regions.dart';
+
+import 'net.dart';
 
 /// The built core. CI and `cargo build -p rust_lib_yfgo --manifest-path rust/Cargo.toml` make it.
 final coreLibrary =
@@ -75,7 +78,12 @@ Future<ProviderContainer> pumpApp(
 
   final box = ProviderContainer(
     retry: (_, _) => null, // as in main.dart: nothing asks again by itself
-    overrides: [...appOverrides, amountsProvider.overrideWithValue(const Amounts()), ...overrides],
+    overrides: [
+      ...appOverrides,
+      amountsProvider.overrideWithValue(const Amounts()),
+      lineProvider.overrideWith(FreeLine.new),
+      ...overrides,
+    ],
   );
   addTearDown(box.dispose);
   // Opened outside the time of the test, or it would wait for itself.

@@ -4,7 +4,7 @@
 //! `need`, load those ranges, give them to the planet, and ask again.
 use crate::api::search::YfBounds;
 use crate::api::stop::{ranges, YfError, YfRange, YfStop};
-use crate::api::tiles::YfPlanet;
+use crate::api::tiles::{YfPieceName, YfPlanet};
 use flutter_rust_bridge::frb;
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -117,6 +117,25 @@ impl YfShape {
     pub fn km2(&self) -> f64 {
         self.inner.km2()
     }
+    /// How many pieces of these zooms it has.
+    #[frb(sync)]
+    pub fn count(&self, lowest: u8, deepest: u8) -> i64 {
+        self.inner
+            .cover((lowest, deepest))
+            .iter()
+            .map(|r| (r.end - r.start) as i64)
+            .sum()
+    }
+    /// Its pieces in the order of a map file, `most` at most.
+    pub fn pieces(&self, lowest: u8, deepest: u8, most: u32) -> Vec<YfPieceName> {
+        let all = self.inner.cover((lowest, deepest)).into_iter().flatten();
+        all.take(most as usize)
+            .map(|n| {
+                let (z, x, y) = area::format::piece_of(n);
+                YfPieceName { z, x, y }
+            })
+            .collect()
+    }
     /// Closed lines around it, to draw it and for the route files.
     #[frb(sync)]
     pub fn rings(&self) -> Vec<Vec<(f64, f64)>> {
@@ -192,6 +211,12 @@ impl YfPieces {
             from: a as i64,
             to: (a + n) as i64,
         }
+    }
+    /// Leaves out what other saved regions have already.
+    pub fn leave_out(&mut self, maps: Vec<String>) -> Result<(), YfError> {
+        let l: Vec<File> = maps.iter().filter_map(|m| File::open(&PathBuf::from(m)).ok()).collect();
+        area::write::leave_out(&mut self.inner, &l);
+        Ok(())
     }
     /// Marks what the region of last month has already.
     pub fn mark_same(&mut self, old_map: String, sums: &YfSums) -> Result<(), YfError> {
@@ -376,6 +401,17 @@ impl YfJob {
 /// Throws away what a job has loaded so far.
 pub fn yf_drop_job(to: String) {
     area::write::drop_files(&PathBuf::from(to));
+}
+
+/// Writes one map with all pieces of a shape that some files have together, the best file first.
+pub fn yf_join_maps(maps: Vec<String>, shape: &YfShape, to: String, stop: &YfStop) -> Result<(), YfError> {
+    let l: Vec<PathBuf> = maps.into_iter().map(Into::into).collect();
+    Ok(area::write::join_maps(
+        &l,
+        &shape.inner,
+        &PathBuf::from(to),
+        &stop.inner,
+    )?)
 }
 
 /// Reads every piece of a map file once. For a region that came from somebody else.

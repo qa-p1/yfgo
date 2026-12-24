@@ -30,6 +30,7 @@ class AppFailure implements Exception {
       'full',
       w('There is no more room on this device.'),
     ),
+    FileSystemException() => AppFailure('file', w('This file or folder cannot be used.')),
     IOException() => AppFailure('net', w('No connection. What is saved still works.')),
     _ => AppFailure('other', w('That did not work. Try again.')),
   };

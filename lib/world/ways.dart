@@ -15,6 +15,7 @@ import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
+import 'area_online.dart';
 import 'regions.dart';
 
 /// The five kinds of travel that stand side by side.
@@ -239,7 +240,17 @@ class WayFinder {
   /// Up to three ways, the best first. Throws an [AppFailure]: `no-streets` when nothing is saved here and the internet may not
   /// be asked, `nothing` when there is no way, `stopped`.
   Future<List<Way>> find(WayAsk a, YfStop stop) async {
-    final engine = await ref.read(engineProvider.future);
+    var engine = await ref.read(engineProvider.future);
+    // Where no streets are saved, those around the way come from our world files. When that takes too long, the open router
+    // answers, and the streets are there the next time.
+    if (a.by != YfBy.transit && !a.stops.every((p) => engine.covers(p, Part.routes))) {
+      final came = await ref
+          .read(areaOnlineProvider)
+          .roads(a.stops)
+          .timeout(const Duration(seconds: 5), onTimeout: () => false);
+      if (stop.stopped()) throw AppFailure('stopped', w('Stopped.'));
+      if (came) engine = await ref.read(engineProvider.future);
+    }
     AppFailure? why;
     if (engine.roads != null && engine.regions.isNotEmpty) {
       try {

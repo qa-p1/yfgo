@@ -421,6 +421,11 @@ impl YfIndex {
         self.inner.count(&only.core(), &stop.inner) as i64
     }
 
+    /// The most known places that Wikidata has, the best one first.
+    pub fn famous(&self, most: u32) -> Vec<YfPlace> {
+        self.inner.famous(most as usize).into_iter().map(place).collect()
+    }
+
     /// Where a point is, in words.
     pub fn at(&self, lon: f64, lat: f64) -> YfAddress {
         let a = self.inner.at((lon, lat));

@@ -600,6 +600,73 @@ mod tests {
         );
     }
 
+    /// Real pieces, from the folder in `YFGO_OMT` or `tests/files/omt`. `.github/workflows/far.yml` records them and runs
+    /// these tests on them; where nobody has put them, the tests that need them say so and end.
+    fn real(name: &str) -> Option<Vec<u8>> {
+        let dir = std::env::var("YFGO_OMT").map_or(crate::testing::file("omt"), std::path::PathBuf::from);
+        let Ok(b) = std::fs::read(dir.join(name)) else {
+            assert!(std::env::var("YFGO_OMT").is_err(), "{name} was not recorded");
+            eprintln!("skipped: {name} is not here");
+            return None;
+        };
+        Some(crate::area::format::unpack(&b, crate::area::Pack::Gzip, 64 << 20).unwrap())
+    }
+
+    #[test]
+    fn a_real_piece_of_delhi_reads_like_our_own() {
+        let Some(theirs) = real("delhi-14-11706-6831.pbf") else {
+            return;
+        };
+        let l = mvt::read(&convert(&theirs, 14, 11706, 6831).unwrap(), 14, 11706, 6831, &[]).unwrap();
+        for n in ["earth", "roads", "buildings", "pois", "places", "landuse"] {
+            assert!(!of(&l, n).features.is_empty(), "{n}");
+        }
+        let r = of(&l, "roads");
+        let has = |k: &str| r.features.iter().any(|f| r.text(f, "kind_detail") == Some(k));
+        assert!(has("primary") && has("residential") && has("service") && has("footway"));
+        assert!(r
+            .features
+            .iter()
+            .any(|f| r.text(f, "name:en").is_some_and(|n| n.contains("Janpath"))));
+        // Our own map of the same place, from the other maker, has mostly the same signs.
+        let own = crate::tiles::Tiles::open(&[crate::testing::file("cp.pmtiles")]).unwrap();
+        let mine = mvt::read(&own.get(14, 11706, 6831).unwrap(), 14, 11706, 6831, &["pois"]).unwrap();
+        let p = of(&l, "pois");
+        let kinds: std::collections::HashMap<u64, &str> = p
+            .features
+            .iter()
+            .filter_map(|f| Some((f.id, p.text(f, "kind")?)))
+            .collect();
+        let (mut same, mut both) = (0, 0);
+        for f in &mine[0].features {
+            if let (Some(a), Some(b)) = (kinds.get(&f.id), mine[0].text(f, "kind")) {
+                both += 1;
+                same += (*a == b) as usize;
+            }
+        }
+        assert!(both > 60 && same * 10 > both * 8, "{same} of {both}");
+    }
+
+    #[test]
+    fn pieces_from_far_away_have_countries_and_borders() {
+        let (Some(far), Some(berlin)) = (real("delhi-5-22-13.pbf"), real("berlin-14-8802-5373.pbf")) else {
+            return;
+        };
+        let l = mvt::read(&convert(&far, 5, 22, 13).unwrap(), 5, 22, 13, &[]).unwrap();
+        let p = of(&l, "places");
+        let has = |k: &str| p.features.iter().any(|f| p.text(f, "kind_detail") == Some(k));
+        assert!(has("country") && has("state") && has("city"));
+        assert!(!of(&l, "boundaries").features.is_empty() && !of(&l, "roads").features.is_empty());
+        let start = std::time::Instant::now();
+        convert(&berlin, 14, 8802, 5373).unwrap();
+        let quarter = convert(&berlin, 15, 17605, 10746).unwrap();
+        assert!(
+            !quarter.is_empty() && start.elapsed().as_secs() < 3,
+            "{:?}",
+            start.elapsed()
+        );
+    }
+
     #[test]
     fn nonsense_is_no_crash() {
         assert!(convert(&[1, 2, 3], 3, 1, 1).is_err());

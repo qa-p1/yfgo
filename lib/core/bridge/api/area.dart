@@ -24,6 +24,14 @@ Future<YfPiecesStep> yfPieces({required YfPlanet planet, required YfShape shape,
 /// Throws away what a job has loaded so far.
 Future<void> yfDropJob({required String to}) => RustLib.instance.api.crateApiAreaYfDropJob(to: to);
 
+/// Writes one map with all pieces of a shape that some files have together, the best file first.
+Future<void> yfJoinMaps({
+  required List<String> maps,
+  required YfShape shape,
+  required String to,
+  required YfStop stop,
+}) => RustLib.instance.api.crateApiAreaYfJoinMaps(maps: maps, shape: shape, to: to, stop: stop);
+
 /// Reads every piece of a map file once. For a region that came from somebody else.
 Future<void> yfCheckMap({required String file, required YfStop stop}) =>
     RustLib.instance.api.crateApiAreaYfCheckMap(file: file, stop: stop);
@@ -92,6 +100,9 @@ abstract class YfPieces implements RustOpaqueInterface {
 
   PlatformInt64 count();
 
+  /// Leaves out what other saved regions have already.
+  Future<void> leaveOut({required List<String> maps});
+
   /// Marks what the region of last month has already.
   Future<void> markSame({required String oldMap, required YfSums sums});
 
@@ -118,6 +129,9 @@ abstract class YfShape implements RustOpaqueInterface {
   static YfShape circle({required double lon, required double lat, required double metres}) =>
       RustLib.instance.api.crateApiAreaYfShapeCircle(lon: lon, lat: lat, metres: metres);
 
+  /// How many pieces of these zooms it has.
+  PlatformInt64 count({required int lowest, required int deepest});
+
   static YfShape fromJson({required String text}) => RustLib.instance.api.crateApiAreaYfShapeFromJson(text: text);
 
   bool has({required double lon, required double lat});
@@ -127,6 +141,9 @@ abstract class YfShape implements RustOpaqueInterface {
   /// Drawn with a finger. It is closed by itself, and may cross itself.
   static YfShape line({required List<(double, double)> points}) =>
       RustLib.instance.api.crateApiAreaYfShapeLine(points: points);
+
+  /// Its pieces in the order of a map file, `most` at most.
+  Future<List<YfPieceName>> pieces({required int lowest, required int deepest, required int most});
 
   /// Closed lines around it, to draw it and for the route files.
   List<List<(double, double)>> rings();

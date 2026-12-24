@@ -36,6 +36,9 @@ class FarSet {
     list: j['list'] == null ? null : Uri.parse('${j['list']}'),
   );
 
+  /// A single file of which nobody said how long it is.
+  factory FarSet.one(Uri at) => FarSet(part: 1 << 52, size: 1 << 52, parts: [at]);
+
   /// Bytes of each part, only the last one is shorter.
   final int part;
   final int size;
@@ -60,12 +63,12 @@ class WorldList {
       throw AppFailure('new', w('This map is from a newer yfgo. Update the app first.'));
     final s = (j['sets']! as Map).cast<String, Object?>();
     FarSet? of(String n) => s[n] is Map ? FarSet.fromJson((s[n]! as Map).cast<String, Object?>()) : null;
-    return WorldList(
-      made: DateTime.parse('${j['made']}Z'.replaceAll('ZZ', 'Z')),
-      map: of('map')!,
-      routes: of('routes'),
-      places: of('places'),
-    );
+    return WorldList(made: _day('${j['made']}'), map: of('map')!, routes: of('routes'), places: of('places'));
+  }
+
+  static DateTime _day(String t) {
+    final d = DateTime.parse(t);
+    return DateTime.utc(d.year, d.month, d.day);
   }
 
   final DateTime made;
@@ -100,7 +103,15 @@ class FarFile {
   bool _soon = false;
 
   /// The bytes from [from] up to [to], without [to]. [cancelled] only stops when nobody else waits for them.
-  Future<Uint8List> read(int from, int to, {Future<void>? cancelled, Duration limit = const Duration(seconds: 25)}) {
+  /// With [short] the file may end before [to].
+  Future<Uint8List> read(
+    int from,
+    int to, {
+    Future<void>? cancelled,
+    Duration limit = const Duration(seconds: 25),
+    bool short = false,
+  }) {
+    if (short) return _part(set.parts.first, from, to, limit, Completer<void>().future, short: true);
     final w = _Wish(from, to, limit);
     cancelled?.then((_) {
       w.gone = true;
@@ -145,11 +156,19 @@ class FarFile {
     return out.takeBytes();
   }
 
-  Future<Uint8List> _part(Uri part, int from, int to, Duration limit, Future<void> cancelled) async {
+  Future<Uint8List> _part(
+    Uri part,
+    int from,
+    int to,
+    Duration limit,
+    Future<void> cancelled, {
+    bool short = false,
+  }) async {
     for (var round = 0; ; round++) {
       final at = await _where(part, limit);
       final a = await client.get(at, why: why, range: Range(from, to - 1), limit: limit, cancelled: cancelled);
       if ((a.status == 206 || a.status == 200) && a.bytes.length == to - from) return a.bytes;
+      if (short && a.status == 206) return a.bytes;
       // A server that does not know ranges gives everything.
       if (a.status == 200 && a.bytes.length > to - from) return Uint8List.sublistView(a.bytes, from, to);
       _now.remove(part);
@@ -234,20 +253,21 @@ class _Whole {
 
 /// The planet map as the app knows it: its directories stay on the device for the next start.
 class FarPlanet {
-  FarPlanet(this.file, this.planet);
+  FarPlanet(this.file, this.planet, [this.name = 'planet']);
+  final String name;
   final FarFile file;
   final YfPlanet planet;
   Timer? _keep;
 
-  static Future<FarPlanet> open(YfClient client, FarSet set, {Why why = Why.map}) async {
-    final f = Folder.file('world/planet');
+  static Future<FarPlanet> open(YfClient client, FarSet set, {Why why = Why.map, String name = 'planet'}) async {
+    final f = Folder.file('world/$name');
     YfPlanet? p;
     try {
       if (await f.exists()) p = await YfPlanet.load(id: set.id, saved: await f.readAsBytes());
     } on Object catch (e) {
       Log.warn('far', e);
     }
-    return FarPlanet(FarFile(client, set, why: why), p ?? YfPlanet());
+    return FarPlanet(FarFile(client, set, why: why), p ?? YfPlanet(), name);
   }
 
   final Map<int, Future<void>> _coming = {};
@@ -268,7 +288,7 @@ class FarPlanet {
   Future<void> save() async {
     _keep?.cancel();
     try {
-      await Folder.write(Folder.file('world/planet'), await planet.save(id: file.set.id));
+      await Folder.write(Folder.file('world/$name'), await planet.save(id: file.set.id));
     } on Object catch (e) {
       Log.warn('far', e);
     }

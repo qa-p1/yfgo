@@ -95,3 +95,36 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
 - `camera` 0.12.2 (BSD-3) is for the dash recorder and for the arrows in the picture of the camera.
 - The open router for places without a saved region is the Valhalla of FOSSGIS, `valhalla1.openstreetmap.de`. It could not be asked from the
   machine where the app was made. Its answers in the tests are written by hand after its documentation.
+
+## The map from far, 24 December 2026
+
+Measured by `tool/speed_far.dart` in `.github/workflows/far.yml` (run 51672961721) with the code that the app runs: 200 pieces of zoom 14
+in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then four at once, from an empty store.
+
+| From | Machine | Median | 95 of 100 | First view of 8 pieces |
+|---|---|--:|--:|--:|
+| our world files on GitHub | runner of GitHub in the US | 28 ms | 781 ms | 389 to 857 ms |
+| OpenFreeMap | the same | 102 ms | 360 ms | 139 to 462 ms |
+| our world files on GitHub | a cloud machine in the US | 100 ms | 1073 ms | 555 to 1391 ms |
+
+- A runner stands beside the storage of GitHub, so its median says little about a phone in Delhi. That is why the app measures both while
+  it is used and asks the quicker one first. The slow ones of our own files are all in the first view: the directory of the area comes before
+  its pieces. It is kept on the device, so the next start has it.
+- When a source takes twice as long as usual (350 ms to 1.5 s), the other one is asked too and the first answer counts.
+- Streaming is "slow" when the middle of the last 20 pieces took more than 700 ms, when half of the last 12 failed, or when the
+  first map was not whole after 3 s. Only then yfgo loads an area around you by itself.
+- GitHub leads each file of a release to a signed address on `objects.githubusercontent.com` that holds for 30 minutes. yfgo keeps it until a
+  minute before its end, so a piece costs one question and not two.
+- OpenFreeMap ends at zoom 14. `rust/core/src/omt.rs` cuts pieces of zoom 15 out of those, and gives OpenMapTiles the words of Protomaps. Its
+  tests on real pieces run in `far.yml`, on the pieces that the same job records: the store of artifacts could not be reached from the
+  machine where this was written, so they are not in the repository. Put them into `rust/core/tests/files/omt` to run them everywhere.
+- A workflow that is only on a branch cannot be started by hand, so `far.yml` also starts when its own files change.
+
+## Packages for search and places, 24 December 2026
+
+- `record` 7.2.0 (BSD-3) listens to the microphone, `speech_to_text` 7.5.0 (BSD-3) asks the system's own ear when no model is loaded.
+- `archive` 4.8.0 (MIT) unpacks the model for listening. `sherpa_onnx` 2.0.4 with Whisper tiny (116 MB, MIT) understood both English
+  test recordings on Linux: 1.0 s for 6.6 s of speech and 1.5 s for 16.7 s, after 27 s of unpacking.
+- `qr` 4.0.1 (BSD-3) makes the squares to scan. `image_picker` 1.2.4 (BSD-3) takes a picture.
+- `connectivity_plus` 7.3.1 (BSD-3) tells Wi-Fi from mobile data, so large things wait for Wi-Fi.
+- `p256` 0.13 (Apache-2.0 or MIT) in the core signs reviews for Mangrove.

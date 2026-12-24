@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:yfgo/core/net/client.dart';
+import 'package:yfgo/core/net/line.dart';
 
 /// Answers to requests in tests, by the start of the address. What has none is not found (404). Nothing is ever asked for real.
 class FakeNet {
@@ -129,4 +130,12 @@ class _Response extends Stream<List<int>> implements HttpClientResponse {
           .listen(onData, onError: onError, onDone: onDone, cancelOnError: cancelOnError);
   @override
   dynamic noSuchMethod(Invocation i) => null;
+}
+
+/// Wi-Fi all the time: a test has no system to ask.
+class FreeLine extends LineNow {
+  FreeLine([this.line = Line.free]);
+  final Line line;
+  @override
+  Line build() => line;
 }

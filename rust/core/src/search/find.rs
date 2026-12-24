@@ -909,6 +909,23 @@ impl Index {
         n
     }
 
+    /// The most known places that Wikidata has, the best one first: whose stories and pictures are worth saving.
+    pub fn famous(&self, most: usize) -> Vec<Place> {
+        let mut l: Vec<(f32, usize, u32)> = vec![];
+        for (f, file) in self.files.iter().enumerate() {
+            l.extend((0..file.len()).map(|i| (file.hot(i).known, f, i)));
+        }
+        l.sort_by(|a, b| b.0.total_cmp(&a.0));
+        // Only a part of the known ones is in Wikidata, so more are looked at.
+        let mut seen = std::collections::HashSet::new();
+        l.into_iter()
+            .take(most.saturating_mul(12))
+            .filter_map(|(_, f, i)| self.files[f].place(i))
+            .filter(|p| p.wikidata.len() > 1 && seen.insert(p.wikidata.clone()))
+            .take(most)
+            .collect()
+    }
+
     /// A place by its number alone. Looks at all of them, some milliseconds for a country.
     pub fn by_id(&self, id: PlaceId) -> Option<Place> {
         self.files
