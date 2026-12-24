@@ -284,7 +284,7 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
               child: Material(
                 color: widget.color ?? colors.surface,
                 elevation: 8,
-                shadowColor: colors.ink.withValues(alpha: 0.2),
+                shadowColor: colors.shadow.withValues(alpha: 0.2),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
                 clipBehavior: Clip.antiAlias,
                 child: Column(
