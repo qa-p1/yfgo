@@ -93,6 +93,14 @@ Future<List<AroundPart>> aroundParts(
     most: most,
     when: now,
   );
+  // Where hardly any place says when it is open, those that are not known to be closed are taken, and that is said.
+  Future<(List<YfNear>, bool)> openOnes(List<String> kinds, {double within = 2500}) async {
+    final l = await of(kinds, within: within);
+    if (l.length > 1) return (l, true);
+    final any = await of(kinds, within: within, open: false);
+    return (any.where((n) => !closedNow(n.place, when: now)).toList(), false);
+  }
+
   final seen = <int>{};
   List<YfNear> first(List<YfNear> l, int n) =>
       l.where((x) => x.place.name.isNotEmpty && seen.add(x.place.id)).take(n).toList();
@@ -137,7 +145,8 @@ Future<List<AroundPart>> aroundParts(
       ),
     );
   }
-  out.add(AroundPart(hour.$1, first(await of(hour.$2), 4)));
+  final (fit, sure) = await openOnes(hour.$2);
+  out.add(AroundPart(time == DayTime.night && !sure ? w('Perhaps open now, call first') : hour.$1, first(fit, 4)));
 
   // What the person opens most, by kind.
   final kinds = <String, int>{};
@@ -147,10 +156,23 @@ Future<List<AroundPart>> aroundParts(
   }
   final top = (kinds.entries.where((e) => e.value > 1).toList()..sort((a, b) => b.value.compareTo(a.value))).take(2);
   if (top.isNotEmpty) {
-    out.add(AroundPart(w('What you usually look for'), first(await of([for (final e in top) e.key], within: 5000), 3)));
+    out.add(
+      AroundPart(
+        w('What you usually look for'),
+        first((await openOnes([for (final e in top) e.key], within: 5000)).$1, 3),
+      ),
+    );
   }
-  final open = await of(['cafe', 'restaurant', 'market', 'park', 'pharmacy', 'supermarket'], within: 1500);
-  out.add(AroundPart(w('Open and close to you'), first(open.where((n) => openNow(n.place, when: now)).toList(), 5)));
+  const daily = ['cafe', 'restaurant', 'market', 'park', 'pharmacy', 'supermarket'];
+  final open = await of(daily, within: 1500);
+  final known5 = first(open.where((n) => openNow(n.place, when: now)).toList(), 5);
+  if (known5.length > 1) {
+    out.add(AroundPart(w('Open and close to you'), known5));
+  } else {
+    // Few places here say when they are open. Then what is near is shown, and nobody says that it is open.
+    final any = (await of(daily, within: 1500, open: false)).where((n) => !closedNow(n.place, when: now)).toList();
+    out.add(AroundPart(w('Close to you, hours not known'), [...known5, ...first(any, 5)]));
+  }
   return out.where((p) => p.places.isNotEmpty).toList();
 }
 
@@ -251,9 +273,12 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
     return MapPage(
       head: Semantics(
         header: true,
-        child: Text(
-          aroundTitle(at, Clock.unix, a, wet: _rainSoon(weather.value)),
-          style: YfType.headline.copyWith(color: context.yf.ink),
+        child: SizedBox(
+          width: double.infinity,
+          child: Text(
+            aroundTitle(at, Clock.unix, a, wet: _rainSoon(weather.value)),
+            style: YfType.headline.copyWith(color: context.yf.ink),
+          ),
         ),
       ),
       children: [

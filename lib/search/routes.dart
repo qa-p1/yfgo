@@ -3,6 +3,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/entries.dart';
 import '../core/page.dart';
 import '../core/spot.dart';
+import '../core/yours.dart';
 import 'along_page.dart';
 import 'around_page.dart';
 import 'draw_page.dart';
@@ -16,6 +17,8 @@ import 'search_page.dart';
 
 /// The pages, tools and settings of this folder.
 final searchPart = PartOfApp(
+  // What is yours is known to every page from the start: a provider that nobody listens to sleeps.
+  start: (ref) => ref.listenManual(yoursForSearch, (_, _) {}),
   routes: [
     yfRoute('/around', (context, s) => const AroundPage()),
     yfRoute(

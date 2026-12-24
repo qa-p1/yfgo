@@ -50,8 +50,7 @@ class SearchPage extends ConsumerStatefulWidget {
 class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
   late final TextEditingController _text = TextEditingController(text: widget.words);
   final FocusNode _focus = FocusNode();
-  late final Finder _find = Finder(ProviderScope.containerOf(context, listen: false), pick: _picks)
-    ..addListener(_changed);
+  late final Finder _find;
   late final MapSheetController _sheet = MapSheetController()
     ..rest.value = widget.words.isEmpty ? SheetRest.full : SheetRest.half;
   bool get _picks => widget.pick != null;
@@ -63,6 +62,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
   @override
   void initState() {
     super.initState();
+    _find = Finder(ProviderScope.containerOf(context, listen: false), pick: _picks)..addListener(_changed);
     if (widget.words.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _enter(widget.words));
     } else if (widget.listen) {

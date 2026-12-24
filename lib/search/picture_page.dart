@@ -33,7 +33,7 @@ class PicturePage extends ConsumerStatefulWidget {
 class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
   late final _text = TextEditingController(text: widget.text);
   late String? _path = widget.path;
-  late final Finder _finder = Finder(ProviderScope.containerOf(context, listen: false), pick: true);
+  late final Finder _finder;
   FoundInText? _found;
   AppFailure? _failure;
   bool _busy = false;
@@ -41,6 +41,7 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
   @override
   void initState() {
     super.initState();
+    _finder = Finder(ProviderScope.containerOf(context, listen: false), pick: true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_path != null) {
         _read(_path!);

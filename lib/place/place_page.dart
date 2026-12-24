@@ -135,7 +135,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         ? (info?.address.street.isNotEmpty ?? false
               ? [info!.address.street, info.address.house].where((x) => x.isNotEmpty).join(' ')
               : w('A place on the map'))
-        : s.title;
+        : titleOf(s);
     final other = mine != null && mine.own.isNotEmpty ? s.title : localName(s, title);
     final open = place == null ? null : OpenHours.say(place.hours, place.lon, place.lat, a);
     final p = context.yf;
