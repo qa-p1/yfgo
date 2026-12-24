@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Slider;
@@ -118,6 +119,19 @@ void main() {
     expect(tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).toList(), isNot(before));
   });
 
+  testWidgets('together-7: without a camera a pasted code opens the place', (tester) async {
+    await pumpApp(tester, route: '/scan');
+    await until(tester, find.text('Scan a code'));
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (c) async => c.method == 'Clipboard.getData' ? {'text': 'geo:28.6129,77.2295?q=India Gate'} : null,
+    );
+    await tester.tap(find.text('Paste a link'));
+    await settle(tester, rounds: 20);
+    expect(find.text('Scan a code'), findsNothing);
+    expect(find.textContaining('India Gate'), findsWidgets);
+  });
+
   testWidgets('find-16 without a location asks for it, calmly', (tester) async {
     await pumpApp(tester, route: '/point', at: null);
     await until(tester, find.text('yfgo has to know where you are for this.'));
@@ -128,7 +142,7 @@ void main() {
     tester,
   ) async {
     for (final (size, words) in const [(Size(320, 568), 1.6), (Size(1280, 820), 1.0)]) {
-      for (final r in const ['/layers', '/map/compare', '/map/time', '/sun', '/point', '/sources']) {
+      for (final r in const ['/layers', '/map/compare', '/map/time', '/sun', '/point', '/sources', '/scan']) {
         await pumpApp(tester, route: r, size: size, words: words);
         await settle(tester);
         expect(tester.takeException(), isNull, reason: '$r at $size');
