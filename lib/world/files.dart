@@ -43,7 +43,15 @@ Future<Uint8List> wayFile(Way way, String name, YfFileForm form) async {
         parts: [
           [
             for (final (i, p) in way.line.indexed)
-              YfTrackStep(lon: p.$1, lat: p.$2, height: i < heights.length ? heights[i] : null, when: 0, heart: 0),
+              YfTrackStep(
+                lon: p.$1,
+                lat: p.$2,
+                height: i < heights.length ? heights[i] : null,
+                when: 0,
+                heart: 0,
+                cadence: 0,
+                power: 0,
+              ),
           ],
         ],
       ),

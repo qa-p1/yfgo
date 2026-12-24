@@ -4,22 +4,31 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
 import '../core/page.dart';
+import '../core/speak.dart';
 import '../core/spot.dart';
 import '../core/ui/pick_first.dart';
 import '../core/words/words.dart';
 import '../world/ways.dart';
+import 'camera_page.dart';
 import 'car_gone.dart';
 import 'car_page.dart';
 import 'drive_page.dart';
+import 'guide_service.dart';
 import 'parked_page.dart';
 import 'parking_page.dart';
 import 'rain_page.dart';
 import 'recorder_page.dart';
+import 'voice.dart';
 import 'voice_page.dart';
 
 /// The pages, tools and settings of this folder.
 final guidePart = PartOfApp(
-  start: CarGone.take,
+  start: (ref) {
+    CarGone.take(ref);
+    Speak.chosen = ref.read(voiceProvider).words;
+    Speak.tick = ref.read(voiceProvider).tick;
+    Speak.room = () => ref.read(guideProvider.notifier).room;
+  },
   routes: [
     yfRoute('/guide', (context, state) {
       final x = state.extra;
@@ -45,7 +54,10 @@ final guidePart = PartOfApp(
         _ => const RainAsk(),
       };
     }),
-    if (Platform.isAndroid || Platform.isIOS) yfRoute('/recorder', (context, state) => const RecorderPage()),
+    if (Platform.isAndroid || Platform.isIOS) ...[
+      yfRoute('/recorder', (context, state) => const RecorderPage()),
+      yfRoute('/guide/camera', (context, state) => const CameraPage()),
+    ],
   ],
   entries: [
     const Entry(
@@ -89,7 +101,15 @@ final guidePart = PartOfApp(
       features: ['drive-16'],
       order: 35,
     ),
-    if (Platform.isAndroid || Platform.isIOS)
+    if (Platform.isAndroid || Platform.isIOS) ...[
+      const Entry(
+        'Look through the camera',
+        Ph.camera,
+        '/guide/camera',
+        words: 'arrows street augmented reality metro exit',
+        features: ['walk-10'],
+        order: 61,
+      ),
       const Entry(
         'Dash recorder',
         Ph.record,
@@ -98,5 +118,6 @@ final guidePart = PartOfApp(
         features: ['drive-17'],
         order: 60,
       ),
+    ],
   ],
 );

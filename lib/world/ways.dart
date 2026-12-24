@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:yf_kit/yf_kit.dart' show Ph;
 
 import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
@@ -23,6 +25,14 @@ enum Travel { car, moto, metro, bike, walk }
 
 /// `bike`, `roadBike`, `gravelBike` or `mountainBike`.
 const bikeSetting = Setting('bike.kind', 'bike');
+
+/// The four riders, each with its own idea of a good way.
+List<({String id, IconData icon, String name, String about})> get riders => [
+  (id: 'bike', icon: Ph.basket, name: w('City'), about: w('Calm streets and cycle ways, few hills')),
+  (id: 'roadBike', icon: Ph.personSimpleBike, name: w('Road'), about: w('Smooth and quick, also beside cars')),
+  (id: 'gravelBike', icon: Ph.path, name: w('Gravel'), about: w('Field tracks and small roads')),
+  (id: 'mountainBike', icon: Ph.mountains, name: w('Mountain'), about: w('Paths and tracks, hills are welcome')),
+];
 
 /// Wheels, prams, suitcases: no steps on any walk.
 const wheelsSetting = Setting('walk.wheels', false);

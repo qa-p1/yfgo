@@ -5395,6 +5395,7 @@ fn wire__crate__api__route__YfRoads_round_impl(
             let api_seconds = <f64>::sse_decode(&mut deserializer);
             let api_by = <crate::api::route::YfBy>::sse_decode(&mut deserializer);
             let api_wish = <crate::api::route::YfWish>::sse_decode(&mut deserializer);
+            let api_when = <i64>::sse_decode(&mut deserializer);
             let api_seed = <u32>::sse_decode(&mut deserializer);
             let api_visited = <Vec<Vec<f64>>>::sse_decode(&mut deserializer);
             let api_stop = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfStop>>>::sse_decode(
@@ -5424,6 +5425,7 @@ fn wire__crate__api__route__YfRoads_round_impl(
                         api_seconds,
                         api_by,
                         api_wish,
+                        api_when,
                         api_seed,
                         api_visited,
                         &*api_stop_guard,
@@ -11538,6 +11540,13 @@ impl SseDecode for (u8, u8) {
     }
 }
 
+impl SseDecode for u16 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_u16::<NativeEndian>().unwrap()
+    }
+}
+
 impl SseDecode for u32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -13603,12 +13612,16 @@ impl SseDecode for crate::api::files::YfTrackStep {
         let mut var_height = <Option<f64>>::sse_decode(deserializer);
         let mut var_when = <i64>::sse_decode(deserializer);
         let mut var_heart = <u8>::sse_decode(deserializer);
+        let mut var_cadence = <u8>::sse_decode(deserializer);
+        let mut var_power = <u16>::sse_decode(deserializer);
         return crate::api::files::YfTrackStep {
             lon: var_lon,
             lat: var_lat,
             height: var_height,
             when: var_when,
             heart: var_heart,
+            cadence: var_cadence,
+            power: var_power,
         };
     }
 }
@@ -16756,6 +16769,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::files::YfTrackStep {
             self.height.into_into_dart().into_dart(),
             self.when.into_into_dart().into_dart(),
             self.heart.into_into_dart().into_dart(),
+            self.cadence.into_into_dart().into_dart(),
+            self.power.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -18749,6 +18764,13 @@ impl SseEncode for (u8, u8) {
     }
 }
 
+impl SseEncode for u16 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_u16::<NativeEndian>(self).unwrap();
+    }
+}
+
 impl SseEncode for u32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -20263,6 +20285,8 @@ impl SseEncode for crate::api::files::YfTrackStep {
         <Option<f64>>::sse_encode(self.height, serializer);
         <i64>::sse_encode(self.when, serializer);
         <u8>::sse_encode(self.heart, serializer);
+        <u8>::sse_encode(self.cadence, serializer);
+        <u16>::sse_encode(self.power, serializer);
     }
 }
 

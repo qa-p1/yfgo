@@ -1407,12 +1407,20 @@ impl YfRoads {
         seconds: f64,
         by: YfBy,
         wish: YfWish,
+        when: i64,
         seed: u32,
         visited: Vec<Vec<f64>>,
         stop: &YfStop,
     ) -> Result<YfWay, YfError> {
+        // A round of some minutes stays inside a circle of about this size.
+        let r = (seconds * if by == YfBy::Walk { 1.28 } else { 4.2 } / 5.0).min(6000.0);
+        let b = yfgo_core::Bounds::around(from, r);
+        let shade = (wish == YfWish::Shade)
+            .then(|| self.buildings(&[from, (b.west, b.south), (b.east, b.north)]))
+            .flatten();
         let extra = route::Extra {
             visited: visited.iter().map(|l| points(l)).collect(),
+            shade: shade.map(route::shady::share),
             ..Default::default()
         };
         let f = hold(&self.inner).round_with(
@@ -1420,6 +1428,7 @@ impl YfRoads {
             seconds as f32,
             by.into(),
             wish.into(),
+            when,
             seed as u64,
             &extra,
             &stop.inner,

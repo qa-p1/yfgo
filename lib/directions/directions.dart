@@ -39,6 +39,7 @@ abstract final class Directions {
   );
 
   /// A way that is made already: a round trip, a heart, a file. Shown with Start, heights and so on.
-  static Future<void> show(BuildContext context, YfWay way, {String title = ''}) =>
-      context.push('/directions/way', extra: (way, title));
+  /// [from] is the router that found it, empty for this device.
+  static Future<void> show(BuildContext context, YfWay way, {String title = '', String from = ''}) =>
+      context.push('/directions/way', extra: from.isEmpty ? (way, title) : (way, title, from));
 }

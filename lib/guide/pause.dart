@@ -2,10 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
-import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/clock.dart';
-import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';

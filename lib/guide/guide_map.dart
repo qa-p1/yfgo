@@ -115,7 +115,8 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
       [a, ...w.line.sublist(math.min(i, j), j), b],
       {
         if (far) ...{'c': hex(context.yf.accent), 'w': 8},
-        if (!far && w.travel == Travel.walk) 'dash': 1,
+        // Seen from low, dots in a line become splinters. The whole way keeps them.
+        if (far && w.travel == Travel.walk) 'dash': 1,
       },
     );
   }

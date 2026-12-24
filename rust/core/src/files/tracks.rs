@@ -59,6 +59,8 @@ pub fn read_gpx(data: &[u8]) -> Result<Layer> {
                     ("trkpt" | "rtept", "ele") => step.height = t.parse().unwrap_or(f32::NAN),
                     ("trkpt" | "rtept", "time") => step.when = read_time(t).unwrap_or(0),
                     (_, "hr") if path.contains(&"trkpt") => step.heart = t.parse().unwrap_or(0),
+                    (_, "cad") if path.contains(&"trkpt") => step.cadence = t.parse().unwrap_or(0),
+                    (_, "power" | "PowerInWatts") if path.contains(&"trkpt") => step.power = t.parse().unwrap_or(0),
                     (_, "DisplayColor") if path.contains(&"trk") => line.color = color_of(t),
                     ("metadata", "name") => l.name = t.into(),
                     ("gpx", "name") if l.name.is_empty() => l.name = t.into(),
@@ -169,12 +171,22 @@ fn step(s: &mut String, name: &str, p: &Step) {
     if p.when != 0 {
         let _ = write!(s, "<time>{}</time>", write_time(p.when));
     }
-    if p.heart > 0 {
-        let _ = write!(
-            s,
-            "<extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>{}</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions>",
-            p.heart
-        );
+    if p.heart > 0 || p.cadence > 0 || p.power > 0 {
+        s.push_str("<extensions>");
+        if p.power > 0 {
+            let _ = write!(s, "<power>{}</power>", p.power);
+        }
+        if p.heart > 0 || p.cadence > 0 {
+            s.push_str("<gpxtpx:TrackPointExtension>");
+            if p.heart > 0 {
+                let _ = write!(s, "<gpxtpx:hr>{}</gpxtpx:hr>", p.heart);
+            }
+            if p.cadence > 0 {
+                let _ = write!(s, "<gpxtpx:cad>{}</gpxtpx:cad>", p.cadence);
+            }
+            s.push_str("</gpxtpx:TrackPointExtension>");
+        }
+        s.push_str("</extensions>");
     }
     let _ = writeln!(s, "</{name}>");
 }
@@ -225,6 +237,8 @@ pub fn read_tcx(data: &[u8]) -> Result<Layer> {
                     ("Trackpoint", "Time") => step.when = read_time(t).unwrap_or(0),
                     ("Trackpoint", "AltitudeMeters") => step.height = t.parse().unwrap_or(f32::NAN),
                     ("HeartRateBpm", "Value") if path.contains(&"Trackpoint") => step.heart = t.parse().unwrap_or(0),
+                    ("Trackpoint", "Cadence") => step.cadence = t.parse().unwrap_or(0),
+                    (_, "Watts") if path.contains(&"Trackpoint") => step.power = t.parse().unwrap_or(0),
                     ("CoursePoint", "Name") => mark.name = t.into(),
                     ("CoursePoint", "Notes") => mark.text = t.into(),
                     ("CoursePoint", "PointType") => mark.sign = t.into(),
@@ -340,6 +354,16 @@ fn tcx_track(s: &mut String, part: &[Step]) {
         let _ = write!(s, "<DistanceMeters>{far:.1}</DistanceMeters>");
         if p.heart > 0 {
             let _ = write!(s, "<HeartRateBpm><Value>{}</Value></HeartRateBpm>", p.heart);
+        }
+        if p.cadence > 0 {
+            let _ = write!(s, "<Cadence>{}</Cadence>", p.cadence);
+        }
+        if p.power > 0 {
+            let _ = write!(
+                s,
+                "<Extensions><TPX xmlns=\"http://www.garmin.com/xmlschemas/ActivityExtension/v2\"><Watts>{}</Watts></TPX></Extensions>",
+                p.power
+            );
         }
         s.push_str("</Trackpoint>\n");
     }

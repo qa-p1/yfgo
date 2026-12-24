@@ -56,7 +56,7 @@ fn join(raws: Vec<Raw>) -> Option<Raw> {
 impl Roads {
     /// A round that starts and ends here and takes about so many seconds, another one for each seed.
     pub fn round(&mut self, from: Point, seconds: f32, by: By, seed: u64) -> Result<Found> {
-        self.round_with(from, seconds, by, Wish::Quiet, seed, &Extra::default(), &Stop::new())
+        self.round_with(from, seconds, by, Wish::Quiet, 0, seed, &Extra::default(), &Stop::new())
     }
 
     /// The same with a wish: quiet, in the shade, lit, or through streets where the person has never been.
@@ -67,6 +67,7 @@ impl Roads {
         seconds: f32,
         by: By,
         wish: Wish,
+        when: i64,
         seed: u64,
         extra: &Extra,
         stop: &Stop,
@@ -79,6 +80,7 @@ impl Roads {
             stops: vec![from],
             by: Some(by),
             wish,
+            when,
             extra: extra.clone(),
             ..Default::default()
         };

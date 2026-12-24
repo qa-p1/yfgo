@@ -182,6 +182,8 @@ pub fn read(data: &[u8]) -> Result<Layer> {
                         height: v.height(78, 2),
                         when,
                         heart: v.number(3).unwrap_or(0) as u8,
+                        cadence: v.number(4).unwrap_or(0) as u8,
+                        power: v.number(7).unwrap_or(0) as u16,
                     });
                 }
             }
@@ -331,6 +333,8 @@ pub fn write(l: &Layer) -> Vec<u8> {
                     (2, 2, 0x84),
                     (5, 4, 0x86),
                     (3, 1, 2),
+                    (4, 1, 2),
+                    (7, 2, 0x84),
                 ],
                 &[
                     &time(last_time),
@@ -339,6 +343,8 @@ pub fn write(l: &Layer) -> Vec<u8> {
                     &height.to_le_bytes(),
                     &((far * 100.0).min(u32::MAX as f64 - 1.0) as u32).to_le_bytes(),
                     &[if s.heart == 0 { 255 } else { s.heart }],
+                    &[if s.cadence == 0 { 255 } else { s.cadence }],
+                    &(if s.power == 0 { u16::MAX } else { s.power }).to_le_bytes(),
                 ],
             );
         }

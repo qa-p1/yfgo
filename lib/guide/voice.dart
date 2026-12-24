@@ -150,15 +150,20 @@ class Voice {
     ),
   );
 
+  /// A short tick from the left (-1) or the right (1), before the name of what is there.
+  Future<void> tick(double side) => kept != null
+      ? Future.sync(() => kept!.add('tick ${side.toStringAsFixed(1)}'))
+      : _play(tones(const [(880, 90)]), 'tick', side: side.clamp(-1, 1).toDouble());
+
   /// Whether it plays.
-  Future<bool> _play(Uint8List wav, String name) async {
+  Future<bool> _play(Uint8List wav, String name, {double side = 0}) async {
     try {
       final p = _player ??= AudioPlayer();
       if (Platform.isAndroid || Platform.isIOS) await p.setAudioContext(_beside);
       final f = File('${Folder.folder('voice').path}/$name.wav');
       await p.stop();
       await f.writeAsBytes(wav, flush: true);
-      await p.play(DeviceFileSource(f.path));
+      await p.play(DeviceFileSource(f.path), balance: side);
       return true;
     } on Object catch (e) {
       Log.warn('voice', e);
