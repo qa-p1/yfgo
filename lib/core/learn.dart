@@ -117,13 +117,13 @@ class Learn {
   }
 
   /// A place is never guessed again, because the person deleted it.
-  Future<void> forgetPlace(Spot s) async {
-    for (final r in await _db.all(Table.learnt)) {
-      if (r['is'] == 'trip' && Spot.fromJson((r['to']! as Map).cast()).same(s)) {
-        await _db.forget(Table.learnt, id: r.id);
-      }
-    }
-  }
+  Future<void> forgetPlace(Spot s) async => _db.forget(
+    Table.learnt,
+    ids: [
+      for (final r in await _db.all(Table.learnt))
+        if (r['is'] == 'trip' && Spot.fromJson((r['to']! as Map).cast()).same(s)) r.id,
+    ],
+  );
 
   /// Everything, truly gone.
   Future<void> forget() async {

@@ -52,6 +52,8 @@
               />
             <!-- MainActivity reads links and files itself. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
+            <!-- A long press on the icon: home, the car, what leaves near, search. -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

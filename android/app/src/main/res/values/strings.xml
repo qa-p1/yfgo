@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_home">Take me home</string>
+    <string name="shortcut_home_long">Take me home</string>
+    <string name="shortcut_parked">My car</string>
+    <string name="shortcut_parked_long">Where did I park?</string>
+    <string name="shortcut_departures">Leaves near me</string>
+    <string name="shortcut_search">Search</string>
+</resources>

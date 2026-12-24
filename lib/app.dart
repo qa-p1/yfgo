@@ -15,6 +15,7 @@ import 'core/settings.dart';
 import 'core/ui/colours.dart';
 import 'core/words/words.dart';
 import 'guide/guide_service.dart';
+import 'directions/next_card.dart';
 import 'guide/home.dart';
 import 'transit/ride_page.dart';
 import 'transit/riding.dart';
@@ -43,8 +44,8 @@ String? shortcut(String text) {
   final u = Uri.tryParse(text.trim());
   if (u == null || !u.isScheme('yfgo')) return null;
   return switch (u.host) {
-    'home' => '/go?to=home',
-    'work' => '/go?to=work',
+    'home' => '/go?to=home&start=1',
+    'work' => '/go?to=work&start=1',
     'parked' => '/parked',
     'search' => '/search',
     'record' => '/record',
@@ -56,7 +57,8 @@ String? shortcut(String text) {
 /// What the providers of the app start with. Tests add theirs.
 final appOverrides = [
   partsProvider.overrideWithValue(parts),
-  homeCards.overrideWith((ref) => const [GuideRuns(), TalesRun(), RecordRuns(), RideRuns()]),
+  nextChip.overrideWith(nextChipOf),
+  homeCards.overrideWith((ref) => const [NextCard(), GuideRuns(), TalesRun(), RecordRuns(), RideRuns()]),
 ];
 
 class YfgoApp extends ConsumerStatefulWidget {
