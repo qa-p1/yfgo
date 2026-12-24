@@ -48,6 +48,8 @@
 	<string>To put your photos on the map where you took them. They stay on this device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>To save a picture of the map.</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

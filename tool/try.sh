@@ -4,7 +4,7 @@
 out=$1 size=${2:-390x844} wait=${3:-6} kind=${KIND:-debug}
 export YFGO_DIR=${YFGO_DIR:-$(mktemp -d)} YFGO_FAKE=1 YFGO_AT=${YFGO_AT:-28.6315,77.2167} YFGO_SIZE=$size
 xvfb-run -a -s "-screen 0 ${size}x24" sh -c '
-  build/linux/x64/'"$kind"'/bundle/yfgo > /tmp/yfgo-run.log 2>&1 &
+  build/linux/x64/'"$kind"'/bundle/yfgo $OPEN > /tmp/yfgo-run.log 2>&1 &
   app=$!
   sleep '"$wait"'
   IFS=";"

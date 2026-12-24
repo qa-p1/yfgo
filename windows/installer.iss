@@ -36,5 +36,13 @@ Root: HKCU; Subkey: "Software\Classes\yfgo\shell\open\command"; ValueType: strin
 Root: HKCU; Subkey: "Software\Classes\geo"; ValueType: string; ValueData: "URL:geo"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\geo"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\geo\shell\open\command"; ValueType: string; ValueData: """{app}\yfgo.exe"" ""%1"""
+Root: HKCU; Subkey: "Software\Classes\.gpx\OpenWithProgids"; ValueType: string; ValueName: "yfgo.track"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.kml\OpenWithProgids"; ValueType: string; ValueName: "yfgo.track"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.kmz\OpenWithProgids"; ValueType: string; ValueName: "yfgo.track"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.geojson\OpenWithProgids"; ValueType: string; ValueName: "yfgo.track"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.tcx\OpenWithProgids"; ValueType: string; ValueName: "yfgo.track"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.fit\OpenWithProgids"; ValueType: string; ValueName: "yfgo.track"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\yfgo.track"; ValueType: string; ValueData: "Tracks and places"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\yfgo.track\shell\open\command"; ValueType: string; ValueData: """{app}\yfgo.exe"" ""%1"""
 [Run]
 Filename: "{app}\yfgo.exe"; Description: "{cm:LaunchProgram,yfgo}"; Flags: nowait postinstall skipifsilent

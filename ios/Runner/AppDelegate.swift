@@ -12,5 +12,8 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    if let own = engineBridge.pluginRegistry.registrar(forPlugin: "yfgo") {
+      Opened.shared.attach(own.messenger())
+    }
   }
 }
