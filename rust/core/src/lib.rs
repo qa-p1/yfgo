@@ -2,6 +2,7 @@
 //! Points are `(lon, lat)` in degrees, distances in metres, times in seconds, moments in Unix seconds.
 pub mod area;
 pub mod codes;
+pub mod files;
 pub mod geo;
 pub mod holidays;
 pub mod hours;

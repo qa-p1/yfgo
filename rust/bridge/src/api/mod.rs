@@ -1,6 +1,7 @@
 pub mod about;
 pub mod area;
 pub mod codes;
+pub mod files;
 pub mod hours;
 pub mod pack;
 pub mod search;

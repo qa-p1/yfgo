@@ -31,6 +31,26 @@ impl Land {
         }
     }
 
+    /// Square kilometres, quickly.
+    pub fn km2(&self) -> f64 {
+        let all: Vec<f64> = self.rings.iter().map(|r| crate::geo::area(r) / 1e6).collect();
+        let Some(big) = (0..all.len()).max_by(|a, b| all[*a].total_cmp(&all[*b])) else {
+            return 0.0;
+        };
+        let main = &self.rings[big];
+        let in_main = |p: Point| {
+            let edges = main.iter().zip(main.iter().cycle().skip(1));
+            edges
+                .filter(|(a, b)| (a.1 > p.1) != (b.1 > p.1) && p.0 < a.0 + (p.1 - a.1) / (b.1 - a.1) * (b.0 - a.0))
+                .count()
+                % 2
+                == 1
+        };
+        // What lies inside the largest piece of land is a hole in it, such as Lesotho.
+        let hole = |i: usize| i != big && self.rings[i].first().is_some_and(|p| in_main(*p));
+        (0..all.len()).map(|i| if hole(i) { -all[i] } else { all[i] }).sum()
+    }
+
     pub fn bounds(&self) -> Option<Bounds> {
         self.shape().bounds()
     }
@@ -146,9 +166,11 @@ mod tests {
             ("DE", 357_592.0),
             ("CH", 41_285.0),
             ("IN-DL", 1_484.0),
+            ("ZA", 1_221_037.0),
             ("US-CO", 269_601.0),
         ] {
             let got = l.get(code).unwrap().shape().km2();
+            assert!((l.get(code).unwrap().km2() / got - 1.0).abs() < 0.02, "{code}");
             assert!((got / km2 - 1.0).abs() < 0.035, "{code} {got}");
         }
     }
