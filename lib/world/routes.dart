@@ -4,11 +4,14 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/entries.dart';
 import '../core/page.dart';
 import '../core/settings.dart';
+import '../map/layers/layer.dart';
 import 'auto.dart';
 import 'download.dart';
 import 'draw_page.dart';
 import 'hand_page.dart';
 import 'keep.dart';
+import 'known.dart';
+import 'layers.dart';
 import 'night.dart';
 import 'notice.dart';
 import 'offline_page.dart';
@@ -22,8 +25,11 @@ import 'update.dart';
 /// The pages, tools and settings of this folder.
 final worldPart = PartOfApp(
   start: (ref) {
+    MapLayers.add(worldLayers);
     // Listened to for as long as the app lives: what nobody listens to sleeps, and hears nothing itself.
     void live(ProviderListenable<Object?> p) => ref.listenManual(p, (_, _) {});
+    live(picturesProvider);
+    live(knownProvider);
     live(aheadProvider);
     live(shelfProvider);
     live(downloadsProvider);

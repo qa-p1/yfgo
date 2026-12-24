@@ -909,6 +909,28 @@ impl Index {
         n
     }
 
+    /// The most known places in a box: what the map shows before the hundredth shop.
+    pub fn known_in(&self, b: crate::Bounds, least: f32, most: usize) -> Vec<Place> {
+        let shape = Shape::square(b.west, b.south, b.east, b.north);
+        let mut l: Vec<(f32, usize, u32)> = vec![];
+        for (f, file) in self.files.iter().enumerate() {
+            for i in file.inside(&shape).into_iter().flatten() {
+                let h = file.hot(i);
+                let area = matches!(kinds().about(h.kind).group.as_str(), "area" | "noise");
+                if h.known >= least && !area {
+                    l.push((h.known, f, i));
+                }
+            }
+        }
+        l.sort_by(|a, b| b.0.total_cmp(&a.0));
+        let mut seen = std::collections::HashSet::new();
+        l.into_iter()
+            .filter(|(_, f, i)| seen.insert(self.files[*f].id(*i)))
+            .take(most)
+            .filter_map(|(_, f, i)| self.files[f].place(i))
+            .collect()
+    }
+
     /// The most known places that Wikidata has, the best one first: whose stories and pictures are worth saving.
     pub fn famous(&self, most: usize) -> Vec<Place> {
         let mut l: Vec<(f32, usize, u32)> = vec![];

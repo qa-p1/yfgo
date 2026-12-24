@@ -626,7 +626,7 @@ mod tests {
         let mut all: Vec<_> = r.features.iter().filter_map(|f| r.text(f, "kind_detail")).collect();
         all.sort_unstable();
         all.dedup();
-        for k in ["primary", "residential", "service", "footway"] {
+        for k in ["secondary", "residential", "service", "footway"] {
             assert!(has(k), "no {k} in {all:?}");
         }
         assert!(r

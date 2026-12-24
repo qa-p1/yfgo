@@ -18,6 +18,7 @@ class StyleWish {
     this.words = 1,
     this.names = Names.mine,
     this.language = 'en',
+    this.local = '',
     this.three = true,
     this.cycle = false,
     this.metro = false,
@@ -34,6 +35,9 @@ class StyleWish {
   final double words;
   final Names names;
   final String language;
+
+  /// The language of the state that is seen, see [localLanguage].
+  final String local;
   final bool three, cycle, metro, houses, borders, terrain, colourBlind;
 
   /// Groups of places that are switched off.
@@ -44,7 +48,7 @@ class StyleWish {
   @override
   int get hashCode => _all.hashCode;
   String get _all =>
-      '${look.name}|${look.land}|${look.road}|$accent|$words|$names|$language|$three|$cycle|$metro|$houses|$borders|$terrain|$colourBlind|$hide';
+      '${look.name}|${look.land}|${look.road}|$accent|$words|$names|$language|$local|$three|$cycle|$metro|$houses|$borders|$terrain|$colourBlind|$hide';
 }
 
 /// The overlays that pages draw on, by name. They are in every style, so what a page put there is still there after the look
@@ -59,6 +63,7 @@ const overlays = [
   'lines',
   'fog',
   'rain',
+  'known',
   'dots',
   'pins',
   'planes',
@@ -88,27 +93,44 @@ List<Object> _is(List<String> kinds) => [
 
 String hex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
-/// The name to write, by the wish of the person: `name:xx`, then `name`. What is in another script than the language says is
-/// a mistake in the data, so then the plain name is used.
+/// Languages that are not written in Latin letters.
+const _otherLetters = {
+  'hi',
+  'mr',
+  'pa',
+  'bn',
+  'ta',
+  'te',
+  'gu',
+  'ur',
+  'ar',
+  'ru',
+  'uk',
+  'th',
+  'ja',
+  'zh',
+  'ko',
+  'fa',
+  'he',
+  'el',
+  'bg',
+  'sr', //
+};
+bool latinReader(String language) => !_otherLetters.contains(language);
+
+/// The name to write, by the wish of the person: `name:xx`, then the name in letters that they can read, then `name`. What is
+/// in another script than the language says is a mistake in the data, so then the plain name is used. The local name is the
+/// one in the language of that state, where the plain name is often English, as in India.
 Object nameOf(StyleWish s) {
-  const local = ['get', 'name'];
-  final own = ['get', 'name:${s.language}'];
-  final latin = !const {
-    'hi',
-    'mr',
-    'pa',
-    'bn',
-    'ta',
-    'te',
-    'gu',
-    'ur',
-    'ar',
-    'ru',
-    'uk',
-    'th',
-    'ja',
-    'zh',
-  }.contains(s.language);
+  const plain = ['get', 'name'];
+  final own = ['get', 'name:${s.language}'], latin = latinReader(s.language);
+  final local = s.local.isEmpty
+      ? plain
+      : [
+          'coalesce',
+          ['get', 'name:${s.local}'],
+          plain,
+        ];
   final mine = [
     'case',
     if (latin) ...[
@@ -121,49 +143,41 @@ Object nameOf(StyleWish s) {
             ['to-string', own],
           ],
       ],
-      local,
+      plain,
     ],
     ['has', 'name:${s.language}'],
     own,
-    [
-      'all',
-      ['has', 'name:en'],
-      latin,
+    if (latin) ...[
       [
-        '!',
+        'all',
+        ['has', 'name:en'],
         [
-          'in',
-          'ا',
+          '!',
           [
-            'to-string',
-            ['get', 'name:en'],
+            'in',
+            'ا',
+            [
+              'to-string',
+              ['get', 'name:en'],
+            ],
           ],
         ],
       ],
+      ['get', 'name:en'],
+      ['has', 'name:yf'],
+      ['get', 'name:yf'],
     ],
-    ['get', 'name:en'],
-    local,
+    plain,
   ];
   return switch (s.names) {
     Names.mine => mine,
-    Names.local => [
-      'coalesce',
-      ['get', 'name:hi'],
-      local,
-    ],
+    Names.local => local,
     Names.both => [
       'let',
       'a',
       ['to-string', mine],
       'b',
-      [
-        'to-string',
-        [
-          'coalesce',
-          ['get', 'name:hi'],
-          local,
-        ],
-      ],
+      ['to-string', local],
       [
         'case',
         [
@@ -182,6 +196,22 @@ Object nameOf(StyleWish s) {
     ],
   };
 }
+
+/// The language that people write in a state, where the plain name on the map is not in it. Two letters, empty where the plain
+/// name is the local one, as nearly everywhere.
+String localLanguage(String country, String state) => switch (country) {
+  'IN' =>
+    const {
+          'IN-PB': 'pa', 'IN-WB': 'bn', 'IN-TR': 'bn', 'IN-TN': 'ta', 'IN-PY': 'ta', 'IN-KL': 'ml', 'IN-KA': 'kn', //
+          'IN-AP': 'te', 'IN-TG': 'te', 'IN-TS': 'te', 'IN-MH': 'mr', 'IN-GA': 'mr', 'IN-GJ': 'gu', 'IN-DH': 'gu', //
+          'IN-OR': 'or', 'IN-OD': 'or', 'IN-AS': 'as', 'IN-JK': 'ur', 'IN-MN': 'mni', 'IN-MZ': 'en', 'IN-NL': 'en', //
+          'IN-ML': 'en', 'IN-SK': 'ne',
+        }[state] ??
+        'hi',
+  'PK' => 'ur',
+  'LK' => 'si',
+  _ => '',
+};
 
 /// Makes the whole style of the map: the look, the wishes, and what pages have drawn ([drawn], [sources], [layers]).
 /// [layers] are extra layers; one with `"below": "<id>"` goes under that one.
@@ -247,7 +277,7 @@ String mapStyle(
   }.toList();
   // Railways and cycle ways keep apart from streets also for eyes that do not see red or green.
   final cycle = s.colourBlind ? '#0072B2' : '#1E9E63';
-  final slow = s.colourBlind ? '#CC79A7' : '#E4573D', quick = s.colourBlind ? '#0072B2' : '#12A37A';
+  final slow = s.colourBlind ? '#D55E00' : '#E4573D', quick = s.colourBlind ? '#0072B2' : '#12A37A';
 
   final all = <Map<String, Object?>>[
     {
@@ -740,18 +770,6 @@ String mapStyle(
         'circle-opacity': 0.75,
       },
     },
-    v('road-names', 'symbol', 'roads', text(c.text, 1.8), {
-      'minzoom': 13.2,
-      'filter': ['has', 'name'],
-      'layout': {
-        'symbol-placement': 'line',
-        'text-field': name,
-        'text-font': font,
-        'text-size': _zoom([13, 10.5 * big, 18, 15 * big]),
-        'text-max-angle': 32,
-        'symbol-spacing': 320,
-      },
-    }),
     v('water-names', 'symbol', 'water', text(c.waterText, 1), {
       'filter': ['has', 'name'],
       'layout': {
@@ -787,7 +805,7 @@ String mapStyle(
           [
             '+',
             ['zoom'],
-            1,
+            0.35,
           ],
         ],
         if (hidden.isNotEmpty)
@@ -823,9 +841,59 @@ String mapStyle(
         'text-justify': 'auto',
         'text-max-width': 8,
         'text-optional': true,
-        'icon-padding': 3,
+        'icon-padding': 7,
       },
     }),
+    // Over the signs: a street says where you are, so its name comes before the tenth shop.
+    v('road-names', 'symbol', 'roads', text(c.text, 1.8), {
+      'minzoom': 12.6,
+      'filter': ['has', 'name'],
+      'layout': {
+        'symbol-placement': 'line',
+        'text-field': name,
+        'text-font': font,
+        'text-size': _zoom([12.5, 10 * big, 18, 15 * big]),
+        'text-max-angle': 32,
+        'symbol-spacing': 210,
+        // Large streets have their name first.
+        'symbol-sort-key': [
+          'match',
+          ['get', 'kind'],
+          'highway',
+          0,
+          'major_road',
+          1,
+          'minor_road',
+          3,
+          4,
+        ],
+      },
+    }),
+    // Places that many people know, over everything of the same size: `world/known.dart` puts them here when the map rests.
+    {
+      'id': 'known',
+      'type': 'symbol',
+      'source': 'known',
+      'layout': {
+        'icon-image': [
+          'concat',
+          'k-',
+          ['get', 'kind'],
+        ],
+        'icon-size': _zoom([10, 0.7, 16, 1]),
+        'symbol-sort-key': ['get', 'k'],
+        'text-field': ['get', 'n'],
+        'text-font': font,
+        'text-size': _zoom([10, 11.5 * big, 16, 14.5 * big]),
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+        'text-radial-offset': 1.25,
+        'text-justify': 'auto',
+        'text-max-width': 8,
+        'text-optional': true,
+        'icon-padding': 5,
+      },
+      'paint': text(['get', if (dark) 'night' else 'day'], 1.9),
+    },
     v('area-names', 'symbol', 'places', text(c.text, 2), {
       'maxzoom': 15.5,
       'filter': ['has', 'name'],

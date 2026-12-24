@@ -439,6 +439,132 @@ fn bytes(b: &mut Vec<u8>, field: u64, what: &[u8]) {
     b.extend(what);
 }
 
+/// Adds `name:yf` to everything whose name nobody has written in Latin letters: the name, letter by letter. The rest of the
+/// piece stays byte for byte as it was. `language`: names in it count as written already.
+pub fn with_latin(plain: &[u8], language: &str) -> Result<Vec<u8>> {
+    let own = format!("name:{language}");
+    let mut out = Vec::with_capacity(plain.len() + plain.len() / 16);
+    let mut fields = Fields::new(plain);
+    let mut some = false;
+    while let Some(f) = fields.next()? {
+        match f {
+            (3, Field::Bytes(b)) => match latin_layer(b, &own)? {
+                Some(l) => {
+                    some = true;
+                    bytes(&mut out, 3, &l);
+                }
+                None => bytes(&mut out, 3, b),
+            },
+            (n, Field::Bytes(b)) => bytes(&mut out, n, b),
+            (n, Field::Number(v)) => {
+                put_varint(&mut out, n << 3);
+                put_varint(&mut out, v);
+            }
+        }
+    }
+    Ok(if some { out } else { plain.to_vec() })
+}
+
+fn latin_layer(b: &[u8], own: &str) -> Result<Option<Vec<u8>>> {
+    let (mut keys, mut values, mut fields) = (vec![], vec![], Fields::new(b));
+    while let Some(f) = fields.next()? {
+        match f {
+            (3, Field::Bytes(b)) => keys.push(b),
+            (4, Field::Bytes(b)) => values.push(b),
+            _ => {}
+        }
+    }
+    let at = |k: &str| keys.iter().position(|x| *x == k.as_bytes()).map(|i| i as u64);
+    let Some(name) = at("name") else { return Ok(None) };
+    let known = [at("name:en"), at(own)];
+    // What each name becomes, None where it is Latin already.
+    let mut made: std::collections::HashMap<u64, Option<u64>> = Default::default();
+    let (mut new, mut out, mut some) = (vec![], vec![], false);
+    let (key, first) = (keys.len() as u64, values.len() as u64);
+    let mut fields = Fields::new(b);
+    while let Some(f) = fields.next()? {
+        match f {
+            (2, Field::Bytes(raw)) => {
+                let (mut f, mut parts) = (vec![], Fields::new(raw));
+                while let Some(p) = parts.next()? {
+                    match p {
+                        (2, Field::Bytes(t)) => {
+                            let (mut at, mut value, mut has) = (0, None, false);
+                            while at < t.len() {
+                                let k = varint(t, &mut at)?;
+                                let v = varint(t, &mut at)?;
+                                if k == name {
+                                    value = Some(v);
+                                }
+                                has |= known.contains(&Some(k));
+                            }
+                            let mut t = t.to_vec();
+                            if let (Some(v), false) = (value, has) {
+                                let made = made.entry(v).or_insert_with(|| {
+                                    let text = crate::search::words::plain(&value_of(values.get(v as usize)?)?);
+                                    if !crate::search::words::is_foreign(&text) {
+                                        return None;
+                                    }
+                                    new.push(titled(&crate::search::words::latin(&text)));
+                                    Some(first + new.len() as u64 - 1)
+                                });
+                                if let Some(v) = made {
+                                    put_varint(&mut t, key);
+                                    put_varint(&mut t, *v);
+                                    some = true;
+                                }
+                            }
+                            bytes(&mut f, 2, &t);
+                        }
+                        (n, Field::Bytes(b)) => bytes(&mut f, n, b),
+                        (n, Field::Number(v)) => {
+                            put_varint(&mut f, n << 3);
+                            put_varint(&mut f, v);
+                        }
+                    }
+                }
+                bytes(&mut out, 2, &f);
+            }
+            (n, Field::Bytes(b)) => bytes(&mut out, n, b),
+            (n, Field::Number(v)) => {
+                put_varint(&mut out, n << 3);
+                put_varint(&mut out, v);
+            }
+        }
+    }
+    if !some {
+        return Ok(None);
+    }
+    bytes(&mut out, 3, b"name:yf");
+    for t in new {
+        let mut v = vec![];
+        bytes(&mut v, 1, t.as_bytes());
+        bytes(&mut out, 4, &v);
+    }
+    Ok(Some(out))
+}
+
+fn value_of(b: &[u8]) -> Option<String> {
+    match value(b).ok()? {
+        Value::Text(t) => Some(t),
+        _ => None,
+    }
+}
+
+/// `janpath road` as `Janpath Road`.
+fn titled(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut start = true;
+    for c in s.chars() {
+        match start {
+            true => out.extend(c.to_uppercase()),
+            false => out.push(c),
+        }
+        start = !c.is_alphanumeric() && c != '\'';
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -490,6 +616,63 @@ mod tests {
         assert_eq!(l[1].features[0].parts[0].len(), 3);
         for (a, b) in f.parts[0].iter().zip(&line) {
             assert!(crate::metres(*a, *b) < 0.5);
+        }
+    }
+
+    #[test]
+    fn names_that_nobody_can_read_get_latin_letters() {
+        let at = (14, 11706, 6831);
+        let p = [vec![(77.21, 28.63)]];
+        let mut m = Maker::new();
+        let text = |t: &str| Value::Text(t.into());
+        m.put(
+            "pois",
+            1,
+            Kind::Point,
+            &p,
+            &[("name", text("जनपथ")), ("kind", text("bus_stop"))],
+            at,
+        );
+        m.put(
+            "pois",
+            2,
+            Kind::Point,
+            &p,
+            &[("name", text("लाल क़िला")), ("name:en", text("Red Fort"))],
+            at,
+        );
+        m.put("pois", 3, Kind::Point, &p, &[("name", text("Janpath"))], at);
+        m.put("water", 4, Kind::Point, &p, &[("name", text("Yamuna"))], at);
+        let plain = m.finish();
+        let made = with_latin(&plain, "de").unwrap();
+        let l = read(&made, at.0, at.1, at.2, &[]).unwrap();
+        let f = |i: usize| l[0].text(&l[0].features[i], "name:yf").map(String::from);
+        assert_eq!(f(0).unwrap().to_lowercase().chars().next(), Some('j'), "{:?}", f(0));
+        assert!(f(0).unwrap().chars().next().unwrap().is_uppercase());
+        assert_eq!((f(1), f(2)), (None, None));
+        assert_eq!(l[0].text(&l[0].features[0], "name"), Some("जनपथ"));
+        // A real piece where every name can be read stays as it was.
+        let mut m = Maker::new();
+        m.put("pois", 3, Kind::Point, &p, &[("name", text("Janpath"))], at);
+        let b = m.finish();
+        assert_eq!(with_latin(&b, "en").unwrap(), b);
+        let t = Tiles::open(&[file("cp.pmtiles")]).unwrap();
+        let b = t.get(14, 11706, 6831).unwrap();
+        let start = std::time::Instant::now();
+        let made = with_latin(&b, "en").unwrap();
+        assert!(start.elapsed().as_millis() < 300);
+        let (a, c) = (
+            read(&b, 14, 11706, 6831, &[]).unwrap(),
+            read(&made, 14, 11706, 6831, &[]).unwrap(),
+        );
+        assert_eq!(a.len(), c.len());
+        for (a, c) in a.iter().zip(&c) {
+            assert_eq!(a.features.len(), c.features.len());
+            assert!(a
+                .features
+                .iter()
+                .zip(&c.features)
+                .all(|(a, c)| a.parts == c.parts && a.id == c.id));
         }
     }
 

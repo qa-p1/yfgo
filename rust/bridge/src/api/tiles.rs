@@ -179,3 +179,8 @@ pub fn yf_omt(bytes: Vec<u8>, z: u8, x: u32, y: u32) -> Result<Vec<u8>, YfError>
     };
     Ok(yfgo_core::omt::convert(&plain, z, x, y)?)
 }
+
+/// Adds `name:yf` to what has a name in letters that a reader of `language` cannot read: the name, letter by letter.
+pub fn yf_latin(piece: Vec<u8>, language: String) -> Result<Vec<u8>, YfError> {
+    Ok(yfgo_core::mvt::with_latin(&piece, &language)?)
+}

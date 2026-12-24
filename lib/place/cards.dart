@@ -17,7 +17,6 @@ import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
 import '../core/hours.dart';
-import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/speak.dart';
 import '../core/spot.dart';
@@ -28,8 +27,8 @@ import '../core/words/words.dart';
 import '../core/yours.dart';
 import '../map/kinds.dart';
 import '../map/ui/place_row.dart';
+import '../world/buildings.dart';
 import '../world/regions.dart';
-import '../world/tile_at.dart';
 import 'best_time.dart';
 import 'facts.dart' show day;
 import 'info.dart';
@@ -208,7 +207,7 @@ class BestTimeCard extends ConsumerWidget {
     // Nobody is sent to a closed museum: without hours only the light outside can say something.
     if (hours == null && !outside) return const SizedBox.shrink();
     final weather = ref.watch(weatherProvider(weatherAt(at))).value;
-    final shade = ref.watch(shadeProvider(at)).value;
+    final shade = ref.watch(buildingsNearProvider(at)).value;
     final b = bestTime(
       at,
       now: Clock.unix,
@@ -288,21 +287,6 @@ class BestTimeCard extends ConsumerWidget {
     );
   }
 }
-
-/// The buildings around a point, for its shade.
-final shadeProvider = FutureProvider.autoDispose.family<YfBuildings?, Point>((ref, at) async {
-  final tiles = (await ref.watch(engineProvider.future)).tiles;
-  if (tiles == null) return null;
-  final (x, y) = tileOf(at, 15);
-  final l = <YfPieceAt>[];
-  for (final dx in const [-1, 0, 1]) {
-    for (final dy in const [-1, 0, 1]) {
-      final b = await tiles.get_(z: 15, x: x + dx, y: y + dy);
-      if (b != null) l.add(YfPieceAt(z: 15, x: x + dx, y: y + dy, bytes: b));
-    }
-  }
-  return l.isEmpty ? null : YfBuildings.fromPieces(pieces: l);
-});
 
 /// Your own photos and those of Commons, each with who made it.
 class PhotosCard extends ConsumerWidget {

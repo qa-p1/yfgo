@@ -36,6 +36,10 @@ abstract final class MapTiles {
   static void give(String kind, Pieces pieces) => _by[kind] = pieces;
   static void stop(String kind) => _by.remove(kind);
 
+  /// One piece for somebody else than the map engine: buildings for their shade, streets for a name.
+  static Future<PieceAnswer> ask(String kind, int z, int x, int y) async =>
+      await _by[kind]?.call(z, x, y, Completer<void>().future) ?? const NoPiece();
+
   /// Counts what the engine asked for that is not ours. Must stay 0: a test looks.
   static int strange = 0;
 

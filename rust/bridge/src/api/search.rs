@@ -421,6 +421,21 @@ impl YfIndex {
         self.inner.count(&only.core(), &stop.inner) as i64
     }
 
+    /// The most known places in a box, for the map. `least`: 0 to 1.
+    pub fn known_in(&self, bounds: YfBounds, least: f32, most: u32) -> Vec<YfPlace> {
+        let b = yfgo_core::Bounds {
+            west: bounds.west,
+            south: bounds.south,
+            east: bounds.east,
+            north: bounds.north,
+        };
+        self.inner
+            .known_in(b, least, most as usize)
+            .into_iter()
+            .map(place)
+            .collect()
+    }
+
     /// The most known places that Wikidata has, the best one first.
     pub fn famous(&self, most: u32) -> Vec<YfPlace> {
         self.inner.famous(most as usize).into_iter().map(place).collect()
