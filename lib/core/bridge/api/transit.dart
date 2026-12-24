@@ -24,6 +24,45 @@ Future<Uint32List> makeTimes({
   to: to,
 );
 
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfTimes>>
+abstract class YfTimes implements RustOpaqueInterface {
+  /// Stations and stops around a place, the nearest first.
+  Future<List<YfStation>> around({
+    required (double, double) at,
+    required double metres,
+  });
+
+  /// What leaves a stop or a station after a moment.
+  Future<List<YfLeave>> board({
+    required String stop,
+    required PlatformInt64 when,
+  });
+
+  /// The first and the last one of the day for each line and direction.
+  Future<List<YfRuns>> firstLast({
+    required String stop,
+    required PlatformInt64 when,
+  });
+
+  /// Opens `times.yft` files.
+  static Future<YfTimes> open({required List<String> files}) =>
+      RustLib.instance.api.crateApiTransitYfTimesOpen(files: files);
+
+  /// Several best answers, the best one first. The walks are guessed from the straight line: only for a region without
+  /// saved streets.
+  Future<List<YfRide>> plan({required YfRideAsk ask});
+
+  /// The same with real ways to and from the stops.
+  Future<List<YfRide>> planOn({
+    required YfRideAsk ask,
+    required YfRoads roads,
+    required YfStop stop,
+  });
+
+  /// The first moment that the timetables know, and the one at which the first of them ends.
+  (PlatformInt64, PlatformInt64)? valid();
+}
+
 /// What matters most to somebody who rides.
 enum YfCare { time, changes, walking, price }
 

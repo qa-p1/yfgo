@@ -4,14 +4,12 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
-import 'files.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'stop.dart';
 
 // These functions are ignored because they are not marked as `pub`: `flat`, `gone`, `hold`, `lanes`, `points`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `YfAct`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 /// Units and money for 100 km from the fuel book. The error is `nothing` until there are two full fills.
@@ -200,6 +198,34 @@ abstract class YfWay implements RustOpaqueInterface {
   Float64List secondsAlong();
 
   List<YfStep> steps();
+}
+
+/// What to do at one place of the way.
+enum YfAct {
+  start,
+  straight,
+  slightLeft,
+  left,
+  sharpLeft,
+  slightRight,
+  right,
+  sharpRight,
+  uTurn,
+  keepLeft,
+  keepRight,
+
+  /// Leave the large road.
+  exitLeft,
+  exitRight,
+  merge,
+  roundabout,
+  ferry,
+  stairsUp,
+  stairsDown,
+
+  /// One of the stops on the way.
+  stop,
+  arrive,
 }
 
 /// An arrow on a lane.
@@ -972,6 +998,77 @@ class YfReached {
           line == other.line &&
           from == other.from &&
           to == other.to;
+}
+
+class YfStep {
+  final YfAct act;
+
+  /// Which point of the line.
+  final int at;
+
+  /// From the start.
+  final double metres;
+  final double seconds;
+
+  /// Degrees, right is more than 0.
+  final double angle;
+
+  /// The street after it, empty when nobody knows its name.
+  final String name;
+  final String number;
+  final String toward;
+
+  /// Which exit of a roundabout, 0 for anything else.
+  final int exit;
+  final List<YfLane> lanes;
+
+  /// Where a stop or the target is: -1 left, 1 right, 0 not sure.
+  final int side;
+
+  const YfStep({
+    required this.act,
+    required this.at,
+    required this.metres,
+    required this.seconds,
+    required this.angle,
+    required this.name,
+    required this.number,
+    required this.toward,
+    required this.exit,
+    required this.lanes,
+    required this.side,
+  });
+
+  @override
+  int get hashCode =>
+      act.hashCode ^
+      at.hashCode ^
+      metres.hashCode ^
+      seconds.hashCode ^
+      angle.hashCode ^
+      name.hashCode ^
+      number.hashCode ^
+      toward.hashCode ^
+      exit.hashCode ^
+      lanes.hashCode ^
+      side.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfStep &&
+          runtimeType == other.runtimeType &&
+          act == other.act &&
+          at == other.at &&
+          metres == other.metres &&
+          seconds == other.seconds &&
+          angle == other.angle &&
+          name == other.name &&
+          number == other.number &&
+          toward == other.toward &&
+          exit == other.exit &&
+          lanes == other.lanes &&
+          side == other.side;
 }
 
 /// The kind of a street.

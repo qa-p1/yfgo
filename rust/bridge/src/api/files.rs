@@ -43,7 +43,7 @@ pub struct YfMark {
 
 /// One point of a line.
 #[derive(Clone, Copy, Debug)]
-pub struct YfStep {
+pub struct YfTrackStep {
     pub lon: f64,
     pub lat: f64,
     pub height: Option<f64>,
@@ -59,7 +59,7 @@ pub struct YfFileLine {
     pub color: String,
     /// A plan to follow, or where somebody was.
     pub is_plan: bool,
-    pub parts: Vec<Vec<YfStep>>,
+    pub parts: Vec<Vec<YfTrackStep>>,
 }
 
 /// What a line is, without its points.
@@ -80,8 +80,8 @@ pub struct YfLineAbout {
     pub moving: i64,
 }
 
-fn step(s: &Step) -> YfStep {
-    YfStep {
+fn step(s: &Step) -> YfTrackStep {
+    YfTrackStep {
         lon: s.at.0,
         lat: s.at.1,
         height: Some(s.height as f64).filter(|h| h.is_finite()),
@@ -208,7 +208,7 @@ impl YfLayer {
     }
 
     /// The points of one line, part by part.
-    pub fn steps(&self, line: u32) -> Vec<Vec<YfStep>> {
+    pub fn steps(&self, line: u32) -> Vec<Vec<YfTrackStep>> {
         self.inner
             .lines
             .get(line as usize)

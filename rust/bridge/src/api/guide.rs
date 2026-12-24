@@ -213,7 +213,7 @@ pub struct YfNow {
 
 /// A place with a name near a corner, from the search index.
 #[derive(Clone, Debug, PartialEq)]
-pub struct YfMark {
+pub struct YfLandmark {
     pub name: String,
     pub lon: f64,
     pub lat: f64,
@@ -347,7 +347,7 @@ impl YfGuide {
     }
 
     /// Named places within 90 m of the corners, for "left after the temple". The good ones are picked here.
-    pub fn landmarks(&self, near: Vec<YfMark>) {
+    pub fn landmarks(&self, near: Vec<YfLandmark>) {
         hold(&self.inner).landmarks(&|p, metres| {
             near.iter()
                 .filter(|m| yfgo_core::metres(p, (m.lon, m.lat)) <= metres)

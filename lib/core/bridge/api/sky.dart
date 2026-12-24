@@ -8,10 +8,6 @@ import 'area.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-import 'route.dart';
-import 'stop.dart';
-import 'transit.dart';
-
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`, `from`, `from`
 
 /// Where the sun is seen from a place at a moment.
@@ -174,6 +170,24 @@ class YfBuilding {
           ring == other.ring &&
           base == other.base &&
           height == other.height;
+}
+
+class YfGlow {
+  final PlatformInt64 from;
+  final PlatformInt64 to;
+
+  const YfGlow({required this.from, required this.to});
+
+  @override
+  int get hashCode => from.hashCode ^ to.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfGlow &&
+          runtimeType == other.runtimeType &&
+          from == other.from &&
+          to == other.to;
 }
 
 class YfLight {
@@ -384,10 +398,10 @@ class YfSunDay {
   /// Full night, the sun 18 degrees below.
   final PlatformInt64? nightEnds;
   final PlatformInt64? nightBegins;
-  final YfTimes? goldenMorning;
-  final YfTimes? goldenEvening;
-  final YfTimes? blueMorning;
-  final YfTimes? blueEvening;
+  final YfGlow? goldenMorning;
+  final YfGlow? goldenEvening;
+  final YfGlow? blueMorning;
+  final YfGlow? blueEvening;
 
   /// Seconds of daylight.
   final PlatformInt64 light;
@@ -456,77 +470,4 @@ class YfSunDay {
           light == other.light &&
           alwaysUp == other.alwaysUp &&
           alwaysDown == other.alwaysDown;
-}
-
-class YfTimes {
-  final PlatformInt64 from;
-  final PlatformInt64 to;
-
-  const YfTimes({required this.from, required this.to});
-
-  /// Stations and stops around a place, the nearest first.
-  Future<List<YfStation>> around({
-    required (double, double) at,
-    required double metres,
-  }) => RustLib.instance.api.crateApiSkyYfTimesAround(
-    that: this,
-    at: at,
-    metres: metres,
-  );
-
-  /// What leaves a stop or a station after a moment.
-  Future<List<YfLeave>> board({
-    required String stop,
-    required PlatformInt64 when,
-  }) => RustLib.instance.api.crateApiSkyYfTimesBoard(
-    that: this,
-    stop: stop,
-    when: when,
-  );
-
-  /// The first and the last one of the day for each line and direction.
-  Future<List<YfRuns>> firstLast({
-    required String stop,
-    required PlatformInt64 when,
-  }) => RustLib.instance.api.crateApiSkyYfTimesFirstLast(
-    that: this,
-    stop: stop,
-    when: when,
-  );
-
-  /// Opens `times.yft` files.
-  static Future<YfTimes> open({required List<String> files}) =>
-      RustLib.instance.api.crateApiSkyYfTimesOpen(files: files);
-
-  /// Several best answers, the best one first. The walks are guessed from the straight line: only for a region without
-  /// saved streets.
-  Future<List<YfRide>> plan({required YfRideAsk ask}) =>
-      RustLib.instance.api.crateApiSkyYfTimesPlan(that: this, ask: ask);
-
-  /// The same with real ways to and from the stops.
-  Future<List<YfRide>> planOn({
-    required YfRideAsk ask,
-    required YfRoads roads,
-    required YfStop stop,
-  }) => RustLib.instance.api.crateApiSkyYfTimesPlanOn(
-    that: this,
-    ask: ask,
-    roads: roads,
-    stop: stop,
-  );
-
-  /// The first moment that the timetables know, and the one at which the first of them ends.
-  (PlatformInt64, PlatformInt64)? valid() =>
-      RustLib.instance.api.crateApiSkyYfTimesValid(that: this);
-
-  @override
-  int get hashCode => from.hashCode ^ to.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is YfTimes &&
-          runtimeType == other.runtimeType &&
-          from == other.from &&
-          to == other.to;
 }

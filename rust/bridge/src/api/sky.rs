@@ -29,7 +29,7 @@ impl From<YfAngles> for sky::Angles {
     }
 }
 
-pub struct YfTimes {
+pub struct YfGlow {
     pub from: i64,
     pub to: i64,
 }
@@ -49,10 +49,10 @@ pub struct YfSunDay {
     /// Full night, the sun 18 degrees below.
     pub night_ends: Option<i64>,
     pub night_begins: Option<i64>,
-    pub golden_morning: Option<YfTimes>,
-    pub golden_evening: Option<YfTimes>,
-    pub blue_morning: Option<YfTimes>,
-    pub blue_evening: Option<YfTimes>,
+    pub golden_morning: Option<YfGlow>,
+    pub golden_evening: Option<YfGlow>,
+    pub blue_morning: Option<YfGlow>,
+    pub blue_evening: Option<YfGlow>,
     /// Seconds of daylight.
     pub light: i64,
     pub always_up: bool,
@@ -127,7 +127,7 @@ pub fn yf_sun(lon: f64, lat: f64, when: i64) -> YfAngles {
 #[frb(sync)]
 pub fn yf_sun_day(lon: f64, lat: f64, date: i64) -> YfSunDay {
     let d = sky::day((lon, lat), date);
-    let times = |t: Option<(i64, i64)>| t.map(|(from, to)| YfTimes { from, to });
+    let times = |t: Option<(i64, i64)>| t.map(|(from, to)| YfGlow { from, to });
     YfSunDay {
         rise: d.rise,
         set: d.set,

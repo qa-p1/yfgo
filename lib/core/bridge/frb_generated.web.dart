@@ -127,6 +127,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   get rust_arc_decrement_strong_count_YfTilesPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
 
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfTimesPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes;
+
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWayPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
 
@@ -269,6 +273,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   YfTiles
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  );
+
+  @protected
+  YfTimes
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     dynamic raw,
   );
 
@@ -435,6 +445,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfTimes
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    dynamic raw,
+  );
+
+  @protected
   YfWay
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     dynamic raw,
@@ -585,6 +601,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfTimes
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    dynamic raw,
+  );
+
+  @protected
   YfWay
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     dynamic raw,
@@ -680,6 +702,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfFix dco_decode_box_autoadd_yf_fix(dynamic raw);
 
   @protected
+  YfGlow dco_decode_box_autoadd_yf_glow(dynamic raw);
+
+  @protected
   YfGuideWays dco_decode_box_autoadd_yf_guide_ways(dynamic raw);
 
   @protected
@@ -726,9 +751,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSteep dco_decode_box_autoadd_yf_steep(dynamic raw);
-
-  @protected
-  YfTimes dco_decode_box_autoadd_yf_times(dynamic raw);
 
   @protected
   YfTrip dco_decode_box_autoadd_yf_trip(dynamic raw);
@@ -783,7 +805,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  List<List<YfStep>> dco_decode_list_list_yf_step(dynamic raw);
+  List<List<YfTrackStep>> dco_decode_list_list_yf_track_step(dynamic raw);
 
   @protected
   List<YfOn?> dco_decode_list_opt_box_autoadd_yf_on(dynamic raw);
@@ -878,6 +900,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfLand> dco_decode_list_yf_land(dynamic raw);
 
   @protected
+  List<YfLandmark> dco_decode_list_yf_landmark(dynamic raw);
+
+  @protected
   List<YfLane> dco_decode_list_yf_lane(dynamic raw);
 
   @protected
@@ -956,6 +981,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfStopAt> dco_decode_list_yf_stop_at(dynamic raw);
 
   @protected
+  List<YfTrackStep> dco_decode_list_yf_track_step(dynamic raw);
+
+  @protected
   List<YfYours> dco_decode_list_yf_yours(dynamic raw);
 
   @protected
@@ -1024,6 +1052,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfBy? dco_decode_opt_box_autoadd_yf_by(dynamic raw);
 
   @protected
+  YfGlow? dco_decode_opt_box_autoadd_yf_glow(dynamic raw);
+
+  @protected
   YfHit? dco_decode_opt_box_autoadd_yf_hit(dynamic raw);
 
   @protected
@@ -1055,9 +1086,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSteep? dco_decode_opt_box_autoadd_yf_steep(dynamic raw);
-
-  @protected
-  YfTimes? dco_decode_opt_box_autoadd_yf_times(dynamic raw);
 
   @protected
   YfTurn? dco_decode_opt_box_autoadd_yf_turn(dynamic raw);
@@ -1107,6 +1135,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BigInt dco_decode_usize(dynamic raw);
+
+  @protected
+  YfAct dco_decode_yf_act(dynamic raw);
 
   @protected
   YfAddress dco_decode_yf_address(dynamic raw);
@@ -1217,6 +1248,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfFuel dco_decode_yf_fuel(dynamic raw);
 
   @protected
+  YfGlow dco_decode_yf_glow(dynamic raw);
+
+  @protected
   YfGuideWays dco_decode_yf_guide_ways(dynamic raw);
 
   @protected
@@ -1248,6 +1282,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfLand dco_decode_yf_land(dynamic raw);
+
+  @protected
+  YfLandmark dco_decode_yf_landmark(dynamic raw);
 
   @protected
   YfLane dco_decode_yf_lane(dynamic raw);
@@ -1305,6 +1342,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfOpen dco_decode_yf_open(dynamic raw);
+
+  @protected
+  YfOpenNow dco_decode_yf_open_now(dynamic raw);
 
   @protected
   YfPart dco_decode_yf_part(dynamic raw);
@@ -1409,7 +1449,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSurface dco_decode_yf_surface(dynamic raw);
 
   @protected
-  YfTimes dco_decode_yf_times(dynamic raw);
+  YfTrackStep dco_decode_yf_track_step(dynamic raw);
 
   @protected
   YfTrip dco_decode_yf_trip(dynamic raw);
@@ -1589,6 +1629,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfTimes
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   YfWay
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
@@ -1751,6 +1797,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfTimes
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   YfWay
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
@@ -1901,6 +1953,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfTimes
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   YfWay
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
@@ -2000,6 +2058,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfFix sse_decode_box_autoadd_yf_fix(SseDeserializer deserializer);
 
   @protected
+  YfGlow sse_decode_box_autoadd_yf_glow(SseDeserializer deserializer);
+
+  @protected
   YfGuideWays sse_decode_box_autoadd_yf_guide_ways(
     SseDeserializer deserializer,
   );
@@ -2056,9 +2117,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSteep sse_decode_box_autoadd_yf_steep(SseDeserializer deserializer);
 
   @protected
-  YfTimes sse_decode_box_autoadd_yf_times(SseDeserializer deserializer);
-
-  @protected
   YfTrip sse_decode_box_autoadd_yf_trip(SseDeserializer deserializer);
 
   @protected
@@ -2113,7 +2171,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  List<List<YfStep>> sse_decode_list_list_yf_step(SseDeserializer deserializer);
+  List<List<YfTrackStep>> sse_decode_list_list_yf_track_step(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(
@@ -2218,6 +2278,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfLand> sse_decode_list_yf_land(SseDeserializer deserializer);
 
   @protected
+  List<YfLandmark> sse_decode_list_yf_landmark(SseDeserializer deserializer);
+
+  @protected
   List<YfLane> sse_decode_list_yf_lane(SseDeserializer deserializer);
 
   @protected
@@ -2298,6 +2361,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfStopAt> sse_decode_list_yf_stop_at(SseDeserializer deserializer);
 
   @protected
+  List<YfTrackStep> sse_decode_list_yf_track_step(SseDeserializer deserializer);
+
+  @protected
   List<YfYours> sse_decode_list_yf_yours(SseDeserializer deserializer);
 
   @protected
@@ -2370,6 +2436,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfBy? sse_decode_opt_box_autoadd_yf_by(SseDeserializer deserializer);
 
   @protected
+  YfGlow? sse_decode_opt_box_autoadd_yf_glow(SseDeserializer deserializer);
+
+  @protected
   YfHit? sse_decode_opt_box_autoadd_yf_hit(SseDeserializer deserializer);
 
   @protected
@@ -2403,9 +2472,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSteep? sse_decode_opt_box_autoadd_yf_steep(SseDeserializer deserializer);
-
-  @protected
-  YfTimes? sse_decode_opt_box_autoadd_yf_times(SseDeserializer deserializer);
 
   @protected
   YfTurn? sse_decode_opt_box_autoadd_yf_turn(SseDeserializer deserializer);
@@ -2465,6 +2531,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
+
+  @protected
+  YfAct sse_decode_yf_act(SseDeserializer deserializer);
 
   @protected
   YfAddress sse_decode_yf_address(SseDeserializer deserializer);
@@ -2575,6 +2644,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfFuel sse_decode_yf_fuel(SseDeserializer deserializer);
 
   @protected
+  YfGlow sse_decode_yf_glow(SseDeserializer deserializer);
+
+  @protected
   YfGuideWays sse_decode_yf_guide_ways(SseDeserializer deserializer);
 
   @protected
@@ -2606,6 +2678,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfLand sse_decode_yf_land(SseDeserializer deserializer);
+
+  @protected
+  YfLandmark sse_decode_yf_landmark(SseDeserializer deserializer);
 
   @protected
   YfLane sse_decode_yf_lane(SseDeserializer deserializer);
@@ -2663,6 +2738,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfOpen sse_decode_yf_open(SseDeserializer deserializer);
+
+  @protected
+  YfOpenNow sse_decode_yf_open_now(SseDeserializer deserializer);
 
   @protected
   YfPart sse_decode_yf_part(SseDeserializer deserializer);
@@ -2767,7 +2845,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSurface sse_decode_yf_surface(SseDeserializer deserializer);
 
   @protected
-  YfTimes sse_decode_yf_times(SseDeserializer deserializer);
+  YfTrackStep sse_decode_yf_track_step(SseDeserializer deserializer);
 
   @protected
   YfTrip sse_decode_yf_trip(SseDeserializer deserializer);
@@ -2971,6 +3049,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    YfTimes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
@@ -3160,6 +3245,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    YfTimes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
@@ -3335,6 +3427,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    YfTimes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
@@ -3461,6 +3560,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_fix(YfFix self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_yf_glow(YfGlow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_yf_guide_ways(
     YfGuideWays self,
     SseSerializer serializer,
@@ -3527,9 +3629,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_steep(YfSteep self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_times(YfTimes self, SseSerializer serializer);
-
-  @protected
   void sse_encode_box_autoadd_yf_trip(YfTrip self, SseSerializer serializer);
 
   @protected
@@ -3594,8 +3693,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_list_yf_step(
-    List<List<YfStep>> self,
+  void sse_encode_list_list_yf_track_step(
+    List<List<YfTrackStep>> self,
     SseSerializer serializer,
   );
 
@@ -3747,6 +3846,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_land(List<YfLand> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_yf_landmark(
+    List<YfLandmark> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_yf_lane(List<YfLane> self, SseSerializer serializer);
 
   @protected
@@ -3858,6 +3963,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_yf_track_step(
+    List<YfTrackStep> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_yf_yours(List<YfYours> self, SseSerializer serializer);
 
   @protected
@@ -3947,6 +4058,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_yf_by(YfBy? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_yf_glow(
+    YfGlow? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_yf_hit(YfHit? self, SseSerializer serializer);
 
   @protected
@@ -4000,12 +4117,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_yf_steep(
     YfSteep? self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_opt_box_autoadd_yf_times(
-    YfTimes? self,
     SseSerializer serializer,
   );
 
@@ -4086,6 +4197,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_act(YfAct self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_address(YfAddress self, SseSerializer serializer);
@@ -4196,6 +4310,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_yf_fuel(YfFuel self, SseSerializer serializer);
 
   @protected
+  void sse_encode_yf_glow(YfGlow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_yf_guide_ways(YfGuideWays self, SseSerializer serializer);
 
   @protected
@@ -4227,6 +4344,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_land(YfLand self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_landmark(YfLandmark self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_lane(YfLane self, SseSerializer serializer);
@@ -4284,6 +4404,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_open(YfOpen self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_open_now(YfOpenNow self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_part(YfPart self, SseSerializer serializer);
@@ -4391,7 +4514,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_yf_surface(YfSurface self, SseSerializer serializer);
 
   @protected
-  void sse_encode_yf_times(YfTimes self, SseSerializer serializer);
+  void sse_encode_yf_track_step(YfTrackStep self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_trip(YfTrip self, SseSerializer serializer);
@@ -4807,6 +4930,22 @@ class RustLibWire implements BaseWire {
       );
 
   void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+        ptr,
+      );
+
+  void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     int ptr,
   ) => wasmModule
@@ -5072,6 +5211,16 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
 
   external void
   rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    int ptr,
+  );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     int ptr,
   );
 

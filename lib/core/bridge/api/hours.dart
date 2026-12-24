@@ -4,12 +4,9 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
-import 'files.dart';
-import 'guide.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-import 'route.dart';
 import 'stop.dart';
 
 // These functions are ignored because they are not marked as `pub`: `holiday`, `open`
@@ -42,7 +39,7 @@ abstract class YfHours implements RustOpaqueInterface {
   List<YfDayHours> days({required PlatformInt64 from, required int many});
 
   /// How it is at a moment, Unix seconds.
-  YfNow now({required PlatformInt64 when});
+  YfOpenNow now({required PlatformInt64 when});
 
   /// `text` as in `YfPlace.hours`. An error when it cannot be read: then show the text as it is.
   static YfHours read({
@@ -144,6 +141,36 @@ enum YfOpen {
 
   /// It depends: by appointment, or perhaps a holiday.
   maybe,
+}
+
+class YfOpenNow {
+  final YfOpen open;
+
+  /// When that changes, Unix seconds. Null: not in the next year.
+  final PlatformInt64? until;
+  final String note;
+  final YfHoliday holiday;
+
+  const YfOpenNow({
+    required this.open,
+    this.until,
+    required this.note,
+    required this.holiday,
+  });
+
+  @override
+  int get hashCode =>
+      open.hashCode ^ until.hashCode ^ note.hashCode ^ holiday.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfOpenNow &&
+          runtimeType == other.runtimeType &&
+          open == other.open &&
+          until == other.until &&
+          note == other.note &&
+          holiday == other.holiday;
 }
 
 class YfSpan {

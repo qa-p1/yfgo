@@ -52,7 +52,7 @@ abstract class YfLayer implements RustOpaqueInterface {
   }) => RustLib.instance.api.crateApiFilesYfLayerRead(data: data, name: name);
 
   /// The points of one line, part by part.
-  Future<List<List<YfStep>>> steps({required int line});
+  Future<List<List<YfTrackStep>>> steps({required int line});
 
   Future<Uint8List> write({required YfFileForm form});
 }
@@ -66,7 +66,7 @@ class YfFileLine {
 
   /// A plan to follow, or where somebody was.
   final bool isPlan;
-  final List<List<YfStep>> parts;
+  final List<List<YfTrackStep>> parts;
 
   const YfFileLine({
     required this.name,
@@ -226,7 +226,7 @@ class YfMark {
 }
 
 /// One point of a line.
-class YfStep {
+class YfTrackStep {
   final double lon;
   final double lat;
   final double? height;
@@ -237,7 +237,7 @@ class YfStep {
   /// Beats in a minute, 0 when it is not known.
   final int heart;
 
-  const YfStep({
+  const YfTrackStep({
     required this.lon,
     required this.lat,
     this.height,
@@ -256,7 +256,7 @@ class YfStep {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfStep &&
+      other is YfTrackStep &&
           runtimeType == other.runtimeType &&
           lon == other.lon &&
           lat == other.lat &&

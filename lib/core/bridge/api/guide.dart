@@ -4,7 +4,6 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
-import 'files.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
@@ -31,7 +30,7 @@ abstract class YfGuide implements RustOpaqueInterface {
   Float64List corners();
 
   /// Named places within 90 m of the corners, for "left after the temple". The good ones are picked here.
-  Future<void> landmarks({required List<YfMark> near});
+  Future<void> landmarks({required List<YfLandmark> near});
 
   /// A new way after a wrong turn.
   void newWay({required YfWay way});
@@ -134,6 +133,37 @@ class YfGuideWays {
 
 /// A knock in the pocket: once for left, twice for right.
 enum YfKnock { left, right, long }
+
+/// A place with a name near a corner, from the search index.
+class YfLandmark {
+  final String name;
+  final double lon;
+  final double lat;
+
+  /// How known it is, from 0 to 1.
+  final double known;
+
+  const YfLandmark({
+    required this.name,
+    required this.lon,
+    required this.lat,
+    required this.known,
+  });
+
+  @override
+  int get hashCode =>
+      name.hashCode ^ lon.hashCode ^ lat.hashCode ^ known.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfLandmark &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          lon == other.lon &&
+          lat == other.lat &&
+          known == other.known;
+}
 
 /// How much the voice says.
 enum YfLevel {

@@ -34,7 +34,7 @@ fn holiday(h: Option<bool>) -> YfHoliday {
     }
 }
 
-pub struct YfNow {
+pub struct YfOpenNow {
     pub open: YfOpen,
     /// When that changes, Unix seconds. Null: not in the next year.
     pub until: Option<i64>,
@@ -96,9 +96,9 @@ impl YfHours {
 
     /// How it is at a moment, Unix seconds.
     #[frb(sync)]
-    pub fn now(&self, when: i64) -> YfNow {
+    pub fn now(&self, when: i64) -> YfOpenNow {
         let n = self.inner.now(when);
-        YfNow {
+        YfOpenNow {
             open: open(n.open),
             until: n.until,
             note: n.note,
