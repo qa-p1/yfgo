@@ -1,0 +1,48 @@
+# Progress of G
+
+What was done in "getting there", what was measured, and what the next person must know. This file covers the Rust side. The
+pages and the garage are not in it.
+
+## G1: Ways (Rust)
+
+- **Where:** `rust/core/src/route/`. `Roads` in `mod.rs`, the files in `file.rs`, `pack.rs` and `plain.rs`, the search in `find.rs`,
+  everything the app shows of a way in `finish.rs`.
+- **Tests:** `cargo test -p yfgo-core route` gives 62 passed. The tests of the reference moved to `route/tests/delhi.rs` and run on
+  its real cells of Delhi.
+- **Is it the best way?** On 12 made up towns with one way streets, forbidden turns and signals, 108 trips cost the same as the
+  best one that a search over every street finds. On the made up country four trips of 128 to 357 km take exactly the seconds of the
+  very best way, though small streets are left out in the middle of long drives.
+- **Not done:** the comparison of 200 trips with Valhalla or OSRM. No such server can be reached from this machine, and nothing
+  was recorded. Whoever has one should run it. In Delhi, 6.9 km from Connaught Place to Humayun's Tomb by car takes 18.9 minutes here;
+  `findings.md` has 26 from Valhalla.
+- **Measured** on this machine (4 shared cores, release build). Delhi, real data, 7 km, first time, three ways with names of turns:
+  11 to 56 ms. A made up country of 1,200 by 250 km with 2 million streets (`cargo test --release country -- --ignored --nocapture`),
+  car, first time: 12 km 2 to 5 ms, 54 km 24 ms, 305 km 90 ms, 1,150 km 300 ms. The same from plain `.rd5` files: 677 ms and
+  2 s. Bicycle, 305 km: 417 ms. A new way after a wrong turn: under 250 ms. No phone was tried. The made up country has fewer
+  streets for each square kilometre than a real city.
+- **Files with 32 cells for a degree** are what BRouter makes now. Both 32 and 80 are read and written.
+- **`routes.rd5s`** holds the cells of a region byte for byte, and the large streets once more in coarse cells, about a sixth more.
+  Without that copy a drive over a country still works, only slower. `Packing` makes the file without asking for
+  anything itself: it says which byte ranges it `wants`, takes them with `give`, and `finish` writes. `pack_routes` does it in one call.
+- **Damaged files** never stop the others. A damaged cell counts as empty land, and only if no way is found the error is
+  `broken` and not `nothing`.
+- **Names, lanes, signs** come through the traits `Names` and `Signs`, streets of the map through `MapStreets`. They still need
+  somebody who reads them from the tiles, see `requests.md`.
+- **Memory:** more than 600,000 streets are let go before the next question.
+
+## G2: Wishes and vehicles (Rust)
+
+- **Where:** `route/cost.rs`, reasons in `route/mod.rs`.
+- **Tests:** `made.rs`: a truck of 4 m goes around a bridge of 3.8 m, weight, width and length too; toll, motorway, ferry, tunnel and
+  unpaved are not on the way when avoided; a drawn area is not entered; every reason is checked against the numbers.
+- **BRouter's files have no height, width or weight limits.** They come only from `Signs`. Without them a truck is kept off by `hgv`
+  tags alone, and the app must say that limits are not known.
+- **Tolls, motorways, ferries and tunnels** are closed when avoided: if nothing else is left the answer is `nothing`, and the page
+  can offer the way with them. Unpaved and steep streets are only made dear.
+- **What a toll costs is not in the data.** `Toll::Unknown` says so, unless a price for a kilometre is given.
+
+## G4: Stops (Rust)
+
+- **Where:** `route/order.rs`. Exact up to 12 stops that may move, above that a search with swaps and kicks.
+- **Tests:** against every possible order on 24 sets with held stops; 25 stops on 20 sets with a known best order, all within 3 percent;
+  three sets of 16 against the exact answer. All of them together take under 2 s in a test build.
