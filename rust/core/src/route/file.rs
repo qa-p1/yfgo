@@ -536,7 +536,7 @@ impl RouteFile {
         let map = unsafe { Mmap::map(&file)? };
         let head = map.get(..200).ok_or_else(|| broken("this route file is too short"))?;
         let mut degrees = [0u64; 25];
-        for (d, c) in degrees.iter_mut().zip(head.chunks_exact(8)) {
+        for (d, c) in degrees.iter_mut().zip(head.as_chunks::<8>().0) {
             *d = c.iter().fold(0, |v, &b| v << 8 | b as u64);
         }
         if degrees[0] >> 48 != Words::VERSION {
@@ -606,9 +606,9 @@ pub fn check(data: &[u8]) -> u32 {
         t
     });
     // Eight bytes at a time: every cell is checked, so this must be quick.
-    let mut parts = data.chunks_exact(8);
+    let (parts, rest) = data.as_chunks::<8>();
     let mut c = !0u32;
-    for p in &mut parts {
+    for p in parts {
         let a = c ^ u32::from_le_bytes([p[0], p[1], p[2], p[3]]);
         c = t[7][(a & 255) as usize]
             ^ t[6][(a >> 8 & 255) as usize]
@@ -619,9 +619,7 @@ pub fn check(data: &[u8]) -> u32 {
             ^ t[1][p[6] as usize]
             ^ t[0][p[7] as usize];
     }
-    parts
-        .remainder()
-        .iter()
+    rest.iter()
         .fold(c, |c, &b| t[0][((c ^ b as u32) & 255) as usize] ^ c >> 8)
 }
 

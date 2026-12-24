@@ -636,7 +636,9 @@ impl Run {
         let mut b = vec![0; n(4) * 4];
         self.file.read_exact(&mut b)?;
         self.ids = b
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]]))
             .collect();
         self.word = Some(String::from_utf8_lossy(&w).into_owned());

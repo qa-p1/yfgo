@@ -37,7 +37,12 @@ impl<'a> Attributes<'a> {
 /// Text in UTF-8, or in the old two byte form that some programs still write.
 pub fn text_of(data: &[u8]) -> Cow<'_, str> {
     let two = |from: fn([u8; 2]) -> u16| {
-        let l: Vec<u16> = data[2..].chunks_exact(2).map(|b| from([b[0], b[1]])).collect();
+        let l: Vec<u16> = data[2..]
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|b| from([b[0], b[1]]))
+            .collect();
         Cow::Owned(String::from_utf16_lossy(&l))
     };
     match data.get(..2) {
