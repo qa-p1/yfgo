@@ -8,6 +8,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/location.dart';
 import '../core/log.dart';
 import '../core/settings.dart';
+import '../core/ui/colours.dart';
 import '../core/sheet/covered.dart';
 import '../core/words/words.dart';
 import 'hands.dart';
@@ -57,6 +58,17 @@ Look lookNow(WidgetRef ref, bool dark) {
     if (o.isNotEmpty) return Look.fromJson(o);
   }
   return Look.of(name);
+}
+
+/// A page that wants the dark map whatever the theme is: the screen for the car.
+final nightProvider = NotifierProvider<Night, bool>(Night.new);
+
+class Night extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void set({required bool on}) {
+    if (ref.mounted) state = on;
+  }
 }
 
 /// Shows the map and gives it to [MapHands]. It pads itself with what pages cover.
@@ -121,7 +133,7 @@ class _YfMapState extends ConsumerState<YfMap> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.yf;
+    final p = ref.watch(nightProvider) ? coloursOf(ref.watch(setting(colourSetting))).$2 : context.yf;
     if (YfMap.plain) hands.plain = MediaQuery.sizeOf(context);
     if (YfMap.plain) return ColoredBox(color: colourOf(lookNow(ref, p.isDark).land));
     final names = ref.watch(setting(namesSetting));

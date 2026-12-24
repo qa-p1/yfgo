@@ -1,3 +1,4 @@
+import AudioToolbox
 import Flutter
 import Foundation
 
@@ -39,5 +40,26 @@ final class Opened {
 
   private func tell(_ what: [String: String]) {
     if heard, let channel { channel.invokeMethod("open", arguments: what) } else { waiting.append(what) }
+  }
+}
+
+/// What Flutter has no word for: knocks that are felt in a pocket, also with the screen off.
+final class SystemCalls {
+  static let shared = SystemCalls()
+  private var channel: FlutterMethodChannel?
+
+  func attach(_ messenger: FlutterBinaryMessenger) {
+    let c = FlutterMethodChannel(name: "yfgo/system", binaryMessenger: messenger)
+    c.setMethodCallHandler { call, result in
+      guard call.method == "knock" else { return result(FlutterMethodNotImplemented) }
+      let times = call.arguments as? [Int] ?? []
+      // The system knows one length only, so a long knock is two that touch.
+      let starts = times.first ?? 0 > 400 ? [0.0, 0.45] : times.indices.map { Double($0) * 0.7 }
+      for t in starts {
+        DispatchQueue.main.asyncAfter(deadline: .now() + t) { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate) }
+      }
+      result(nil)
+    }
+    channel = c
   }
 }

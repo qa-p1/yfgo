@@ -14,6 +14,7 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let own = engineBridge.pluginRegistry.registrar(forPlugin: "yfgo") {
       Opened.shared.attach(own.messenger())
+      SystemCalls.shared.attach(own.messenger())
     }
   }
 }

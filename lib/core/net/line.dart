@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,7 +33,15 @@ class LineNow extends Notifier<Line> {
     return Line.free; // until the system answers; most computers are never asked
   }
 
+  /// The service that the package asks on Linux. Without its socket it throws where nobody can catch it.
+  static bool get _none =>
+      Platform.isLinux &&
+      Platform.environment['DBUS_SYSTEM_BUS_ADDRESS'] == null &&
+      !File('/var/run/dbus/system_bus_socket').existsSync() &&
+      !File('/run/dbus/system_bus_socket').existsSync();
+
   Future<void> _open() async {
+    if (_none) return;
     try {
       final c = Connectivity();
       _hears = c.onConnectivityChanged.listen(_heard, onError: (Object e) => Log.warn('line', e));

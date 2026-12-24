@@ -318,6 +318,12 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
               if (silent) MapChip(icon: Ph.arrowCounterClockwise, label: w('Undo the bend'), onTap: _trip.straighten),
               if (v.way != null)
                 MapChip(
+                  icon: Ph.cloudRain,
+                  label: w('Rain'),
+                  onTap: () => context.push('/rain', extra: (v.way!, leave ?? 0)),
+                ),
+              if (v.way != null)
+                MapChip(
                   icon: Ph.export,
                   label: w('Send or save'),
                   onTap: () => context.push('/directions/files', extra: (v.way!, v.to.title)),

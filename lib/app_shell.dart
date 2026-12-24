@@ -23,7 +23,7 @@ class AppShell extends ConsumerWidget {
     final side = MapPage.atSide(size), root = roots.indexOf(at);
     final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
     final bar = !side && root >= 0 && !keyboard;
-    final rail = side && !at.startsWith('/guide') ? railWidth + safe.left : 0.0;
+    final rail = side && !at.startsWith('/guide') && at != '/car' ? railWidth + safe.left : 0.0;
     return Bars(
       bottom: bar ? barHeight + safe.bottom : 0,
       side: rail,

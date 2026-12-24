@@ -28,3 +28,6 @@ const streetColours = [mainRoad, wideStreet, smallStreet, pathColour];
 
 /// A colour from red, green and blue in one number, as timetables have them.
 Color solid(int rgb) => Color(0xFF000000 | rgb);
+
+/// The pane under the windscreen must not shine by itself.
+const mirrorBlack = Color(0xFF000000);

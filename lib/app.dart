@@ -13,6 +13,9 @@ import 'core/rust.dart';
 import 'core/settings.dart';
 import 'core/ui/colours.dart';
 import 'core/words/words.dart';
+import 'guide/guide_service.dart';
+import 'guide/home.dart';
+import 'home_page.dart';
 import 'map/kinds.dart';
 import 'parts.dart';
 import 'router.dart';
@@ -47,7 +50,10 @@ String? shortcut(String text) {
 }
 
 /// What the providers of the app start with. Tests add theirs.
-final appOverrides = [partsProvider.overrideWithValue(parts)];
+final appOverrides = [
+  partsProvider.overrideWithValue(parts),
+  homeCards.overrideWith((ref) => const [GuideRuns()]),
+];
 
 class YfgoApp extends ConsumerStatefulWidget {
   const YfgoApp({super.key});
@@ -65,6 +71,10 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
         p.start?.call(ref);
       }
       Opened.listen(_opened);
+      // A guidance that ran when the app was killed goes on by itself.
+      ref.read(guideProvider.notifier).goOn().then((on) {
+        if (on && mounted) ref.read(routerProvider).push('/guide');
+      });
     });
   }
 

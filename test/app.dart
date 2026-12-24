@@ -61,6 +61,10 @@ Future<ProviderContainer> pumpApp(
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     await startYfgo(core: coreLibrary);
   });
+  final native = tester.binding.defaultBinaryMessenger;
+  native
+    ..setMockMethodCallHandler(const MethodChannel('dev.fluttercommunity.plus/connectivity'), (_) async => ['wifi'])
+    ..setMockMethodCallHandler(const MethodChannel('dev.fluttercommunity.plus/connectivity_status'), (_) async => null);
   addTearDown(() {
     MeNow.testAt = null;
     if (home.existsSync()) home.deleteSync(recursive: true);
