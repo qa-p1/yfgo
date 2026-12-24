@@ -1,0 +1,2 @@
+[{"id":1,"name":"Turmöl","location":{"address":"Ringstraße 1","postalCode":"1010","city":"Wien","latitude":48.2100,"longitude":16.3700},"distance":0.4,"open":true,"prices":[{"fuelType":"SUP","amount":1.459,"label":"Super 95"},{"fuelType":"DIE","amount":1.499,"label":"Diesel"}]},
+ {"id":2,"name":"OMV","location":{"address":"Gürtel 5","postalCode":"1090","city":"Wien","latitude":48.2200,"longitude":16.3600},"distance":1.4,"open":false,"prices":[]}]

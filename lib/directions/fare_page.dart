@@ -18,7 +18,7 @@ import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../world/ways.dart';
 import 'trip.dart';
 
@@ -142,30 +142,25 @@ class FarePage extends ConsumerStatefulWidget {
   ConsumerState<FarePage> createState() => _FarePageState();
 }
 
-class _FarePageState extends ConsumerState<FarePage> {
+class _FarePageState extends ConsumerState<FarePage> with OnMap {
   bool _watching = false;
   double _ridden = 0, _more = 0;
   Point? _last;
   int _asked = 0;
   final _latest = Latest();
-  late final MapHands _map = ref.read(mapProvider);
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _map
-        ..put('route', collection([lineOf(widget.way.line)]))
-        ..mark([Pin(widget.way.line.last, icon: 'flag')])
-        ..fit(widget.way.line);
-    });
-  }
+  List<String> get overlays => const ['route', 'alts', 'pins'];
+
+  @override
+  void drawOnMap() => hands
+    ..put('route', collection([lineOf(widget.way.line)]))
+    ..mark([Pin(widget.way.line.last, icon: 'flag')])
+    ..fit(widget.way.line);
 
   @override
   void dispose() {
     _latest.stop();
-    _map.wipe(['route', 'alts', 'pins']);
     super.dispose();
   }
 
@@ -182,7 +177,7 @@ class _FarePageState extends ConsumerState<FarePage> {
       me.need(this, Need.move);
     } else {
       me.done(this);
-      _map.put('alts', collection(const []));
+      hands.put('alts', collection(const []));
     }
   }
 

@@ -30,6 +30,7 @@ enum Why {
   layer('A layer you switched on'),
   traffic('Traffic, with your key'),
   money('Exchange rates'),
+  fuel('Prices of fuel and chargers'),
   fix('Your change to the map'),
   together('Your devices and friends'),
   link('A link you opened'),

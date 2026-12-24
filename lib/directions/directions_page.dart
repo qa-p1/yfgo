@@ -7,17 +7,18 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
-import '../core/entries.dart';
 import '../core/errors.dart';
+import '../core/garage.dart';
 import '../core/learn.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/ui/chip.dart';
+import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../search/search.dart';
 import '../world/regions.dart';
 import '../world/ride_view.dart';
@@ -26,6 +27,7 @@ import '../world/ways.dart';
 import 'advice.dart';
 import 'directions.dart';
 import 'fare_page.dart';
+import 'charge_card.dart';
 import 'heights_card.dart';
 import 'steps_card.dart';
 import 'trip.dart';
@@ -60,39 +62,39 @@ class FailureCard extends StatelessWidget {
 
 /// From and to, the kinds of travel with their times, up to three ways with one reason each, and the steps.
 class DirectionsPage extends ConsumerStatefulWidget {
-  const DirectionsPage({super.key, required this.ask});
+  const DirectionsPage({super.key, required this.ask, this.then});
   final DirectionsAsk ask;
+
+  /// A page that opens over this one as soon as there is a way: the stops or the fare.
+  final String? then;
   @override
   ConsumerState<DirectionsPage> createState() => _DirectionsPageState();
 }
 
-class _DirectionsPageState extends ConsumerState<DirectionsPage> {
+class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
   static int _pages = 0;
   late final TripKey _key = TripKey(++_pages, widget.ask);
-  late final MapHands _map = ref.read(mapProvider);
-  StreamSubscription<MapTap>? _taps;
   Object? _drawn;
-  bool _gone = false;
 
   TripNow get _trip => ref.read(tripProvider(_key).notifier);
 
   @override
-  void initState() {
-    super.initState();
-    _map.onTap = _tap;
-  }
+  List<String> get overlays => const ['route', 'alts', 'dots', 'pins', 'lines', 'area'];
 
   @override
-  void dispose() {
-    _taps?.cancel();
-    if (_map.onTap == _tap) _map.onTap = null;
-    if (!_gone) _map.wipe(['route', 'alts', 'dots', 'pins', 'lines', 'area']);
-    super.dispose();
+  void drawOnMap() {
+    _drawn = null;
+    _draw(ref.read(tripProvider(_key)));
   }
 
   /// A tap on a grey line takes that way.
-  bool _tap(MapTap t) {
-    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return false;
+  @override
+  bool onMapTap(MapTap t) {
+    // Held on the line, a finger pulls it and drops no pin.
+    if (t.long) {
+      final way = ref.read(tripProvider(_key)).way, o = hands.onScreen(t.at);
+      return way != null && o != null && overLine(hands, way, o);
+    }
     for (final x in t.what) {
       if (x.layer == 'alts' && x.about['i'] is num) {
         _trip.choose((x.about['i']! as num).toInt());
@@ -109,7 +111,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
     final fit = v.pulled == null && (way != null || ride != null) && (_drawn as dynamic)?.$1 != way || _drawn == null;
     _drawn = now;
     drawWays(
-      _map,
+      hands,
       context.yf,
       way: way,
       ride: ride,
@@ -121,14 +123,14 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
       ],
     );
     if (v.pulled != null || !fit) return;
-    _map.follow.value = Follow.off;
+    hands.follow.value = Follow.off;
     if (way != null) {
-      _map.fit([...way.line, v.to.at]);
+      hands.fit([...way.line, v.to.at]);
     } else if (ride != null) {
-      _map.fit([for (final x in ride.parts) ...x.line, v.to.at]);
+      hands.fit([for (final x in ride.parts) ...x.line, v.to.at]);
     } else {
       final from = _trip.start;
-      _map.fit([?from, v.to.at]);
+      hands.fit([?from, v.to.at]);
     }
   }
 
@@ -137,9 +139,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
     if (ride != null) {
       setOff(ref.read(settingsProvider.notifier), Clock.unix);
       ref.read(learnProvider).went(v.to, from: _trip.start, by: YfBy.transit);
-      _gone = true;
       await context.push('/ride', extra: (ride, v.to));
-      if (mounted) _again();
       return;
     }
     final going = _trip.going();
@@ -150,23 +150,13 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
     if (!mounted) return;
     setOff(ref.read(settingsProvider.notifier), Clock.unix);
     ref.read(learnProvider).went(v.to, from: _trip.start, by: going.way.about.by);
-    _gone = true;
     await context.push('/guide', extra: going);
-    if (mounted) _again();
-  }
-
-  void _again() {
-    _gone = false;
-    _drawn = null;
-    _map.onTap = _tap;
-    setState(() {});
   }
 
   Future<void> _pick(String title, void Function(Spot s) then) async {
     final s = await Search.pick(context, title: title);
     if (!mounted) return;
     if (s != null) then(s);
-    _again();
   }
 
   bool _asked = false;
@@ -176,25 +166,29 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
     final v = ref.watch(tripProvider(_key)), p = context.yf, m = ref.watch(amountsProvider);
     final now = v.now, seconds = v.seconds;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
+      if (!mounted || !onTop) return;
       _draw(v);
       // `go`: guidance starts by itself as soon as there is a way.
       if (widget.ask.go && !_asked && !now.busy && seconds != null) {
         _asked = true;
         _start(v);
       }
+      if (widget.then case final page? when !_asked && !now.busy && v.way != null) {
+        _asked = true;
+        final Object extra = page == '/directions/fare' ? (v.way!, v.to.title, _trip.start!) : _key;
+        context.push(page, extra: extra);
+      }
     });
     final advice = ref.watch(adviceProvider(_key)).value;
     final leave = seconds == null ? null : _trip.leaving(seconds);
     final silent = v.stops.any((s) => s.silent);
     final here = v.from == null;
-    final along = ref.watch(entriesProvider).any((e) => e.route == '/along');
     final shade = v.way == null || v.way!.about.wish != YfWish.shade
         ? null
         : ref.watch(shadySidesProvider((v.way!, leave ?? 0))).value;
     return MapPage(
       onMap: PullLine(
-        map: _map,
+        map: hands,
         way: v.way,
         onGrab: (at) => _trip.grab(at),
         onPull: (at) => _trip.pull(at),
@@ -211,12 +205,12 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
               YfIconButton(
                 icon: Ph.slidersHorizontal,
                 label: w('Avoid'),
-                onTap: () => context.push('/directions/avoid', extra: _key).then((_) => mounted ? _again() : null),
+                onTap: () => context.push('/directions/avoid', extra: _key),
               ),
               YfIconButton(
                 icon: Ph.path,
                 label: w('Best order for many stops'),
-                onTap: () => context.push('/directions/stops', extra: _key).then((_) => mounted ? _again() : null),
+                onTap: () => context.push('/directions/stops', extra: _key),
               ),
             ],
           ),
@@ -241,7 +235,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
                   child: YfPrimaryButton(
                     label: v.ride != null ? w('Go, and wake me') : w('Start'),
                     icon: v.ride != null ? Ph.bell : PhFill.navigationArrow,
-                    trailing: w('there at {time}', {'time': m.hour(leave! + seconds.round())}),
+                    trailing: w('there at {time}', {'time': m.hour(v.ride?.arrive ?? leave! + seconds.round())}),
                     onTap: () => _start(v),
                   ),
                 ),
@@ -299,15 +293,26 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
                 },
                 onTap: () => context.push('/directions/when', extra: _key),
               ),
-              if (along && v.way != null)
+              if (v.way != null)
                 MapChip(
                   icon: Ph.coffee,
                   label: w('On the way'),
                   onTap: () async {
-                    final s = await context.push<Spot>('/along', extra: v.way!.core);
-                    if (!mounted) return;
-                    if (s != null) _trip.addStop(s);
-                    _again();
+                    final way = v.way!;
+                    final s = await Search.along(
+                      context,
+                      AlongAsk(line: way.line, to: v.to.at, by: way.about.by, pick: true),
+                    );
+                    if (mounted && s != null) _trip.addStop(s);
+                  },
+                ),
+              if (v.travel == Travel.car && v.way != null && _fuelList(ref))
+                MapChip(
+                  icon: Ph.gasPump,
+                  label: w('Cheapest fuel'),
+                  onTap: () async {
+                    final s = await context.push<Spot>('/fuel', extra: v.way!.line);
+                    if (mounted && s != null) _trip.addStop(s);
                   },
                 ),
               if (silent) MapChip(icon: Ph.arrowCounterClockwise, label: w('Undo the bend'), onTap: _trip.straighten),
@@ -320,12 +325,20 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
             ],
           ),
         ),
+        if (v.travel == Travel.car && v.way != null)
+          ChargeCard(
+            way: v.way!,
+            onPlan: () async {
+              final l = await context.push<List<Spot>>('/charging', extra: (_trip.question(), v.to));
+              if (mounted && l != null && l.isNotEmpty) _trip.stops([for (final s in l) TripStop(s, fixed: true)]);
+            },
+          ),
         if (v.travel == Travel.metro) _RideWishes(onChanged: _trip.find),
         if (v.travel == Travel.walk || v.travel == Travel.bike) _Wishes(trip: v, onWish: (x) => _trip.wish(x)),
         if (v.way case final way?) ...[HeightsCard(way: way), StepsCard(way: way, shade: shade ?? const [])],
         if (v.ride case final ride?)
           YfCard(
-            child: RideSteps(ride, to: v.to.title, onSee: (x) => _map.fit(x.line)),
+            child: RideSteps(ride, to: v.to.title, onSee: (x) => hands.fit(x.line)),
           ),
         SideBySide(trip: v, onTap: (t) => _trip.travel(t)),
         TaxiCard(trip: v, from: _trip.start),
@@ -339,6 +352,11 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
       ],
     );
   }
+
+  /// Countries whose prices are public. The list itself is with the vehicles.
+  static bool _fuelList(WidgetRef ref) =>
+      const {'AT', 'DE', 'ES', 'FR', 'IT'}.contains(ref.watch(setting(countrySetting))) &&
+      !ref.watch(vehicleProvider(YfBy.car)).electric;
 
   static String? _credit(TripView v) {
     final c = v.way?.from ?? v.ride?.from ?? '';

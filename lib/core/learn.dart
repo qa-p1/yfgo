@@ -9,9 +9,9 @@ import 'lines.dart';
 import 'point.dart';
 import 'settings.dart';
 import 'spot.dart';
+import 'yours.dart' show learnSetting;
 
-/// Off: nothing new is learnt. What is learnt stays until it is forgotten.
-const learnSetting = Setting('learn.on', true);
+export 'yours.dart' show learnSetting;
 
 /// So many minutes the person leaves later than they said, learnt from the reminders. Counted into the next ones.
 const lateSetting = Setting('learn.late', 0.0);

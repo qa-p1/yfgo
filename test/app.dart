@@ -2,11 +2,12 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Table;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/app.dart';
+import 'package:yfgo/core/db/db.dart' show Table, dbProvider;
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/location.dart';
 import 'package:yfgo/core/point.dart';
@@ -18,6 +19,7 @@ import 'package:yfgo/world/regions.dart';
 
 /// The built core. CI and `cargo build -p rust_lib_yfgo --manifest-path rust/Cargo.toml` make it.
 final coreLibrary =
+    Platform.environment['YFGO_CORE'] ??
     'rust/target/debug/${Platform.isWindows
         ? 'rust_lib_yfgo.dll'
         : Platform.isMacOS
@@ -53,7 +55,10 @@ Future<ProviderContainer> pumpApp(
     }
     await _letters();
     MeNow.testAt = at;
+    // Files that a test before asked for would never come in the time of this one.
+    rootBundle.clear();
     YfMap.plain = true;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     await startYfgo(core: coreLibrary);
   });
   addTearDown(() {
@@ -74,7 +79,10 @@ Future<ProviderContainer> pumpApp(
   );
   addTearDown(box.dispose);
   // Opened outside the time of the test, or it would wait for itself.
-  await tester.runAsync(() => box.read(engineProvider.future));
+  await tester.runAsync(() async {
+    await box.read(engineProvider.future);
+    await box.read(dbProvider).all(Table.vehicles);
+  });
   await tester.pumpWidget(UncontrolledProviderScope(container: box, child: const YfgoApp()));
   await tester.pump();
   if (route != null) box.read(routerProvider).push(route, extra: extra);
@@ -125,4 +133,41 @@ Future<void> _letters() async {
   for (final kind in ['Regular', 'Bold', 'Fill']) {
     await load('packages/yf_kit/Phosphor$kind', '$from/Phosphor-$kind.ttf');
   }
+}
+
+/// All words on the screen, for looking at why a test fails.
+String wordsOf(WidgetTester tester) => [
+  for (final e in find.byType(RichText).evaluate()) (e.widget as RichText).text.toPlainText(includePlaceholders: false),
+].where((s) => s.trim().isNotEmpty && s.runes.first < 0xE000).join(' | ');
+
+/// Pulls the list of the page until something is seen well: below the head and above the button at the bottom.
+Future<void> see(WidgetTester tester, Finder what) async {
+  final list = find.byWidgetPredicate((x) => x is Scrollable && x.axisDirection == AxisDirection.down).last;
+  final h = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  Future<void> pull(double y) async {
+    // The list goes on below the screen while the sheet is low.
+    final box = tester.getRect(list);
+    final from = Offset(box.center.dx, box.top + 40);
+    await tester.dragFrom(from, Offset(0, y));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+  }
+
+  // From half height the sheet goes up first.
+  if (what.evaluate().isEmpty || tester.getCenter(what.first).dy > h * 0.8) {
+    await pull(-h * 0.45);
+  }
+  for (var i = 0; i < 60; i++) {
+    if (what.evaluate().isNotEmpty) {
+      final y = tester.getCenter(what.first).dy;
+      if (y > h * 0.35 && y < h * 0.8) return;
+      if (y <= h * 0.35 && i > 0) {
+        await pull(60);
+        continue;
+      }
+    }
+    await pull(-110);
+  }
+  if (what.evaluate().isEmpty) fail('Not on the page: $what. Seen: ${wordsOf(tester)}');
 }

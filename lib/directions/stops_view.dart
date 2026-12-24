@@ -10,7 +10,7 @@ import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
-import '../map/yf_map.dart';
+import '../map/on_map.dart';
 import '../search/search.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
@@ -75,9 +75,8 @@ class StopsPage extends ConsumerStatefulWidget {
   ConsumerState<StopsPage> createState() => _StopsPageState();
 }
 
-class _StopsPageState extends ConsumerState<StopsPage> {
+class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
   final _latest = Latest();
-  late final _map = ref.read(mapProvider);
   List<TripStop> _stops = [];
   bool _back = false, _busy = false;
   double? _now, _saved;
@@ -101,8 +100,18 @@ class _StopsPageState extends ConsumerState<StopsPage> {
   @override
   void dispose() {
     _latest.stop();
-    _map.wipe(['route', 'pins', 'alts']);
     super.dispose();
+  }
+
+  @override
+  List<String> get overlays => const ['route', 'alts', 'dots', 'pins'];
+
+  @override
+  void drawOnMap() {
+    final way = _way;
+    if (way == null) return;
+    drawWays(hands, context.yf, way: way, stops: [for (final s in _stops) s.spot]);
+    hands.fit(way.line);
   }
 
   YfBy get _by {
@@ -142,8 +151,7 @@ class _StopsPageState extends ConsumerState<StopsPage> {
         _now = way.first.seconds;
         _busy = false;
       });
-      drawWays(_map, context.yf, way: _way, stops: [for (final s in _stops) s.spot]);
-      _map.fit(_way!.line);
+      redraw();
     } on AppFailure catch (e) {
       if (e.stopped || !mounted) return;
       setState(() {

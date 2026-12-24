@@ -16,5 +16,9 @@ strip = "debuginfo"
 [profile.dev.package."*"]
 opt-level = 2
 
+# The core is quick in debug builds and widget tests too, or their times would say nothing.
+[profile.dev.package.yfgo-core]
+opt-level = 2
+
 [profile.test]
 opt-level = 1

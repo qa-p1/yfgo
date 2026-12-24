@@ -1,0 +1,3 @@
+[{"ID":1,"UsageCost":"₹18.50/kWh","OperatorInfo":{"ID":1,"Title":"Tata Power"},"StatusType":{"IsOperational":true},"AddressInfo":{"Title":"Khan Market","Latitude":28.6000,"Longitude":77.2270},"Connections":[{"ConnectionTypeID":33,"PowerKW":60,"Quantity":2},{"ConnectionTypeID":25,"PowerKW":22}]},
+ {"ID":2,"UsageCost":null,"OperatorInfo":null,"StatusType":{"IsOperational":false},"AddressInfo":{"Title":"Old one","Latitude":28.6100,"Longitude":77.2370},"Connections":[]},
+ {"ID":3,"AddressInfo":{"Title":"Broken"}}]

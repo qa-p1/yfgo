@@ -186,6 +186,18 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
     if (next >= _rests[2] && _list.hasClients && _list.position.maxScrollExtent > 0) {
       _at.value = 2;
       _takeList(d.globalPosition, d.sourceTimeStamp);
+      // What is left of this move already belongs to the list.
+      final left = _rests[2] - next;
+      if (left < 0) {
+        _listDrag?.update(
+          DragUpdateDetails(
+            globalPosition: d.globalPosition,
+            delta: Offset(0, left),
+            primaryDelta: left,
+            sourceTimeStamp: d.sourceTimeStamp,
+          ),
+        );
+      }
       return;
     }
     // Past its ends it follows more slowly, and never far.

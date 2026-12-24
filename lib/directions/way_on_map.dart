@@ -72,6 +72,12 @@ void drawWays(
   ]);
 }
 
+/// Whether a finger there means the line: 22 px beside it are still on it.
+bool overLine(MapHands map, Way way, Offset o) {
+  final a = map.under(o), b = map.under(o + const Offset(22, 0));
+  return a != null && b != null && way.nearest(a).$2 < metresBetween(a, b);
+}
+
 /// Lets a finger pull the line of a way: hold it for a moment, or press with a mouse, and it bends to where the finger goes.
 /// Everything beside the line goes to the map.
 class PullLine extends StatefulWidget {
@@ -99,13 +105,7 @@ class _PullLineState extends State<PullLine> {
   Point? _at;
   Offset _where = Offset.zero;
 
-  bool _near(Offset o) {
-    final way = widget.way;
-    if (way == null) return false;
-    final a = widget.map.under(o), b = widget.map.under(o + const Offset(22, 0));
-    if (a == null || b == null) return false;
-    return way.nearest(a).$2 < metresBetween(a, b);
-  }
+  bool _near(Offset o) => widget.way != null && overLine(widget.map, widget.way!, o);
 
   Drag? _start(Offset global) {
     _where = global;
@@ -157,7 +157,7 @@ class _PullLineState extends State<PullLine> {
         DelayedMultiDragGestureRecognizer: GestureRecognizerFactoryWithHandlers<DelayedMultiDragGestureRecognizer>(
           () => DelayedMultiDragGestureRecognizer(
             delay: const Duration(milliseconds: 170),
-            supportedDevices: const {PointerDeviceKind.touch, PointerDeviceKind.stylus},
+            supportedDevices: const {PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.mouse},
           ),
           (r) => r.onStart = _start,
         ),

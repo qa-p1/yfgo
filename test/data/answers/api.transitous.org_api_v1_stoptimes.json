@@ -1,0 +1,6 @@
+{"stopTimes": [
+  {"place": {"name": "Rajiv Chowk", "stopId": "in-DMRC_49", "lat": 28.6328, "lon": 77.2197, "departure": "2026-12-24T10:10:00Z", "scheduledDeparture": "2026-12-24T10:08:00Z", "track": "2"},
+   "mode": "SUBWAY", "realTime": true, "headsign": "Samaypur Badli", "agencyName": "Delhi Metro Rail Corporation", "routeColor": "FFC20E", "routeShortName": "Yellow", "displayName": "Yellow", "tripId": "t1", "cancelled": false},
+  {"place": {"name": "Rajiv Chowk", "stopId": "in-DMRC_49", "lat": 28.6328, "lon": 77.2197, "departure": "2026-12-24T10:12:00Z", "scheduledDeparture": "2026-12-24T10:12:00Z"},
+   "mode": "SUBWAY", "realTime": false, "headsign": "Dwarka Sector 21", "agencyName": "Delhi Metro Rail Corporation", "routeColor": "0067B1", "routeShortName": "Blue", "displayName": "Blue", "tripId": "t2", "cancelled": true}
+], "previousPageCursor": "", "nextPageCursor": ""}

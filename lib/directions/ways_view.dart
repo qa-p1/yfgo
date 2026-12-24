@@ -200,7 +200,7 @@ class WayCard extends ConsumerWidget {
     final price = costWords(a, cost, v, ref.watch(moneyProvider), m);
     final more = [
       if (a.climb >= 15) w('{height} up', {'height': m.height(a.climb)}),
-      if (!motor && way.from.isEmpty) breathWords(breath(a)),
+      if (!motor && way.from.isEmpty) breathShort(breath(a)),
     ];
     return ChoiceCard(
       on: on,
@@ -223,7 +223,7 @@ class WayCard extends ConsumerWidget {
             ),
           ),
           Text(wayWhy(a, m), style: YfType.caption.copyWith(color: p.inkSoft)),
-          if (more.isNotEmpty) Text(more.join(', '), style: YfType.caption.copyWith(color: p.inkSoft)),
+          if (more.isNotEmpty) Text(large(more.join(', ')), style: YfType.caption.copyWith(color: p.inkSoft)),
         ],
       ),
     );
@@ -242,7 +242,7 @@ class RideCard extends ConsumerWidget {
     final first = r.rides.firstOrNull;
     final facts = [
       r.changes == 0 ? w('No change') : wn(r.changes, '{n} change', '{n} changes'),
-      w('{way} on foot', {'way': m.way(r.walkMetres)}),
+      r.walkMetres < 20 ? w('no walking') : w('{way} on foot', {'way': m.way(r.walkMetres)}),
       if (r.price case final v?) w('about {price}', {'price': Money(r.currency).say(v, m)}),
     ];
     return ChoiceCard(
@@ -259,7 +259,7 @@ class RideCard extends ConsumerWidget {
                 : '${m.hour(r.leave)} ${w('to')} ${m.hour(r.arrive)}',
             style: YfType.strong.copyWith(color: p.ink),
           ),
-          Text(facts.join(', '), style: YfType.caption.copyWith(color: p.inkSoft)),
+          Text(large(facts.join(', ')), style: YfType.caption.copyWith(color: p.inkSoft)),
           if (r.cancelled)
             Text(w('One part is cancelled'), style: YfType.caption.weight(620).copyWith(color: p.warn))
           else if (first != null && first.late >= 60)
@@ -299,21 +299,21 @@ class SideBySide extends ConsumerWidget {
         facts.addAll([
           costWords(way.about, c, v, money, m),
           if (way.about.climb >= 1) w('{height} up', {'height': m.height(way.about.climb)}),
-          if (way.from.isEmpty) breathWords(breath(way.about)),
+          if (way.from.isEmpty) breathShort(breath(way.about)),
         ]);
       } else {
         facts.addAll([
           ride!.price == null
               ? w('the fare is not public')
               : w('about {price}', {'price': Money(ride.currency).say(ride.price!, m)}),
-          w('{way} on foot', {'way': m.way(ride.walkMetres)}),
+          ride.walkMetres < 20 ? w('no walking') : w('{way} on foot', {'way': m.way(ride.walkMetres)}),
         ]);
       }
       rows.add(
         YfRow(
           icon: travelIcon(t),
           title: '${travelName(t)}, ${m.time(f!.seconds!)}',
-          detail: facts.where((x) => x.isNotEmpty).join(', '),
+          detail: large(facts.where((x) => x.isNotEmpty).join(', ')),
           onTap: t == trip.travel ? null : () => onTap(t),
           trailing: t == trip.travel ? Icon(Ph.check, size: 18, color: p.accent, semanticLabel: w('chosen')) : null,
         ),

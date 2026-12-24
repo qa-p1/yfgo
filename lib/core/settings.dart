@@ -5,6 +5,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
+import 'fake.dart';
 import 'folder.dart';
 import 'log.dart';
 import 'words/amounts.dart';
@@ -38,6 +39,7 @@ class Settings extends Notifier<Map<String, Object?>> {
       Log.warn('settings', e);
       _first = {};
     }
+    _first = {..._first, ...Fake.settings};
   }
 
   /// What was read, for the few things that are needed before there are providers.

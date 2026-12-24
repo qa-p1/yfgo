@@ -47,11 +47,13 @@ final directionsPart = PartOfApp(
     }),
     yfRoute('/directions/stops', (context, state) {
       final x = state.extra;
-      return x is TripKey ? StopsPage(trip: x) : const AskTarget();
+      return x is TripKey ? StopsPage(trip: x) : const AskTarget(then: '/directions/stops');
     }),
     yfRoute('/directions/fare', (context, state) {
       final x = state.extra;
-      return x is (Way, String, Point) ? FarePage(way: x.$1, to: x.$2, from: x.$3) : const AskTarget();
+      return x is (Way, String, Point)
+          ? FarePage(way: x.$1, to: x.$2, from: x.$3)
+          : const AskTarget(then: '/directions/fare');
     }),
     yfRoute('/directions/files', (context, state) {
       final x = state.extra;
@@ -108,9 +110,10 @@ final directionsPart = PartOfApp(
   ],
 );
 
-/// Directions without a target: asks for one first.
+/// Directions without a target: asks for one first. [then] is the page that was wanted, which needs a way.
 class AskTarget extends StatefulWidget {
-  const AskTarget({super.key});
+  const AskTarget({super.key, this.then});
+  final String? then;
 
   @override
   State<AskTarget> createState() => _AskTargetState();
@@ -138,6 +141,10 @@ class _AskTargetState extends State<AskTarget> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      _to == null ? const SizedBox.shrink() : DirectionsPage(ask: DirectionsAsk(to: _to!));
+  Widget build(BuildContext context) => _to == null
+      ? const SizedBox.shrink()
+      : DirectionsPage(
+          ask: DirectionsAsk(to: _to!),
+          then: widget.then,
+        );
 }

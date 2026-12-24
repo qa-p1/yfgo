@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -10,6 +11,12 @@ abstract final class Fake {
 
   /// Where the test region and the answers are.
   static String get from => Platform.environment['YFGO_FAKE_FROM'] ?? 'test';
+
+  /// `YFGO_SET={"look.theme":"dark"}` changes settings for a picture.
+  static Map<String, Object?> get settings {
+    final s = on ? Platform.environment['YFGO_SET'] : null;
+    return s == null ? const {} : (jsonDecode(s) as Map).cast();
+  }
 
   /// The recorded answer of an address: `data/answers/api.transitous.org_api_v1_plan.json`. Null when there is none.
   static Future<Uint8List?> answer(Uri uri) async {
