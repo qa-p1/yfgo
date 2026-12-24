@@ -1091,6 +1091,7 @@ String mapStyle(
       'atmosphere-blend': 0,
     },
     if (s.terrain) 'terrain': {'source': 'heights', 'exaggeration': 1.2},
+    'glyphs': 'yfgo://letters/{fontstack}/{range}.pbf',
     'sources': {
       'm': {
         'type': 'vector',

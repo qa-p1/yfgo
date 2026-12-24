@@ -110,20 +110,21 @@ class HomeChips extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final next = ref.watch(nextChip);
+    final chips = [
+      ?next,
+      for (final MapEntry(key: word, value: k) in kinds.entries)
+        MapChip(icon: Kinds.of(k).icon, label: w(word), onTap: () => Search.near(context, k)),
+    ];
+    if (MapPage.atSide(MediaQuery.sizeOf(context))) return Wrap(spacing: 8, runSpacing: 8, children: chips);
     return SizedBox(
       height: YfSize.minTap,
-      child: ListView(
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
         // The row runs to the edges of the sheet.
         clipBehavior: Clip.none,
-        children: [
-          if (next != null) Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: next),
-          for (final MapEntry(key: word, value: k) in kinds.entries)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: MapChip(icon: Kinds.of(k).icon, label: w(word), onTap: () => Search.near(context, k)),
-            ),
-        ],
+        itemCount: chips.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (_, i) => chips[i],
       ),
     );
   }

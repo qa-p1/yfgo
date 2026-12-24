@@ -190,12 +190,8 @@ class _YfMapState extends ConsumerState<YfMap> {
   static Color _colour(String hex) => Color(0xFF000000 | int.parse(hex.substring(1, 7), radix: 16));
 }
 
-/// Our letters on the map, and Noto for scripts that Bricolage does not have.
+/// Noto for the scripts that our own letters (`assets/letters`) do not have.
 const mapFonts = [
-  ml.FontFace.asset(
-    'packages/yf_kit/fonts/BricolageGrotesque.ttf',
-    unicodeRange: ['U+0000-024F', 'U+1E00-1EFF', 'U+2000-206F', 'U+20A0-20CF'],
-  ),
   ml.FontFace.asset(
     'assets/fonts/NotoSansDevanagari-Regular.ttf',
     unicodeRange: ['U+0900-097F', 'U+A8E0-A8FF', 'U+1CD0-1CFF'],

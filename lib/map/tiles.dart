@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 
@@ -57,6 +57,7 @@ abstract final class MapTiles {
       return const ml.ResourceResponse.notFound();
     }
     final give = _by[u.host], p = u.pathSegments;
+    if (u.host == 'letters') return _letters(p.last);
     if (give == null || p.length != 3) return const ml.ResourceResponse.noContent();
     try {
       final a = await give(int.parse(p[0]), int.parse(p[1]), int.parse(p[2].split('.').first), r.cancelled);
@@ -68,6 +69,15 @@ abstract final class MapTiles {
     } on Object catch (e) {
       Log.warn('map', e);
       return const ml.ResourceResponse.error('later');
+    }
+  }
+
+  /// Our own letters, made by `tool/letters.py`. Other scripts come from `mapFonts`.
+  static Future<ml.ResourceResponse> _letters(String range) async {
+    try {
+      return ml.ResourceResponse.bytes(Uint8List.sublistView(await rootBundle.load('assets/letters/$range')));
+    } on Object {
+      return const ml.ResourceResponse.noContent();
     }
   }
 }
