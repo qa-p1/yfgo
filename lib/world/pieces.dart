@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/bridge/api/tiles.dart';
 import '../core/errors.dart';
 import '../core/log.dart';
+import '../core/words/words.dart';
+import '../map/style.dart' show latinReader;
 import '../map/tiles.dart';
 import 'online.dart';
 import 'regions.dart';
@@ -19,13 +22,16 @@ final farPiecesProvider = Provider<FarPieces?>((ref) => ref.watch(onlinePiecesPr
 /// Gives the map engine its pieces: from the regions, then from the kept ones, then from the internet.
 final mapPiecesProvider = Provider<void>((ref) {
   final far = ref.watch(farPiecesProvider);
+  // Who reads Latin letters gets a name in them for what nobody has written so.
+  Future<PieceAnswer> read(PieceAnswer a) async =>
+      a is Piece && latinReader(Words.language) ? Piece(await yfLatin(piece: a.bytes, language: Words.language)) : a;
   MapTiles.give('map', (z, x, y, cancelled) async {
     final engine = await ref.read(engineProvider.future);
     final own = await engine.tiles?.get_(z: z, x: x, y: y);
-    if (own != null) return Piece(own);
+    if (own != null) return read(Piece(own));
     if (far == null) return const NoPiece();
     try {
-      return await far.piece(z, x, y, cancelled);
+      return await read(await far.piece(z, x, y, cancelled));
     } on AppFailure catch (e) {
       if (!e.stopped) Log.say('pieces', e.code);
       return const LaterPiece();

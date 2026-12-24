@@ -208,6 +208,7 @@
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>io.github.qap1.yfgo.refresh</string>
+		<string>io.github.qap1.yfgo.maps</string>
 	</array>
 	<key>NSSupportsLiveActivities</key>
 	<true/>

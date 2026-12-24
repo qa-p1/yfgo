@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/bridge/api/codes.dart';
+import '../core/bridge/api/sky.dart';
+import '../core/clock.dart';
 import '../core/location.dart';
 import '../core/log.dart';
 import '../core/settings.dart';
@@ -32,6 +35,9 @@ const housesSetting = Setting('map.houses', false);
 const bordersSetting = Setting('map.borders', true);
 const terrainSetting = Setting('map.terrain', false);
 const eyesSetting = Setting('map.eyes', false);
+
+/// A strip at the right edge zooms.
+const edgeSetting = Setting('map.edge', false);
 const _view = Setting<List<Object?>>('map.view', []);
 
 /// The person's own look, from "Your own look": its colours by name, empty when there is none.
@@ -48,10 +54,31 @@ final mapProvider = Provider<MapHands>((ref) {
   return h;
 });
 
+/// Whether the sun is down where you are, or where the map is when nobody knows. Looked at each minute.
+final sunDownProvider = NotifierProvider<SunDown, bool>(SunDown.new);
+
+class SunDown extends Notifier<bool> {
+  @override
+  bool build() {
+    final t = Timer.periodic(const Duration(minutes: 1), (_) => state = _now());
+    ref.onDispose(t.cancel);
+    return _now();
+  }
+
+  /// Under the horizon by its upper edge and the bending of the air.
+  bool _now() {
+    final at = ref.read(meProvider).at ?? ref.read(mapProvider).middle;
+    return yfSun(lon: at.$1, lat: at.$2, when: Clock.unix).height < -0.833;
+  }
+}
+
 /// The look a style is made from now.
 Look lookNow(WidgetRef ref, bool dark) {
   final page = ref.watch(pageLook), name = page.isEmpty ? ref.watch(setting(lookSetting)) : page;
-  if (dark && ref.watch(setting(nightByItself)) && const {'Calm', 'Bright', 'Paper', 'Metro'}.contains(name))
+  final chosen = ref.watch(hourProvider);
+  if (ref.watch(setting(nightByItself)) &&
+      (chosen == null ? dark || ref.watch(sunDownProvider) : !chosen) &&
+      const {'Calm', 'Bright', 'Paper', 'Metro'}.contains(name))
     return Look.night;
   if (name == 'Own') {
     final o = ref.watch(setting(ownLook));
@@ -79,6 +106,45 @@ class Night extends Notifier<bool> {
   bool build() => false;
   void set({required bool on}) {
     if (ref.mounted) state = on;
+  }
+}
+
+/// Whether it is day at the hour that a page shows, such as the one of the sun. Null: it is now.
+final hourProvider = NotifierProvider<ShownHour, bool?>(ShownHour.new);
+
+class ShownHour extends Notifier<bool?> {
+  @override
+  bool? build() => null;
+  void put(bool? day) {
+    if (ref.mounted) state = day;
+  }
+}
+
+/// The language of the state in the middle of the map. It changes when the map goes to another one.
+final localProvider = NotifierProvider<LocalNow, String>(LocalNow.new);
+
+class LocalNow extends Notifier<String> {
+  Timer? _soon;
+
+  @override
+  String build() {
+    final h = ref.watch(mapProvider);
+    void moved() {
+      _soon?.cancel();
+      _soon = Timer(const Duration(milliseconds: 600), () => state = _of(h));
+    }
+
+    h.cam.addListener(moved);
+    ref.onDispose(() {
+      _soon?.cancel();
+      h.cam.removeListener(moved);
+    });
+    return _of(h);
+  }
+
+  static String _of(MapHands h) {
+    final at = h.middle, z = yfZone(lon: at.$1, lat: at.$2, when: Clock.unix);
+    return localLanguage(z.country, z.state);
   }
 }
 
@@ -154,6 +220,7 @@ class _YfMapState extends ConsumerState<YfMap> {
       words: ref.watch(setting(wordsSetting)) * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.6),
       names: Names.values.firstWhere((n) => n.name == names, orElse: () => Names.mine),
       language: Words.language,
+      local: names == 'mine' ? '' : ref.watch(localProvider),
       three: ref.watch(setting(threeSetting)),
       cycle: ref.watch(setting(cycleSetting)),
       houses: ref.watch(setting(housesSetting)),
@@ -168,6 +235,7 @@ class _YfMapState extends ConsumerState<YfMap> {
     // A new style is made only when a wish changed. What pages draw goes straight to the map.
     if (_wish != wish || _made == null) {
       _wish = wish;
+      hands.made(wish.look);
       _made = mapStyle(wish, drawn: hands.drawn, sources: hands.sources, layers: hands.layers);
     }
     hands.still = MediaQuery.disableAnimationsOf(context);

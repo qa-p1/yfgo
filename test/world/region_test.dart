@@ -15,6 +15,7 @@ import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/world/area_online.dart';
 import 'package:yfgo/world/download.dart';
 import 'package:yfgo/world/far.dart';
+import 'package:yfgo/world/night.dart';
 import 'package:yfgo/world/regions.dart';
 import 'package:yfgo/world/tile_at.dart';
 
@@ -194,6 +195,23 @@ void main() {
     expect(Directory('${home.path}/regions/one').existsSync(), isFalse);
   });
 
+  test('what a person asks for goes before what yfgo loads by itself', () async {
+    final net = FakeNet(littleWorld())..wait = const Duration(milliseconds: 20), b = box(net);
+    final d = b.read(downloadsProvider.notifier), done = <String>[];
+    b.listen(
+      regionsProvider,
+      (_, l) => done.addAll([
+        for (final r in l)
+          if (r.parts.length == 3 && !done.contains(r.id)) r.id,
+      ]),
+    );
+    await d.start(wish(id: 'auto', auto: true));
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    await d.start(wish(id: 'mine', metres: 400));
+    await ended(b);
+    expect(done, ['mine', 'auto']);
+  });
+
   test('cancelled, nothing of it is left', () async {
     final net = FakeNet(littleWorld())..wait = const Duration(milliseconds: 30), b = box(net);
     final d = b.read(downloadsProvider.notifier);
@@ -224,6 +242,28 @@ void main() {
     expect(await near.roads([delhi, (delhi.$1 + 0.004, delhi.$2 + 0.002)]), isTrue);
     expect((await b.read(engineProvider.future)).covers(delhi, Part.routes), isTrue);
     expect(b.read(regionsProvider), isEmpty, reason: 'nobody saved a region');
+  });
+
+  test('offline-5: woken at night, it loads what is new and says when it is ready', () async {
+    final net = FakeNet(littleWorld()), b = box(net);
+    await b.read(downloadsProvider.notifier).start(wish(parts: const {Part.map}));
+    await ended(b);
+    net.answers
+      ..clear()
+      ..addAll(littleWorld(id: '20270124', made: '2027-01-24'));
+    Directory('${home.path}/kept').deleteSync(recursive: true);
+    b.invalidate(worldListProvider);
+    expect(await work(container: b, most: const Duration(seconds: 20)), isTrue);
+    expect(b.read(regionsProvider).single.versions[Part.map], '20270124');
+  });
+
+  test('two engines do not write the same region', () async {
+    final net = FakeNet(littleWorld()), b = box(net);
+    await Folder.write(Folder.file('world/busy'), [49]);
+    await b.read(downloadsProvider.notifier).start(wish());
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(net.asked, isEmpty);
+    expect(b.read(downloadsProvider).single.stage, LoadStage.waits);
   });
 
   test('a list from a newer yfgo is said in words', () {

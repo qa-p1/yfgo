@@ -4,16 +4,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/location.dart';
+import '../core/settings.dart';
 import '../core/sheet/covered.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
 import 'hands.dart';
+import 'layers/layer.dart';
+import 'looks/look.dart';
+import 'lost.dart';
 import 'taps.dart';
 import 'yf_map.dart';
 
 /// What always floats over the map: layers and the compass at the top right, "where am I" above the sheet, and the credit.
 /// Nothing is ever added here.
 class MapChrome extends ConsumerWidget {
+  /// What a page lays over the map and under its buttons: the second map of comparing.
+  static final ValueNotifier<Widget?> under = ValueNotifier(null);
+
   const MapChrome({super.key, required this.at});
 
   /// The page that is open. Guidance has its own buttons.
@@ -31,7 +38,19 @@ class MapChrome extends ConsumerWidget {
         final room = MediaQuery.sizeOf(context).height - c.bottom - c.top - safe.top;
         return Stack(
           children: [
+            ValueListenableBuilder(
+              valueListenable: under,
+              builder: (context, w, _) => Positioned.fill(child: w ?? const SizedBox.shrink()),
+            ),
             MapTaps(at: at),
+            if (!own) const Positioned.fill(child: LostArrows()),
+            if (!own && ref.watch(setting(edgeSetting)))
+              Positioned(
+                right: 0,
+                top: c.top + safe.top + 130,
+                bottom: c.bottom + 80,
+                child: EdgeZoom(hands: hands),
+              ),
             PositionedDirectional(
               start: c.left + 12,
               bottom: c.bottom + (wide ? 12 + safe.bottom : 8),
@@ -232,32 +251,41 @@ class _WhereAmI extends ConsumerWidget {
           Follow.off => Follow.centre,
           Follow.centre => Follow.turn,
           Follow.turn => Follow.tilt,
-          Follow.tilt => Follow.centre,
+          Follow.tilt => Follow.off,
         };
+        if (f == Follow.tilt) await hands.fly(at, bearing: 0, pitch: 0);
       },
     ),
   );
 }
 
 /// Says calmly why there is no location, and what helps.
+/// Why the map does not know where you are, calmly.
+String sayNoHere(NoHere no) => switch (no) {
+  NoHere.off => w('The location of this device is switched off.'),
+  NoHere.refused => w('yfgo may not see where you are. Everything else works.'),
+  NoHere.refusedForGood => w('The settings of this device keep your location from yfgo.'),
+  _ => w('This device does not know where it is. Search for a place, or move the map there.'),
+};
+
 void showNoHere(BuildContext context, WidgetRef ref, NoHere no) => showYfToast(
   context,
-  switch (no) {
-    NoHere.off => w('The location of this device is switched off.'),
-    NoHere.refused => w('yfgo may not see where you are. Everything else works.'),
-    NoHere.refusedForGood => w('The settings of this device keep your location from yfgo.'),
-    _ => w('This device does not know where it is. Search for a place, or move the map there.'),
-  },
+  sayNoHere(no),
   action: no == NoHere.off || no == NoHere.refusedForGood ? w('Settings') : null,
   onAction: () => ref.read(meProvider.notifier).openSettings(),
 );
 
 /// "© OpenStreetMap", always readable. A tap shows all sources.
-class Credit extends StatelessWidget {
+class Credit extends ConsumerWidget {
   const Credit({super.key});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final p = context.yf;
+    final all = [
+      '© OpenStreetMap',
+      if (Look.of(ref.watch(setting(lookSetting))).satellite) 'Sentinel-2 by EOX',
+      ...ref.watch(layerCredits),
+    ];
     return Semantics(
       button: true,
       child: GestureDetector(
@@ -269,7 +297,7 @@ class Credit extends StatelessWidget {
             decoration: BoxDecoration(color: p.surface.withValues(alpha: 0.86), borderRadius: BorderRadius.circular(9)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              child: Text('© OpenStreetMap', style: YfType.small.copyWith(color: p.ink)),
+              child: Text(all.toSet().join(', '), style: YfType.small.copyWith(color: p.ink)),
             ),
           ),
         ),

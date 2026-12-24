@@ -17,6 +17,7 @@ import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/place/best_time.dart';
 import 'package:yfgo/place/facts.dart';
 import 'package:yfgo/place/reviews.dart';
+import 'package:yfgo/map/ui/qr.dart';
 import 'package:yfgo/place/share_page.dart';
 import 'package:yfgo/place/street.dart';
 import 'package:yfgo/place/wiki.dart';

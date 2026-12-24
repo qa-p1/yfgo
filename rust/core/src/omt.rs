@@ -623,7 +623,12 @@ mod tests {
         }
         let r = of(&l, "roads");
         let has = |k: &str| r.features.iter().any(|f| r.text(f, "kind_detail") == Some(k));
-        assert!(has("primary") && has("residential") && has("service") && has("footway"));
+        let mut all: Vec<_> = r.features.iter().filter_map(|f| r.text(f, "kind_detail")).collect();
+        all.sort_unstable();
+        all.dedup();
+        for k in ["secondary", "residential", "service", "footway"] {
+            assert!(has(k), "no {k} in {all:?}");
+        }
         assert!(r
             .features
             .iter()

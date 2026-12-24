@@ -9,3 +9,21 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// The version of the core.
 String coreVersion() => RustLib.instance.api.crateApiAboutCoreVersion();
+
+/// Bytes that are free where a folder is, and how large that disk is. Null when the system does not say.
+YfSpace? yfFreeSpace({required String folder}) => RustLib.instance.api.crateApiAboutYfFreeSpace(folder: folder);
+
+class YfSpace {
+  final PlatformInt64 free;
+  final PlatformInt64 all;
+
+  const YfSpace({required this.free, required this.all});
+
+  @override
+  int get hashCode => free.hashCode ^ all.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfSpace && runtimeType == other.runtimeType && free == other.free && all == other.all;
+}

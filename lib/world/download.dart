@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -134,7 +135,7 @@ class Downloads extends Notifier<List<Loading>> {
     if (_now?.wish.id == wish.id) _now!.stop();
     // What a person asks for goes before what yfgo wants by itself.
     final others = state.where((l) => l.wish.id != wish.id).toList();
-    final at = wish.auto ? others.length : others.indexWhere((l) => l.wish.auto && l.stage != LoadStage.runs);
+    final at = wish.auto ? others.length : others.indexWhere((l) => l.wish.auto);
     others.insert(at < 0 ? others.length : at, Loading(wish));
     state = others;
     if (!wish.auto && (_now?.wish.auto ?? false)) _now!.stop();
@@ -215,6 +216,12 @@ class Downloads extends Notifier<List<Loading>> {
     state = [for (final l in state) l.stage == LoadStage.line ? l.copy(stage: LoadStage.waits) : l];
     final next = state.where((l) => l.stage == LoadStage.waits).firstOrNull;
     if (next == null) return;
+    // The night work of the system may be at it in another engine: two must not write the same files.
+    if (await _others()) {
+      _again = Timer(const Duration(seconds: 45), _go);
+      return;
+    }
+    if (_busy || !ref.mounted) return;
     _busy = true;
     final wish = next.wish, id = wish.id;
     _set(id, (l) => l.copy(stage: LoadStage.runs));
@@ -223,6 +230,8 @@ class Downloads extends Notifier<List<Loading>> {
     var last = 0, lastAt = 0, begun = 0;
     Part? of;
     var speed = 0.0;
+    await _say();
+    final beat = Timer.periodic(const Duration(seconds: 25), (_) => _say());
     try {
       final client = ref.read(clientProvider);
       final world = await ref.read(worldListProvider.future);
@@ -265,6 +274,8 @@ class Downloads extends Notifier<List<Loading>> {
       why = AppFailure.of(e);
       if (!why.stopped) Log.warn('offline', '${why.code} $e');
     } finally {
+      beat.cancel();
+      _mark.delete().ignore();
       _now = null;
       _busy = false;
     }
@@ -286,6 +297,29 @@ class Downloads extends Notifier<List<Loading>> {
       }
     }
     unawaited(Future.microtask(_go));
+  }
+
+  static final _me = '$pid-${DateTime.now().microsecondsSinceEpoch}';
+  static File get _mark => Folder.file('world/busy');
+
+  /// Whether another engine of yfgo is loading maps now. It says so at least every half minute.
+  Future<bool> _others() async {
+    try {
+      if (!await _mark.exists()) return false;
+      final who = await _mark.readAsString(), age = DateTime.now().difference(await _mark.lastModified());
+      return who != _me && age.inSeconds.abs() < 60;
+    } on Object {
+      return false;
+    }
+  }
+
+  Future<void> _say() async {
+    try {
+      await _mark.parent.create(recursive: true);
+      await _mark.writeAsString(_me);
+    } on Object catch (e) {
+      Log.warn('offline', e);
+    }
   }
 
   /// The map on the screen goes first. What yfgo loads by itself also rests a little after each request.
@@ -341,6 +375,39 @@ class Downloads extends Notifier<List<Loading>> {
     await ref.read(regionsProvider.notifier).again();
     await RegionMaker.tidy(n);
     return n;
+  }
+
+  /// Moves a region to another folder: a memory card, a disk. The old one stays until the new one is whole.
+  Future<void> move(Region r, Directory to, void Function(double) tell) async {
+    if (r.folder.parent.path == to.path) return;
+    for (final o in [...ref.read(regionsProvider)]) {
+      if (o.uses.contains(r.id) && o.parts.containsKey(Part.map)) await own(o);
+    }
+    final whole = await own(r), folder = Directory('${to.path}/${r.id}');
+    await folder.create(recursive: true);
+    var done = 0;
+    for (final p in whole.parts.keys) {
+      final from = File(whole.file(p)), out = File('${folder.path}/${from.path.split('/').last}').openWrite();
+      try {
+        await out.addStream(
+          from.openRead().map((b) {
+            tell((done += b.length) / math.max(1, whole.size));
+            return b;
+          }),
+        );
+        await out.flush();
+      } finally {
+        await out.close();
+      }
+    }
+    await Folder.write(File('${folder.path}/region.json'), utf8.encode(jsonEncode(whole.toJson())));
+    await File('${whole.folder.path}/region.json').delete();
+    await ref.read(regionsProvider.notifier).again();
+    try {
+      await whole.folder.delete(recursive: true);
+    } on Object catch (e) {
+      Log.warn('offline', e);
+    }
   }
 
   Future<void> rename(Region r, String name) async {

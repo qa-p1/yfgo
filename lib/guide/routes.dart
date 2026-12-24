@@ -18,6 +18,7 @@ import 'parked_page.dart';
 import 'parking_page.dart';
 import 'rain_page.dart';
 import 'recorder_page.dart';
+import 'traffic_layer.dart';
 import 'voice.dart';
 import 'voice_page.dart';
 
@@ -25,6 +26,7 @@ import 'voice_page.dart';
 final guidePart = PartOfApp(
   start: (ref) {
     CarGone.take(ref);
+    watchTraffic(ref);
     Speak.chosen = ref.read(voiceProvider).words;
     Speak.tick = ref.read(voiceProvider).tick;
     Speak.ring = ref.read(voiceProvider).ring;

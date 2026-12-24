@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,22 +32,14 @@ class LineNow extends Notifier<Line> {
     return Line.free; // until the system answers; most computers are never asked
   }
 
-  /// The service that the package asks on Linux. Without its socket it throws where nobody can catch it.
-  static bool get _none =>
-      Platform.isLinux &&
-      Platform.environment['DBUS_SYSTEM_BUS_ADDRESS'] == null &&
-      !File('/var/run/dbus/system_bus_socket').existsSync() &&
-      !File('/run/dbus/system_bus_socket').existsSync();
-
   Future<void> _open() async {
-    if (_none) return;
-    try {
+    // A computer without a service for it (Linux without NetworkManager) throws where nobody can catch it but a zone.
+    await runZonedGuarded(() async {
       final c = Connectivity();
-      _hears = c.onConnectivityChanged.listen(_heard, onError: (Object e) => Log.warn('line', e));
       _heard(await c.checkConnectivity());
-    } on Object catch (e) {
-      Log.warn('line', e); // a computer without a service for it
-    }
+      if (!ref.mounted) return;
+      _hears = c.onConnectivityChanged.listen(_heard, onError: (Object e) => Log.warn('line', e));
+    }, (e, _) => Log.say('line', 'no word from the system: ${e.runtimeType}'));
   }
 
   void _heard(List<ConnectivityResult> l) {

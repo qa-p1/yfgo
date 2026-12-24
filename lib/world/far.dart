@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,6 +79,9 @@ class WorldList {
 
 /// The list of the world files, asked for once a day. Without a connection the last one is used.
 final worldListProvider = FutureProvider<WorldList>((ref) async {
+  // For trying other world files: `YFGO_WORLD` is a list on this device.
+  final own = Platform.environment['YFGO_WORLD'];
+  if (own != null && own.isNotEmpty) return readWorldList(await File(own).readAsString());
   final a = await ref.watch(clientProvider).get(worldAddress, why: Why.map, keep: const Duration(days: 1));
   if (a.status != 200) throw AppFailure('far', w('The list of maps cannot be reached now.'));
   return WorldList.fromJson((a.json! as Map).cast<String, Object?>());

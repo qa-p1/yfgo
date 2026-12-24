@@ -511,6 +511,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSay dco_decode_box_autoadd_yf_say(dynamic raw);
 
   @protected
+  YfSpace dco_decode_box_autoadd_yf_space(dynamic raw);
+
+  @protected
   YfSteep dco_decode_box_autoadd_yf_steep(dynamic raw);
 
   @protected
@@ -860,6 +863,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSay? dco_decode_opt_box_autoadd_yf_say(dynamic raw);
+
+  @protected
+  YfSpace? dco_decode_opt_box_autoadd_yf_space(dynamic raw);
 
   @protected
   YfSteep? dco_decode_opt_box_autoadd_yf_steep(dynamic raw);
@@ -1223,6 +1229,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSizeStep dco_decode_yf_size_step(dynamic raw);
+
+  @protected
+  YfSpace dco_decode_yf_space(dynamic raw);
 
   @protected
   YfSpan dco_decode_yf_span(dynamic raw);
@@ -1833,6 +1842,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSay sse_decode_box_autoadd_yf_say(SseDeserializer deserializer);
 
   @protected
+  YfSpace sse_decode_box_autoadd_yf_space(SseDeserializer deserializer);
+
+  @protected
   YfSteep sse_decode_box_autoadd_yf_steep(SseDeserializer deserializer);
 
   @protected
@@ -2182,6 +2194,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSay? sse_decode_opt_box_autoadd_yf_say(SseDeserializer deserializer);
+
+  @protected
+  YfSpace? sse_decode_opt_box_autoadd_yf_space(SseDeserializer deserializer);
 
   @protected
   YfSteep? sse_decode_opt_box_autoadd_yf_steep(SseDeserializer deserializer);
@@ -2547,6 +2562,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSizeStep sse_decode_yf_size_step(SseDeserializer deserializer);
+
+  @protected
+  YfSpace sse_decode_yf_space(SseDeserializer deserializer);
 
   @protected
   YfSpan sse_decode_yf_span(SseDeserializer deserializer);
@@ -3254,6 +3272,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_say(YfSay self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_yf_space(YfSpace self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_yf_steep(YfSteep self, SseSerializer serializer);
 
   @protected
@@ -3606,6 +3627,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_yf_say(YfSay? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_space(YfSpace? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_yf_steep(YfSteep? self, SseSerializer serializer);
@@ -3975,6 +3999,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_size_step(YfSizeStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_space(YfSpace self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_span(YfSpan self, SseSerializer serializer);

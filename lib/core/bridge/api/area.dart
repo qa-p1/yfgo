@@ -82,6 +82,10 @@ abstract class YfJob implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfLands>>
 abstract class YfLands implements RustOpaqueInterface {
+  /// Countries and states whose name, or a word of it, begins with these letters: the best first. Small and large letters
+  /// and accents do not matter. In the person's language and in English.
+  Future<List<YfLand>> find({required String words, required String language, required int most});
+
   /// By their name in a language. With a country its states, else all countries.
   Future<List<YfLand>> list({required String language, String? country});
 

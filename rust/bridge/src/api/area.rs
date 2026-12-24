@@ -453,6 +453,19 @@ impl YfLands {
             })
             .collect()
     }
+    /// Countries and states whose name, or a word of it, begins with these letters: the best first. Small and large letters
+    /// and accents do not matter. In the person's language and in English.
+    pub fn find(&self, words: String, language: String, most: u32) -> Vec<YfLand> {
+        self.inner
+            .find(&words, &language, most as usize)
+            .into_iter()
+            .map(|l| YfLand {
+                code: l.code.clone(),
+                name: l.name_in(&language).into(),
+                km2: l.km2(),
+            })
+            .collect()
+    }
     /// To save it, to draw it and to search in it.
     pub fn shape(&self, code: String) -> Option<YfShape> {
         self.inner.get(&code).map(|l| YfShape { inner: l.shape() })

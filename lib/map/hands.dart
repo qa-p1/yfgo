@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -8,6 +9,7 @@ import '../core/log.dart';
 import '../core/sheet/covered.dart';
 import '../core/spot.dart';
 import 'geo.dart';
+import 'looks/look.dart';
 import 'style.dart';
 
 /// Where the map looks.
@@ -94,15 +96,29 @@ class MapHands extends ChangeNotifier {
 
   // Told by the map widget.
 
+  /// What was drawn when the map widget made the style that is loading now.
+  Map<String, Object?>? _made;
+  static Map<String, Object?>? _data(Map<String, Object?> source) => source['data'] as Map<String, Object?>?;
+  Look _look = Look.calm;
+  void made(Look look) {
+    _look = look;
+    _made = {..._drawn, for (final x in _sources.entries) x.key: ?_data(x.value)};
+  }
+
   void attach(ml.MapController map) => _map = map;
   void styleIs(ml.StyleController? style) {
     _style = style;
     if (style != null) {
-      // What was put while the style was loading.
-      for (final e in _late.entries) {
-        _send(e.key, e.value);
+      // What was put or taken while the style was loading.
+      final was = _made;
+      for (final e in {..._drawn, for (final x in _sources.entries) x.key: ?_data(x.value)}.entries) {
+        if (_late.containsKey(e.key) || (was != null && !identical(was[e.key], e.value))) _send(e.key, e.value);
+      }
+      for (final o in overlays) {
+        if (was != null && was.containsKey(o) && !_drawn.containsKey(o)) _send(o, collection(const []));
       }
       _late.clear();
+      addLayers(const {}, [..._layers]);
       notifyListeners();
     }
   }
@@ -220,6 +236,12 @@ class MapHands extends ChangeNotifier {
         .then((_) {}, onError: (Object e) => Log.warn('map', e));
   }
 
+  /// Closer or further at once, for a finger that slides.
+  void pull(double levels) {
+    final c = cam.value;
+    if (c != null) _go(ml.CameraUpdate.position(zoom: (c.zoom + levels).clamp(0, 22)), 0).ignore();
+  }
+
   Future<void> zoomBy(double levels) async {
     final c = cam.value;
     if (c != null) await _go(ml.CameraUpdate.position(zoom: (c.zoom + levels).clamp(0, 22)), 200);
@@ -291,7 +313,17 @@ class MapHands extends ChangeNotifier {
     ]),
   );
 
+  /// Where somebody is going: the flag among the pins, or the only pin. An arrow points there when it is out of sight.
+  final ValueNotifier<Point?> goal = ValueNotifier(null);
+
+  /// A page may clear the map while it goes away, when nothing may be built: so this comes a moment later.
+  void _aim(Point? p) => scheduleMicrotask(() {
+    if (!_gone) goal.value = p;
+  });
+  bool _gone = false;
+
   void mark(List<Pin> pins) {
+    _aim(pins.where((p) => p.icon == 'flag').firstOrNull?.at ?? (pins.length == 1 ? pins.first.at : null));
     _spots
       ..removeWhere((k, _) => !k.startsWith('d'))
       ..addAll({for (final p in pins) p.id: ?p.spot});
@@ -310,6 +342,13 @@ class MapHands extends ChangeNotifier {
   void know(Map<String, Spot> dots) => _spots
     ..removeWhere((k, _) => k.startsWith('d'))
     ..addAll(dots);
+
+  final Map<String, Map<String, Spot>> _others = {};
+
+  /// The same for the dots of a layer, which stay when a page draws its own. [owner] is the layer. Without dots it forgets.
+  void knowAlso(Map<String, Spot> dots, String owner) => dots.isEmpty ? _others.remove(owner) : _others[owner] = dots;
+
+  Spot? _spotOf(String id) => _spots[id] ?? _others.values.map((m) => m[id]).nonNulls.firstOrNull;
 
   /// Takes everything off, or only these.
   void wipe([
@@ -332,6 +371,7 @@ class MapHands extends ChangeNotifier {
       if (_drawn.containsKey(o)) {
         put(o, collection(const []));
         _drawn.remove(o);
+        if (o == 'pins') _aim(null);
       }
     }
   }
@@ -346,14 +386,16 @@ class MapHands extends ChangeNotifier {
     final s = _style;
     if (s == null) return;
     try {
-      for (final e in sources.entries) {
+      for (final e in {..._sources, ...sources}.entries) {
         if (s.sources[e.key] == null) await s.sources.add(ml.Source.fromJson(e.key, e.value));
       }
       for (final l in layers) {
         if (s.layers[l['id']! as String] == null) {
           final below = l['below'] as String?;
           await s.layers.add(
-            ml.StyleLayer.fromJson({...l}..remove('below')),
+            ml.StyleLayer.fromJson(
+              (jsonDecode(tinted(jsonEncode(l), _look)) as Map).cast<String, Object?>()..remove('below'),
+            ),
             belowLayerId: below != null && s.layers[below] != null ? below : null,
           );
         }
@@ -404,7 +446,7 @@ class MapHands extends ChangeNotifier {
               final String s => int.tryParse(s),
               _ => null,
             },
-            spot: _spots['${f.properties['id']}'],
+            spot: _spotOf('${f.properties['id']}'),
           ),
       ];
     } on Object catch (e) {
@@ -423,6 +465,8 @@ class MapHands extends ChangeNotifier {
     byHand.dispose();
     follow.dispose();
     covered.dispose();
+    goal.dispose();
+    _gone = true;
     super.dispose();
   }
 }

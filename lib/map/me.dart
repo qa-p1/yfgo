@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/location.dart';
 import 'geo.dart';
 import 'hands.dart';
+import 'steady.dart';
 
 /// Draws where you are, and moves the map with you when it follows.
 class MeOnMap extends ConsumerStatefulWidget {
@@ -18,6 +19,7 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
     ..addListener(_draw);
   Point? _from, _to;
   double _bearing = 0;
+  final _steady = Steady();
 
   /// Guidance draws the sign itself, on the way.
   static bool byOther = false;
@@ -63,7 +65,7 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
     if (p == null || byOther) return;
     final turn = me.compass >= 0 ? me.compass : (me.here?.heading ?? -1);
     final off = me.here?.off ?? 0;
-    if (turn >= 0) _bearing = turn;
+    if (turn >= 0) _bearing = _steady.take(turn, moving: (me.here?.speed ?? 0) > 1);
     widget.hands.put(
       'me',
       collection([

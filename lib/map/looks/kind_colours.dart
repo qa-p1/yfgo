@@ -26,12 +26,20 @@ Color kindColour(String id, String group) => Color(_own[id] ?? _groups[group] ??
 
 /// The same colour, readable as text on a light or a dark map.
 Color kindText(Color c, {required bool dark}) {
+  final had = _texts[(c, dark)];
+  if (had != null) return had;
   var h = HSLColor.fromColor(c);
   h = dark
       ? h.withLightness(h.lightness < 0.74 ? 0.74 : h.lightness)
       : h.withLightness(h.lightness > 0.36 ? 0.36 : h.lightness);
-  return h.toColor();
+  // Green and yellow are lighter to the eye than blue of the same lightness.
+  while (!dark && h.lightness > 0.04 && 1.05 / (h.toColor().computeLuminance() + 0.05) < 5.2) {
+    h = h.withLightness(h.lightness - 0.02);
+  }
+  return _texts[(c, dark)] = h.toColor();
 }
+
+final Map<(Color, bool), Color> _texts = {};
 
 /// The white edge of a sign.
 const signEdge = Color(0xFFFFFFFF);

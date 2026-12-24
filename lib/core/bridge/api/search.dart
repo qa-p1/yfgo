@@ -37,6 +37,9 @@ abstract class YfIndex implements RustOpaqueInterface {
   /// Finds what the words mean. A new letter should stop the search before.
   Future<YfAnswer> find({required YfAsk ask, required YfStop stop});
 
+  /// The most known places in a box, for the map. `least`: 0 to 1.
+  Future<List<YfPlace>> knownIn({required YfBounds bounds, required double least, required int most});
+
   /// The nearest places of some kinds, for the emergency row, Around me, reminders and the 15 minute check.
   Future<List<YfNear>> near({
     required double lon,

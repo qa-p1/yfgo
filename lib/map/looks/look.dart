@@ -71,7 +71,7 @@ class Look {
     halo: '#F7F8F9',
     park: '#3C7A46',
     top: '#ECEEF1',
-    waterText: '#3F7FA8',
+    waterText: '#2F6E96',
   );
 
   static const bright = Look(
@@ -169,7 +169,7 @@ class Look {
     halo: '#FFFFFF',
     park: '#444444',
     top: '#FFFFFF',
-    waterText: '#FFFFFF',
+    waterText: '#000000',
   );
 
   static const metro = Look(
@@ -184,11 +184,11 @@ class Look {
     bigEdge: '#DDE1E7',
     path: '#E4E4E4',
     rail: '#C9CED6',
-    text: '#6B7683',
+    text: '#5D6874',
     halo: '#F9FAFB',
     park: '#7B9A80',
     top: '#F2F3F5',
-    waterText: '#7FA5BF',
+    waterText: '#3E6E8E',
   );
 
   static const highContrast = Look(
