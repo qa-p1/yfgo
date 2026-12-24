@@ -166,6 +166,41 @@ pub fn beside(p: Point, a: Point, b: Point) -> f64 {
     (a.0 + dx * t).hypot(a.1 + dy * t)
 }
 
+/// The other side of the earth.
+pub fn antipode(p: Point) -> Point {
+    (crate::lon(p.0 + 180.0), -p.1)
+}
+
+/// The middle of some rings, for moving them: that of the box around the largest one.
+pub fn middle_of(rings: &[Vec<Point>]) -> Option<Point> {
+    let big = rings.iter().max_by(|a, b| area(a).total_cmp(&area(b)))?;
+    let first = *big.first()?;
+    // Steps from the first point, so that a country over 180 degrees has its middle inside.
+    let (mut lo, mut hi) = ((0.0f64, first.1), (0.0f64, first.1));
+    for p in big {
+        let x = crate::lon(p.0 - first.0);
+        lo = (lo.0.min(x), lo.1.min(p.1));
+        hi = (hi.0.max(x), hi.1.max(p.1));
+    }
+    Some((crate::lon(first.0 + (lo.0 + hi.0) / 2.0), (lo.1 + hi.1) / 2.0))
+}
+
+/// Moves a country to another place on the globe with its true size: every point keeps its distance and direction from the
+/// middle. `turn` turns it, in degrees. Greenland beside India is small then.
+pub fn moved(rings: &[Vec<Point>], to: Point, turn: f64) -> Vec<Vec<Point>> {
+    let Some(from) = middle_of(rings) else {
+        return vec![];
+    };
+    rings
+        .iter()
+        .map(|r| {
+            r.iter()
+                .map(|p| crate::go(to, crate::bearing(from, *p) + turn, crate::metres(from, *p)))
+                .collect()
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -190,6 +225,42 @@ mod tests {
         let cap = 2.0 * std::f64::consts::PI * EARTH * EARTH * (1.0 - 60f64.to_radians().sin());
         assert!((area(&north) / cap - 1.0).abs() < 0.001);
         assert_eq!(area(&[]), 0.0);
+    }
+
+    #[test]
+    fn a_country_keeps_its_size() {
+        let greenland = [vec![
+            (-60.0, 76.0),
+            (-20.0, 76.0),
+            (-25.0, 70.0),
+            (-44.0, 60.0),
+            (-54.0, 68.0),
+        ]];
+        // Short sides, because a side is straight on the map and not on the globe.
+        let fine: Vec<Vec<Point>> = greenland
+            .iter()
+            .map(|r| {
+                let next = r.iter().cycle().skip(1);
+                r.iter()
+                    .zip(next)
+                    .flat_map(|(a, b)| {
+                        (0..60).map(move |i| {
+                            let t = i as f64 / 60.0;
+                            (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t)
+                        })
+                    })
+                    .collect()
+            })
+            .collect();
+        for to in [(78.0, 22.0), (0.0, 0.0), (179.0, -40.0)] {
+            let m = moved(&fine, to, 0.0);
+            assert!((area(&m[0]) / area(&fine[0]) - 1.0).abs() < 0.002);
+            let c = middle_of(&m).unwrap();
+            assert!(crate::metres(c, to) < 400_000.0);
+        }
+        assert!(moved(&[], (0.0, 0.0), 0.0).is_empty());
+        assert_eq!(antipode((77.0, 28.0)), (-103.0, -28.0));
+        assert_eq!(antipode((-103.0, -28.0)), (77.0, 28.0));
     }
 
     #[test]

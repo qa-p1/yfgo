@@ -8,3 +8,5 @@ pub mod search;
 pub mod sky;
 pub mod stop;
 pub mod tiles;
+pub mod view;
+pub mod visits;
