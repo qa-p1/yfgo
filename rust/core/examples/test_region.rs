@@ -1,14 +1,16 @@
 //! Makes the test region of 6 by 6 km around Connaught Place from the data of the prototype:
 //! `test_region <folder>`. Used by `tool/test_region.dart`.
+// It makes data for tests, on the computer of a developer.
+#![allow(clippy::expect_used, clippy::unwrap_used)]
 #[path = "../tests/delhi/mod.rs"]
 mod delhi;
 
 use base64ish::decode;
 use std::path::Path;
 use yfgo_core::area::format::{unpack, Pack, Writer};
-use yfgo_core::route::{Packing, Part};
 use yfgo_core::area::Shape;
 use yfgo_core::pack::{self, cells};
+use yfgo_core::route::{Packing, Part};
 use yfgo_core::search::Builder;
 use yfgo_core::Stop;
 
@@ -75,13 +77,26 @@ fn main() -> yfgo_core::Result<()> {
     std::fs::create_dir_all(to)?;
     let bounds = [77.165, 28.575, 77.275, 28.665];
 
-    let mut w = Writer::new(&to.join("map.pmtiles"), (0, 15), bounds, 1, Pack::Gzip, r#"{"attribution":"© OpenStreetMap"}"#)?;
+    let mut w = Writer::new(
+        &to.join("map.pmtiles"),
+        (0, 15),
+        bounds,
+        1,
+        Pack::Gzip,
+        r#"{"attribution":"© OpenStreetMap"}"#,
+    )?;
     let mut tiles: Vec<(u64, u8, u32, u32, Vec<u8>)> = vec![];
     for t in delhi::data("tiles.json").as_array().expect("a list") {
         let n = |i: usize| t[i].as_u64().expect("a number") as u32;
         let raw = decode(t[3].as_str().expect("base64"));
         unpack(&raw, Pack::Gzip, 64 << 20)?; // it must be whole
-        tiles.push((yfgo_core::area::format::number(n(0) as u8, n(1), n(2)), n(0) as u8, n(1), n(2), raw));
+        tiles.push((
+            yfgo_core::area::format::number(n(0) as u8, n(1), n(2)),
+            n(0) as u8,
+            n(1),
+            n(2),
+            raw,
+        ));
     }
     tiles.sort_by_key(|t| t.0);
     for (_, z, x, y, b) in &tiles {
@@ -100,7 +115,14 @@ fn main() -> yfgo_core::Result<()> {
         let low = g(x, y + 1) * (1.0 - u) + g(x + 1, y + 1) * u;
         top * (1.0 - v) + low * v
     };
-    let mut w = Writer::new(&to.join("heights.pmtiles"), (10, 12), bounds, 2, Pack::Plain, r#"{"encoding":"terrarium"}"#)?;
+    let mut w = Writer::new(
+        &to.join("heights.pmtiles"),
+        (10, 12),
+        bounds,
+        2,
+        Pack::Plain,
+        r#"{"encoding":"terrarium"}"#,
+    )?;
     let mut l = vec![];
     for z in 10u8..=12 {
         let k = (1u32 << z) as f64;
@@ -115,17 +137,32 @@ fn main() -> yfgo_core::Result<()> {
     l.sort_unstable();
     for (_, z, x, y) in l {
         let k = (1u32 << z) as f64;
-        w.put(z, x, y, &picture(|px, py| {
-            let lon = (x as f64 + (px as f64 + 0.5) / 256.0) / k * 360.0 - 180.0;
-            let m = std::f64::consts::PI * (1.0 - 2.0 * (y as f64 + (py as f64 + 0.5) / 256.0) / k);
-            at(lon, m.sinh().atan().to_degrees())
-        }))?;
+        w.put(
+            z,
+            x,
+            y,
+            &picture(|px, py| {
+                let lon = (x as f64 + (px as f64 + 0.5) / 256.0) / k * 360.0 - 180.0;
+                let m = std::f64::consts::PI * (1.0 - 2.0 * (y as f64 + (py as f64 + 0.5) / 256.0) / k);
+                at(lon, m.sinh().atan().to_degrees())
+            }),
+        )?;
     }
     w.finish()?;
 
     let raw = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/files/E75_N25.rd5"))?;
-    let square = vec![(77.18, 28.59), (77.255, 28.59), (77.255, 28.66), (77.18, 28.66), (77.18, 28.59)];
-    let part = Part { name: "E75_N25.rd5".into(), from: 0, size: raw.len() as u64 };
+    let square = vec![
+        (77.18, 28.59),
+        (77.255, 28.59),
+        (77.255, 28.66),
+        (77.18, 28.66),
+        (77.18, 28.59),
+    ];
+    let part = Part {
+        name: "E75_N25.rd5".into(),
+        from: 0,
+        size: raw.len() as u64,
+    };
     let mut p = Packing::new(&[part], &[square], &to.join("routes.rd5s"))?;
     while !p.wants().is_empty() {
         for (from, size) in p.wants() {
@@ -149,7 +186,12 @@ fn main() -> yfgo_core::Result<()> {
         load.give(r.start, &all[r.start as usize..r.end as usize])?;
     }
     let map = yfgo_core::tiles::File::open(&to.join("map.pmtiles"))?;
-    let work = pack::Work { map: &map, places: Some((&list, &load)), shape: &shape, made: MADE };
+    let work = pack::Work {
+        map: &map,
+        places: Some((&list, &load)),
+        shape: &shape,
+        made: MADE,
+    };
     let n = pack::make_index(&work, &to.join("places.yfs"), &Stop::new(), &mut |_| {})?;
     std::fs::remove_dir_all(&folder)?;
     std::fs::remove_file(to.join("cells"))?;
