@@ -1,0 +1,518 @@
+//! Reads and writes one vector piece of the map (MVT 2): layers, features with their tags, and lines in degrees.
+//! <https://github.com/mapbox/vector-tile-spec/tree/master/2.1>
+use crate::area::format::{broken, put_varint, varint};
+use crate::{Point, Result};
+use std::f64::consts::PI;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    Point,
+    Line,
+    Area,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Value {
+    Text(String),
+    Number(f64),
+    Bool(bool),
+}
+
+impl Value {
+    pub fn text(&self) -> Option<&str> {
+        match self {
+            Value::Text(t) => Some(t),
+            _ => None,
+        }
+    }
+    pub fn number(&self) -> Option<f64> {
+        match self {
+            Value::Number(n) => Some(*n),
+            Value::Text(t) => t.parse().ok(),
+            Value::Bool(_) => None,
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Layer {
+    pub name: String,
+    /// How many steps the side of the piece has, nearly always 4096.
+    pub extent: u32,
+    pub features: Vec<Feature>,
+    keys: Vec<String>,
+    values: Vec<Value>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Feature {
+    /// 0 where the maker gave none.
+    pub id: u64,
+    pub kind: Kind,
+    /// Points: one list with all of them. Lines: one list each. Areas: rings, where the first point is not repeated.
+    pub parts: Vec<Vec<Point>>,
+    tags: Vec<(u32, u32)>,
+}
+
+impl Layer {
+    /// The value of a tag of one of this layer's features.
+    pub fn get<'a>(&'a self, f: &Feature, key: &str) -> Option<&'a Value> {
+        f.tags
+            .iter()
+            .find(|t| self.keys.get(t.0 as usize).is_some_and(|k| k == key))
+            .and_then(|t| self.values.get(t.1 as usize))
+    }
+    pub fn text<'a>(&'a self, f: &Feature, key: &str) -> Option<&'a str> {
+        self.get(f, key)?.text()
+    }
+    pub fn number(&self, f: &Feature, key: &str) -> Option<f64> {
+        self.get(f, key)?.number()
+    }
+    /// `true`, `1` and `"yes"` are yes.
+    pub fn yes(&self, f: &Feature, key: &str) -> bool {
+        match self.get(f, key) {
+            Some(Value::Bool(b)) => *b,
+            Some(Value::Number(n)) => *n != 0.0,
+            Some(Value::Text(t)) => t == "yes" || t == "true",
+            None => false,
+        }
+    }
+    pub fn tags<'a>(&'a self, f: &'a Feature) -> impl Iterator<Item = (&'a str, &'a Value)> {
+        f.tags
+            .iter()
+            .filter_map(|t| Some((self.keys.get(t.0 as usize)?.as_str(), self.values.get(t.1 as usize)?)))
+    }
+}
+
+/// Walks through the fields of a message: number of the field, a number, or bytes.
+struct Fields<'a> {
+    b: &'a [u8],
+    at: usize,
+}
+
+enum Field<'a> {
+    Number(u64),
+    Bytes(&'a [u8]),
+}
+
+impl<'a> Fields<'a> {
+    fn new(b: &'a [u8]) -> Self {
+        Self { b, at: 0 }
+    }
+    fn next(&mut self) -> Result<Option<(u64, Field<'a>)>> {
+        if self.at >= self.b.len() {
+            return Ok(None);
+        }
+        let key = varint(self.b, &mut self.at)?;
+        let n = match key & 7 {
+            0 => return Ok(Some((key >> 3, Field::Number(varint(self.b, &mut self.at)?)))),
+            1 => 8,
+            2 => usize::try_from(varint(self.b, &mut self.at)?).map_err(|_| broken("a field is too long"))?,
+            5 => 4,
+            _ => return Err(broken("a field of a kind that is not known")),
+        };
+        let end = self.at.checked_add(n).ok_or_else(|| broken("a field is too long"))?;
+        let part = self
+            .b
+            .get(self.at..end)
+            .ok_or_else(|| broken("the piece ends too early"))?;
+        self.at = end;
+        Ok(Some((key >> 3, Field::Bytes(part))))
+    }
+}
+
+/// Reads a piece that is not packed any more. Only the layers in `only`, or all when it is empty.
+pub fn read(plain: &[u8], z: u8, x: u32, y: u32, only: &[&str]) -> Result<Vec<Layer>> {
+    let mut out = vec![];
+    let mut fields = Fields::new(plain);
+    while let Some(f) = fields.next()? {
+        if let (3, Field::Bytes(b)) = f {
+            if let Some(l) = layer(b, z, x, y, only)? {
+                out.push(l);
+            }
+        }
+    }
+    Ok(out)
+}
+
+fn string(b: &[u8]) -> String {
+    String::from_utf8_lossy(b).into_owned()
+}
+
+fn layer(b: &[u8], z: u8, x: u32, y: u32, only: &[&str]) -> Result<Option<Layer>> {
+    let mut l = Layer {
+        name: String::new(),
+        extent: 4096,
+        features: vec![],
+        keys: vec![],
+        values: vec![],
+    };
+    let mut raw = vec![];
+    let mut fields = Fields::new(b);
+    while let Some(f) = fields.next()? {
+        match f {
+            (1, Field::Bytes(b)) => {
+                l.name = string(b);
+                if !only.is_empty() && !only.contains(&l.name.as_str()) {
+                    return Ok(None);
+                }
+            }
+            (2, Field::Bytes(b)) => raw.push(b),
+            (3, Field::Bytes(b)) => l.keys.push(string(b)),
+            (4, Field::Bytes(b)) => l.values.push(value(b)?),
+            (5, Field::Number(n)) => l.extent = (n as u32).max(1),
+            _ => {}
+        }
+    }
+    // The name may come after the features.
+    if !only.is_empty() && !only.contains(&l.name.as_str()) {
+        return Ok(None);
+    }
+    let place = Place::new(z, x, y, l.extent);
+    l.features.reserve(raw.len());
+    for f in raw {
+        if let Some(f) = feature(f, &place)? {
+            l.features.push(f);
+        }
+    }
+    Ok(Some(l))
+}
+
+fn value(b: &[u8]) -> Result<Value> {
+    let mut fields = Fields::new(b);
+    let mut v = Value::Bool(false);
+    while let Some(f) = fields.next()? {
+        v = match f {
+            (1, Field::Bytes(b)) => Value::Text(string(b)),
+            (2, Field::Bytes(b)) => Value::Number(b.try_into().map_or(0.0, f32::from_le_bytes) as f64),
+            (3, Field::Bytes(b)) => Value::Number(b.try_into().map_or(0.0, f64::from_le_bytes)),
+            (4, Field::Number(n)) => Value::Number(n as i64 as f64),
+            (5, Field::Number(n)) => Value::Number(n as f64),
+            (6, Field::Number(n)) => Value::Number(unzig(n) as f64),
+            (7, Field::Number(n)) => Value::Bool(n != 0),
+            _ => continue,
+        };
+    }
+    Ok(v)
+}
+
+fn unzig(n: u64) -> i64 {
+    (n >> 1) as i64 ^ -((n & 1) as i64)
+}
+
+fn zig(n: i64) -> u64 {
+    ((n << 1) ^ (n >> 63)) as u64
+}
+
+/// Turns steps inside a piece into degrees.
+struct Place {
+    x: f64,
+    y: f64,
+    step: f64,
+}
+
+impl Place {
+    fn new(z: u8, x: u32, y: u32, extent: u32) -> Self {
+        let n = 2f64.powi(z as i32);
+        Self {
+            x: x as f64 / n,
+            y: y as f64 / n,
+            step: 1.0 / (n * extent as f64),
+        }
+    }
+    fn at(&self, x: i64, y: i64) -> Point {
+        unworld((self.x + x as f64 * self.step, self.y + y as f64 * self.step))
+    }
+}
+
+/// From degrees to the flat world of the map, 0 to 1 from west to east and from north to south.
+pub fn world(p: Point) -> (f64, f64) {
+    let la = p.1.clamp(-85.051_128, 85.051_128).to_radians();
+    ((p.0 + 180.0) / 360.0, (1.0 - la.tan().asinh() / PI) / 2.0)
+}
+
+pub fn unworld(w: (f64, f64)) -> Point {
+    (w.0 * 360.0 - 180.0, (PI * (1.0 - 2.0 * w.1)).sinh().atan().to_degrees())
+}
+
+/// The piece of a zoom that a point is in.
+pub fn piece(z: u8, p: Point) -> (u32, u32) {
+    let (x, y) = world(p);
+    let n = 2f64.powi(z as i32);
+    let f = |v: f64| ((v * n).floor().max(0.0) as u32).min((1u32 << z) - 1);
+    (f(x), f(y))
+}
+
+fn feature(b: &[u8], place: &Place) -> Result<Option<Feature>> {
+    let (mut id, mut kind, mut tags, mut shape) = (0, None, vec![], &[][..]);
+    let mut fields = Fields::new(b);
+    while let Some(f) = fields.next()? {
+        match f {
+            (1, Field::Number(n)) => id = n,
+            (2, Field::Bytes(b)) => {
+                let mut at = 0;
+                while at < b.len() {
+                    let k = varint(b, &mut at)? as u32;
+                    if at < b.len() {
+                        tags.push((k, varint(b, &mut at)? as u32));
+                    }
+                }
+            }
+            (3, Field::Number(n)) => {
+                kind = match n {
+                    1 => Some(Kind::Point),
+                    2 => Some(Kind::Line),
+                    3 => Some(Kind::Area),
+                    _ => None,
+                }
+            }
+            (4, Field::Bytes(b)) => shape = b,
+            _ => {}
+        }
+    }
+    let Some(kind) = kind else { return Ok(None) };
+    Ok(Some(Feature {
+        id,
+        kind,
+        parts: lines(shape, place)?,
+        tags,
+    }))
+}
+
+fn lines(b: &[u8], place: &Place) -> Result<Vec<Vec<Point>>> {
+    let (mut out, mut line): (Vec<Vec<Point>>, Vec<Point>) = (vec![], vec![]);
+    let (mut at, mut x, mut y) = (0, 0i64, 0i64);
+    while at < b.len() {
+        let c = varint(b, &mut at)?;
+        let (what, n) = (c & 7, c >> 3);
+        match what {
+            1 | 2 => {
+                // A move starts a new line, but many points in one move are one list.
+                if what == 1 && !line.is_empty() {
+                    out.push(std::mem::take(&mut line));
+                }
+                for _ in 0..n {
+                    x = x.wrapping_add(unzig(varint(b, &mut at)?));
+                    y = y.wrapping_add(unzig(varint(b, &mut at)?));
+                    line.push(place.at(x, y));
+                }
+            }
+            7 => {
+                if !line.is_empty() {
+                    out.push(std::mem::take(&mut line));
+                }
+            }
+            _ => return Err(broken("a line has a step that is not known")),
+        }
+    }
+    if !line.is_empty() {
+        out.push(line);
+    }
+    Ok(out)
+}
+
+/// Makes a piece from features. What is outside the piece is written too: cut it before when that matters.
+#[derive(Default)]
+pub struct Maker {
+    layers: Vec<(String, Layer, Vec<u8>)>,
+}
+
+impl Maker {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn put(
+        &mut self,
+        layer: &str,
+        id: u64,
+        kind: Kind,
+        parts: &[Vec<Point>],
+        tags: &[(&str, Value)],
+        (z, x, y): (u8, u32, u32),
+    ) {
+        let at = match self.layers.iter().position(|l| l.0 == layer) {
+            Some(i) => i,
+            None => {
+                let l = Layer {
+                    name: layer.into(),
+                    extent: 4096,
+                    features: vec![],
+                    keys: vec![],
+                    values: vec![],
+                };
+                self.layers.push((layer.into(), l, vec![]));
+                self.layers.len() - 1
+            }
+        };
+        let (_, l, raw) = &mut self.layers[at];
+        let mut f = vec![];
+        if id > 0 {
+            put_varint(&mut f, 1 << 3);
+            put_varint(&mut f, id);
+        }
+        let mut t = vec![];
+        for (k, v) in tags {
+            put_varint(&mut t, place_of(&mut l.keys, &k.to_string()) as u64);
+            put_varint(&mut t, place_of(&mut l.values, v) as u64);
+        }
+        bytes(&mut f, 2, &t);
+        put_varint(&mut f, 3 << 3);
+        put_varint(&mut f, kind as u64 + 1);
+        let n = 2f64.powi(z as i32) * 4096.0;
+        let step = |p: Point| {
+            let w = world(p);
+            (
+                (w.0 * n).round() as i64 - x as i64 * 4096,
+                (w.1 * n).round() as i64 - y as i64 * 4096,
+            )
+        };
+        let (mut g, mut last) = (vec![], (0, 0));
+        let mut go = |g: &mut Vec<u8>, p: Point| {
+            let s = step(p);
+            put_varint(g, zig(s.0 - last.0));
+            put_varint(g, zig(s.1 - last.1));
+            last = s;
+        };
+        for part in parts.iter().filter(|p| !p.is_empty()) {
+            if kind == Kind::Point {
+                put_varint(&mut g, (part.len() as u64) << 3 | 1);
+                part.iter().for_each(|&p| go(&mut g, p));
+                continue;
+            }
+            put_varint(&mut g, 1 << 3 | 1);
+            go(&mut g, part[0]);
+            put_varint(&mut g, (part.len() as u64 - 1) << 3 | 2);
+            part[1..].iter().for_each(|&p| go(&mut g, p));
+            if kind == Kind::Area {
+                put_varint(&mut g, 1 << 3 | 7);
+            }
+        }
+        bytes(&mut f, 4, &g);
+        bytes(raw, 2, &f);
+    }
+
+    pub fn finish(self) -> Vec<u8> {
+        let mut out = vec![];
+        for (name, l, raw) in self.layers {
+            let mut b = vec![];
+            bytes(&mut b, 1, name.as_bytes());
+            b.extend(raw);
+            for k in &l.keys {
+                bytes(&mut b, 3, k.as_bytes());
+            }
+            for v in &l.values {
+                let mut t = vec![];
+                match v {
+                    Value::Text(s) => bytes(&mut t, 1, s.as_bytes()),
+                    Value::Number(n) => {
+                        put_varint(&mut t, 3 << 3 | 1);
+                        t.extend(n.to_le_bytes());
+                    }
+                    Value::Bool(b) => t.extend([7 << 3, *b as u8]),
+                }
+                bytes(&mut b, 4, &t);
+            }
+            put_varint(&mut b, 5 << 3);
+            put_varint(&mut b, l.extent as u64);
+            b.extend([15 << 3, 2]);
+            bytes(&mut out, 3, &b);
+        }
+        out
+    }
+}
+
+fn place_of<T: PartialEq + Clone>(list: &mut Vec<T>, v: &T) -> usize {
+    list.iter().position(|x| x == v).unwrap_or_else(|| {
+        list.push(v.clone());
+        list.len() - 1
+    })
+}
+
+fn bytes(b: &mut Vec<u8>, field: u64, what: &[u8]) {
+    put_varint(b, field << 3 | 2);
+    put_varint(b, what.len() as u64);
+    b.extend(what);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testing::{file, Dice};
+    use crate::tiles::Tiles;
+
+    #[test]
+    fn a_real_piece_of_delhi_has_its_streets_and_places() {
+        let t = Tiles::open(&[file("cp.pmtiles")]).unwrap();
+        let (x, y) = piece(15, (77.2167, 28.6315));
+        let l = read(&t.get(15, x, y).unwrap(), 15, x, y, &[]).unwrap();
+        let roads = l.iter().find(|l| l.name == "roads").unwrap();
+        assert!(roads.features.len() > 20);
+        let named = roads
+            .features
+            .iter()
+            .find(|f| roads.text(f, "name").is_some_and(|n| n.contains("Connaught")))
+            .unwrap();
+        assert_eq!(named.kind, Kind::Line);
+        for p in named.parts.iter().flatten() {
+            assert!((p.0 - 77.2167).abs() < 0.02 && (p.1 - 28.6315).abs() < 0.02, "{p:?}");
+        }
+        assert!(l
+            .iter()
+            .any(|l| l.name == "pois" && l.features.iter().any(|f| f.kind == Kind::Point)));
+    }
+
+    #[test]
+    fn what_is_written_is_read_again() {
+        let mut m = Maker::new();
+        let at = (14, 11706, 6831);
+        let line = vec![(77.21, 28.63), (77.2101, 28.6305), (77.2109, 28.6301)];
+        let tags = [
+            ("name", Value::Text("Janpath जनपथ".into())),
+            ("lanes", Value::Number(4.0)),
+            ("lit", Value::Bool(true)),
+        ];
+        m.put("roads", 9, Kind::Line, std::slice::from_ref(&line), &tags, at);
+        m.put("roads", 0, Kind::Area, &[line.clone(), line.clone()], &tags[..1], at);
+        m.put("pois", 3, Kind::Point, std::slice::from_ref(&line), &[], at);
+        let l = read(&m.finish(), at.0, at.1, at.2, &[]).unwrap();
+        assert_eq!(l.len(), 2);
+        let f = &l[0].features[0];
+        assert_eq!((f.id, f.kind), (9, Kind::Line));
+        assert_eq!(l[0].text(f, "name"), Some("Janpath जनपथ"));
+        assert!(l[0].yes(f, "lit") && l[0].number(f, "lanes") == Some(4.0));
+        assert_eq!(l[0].tags(f).count(), 3);
+        assert_eq!(l[0].features[1].parts.len(), 2);
+        assert_eq!(l[1].features[0].parts[0].len(), 3);
+        for (a, b) in f.parts[0].iter().zip(&line) {
+            assert!(crate::metres(*a, *b) < 0.5);
+        }
+    }
+
+    #[test]
+    fn only_the_wanted_layers_are_read() {
+        let t = Tiles::open(&[file("cp.pmtiles")]).unwrap();
+        let (x, y) = piece(15, (77.2167, 28.6315));
+        let l = read(&t.get(15, x, y).unwrap(), 15, x, y, &["places", "roads"]).unwrap();
+        assert!(l.iter().all(|l| l.name == "places" || l.name == "roads") && !l.is_empty());
+    }
+
+    #[test]
+    fn nonsense_is_an_error_and_no_crash() {
+        let t = Tiles::open(&[file("cp.pmtiles")]).unwrap();
+        let (x, y) = piece(15, (77.2167, 28.6315));
+        let good = t.get(15, x, y).unwrap();
+        let mut r = Dice(4);
+        for _ in 0..300 {
+            let mut b = good.clone();
+            for _ in 0..3 {
+                let i = r.below(b.len() as u64) as usize;
+                b[i] = r.next() as u8;
+            }
+            b.truncate(r.below(b.len() as u64 + 1) as usize);
+            let _ = read(&b, 15, x, y, &[]);
+        }
+        assert!(read(&[26, 255, 255, 255, 255, 15], 1, 0, 0, &[]).is_err());
+    }
+}

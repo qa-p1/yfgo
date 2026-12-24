@@ -1,7 +1,14 @@
 //! All thinking about map data. No network and no clock of its own, so every part can be tested.
 //! Points are `(lon, lat)` in degrees, distances in metres, times in seconds, moments in Unix seconds.
+pub mod area;
+pub mod geo;
+pub mod mvt;
+#[cfg(test)]
+mod testing;
+pub mod tiles;
 pub mod types;
 
+pub use tiles::Tiles;
 pub use types::*;
 
 /// The version that the app shows beside its own.
