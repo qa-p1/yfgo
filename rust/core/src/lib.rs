@@ -1,5 +1,7 @@
 //! All thinking about map data. No network and no clock of its own, so every part can be tested.
 //! Points are `(lon, lat)` in degrees, distances in metres, times in seconds, moments in Unix seconds.
+#[path = "match/mod.rs"]
+pub mod matching;
 pub mod route;
 pub mod types;
 

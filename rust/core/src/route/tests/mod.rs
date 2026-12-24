@@ -1,4 +1,4 @@
 mod country;
-mod delhi;
+pub mod delhi;
 mod made;
 pub mod town;

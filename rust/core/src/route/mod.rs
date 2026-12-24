@@ -127,6 +127,12 @@ impl Roads {
         self.room.looked
     }
 
+    /// The streets themselves, for the other parts of this crate that look at them.
+    pub(crate) fn parts(&mut self) -> (&mut Net, &mut Room) {
+        self.fresh();
+        (&mut self.net, &mut self.room)
+    }
+
     fn fresh(&mut self) {
         if self.net.streets.len() > KEEP {
             self.forget();
@@ -677,4 +683,4 @@ impl Roads {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
