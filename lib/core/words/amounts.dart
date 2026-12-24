@@ -109,6 +109,14 @@ class Amounts {
     return '${(t.hour + 11) % 12 + 1}:$m ${t.hour < 12 ? w('am') : w('pm')}';
   }
 
+  /// 24 Dec, and with its year when that is another one.
+  String day(int unix, {int? zone}) {
+    const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final t = moment(unix, zone: zone);
+    final parts = {'day': t.day, 'month': w(names[t.month - 1]), 'year': t.year};
+    return t.year == Clock.now().year ? w('{day} {month}', parts) : w('{day} {month} {year}', parts);
+  }
+
   String heat(double celsius) => '${(fahrenheit ? celsius * 9 / 5 + 32 : celsius).round()}°';
 
   /// 2.8 MB, 5.3 GB.

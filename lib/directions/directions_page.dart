@@ -8,12 +8,14 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
+import '../core/garage.dart';
 import '../core/learn.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/ui/chip.dart';
+import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
 import '../map/on_map.dart';
@@ -25,6 +27,7 @@ import '../world/ways.dart';
 import 'advice.dart';
 import 'directions.dart';
 import 'fare_page.dart';
+import 'charge_card.dart';
 import 'heights_card.dart';
 import 'steps_card.dart';
 import 'trip.dart';
@@ -303,6 +306,15 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
                     if (mounted && s != null) _trip.addStop(s);
                   },
                 ),
+              if (v.travel == Travel.car && v.way != null && _fuelList(ref))
+                MapChip(
+                  icon: Ph.gasPump,
+                  label: w('Cheapest fuel'),
+                  onTap: () async {
+                    final s = await context.push<Spot>('/fuel', extra: v.way!.line);
+                    if (mounted && s != null) _trip.addStop(s);
+                  },
+                ),
               if (silent) MapChip(icon: Ph.arrowCounterClockwise, label: w('Undo the bend'), onTap: _trip.straighten),
               if (v.way != null)
                 MapChip(
@@ -313,6 +325,14 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
             ],
           ),
         ),
+        if (v.travel == Travel.car && v.way != null)
+          ChargeCard(
+            way: v.way!,
+            onPlan: () async {
+              final l = await context.push<List<Spot>>('/charging', extra: (_trip.question(), v.to));
+              if (mounted && l != null && l.isNotEmpty) _trip.stops([for (final s in l) TripStop(s, fixed: true)]);
+            },
+          ),
         if (v.travel == Travel.metro) _RideWishes(onChanged: _trip.find),
         if (v.travel == Travel.walk || v.travel == Travel.bike) _Wishes(trip: v, onWish: (x) => _trip.wish(x)),
         if (v.way case final way?) ...[HeightsCard(way: way), StepsCard(way: way, shade: shade ?? const [])],
@@ -332,6 +352,11 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
       ],
     );
   }
+
+  /// Countries whose prices are public. The list itself is with the vehicles.
+  static bool _fuelList(WidgetRef ref) =>
+      const {'AT', 'DE', 'ES', 'FR', 'IT'}.contains(ref.watch(setting(countrySetting))) &&
+      !ref.watch(vehicleProvider(YfBy.car)).electric;
 
   static String? _credit(TripView v) {
     final c = v.way?.from ?? v.ride?.from ?? '';

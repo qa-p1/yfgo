@@ -209,6 +209,9 @@ class TripNow extends Notifier<TripView> {
     );
   }
 
+  /// The trip as a question for the one who plans stops to charge.
+  WayAsk question() => _question(state.travel, start!, most: 1);
+
   /// Which wishes there are for a kind of travel.
   static bool wishFits(YfWish w, Travel t) => switch (w) {
     YfWish.fast || YfWish.short || YfWish.quiet => true,
