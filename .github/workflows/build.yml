@@ -72,6 +72,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
+      # Some plugins want the newest system kit, and the usual Xcode of the machine is older.
+      - run: |
+          x=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$x" && xcodebuild -version
       - run: rustup target add aarch64-apple-ios
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
@@ -92,6 +96,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
+      # Some plugins want the newest system kit, and the usual Xcode of the machine is older.
+      - run: |
+          x=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$x" && xcodebuild -version
       - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - run: flutter pub get
       - run: flutter build macos --release
