@@ -12,6 +12,7 @@ pub mod make;
 #[path = "match/mod.rs"]
 pub mod matching;
 pub mod mvt;
+pub mod omt;
 pub mod pack;
 pub mod route;
 pub mod search;

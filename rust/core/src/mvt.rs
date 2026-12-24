@@ -315,6 +315,8 @@ fn lines(b: &[u8], place: &Place) -> Result<Vec<Vec<Point>>> {
 #[derive(Default)]
 pub struct Maker {
     layers: Vec<(String, Layer, Vec<u8>)>,
+    /// Where a word is in the list of a layer: thousands of names would be searched again and again.
+    known: std::collections::HashMap<(usize, bool, String), usize>,
 }
 
 impl Maker {
@@ -354,8 +356,16 @@ impl Maker {
         }
         let mut t = vec![];
         for (k, v) in tags {
-            put_varint(&mut t, place_of(&mut l.keys, &k.to_string()) as u64);
-            put_varint(&mut t, place_of(&mut l.values, v) as u64);
+            let key = *self.known.entry((at, true, k.to_string())).or_insert_with(|| {
+                l.keys.push(k.to_string());
+                l.keys.len() - 1
+            });
+            let value = *self.known.entry((at, false, format!("{v:?}"))).or_insert_with(|| {
+                l.values.push(v.clone());
+                l.values.len() - 1
+            });
+            put_varint(&mut t, key as u64);
+            put_varint(&mut t, value as u64);
         }
         bytes(&mut f, 2, &t);
         put_varint(&mut f, 3 << 3);
@@ -421,13 +431,6 @@ impl Maker {
         }
         out
     }
-}
-
-fn place_of<T: PartialEq + Clone>(list: &mut Vec<T>, v: &T) -> usize {
-    list.iter().position(|x| x == v).unwrap_or_else(|| {
-        list.push(v.clone());
-        list.len() - 1
-    })
 }
 
 fn bytes(b: &mut Vec<u8>, field: u64, what: &[u8]) {

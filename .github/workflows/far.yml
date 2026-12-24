@@ -1,0 +1,32 @@
+# How quickly the map comes from our world files on GitHub and from OpenFreeMap. By hand. See tool/speed_far.dart.
+name: far
+
+on:
+  workflow_dispatch:
+    inputs:
+      release: { description: "World files to measure", default: "world-202612" }
+
+permissions:
+  contents: read
+
+jobs:
+  speed:
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-24.04, macos-15] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.4', cache: true }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: rust, shared-key: bridge }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
+      - run: flutter pub get
+      - run: flutter test --dart-define=WORLD=${{ inputs.release }} tool/speed_far.dart
+      - run: cat build/far/numbers.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'far-${{ matrix.os }}', path: build/far }

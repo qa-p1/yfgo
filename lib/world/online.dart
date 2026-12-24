@@ -1,0 +1,443 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' show PlatformDispatcher, Size;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/bridge/api/tiles.dart';
+import '../core/clock.dart';
+import '../core/errors.dart';
+import '../core/folder.dart';
+import '../core/log.dart';
+import '../core/net/client.dart';
+import '../core/net/line.dart';
+import '../core/point.dart';
+import '../core/words/words.dart';
+import '../map/hands.dart';
+import '../map/tiles.dart';
+import '../map/yf_map.dart';
+import 'far.dart';
+import 'pieces.dart';
+import 'regions.dart';
+import 'tile_at.dart';
+
+/// Where a piece from far can come from.
+abstract class PieceSource {
+  /// For the log and for "How the map comes".
+  String get name;
+
+  /// Null: there is nothing there, and that is sure.
+  Future<Uint8List?> piece(int z, int x, int y, Future<void> cancelled);
+}
+
+/// Our own world files, piece by piece.
+class OwnPieces implements PieceSource {
+  OwnPieces(this.planet);
+  final Future<FarPlanet> Function() planet;
+  @override
+  String get name => 'yfgo';
+  @override
+  Future<Uint8List?> piece(int z, int x, int y, Future<void> cancelled) async =>
+      (await planet()).piece(z, x, y, cancelled: cancelled);
+}
+
+/// OpenFreeMap: the whole world for everybody, in another kind of pieces that the core turns into ours.
+class OpenPieces implements PieceSource {
+  OpenPieces(this.client);
+  final YfClient client;
+  static final about = Uri.parse('https://tiles.openfreemap.org/planet');
+
+  Future<String>? _address;
+
+  /// Pieces of zoom 14 that were just loaded: four of ours are cut out of each.
+  final Map<(int, int, int), Future<Uint8List>> _last = {};
+
+  @override
+  String get name => 'OpenFreeMap';
+
+  Future<String> _where() => _address ??=
+      () async {
+        final a = await client.get(about, why: Why.map, keep: const Duration(days: 2));
+        final l = a.status == 200 ? ((a.json! as Map)['tiles'] as List?) : null;
+        if (l == null || l.isEmpty) throw AppFailure('far', w('The map cannot be reached now.'));
+        return '${l.first}';
+      }().catchError((Object e) {
+        _address = null; // asked again the next time
+        throw e;
+      });
+
+  @override
+  Future<Uint8List?> piece(int z, int x, int y, Future<void> cancelled) async {
+    final n = yfOmtFrom(z: z, x: x, y: y), k = (n.z, n.x, n.y);
+    final f = _last.remove(k) ?? _load(n, z == n.z ? cancelled : null);
+    _last[k] = f; // at the end: the newest
+    if (_last.length > 12) _last.remove(_last.keys.first);
+    final Uint8List b;
+    try {
+      b = await f;
+    } on Object {
+      _last.remove(k);
+      rethrow;
+    }
+    return b.isEmpty ? null : yfOmt(bytes: b, z: z, x: x, y: y);
+  }
+
+  Future<Uint8List> _load(YfPieceName n, Future<void>? cancelled) async {
+    final at = (await _where())
+        .replaceFirst('{z}', '${n.z}')
+        .replaceFirst('{x}', '${n.x}')
+        .replaceFirst('{y}', '${n.y}');
+    final a = await client.get(Uri.parse(at), why: Why.map, cancelled: cancelled);
+    if (a.status == 200) return a.bytes;
+    if (a.status == 204 || a.status == 404) return Uint8List(0);
+    throw AppFailure('far', w('The map cannot be reached now.'));
+  }
+}
+
+/// How quickly a source has answered.
+class Pace {
+  final List<int> _last = [];
+  final List<bool> _good = [];
+
+  void took(int ms) {
+    _last.add(ms);
+    if (_last.length > 20) _last.removeAt(0);
+    _note(true);
+  }
+
+  void failed() => _note(false);
+  void _note(bool ok) {
+    _good.add(ok);
+    if (_good.length > 12) _good.removeAt(0);
+  }
+
+  int get count => _last.length;
+
+  /// The middle of the last 20 times in milliseconds, null until there are four.
+  int? get median => _last.length < 4 ? null : (([..._last]..sort())[_last.length ~/ 2]);
+  int get failures => _good.where((g) => !g).length;
+
+  /// It does not work now, so another one is asked first.
+  bool get broken => _good.length >= 4 && failures * 2 > _good.length;
+}
+
+/// Pieces of the map from far, for places that no region covers. First what was kept, then the quicker source; when that one
+/// takes long, the other one is asked too and the first answer counts. So both are measured while the app is used.
+class OnlinePieces implements FarPieces {
+  OnlinePieces({required this.sources, required this.cache, this.fresh = const Duration(days: 45), this.onKept});
+
+  final List<PieceSource> sources;
+  final Future<YfCache?> cache;
+
+  /// After this time a kept piece is still shown at once, and a new one is loaded behind it.
+  final Duration fresh;
+  final void Function()? onKept;
+
+  late final Map<PieceSource, Pace> pace = {for (final s in sources) s: Pace()};
+
+  /// All that was loaded, whoever it came from: what the person waits for.
+  final Pace waited = Pace();
+
+  /// Loading pieces from far is too slow or does not work. A region around the person makes it good: see `auto.dart`.
+  final ValueNotifier<bool> slow = ValueNotifier(false);
+
+  /// How many are being loaded for the screen.
+  final ValueNotifier<int> open = ValueNotifier(0);
+
+  /// Milliseconds until the first map was whole, null until then.
+  int? firstMap;
+  Stopwatch? _first;
+  Timer? _firstLate;
+
+  final Map<(int, int, int), _Load> _loads = {};
+
+  /// The rule for "slow": the middle of the last 20 pieces took more than this.
+  static const tooLong = 700, firstTooLong = Duration(seconds: 3);
+
+  @override
+  Future<PieceAnswer> piece(int z, int x, int y, Future<void> cancelled) => _piece(z, x, y, cancelled, seen: true);
+
+  /// Loads it into the store, for later. Gives back whether it is there now.
+  Future<bool> ahead(int z, int x, int y, Future<void> cancelled) async {
+    try {
+      await _piece(z, x, y, cancelled, seen: false);
+      return true;
+    } on AppFailure {
+      return false;
+    }
+  }
+
+  Future<PieceAnswer> _piece(int z, int x, int y, Future<void> cancelled, {required bool seen}) async {
+    final c = await cache, at = (z, x, y);
+    final old = await c?.get_(z: z, x: x, y: y);
+    if (old != null) {
+      if (seen && Clock.unix - old.when > fresh.inSeconds)
+        unawaited(_take(at, cancelled, seen: false).then((_) {}, onError: (_) {}));
+      return old.bytes.isEmpty ? const NoPiece() : Piece(old.bytes);
+    }
+    final b = await _take(at, cancelled, seen: seen);
+    return b == null ? const NoPiece() : Piece(b);
+  }
+
+  Future<Uint8List?> _take((int, int, int) at, Future<void> cancelled, {required bool seen}) async {
+    final l = _loads[at] ??= _Load(this, at);
+    if (seen) _waits(1);
+    try {
+      return await l.join(cancelled);
+    } finally {
+      if (seen) _waits(-1);
+    }
+  }
+
+  void _waits(int n) {
+    if (_first == null) {
+      _first = Stopwatch()..start();
+      _firstLate = Timer(firstTooLong, () => slow.value = true);
+    }
+    open.value += n;
+    if (open.value == 0 && firstMap == null) {
+      firstMap = _first!.elapsedMilliseconds;
+      _firstLate?.cancel();
+    }
+  }
+
+  /// The quicker one first. One that was not measured yet counts as quick, in the order of the list.
+  List<PieceSource> get order {
+    final l = [...sources];
+    int worth(PieceSource s) => (pace[s]!.broken ? 100000 : 0) + (pace[s]!.median ?? 250);
+    return l..sort((a, b) {
+      final d = worth(a) - worth(b);
+      return d == 0 ? sources.indexOf(a) - sources.indexOf(b) : d;
+    });
+  }
+
+  Future<Uint8List?> _race((int, int, int) at, Future<void> cancelled) async {
+    final l = order, done = Completer<Uint8List?>(), clock = Stopwatch()..start();
+    var left = l.length, next = 0;
+    Timer? later;
+    Object? last;
+    late void Function() start;
+    start = () {
+      later?.cancel();
+      if (next >= l.length || done.isCompleted) return;
+      final s = l[next++], p = pace[s]!, w = Stopwatch()..start();
+      s
+          .piece(at.$1, at.$2, at.$3, cancelled)
+          .then(
+            (b) {
+              p.took(w.elapsedMilliseconds);
+              if (!done.isCompleted) done.complete(b);
+            },
+            onError: (Object e) {
+              final f = AppFailure.of(e);
+              if (!f.stopped && f is! OnlyOffline) p.failed();
+              last = f;
+              left--;
+              if (left == 0 && !done.isCompleted) done.completeError(f);
+              start();
+            },
+          );
+      // Twice as long as usual is long: then the other one is asked too.
+      later = Timer(Duration(milliseconds: ((p.median ?? 300) * 2).clamp(350, 1500)), start);
+    };
+    start();
+    try {
+      final b = await done.future;
+      _judge(clock.elapsedMilliseconds);
+      return b;
+    } on Object {
+      if (last is! OnlyOffline && !(last is AppFailure && (last! as AppFailure).stopped)) _judge(null);
+      rethrow;
+    } finally {
+      later?.cancel();
+    }
+  }
+
+  void _judge(int? ms) {
+    ms == null ? waited.failed() : waited.took(ms);
+    if (waited.failures >= 6) slow.value = true;
+    if (waited.count >= 20) {
+      final m = waited.median!;
+      if (m > tooLong) slow.value = true;
+      if (m < tooLong ~/ 2 && waited.failures < 3) slow.value = false;
+    }
+  }
+
+  void close() {
+    _firstLate?.cancel();
+    for (final l in [..._loads.values]) {
+      l.stop();
+    }
+    slow.dispose();
+    open.dispose();
+  }
+}
+
+/// One piece on its way, for all who wait for it.
+class _Load {
+  _Load(this.of, this.at) {
+    _done = _run();
+    unawaited(_done.then((_) {}, onError: (_) {}));
+  }
+  final OnlinePieces of;
+  final (int, int, int) at;
+  late final Future<Uint8List?> _done;
+  final _stop = Completer<void>();
+  int _waiting = 0;
+
+  Future<Uint8List?> join(Future<void> cancelled) {
+    _waiting++;
+    final out = Completer<Uint8List?>();
+    void leave() {
+      if (out.isCompleted) return;
+      out.completeError(AppFailure('stopped', w('Stopped.')));
+      if (--_waiting == 0) stop();
+    }
+
+    cancelled.then((_) => leave());
+    _done.then(
+      (b) => out.isCompleted ? null : out.complete(b),
+      onError: (Object e) => out.isCompleted ? null : out.completeError(e),
+    );
+    return out.future;
+  }
+
+  void stop() {
+    if (!_stop.isCompleted) _stop.complete();
+    if (of._loads[at] == this) of._loads.remove(at);
+  }
+
+  Future<Uint8List?> _run() async {
+    try {
+      final b = await of._race(at, _stop.future);
+      final c = await of.cache;
+      if (c != null) {
+        unawaited(
+          c
+              .put(z: at.$1, x: at.$2, y: at.$3, bytes: b ?? Uint8List(0), when: Clock.unix)
+              .catchError((Object e) => Log.warn('pieces', e)),
+        );
+      }
+      return b;
+    } finally {
+      if (of._loads[at] == this) of._loads.remove(at);
+    }
+  }
+}
+
+/// Pieces that were seen online stay on the device: 512 MB, and what nobody looked at goes first.
+final pieceCacheProvider = FutureProvider<YfCache?>((ref) async {
+  try {
+    return await YfCache.open(file: '${Folder.folder('world').path}/pieces', most: 512 << 20);
+  } on Object catch (e) {
+    Log.warn('pieces', e); // no room, or no right to write: the map still comes, and is not kept
+    return null;
+  }
+});
+
+final onlinePiecesProvider = Provider<OnlinePieces>((ref) {
+  final o = OnlinePieces(
+    sources: [OwnPieces(() => ref.read(farPlanetProvider.future)), OpenPieces(ref.watch(clientProvider))],
+    cache: ref.watch(pieceCacheProvider.future),
+  );
+  ref.onDispose(o.close);
+  // The list of the world files could not be had before: with a new connection it is asked for again.
+  ref.listen(lineProvider, (was, now) {
+    if (was == Line.none && now != Line.none) {
+      if (ref.read(worldListProvider).hasError) ref.invalidate(worldListProvider);
+      ref.read(piecesProvider.notifier).again();
+    }
+  });
+  return o;
+});
+
+/// The pieces that will be seen next: around the view, one zoom deeper in its middle, and along a way.
+List<(int, int, int)> nextPieces(Cam cam, Size view, {int deepest = 15}) {
+  final z = cam.zoom.floor().clamp(0, deepest), n = 1 << z;
+  final scale = 512 * math.pow(2, cam.zoom - z);
+  final (x, y) = tileOf(cam.at, z);
+  final wide = (view.width / scale / 2).ceil(), high = (view.height / scale / 2).ceil();
+  final out = <(int, int, int)>[];
+  if (z < deepest) {
+    final (a, b) = tileOf(cam.at, z + 1);
+    for (final (i, j) in const [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]) {
+      if (b + j >= 0 && b + j < n * 2) out.add((z + 1, (a + i) % (n * 2), b + j));
+    }
+  }
+  for (var j = -high - 1; j <= high + 1; j++) {
+    for (var i = -wide - 1; i <= wide + 1; i++) {
+      if (y + j < 0 || y + j >= n) continue;
+      out.add((z, (x + i) % n, y + j));
+    }
+  }
+  return out;
+}
+
+/// Loads ahead while nothing else is wanted, and only when the connection costs nothing.
+final aheadProvider = Provider<Ahead>((ref) {
+  final a = Ahead(ref);
+  ref.onDispose(a.close);
+  return a;
+});
+
+class Ahead {
+  Ahead(this._ref) {
+    _pieces.open.addListener(_change);
+    _hands.cam.addListener(_change);
+  }
+  final Ref _ref;
+  Timer? _soon;
+  Completer<void> _stop = Completer();
+  List<Point> _way = const [];
+
+  /// No more than so many in one rest of the map.
+  static const most = 24;
+
+  OnlinePieces get _pieces => _ref.read(onlinePiecesProvider);
+  MapHands get _hands => _ref.read(mapProvider);
+
+  /// The way that is being driven: its next kilometres are loaded too.
+  void along(List<Point> line) {
+    _way = line;
+    _change();
+  }
+
+  void _change() {
+    if (!_stop.isCompleted) _stop.complete();
+    _soon?.cancel();
+    _soon = Timer(const Duration(milliseconds: 700), _go);
+  }
+
+  Future<void> _go() async {
+    final cam = _hands.cam.value;
+    if (cam == null || _pieces.open.value > 0) return;
+    if (_way.isEmpty && !_ref.read(mayLoadProvider)) return;
+    final stop = _stop = Completer<void>();
+    final v = PlatformDispatcher.instance.views.firstOrNull;
+    final size = v == null ? const Size(400, 800) : v.physicalSize / v.devicePixelRatio;
+    final along = <(int, int, int)>{
+      for (final p in _way)
+        for (final z in const [14, 15]) (z, tileOf(p, z).$1, tileOf(p, z).$2),
+    };
+    final list = {...along.take(40), if (_ref.read(mayLoadProvider)) ...nextPieces(cam, size)};
+    final tiles = (await _ref.read(engineProvider.future)).tiles;
+    var count = 0;
+    Future<void> one(Iterator<(int, int, int)> it) async {
+      while (!stop.isCompleted && count < most + along.length && it.moveNext()) {
+        final (z, x, y) = it.current;
+        if (await tiles?.get_(z: z, x: x, y: y) != null) continue;
+        count++;
+        if (!await _pieces.ahead(z, x, y, stop.future)) return;
+      }
+    }
+
+    final it = list.iterator;
+    await Future.wait([one(it), one(it)]);
+  }
+
+  void close() {
+    _soon?.cancel();
+    if (!_stop.isCompleted) _stop.complete();
+  }
+}
