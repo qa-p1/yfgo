@@ -1,0 +1,180 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/bridge/api/route.dart';
+import '../core/bridge/api/search.dart';
+import '../core/bridge/api/tiles.dart';
+import '../core/folder.dart';
+import '../core/log.dart';
+import '../core/settings.dart';
+import '../core/words/words.dart';
+
+/// What a region can hold. Each part has its own size and date.
+enum Part { map, routes, places, heights, satellite, stories, photos, times }
+
+/// One saved region: a folder with `region.json`, as `docs/architecture.md` says.
+class Region {
+  const Region({
+    required this.folder,
+    required this.id,
+    required this.name,
+    required this.shape,
+    required this.parts,
+    this.made = 0,
+    this.auto = false,
+  });
+
+  factory Region.fromJson(Directory folder, Map<String, Object?> j) => Region(
+    folder: folder,
+    id: j['id']! as String,
+    name: j['name'] as String? ?? '',
+    shape: jsonEncode(j['shape'] ?? const {}),
+    parts: {
+      for (final e in ((j['parts'] as Map?) ?? const {}).entries)
+        if (Part.values.asNameMap()[e.key] case final p?) p: (e.value as Map)['size'] as int? ?? 0,
+    },
+    made: j['made'] as int? ?? 0,
+    auto: j['auto'] == true,
+  );
+
+  final Directory folder;
+  final String id, name;
+
+  /// JSON of `YfShape.fromJson`.
+  final String shape;
+
+  /// Bytes of each part that is there.
+  final Map<Part, int> parts;
+
+  /// When the data was made, Unix seconds.
+  final int made;
+
+  /// yfgo loaded it by itself: the area around you, or a trip.
+  final bool auto;
+
+  int get size => parts.values.fold(0, (a, b) => a + b);
+  String file(Part p) =>
+      '${folder.path}/${switch (p) {
+        Part.map => 'map.pmtiles',
+        Part.routes => 'routes.rd5s',
+        Part.places => 'places.yfs',
+        Part.heights => 'heights.pmtiles',
+        Part.satellite => 'satellite.pmtiles',
+        Part.stories => 'stories.db',
+        Part.photos => 'photos.db',
+        Part.times => 'times.yft',
+      }}';
+
+  Map<String, Object?> toJson() => {
+    'v': 1,
+    'id': id,
+    'name': name,
+    'shape': jsonDecode(shape),
+    'parts': {
+      for (final e in parts.entries) e.key.name: {'size': e.value},
+    },
+    'made': made,
+    'auto': auto,
+  };
+}
+
+/// Other folders with regions, such as one on a memory card. `offline_page.dart` adds to it.
+const regionFolders = Setting<List<String>>('world.folders', []);
+
+/// All saved regions, newest data first.
+final regionsProvider = NotifierProvider<Regions, List<Region>>(Regions.new);
+
+class Regions extends Notifier<List<Region>> {
+  static List<Region> _first = const [];
+
+  /// Looks at the folders before the first frame.
+  static Future<void> open() async => _first = await _read(Settings.early(regionFolders));
+
+  static Future<List<Region>> _read(List<String> more) async {
+    final out = <Region>[];
+    for (final root in [Folder.folder('regions'), for (final m in more) Directory(m)]) {
+      if (!await root.exists()) continue; // the card is not in the phone now
+      await for (final d in root.list()) {
+        final f = File('${d.path}/region.json');
+        if (d is! Directory || !await f.exists()) continue;
+        try {
+          out.add(Region.fromJson(d, (jsonDecode(await f.readAsString()) as Map).cast<String, Object?>()));
+        } on Object catch (e) {
+          Log.warn('regions', e);
+        }
+      }
+    }
+    return out..sort((a, b) => b.made.compareTo(a.made));
+  }
+
+  @override
+  List<Region> build() => _first;
+
+  Future<void> again() async => state = _first = await _read(ref.read(settingsProvider.notifier).get(regionFolders));
+}
+
+/// All saved regions as one map, one index and one net of streets. Made new when a region comes or goes.
+class Engine {
+  const Engine({this.tiles, this.index, this.roads, this.regions = const []});
+  final YfTiles? tiles;
+
+  /// Always there: without a region it is the small world of the app.
+  final YfIndex? index;
+  final YfRoads? roads;
+  final List<Region> regions;
+}
+
+/// The small world inside the app: 60,000 known places and the map to zoom 6, as files.
+Future<(String?, String?)> smallWorld() async {
+  final to = Folder.folder('small');
+  Future<String?> put(String name) async {
+    final f = File('${to.path}/$name');
+    try {
+      final data = await rootBundle.load('assets/world-small/$name');
+      if (!await f.exists() || await f.length() != data.lengthInBytes)
+        await Folder.write(f, Uint8List.sublistView(data));
+      return f.path;
+    } on Object {
+      return await f.exists() ? f.path : null;
+    }
+  }
+
+  return (await put('world.pmtiles'), await put('world.yfs'));
+}
+
+final engineProvider = AsyncNotifierProvider<EngineNow, Engine>(EngineNow.new);
+
+class EngineNow extends AsyncNotifier<Engine> {
+  @override
+  Future<Engine> build() async {
+    final regions = ref.watch(regionsProvider);
+    final (smallMap, smallIndex) = await smallWorld();
+    List<String> files(Part p) => [
+      for (final r in regions)
+        if (r.parts.containsKey(p)) r.file(p),
+    ];
+    Future<T?> open<T>(Future<T> Function() f) async {
+      try {
+        return await f();
+      } on Object catch (e) {
+        Log.warn('engine', e); // one damaged region does not take the others along
+        return null;
+      }
+    }
+
+    final maps = [...files(Part.map), ?smallMap], indexes = [...files(Part.places), ?smallIndex];
+    final tiles = maps.isEmpty ? null : await open(() => YfTiles.open(files: maps));
+    final index = indexes.isEmpty ? null : await open(() => YfIndex.open(files: indexes));
+    final roads = await open(() => YfRoads.open(files: files(Part.routes)));
+    if (roads != null && maps.isNotEmpty) {
+      await open(() async {
+        await roads.useMap(files: files(Part.map), language: Words.language);
+        return true;
+      });
+    }
+    return Engine(tiles: tiles, index: index, roads: roads, regions: regions);
+  }
+}

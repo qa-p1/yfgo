@@ -1,5 +1,7 @@
 #include "my_application.h"
 
+#include <cstdio>
+
 #include <flutter_linux/flutter_linux.h>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -22,7 +24,10 @@ static void my_application_activate(GApplication* application) {
 
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
-  gtk_window_set_default_size(window, 1280, 720);
+  int width = 1280, height = 820;
+  const char* size = g_getenv("YFGO_SIZE");  // 390x844, for pictures and tests
+  if (size != nullptr) sscanf(size, "%dx%d", &width, &height);
+  gtk_window_set_default_size(window, width, height);
 
   // If you want to use a header bar, uncomment the following lines.
   // Header bars are commonly used in GNOME based desktop environments and

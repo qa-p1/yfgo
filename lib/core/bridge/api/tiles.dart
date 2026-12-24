@@ -19,10 +19,8 @@ abstract class YfCache implements RustOpaqueInterface {
 
   Future<YfKept?> get_({required int z, required int x, required int y});
 
-  static Future<YfCache> open({
-    required String file,
-    required PlatformInt64 most,
-  }) => RustLib.instance.api.crateApiTilesYfCacheOpen(file: file, most: most);
+  static Future<YfCache> open({required String file, required PlatformInt64 most}) =>
+      RustLib.instance.api.crateApiTilesYfCacheOpen(file: file, most: most);
 
   Future<void> put({
     required int z,
@@ -35,17 +33,14 @@ abstract class YfCache implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfPlanet>>
 abstract class YfPlanet implements RustOpaqueInterface {
-  static Future<YfPlanet> default_() =>
-      RustLib.instance.api.crateApiTilesYfPlanetDefault();
+  static Future<YfPlanet> default_() => RustLib.instance.api.crateApiTilesYfPlanetDefault();
 
   /// The bytes that begin at `from`.
   Future<void> give({required PlatformInt64 from, required List<int> bytes});
 
   /// With what `save` gave earlier. `id` names the exact planet file. Starts with nothing if it was another one.
-  static Future<YfPlanet> load({
-    required String id,
-    required List<int> saved,
-  }) => RustLib.instance.api.crateApiTilesYfPlanetLoad(id: id, saved: saved);
+  static Future<YfPlanet> load({required String id, required List<int> saved}) =>
+      RustLib.instance.api.crateApiTilesYfPlanetLoad(id: id, saved: saved);
 
   factory YfPlanet() => RustLib.instance.api.crateApiTilesYfPlanetNew();
 
@@ -90,10 +85,7 @@ class YfKept {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfKept &&
-          runtimeType == other.runtimeType &&
-          bytes == other.bytes &&
-          when == other.when;
+      other is YfKept && runtimeType == other.runtimeType && bytes == other.bytes && when == other.when;
 }
 
 /// An answer about a far file: either `need` says which bytes to load first, or it is `done`.

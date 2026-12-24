@@ -13,8 +13,7 @@ import 'stop.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 /// Units and money for 100 km from the fuel book. The error is `nothing` until there are two full fills.
-(double, double) learntUse({required List<YfFill> fills}) =>
-    RustLib.instance.api.crateApiRouteLearntUse(fills: fills);
+(double, double) learntUse({required List<YfFill> fills}) => RustLib.instance.api.crateApiRouteLearntUse(fills: fills);
 
 /// The length of a step in metres and the steps in a minute, learnt from walks: metres, steps, seconds of each.
 (double, double)? learntStep({required List<(double, int, double)> walks}) =>
@@ -29,15 +28,8 @@ abstract class YfPacking implements RustOpaqueInterface {
   Future<void> give({required PlatformInt64 from, required List<int> bytes});
 
   /// `shapes` are closed lines of longitude, latitude. 10 km around them are kept too.
-  static Future<YfPacking> open({
-    required List<YfPart> files,
-    required List<Float64List> shapes,
-    required String to,
-  }) => RustLib.instance.api.crateApiRouteYfPackingOpen(
-    files: files,
-    shapes: shapes,
-    to: to,
-  );
+  static Future<YfPacking> open({required List<YfPart> files, required List<Float64List> shapes, required String to}) =>
+      RustLib.instance.api.crateApiRouteYfPackingOpen(files: files, shapes: shapes, to: to);
 
   /// The ranges that are still missing.
   Future<List<YfRange>> wants();
@@ -139,25 +131,13 @@ abstract class YfRoads implements RustOpaqueInterface {
   });
 
   /// A way as close as the streets allow to a line that was drawn.
-  Future<YfWay> shaped({
-    required List<double> line,
-    required YfBy by,
-    required YfStop stop,
-  });
+  Future<YfWay> shaped({required List<double> line, required YfBy by, required YfStop stop});
 
   /// The longest straight line that can be walked from about here.
-  Future<YfWay> straight({
-    required (double, double) from,
-    required double most,
-    required YfStop stop,
-  });
+  Future<YfWay> straight({required (double, double) from, required double most, required YfStop stop});
 
   /// The seconds from each place to each other one, row after row.
-  Future<Float64List> table({
-    required List<(double, double)> stops,
-    required YfBy by,
-    required YfStop stop,
-  });
+  Future<Float64List> table({required List<(double, double)> stops, required YfBy by, required YfStop stop});
 
   /// Takes names, schools, and the streets of regions without a route file from saved `map.pmtiles` files. Call it after
   /// `open`, and again when the regions or the language (two letters) change. Without files the map is not used any more.
@@ -180,8 +160,7 @@ abstract class YfWay implements RustOpaqueInterface {
 
   Float64List line();
 
-  static Future<YfWay> load({required List<int> bytes}) =>
-      RustLib.instance.api.crateApiRouteYfWayLoad(bytes: bytes);
+  static Future<YfWay> load({required List<int> bytes}) => RustLib.instance.api.crateApiRouteYfWayLoad(bytes: bytes);
 
   List<YfPiece> pieces();
 
@@ -229,17 +208,7 @@ enum YfAct {
 }
 
 /// An arrow on a lane.
-enum YfArrow {
-  none,
-  sharpLeft,
-  left,
-  slightLeft,
-  through,
-  slightRight,
-  right,
-  sharpRight,
-  reverse,
-}
+enum YfArrow { none, sharpLeft, left, slightLeft, through, slightRight, right, sharpRight, reverse }
 
 /// What is kept off a way. Tolls, motorways, ferries and tunnels are closed, so there may be no way without them: then the
 /// error is `nothing`. The others are only made dear.
@@ -263,8 +232,7 @@ class YfAvoid {
   });
 
   /// Everything may be used.
-  static YfAvoid nothing() =>
-      RustLib.instance.api.crateApiRouteYfAvoidNothing();
+  static YfAvoid nothing() => RustLib.instance.api.crateApiRouteYfAvoidNothing();
 
   @override
   int get hashCode =>
@@ -331,12 +299,7 @@ class YfChargeStop {
 
   @override
   int get hashCode =>
-      charger.hashCode ^
-      metres.hashCode ^
-      come.hashCode ^
-      leave.hashCode ^
-      seconds.hashCode ^
-      price.hashCode;
+      charger.hashCode ^ metres.hashCode ^ come.hashCode ^ leave.hashCode ^ seconds.hashCode ^ price.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -362,16 +325,10 @@ class YfCharged {
   /// Driving and charging.
   final double seconds;
 
-  const YfCharged({
-    required this.way,
-    required this.stops,
-    required this.arrive,
-    required this.seconds,
-  });
+  const YfCharged({required this.way, required this.stops, required this.arrive, required this.seconds});
 
   @override
-  int get hashCode =>
-      way.hashCode ^ stops.hashCode ^ arrive.hashCode ^ seconds.hashCode;
+  int get hashCode => way.hashCode ^ stops.hashCode ^ arrive.hashCode ^ seconds.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -393,21 +350,10 @@ class YfCharger {
   final List<String> plugs;
   final double? price;
 
-  const YfCharger({
-    required this.lon,
-    required this.lat,
-    required this.kw,
-    required this.plugs,
-    this.price,
-  });
+  const YfCharger({required this.lon, required this.lat, required this.kw, required this.plugs, this.price});
 
   @override
-  int get hashCode =>
-      lon.hashCode ^
-      lat.hashCode ^
-      kw.hashCode ^
-      plugs.hashCode ^
-      price.hashCode;
+  int get hashCode => lon.hashCode ^ lat.hashCode ^ kw.hashCode ^ plugs.hashCode ^ price.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -444,12 +390,7 @@ class YfCharging {
   });
 
   @override
-  int get hashCode =>
-      start.hashCode ^
-      lowest.hashCode ^
-      arrive.hashCode ^
-      mostKw.hashCode ^
-      weather.hashCode;
+  int get hashCode => start.hashCode ^ lowest.hashCode ^ arrive.hashCode ^ mostKw.hashCode ^ weather.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -559,16 +500,10 @@ class YfFill {
   final double money;
   final bool full;
 
-  const YfFill({
-    required this.km,
-    required this.units,
-    required this.money,
-    required this.full,
-  });
+  const YfFill({required this.km, required this.units, required this.money, required this.full});
 
   @override
-  int get hashCode =>
-      km.hashCode ^ units.hashCode ^ money.hashCode ^ full.hashCode;
+  int get hashCode => km.hashCode ^ units.hashCode ^ money.hashCode ^ full.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -604,13 +539,7 @@ class YfFix {
   });
 
   @override
-  int get hashCode =>
-      lon.hashCode ^
-      lat.hashCode ^
-      when.hashCode ^
-      off.hashCode ^
-      speed.hashCode ^
-      heading.hashCode;
+  int get hashCode => lon.hashCode ^ lat.hashCode ^ when.hashCode ^ off.hashCode ^ speed.hashCode ^ heading.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -658,12 +587,7 @@ class YfHardness {
 
   @override
   int get hashCode =>
-      from.hashCode ^
-      to.hashCode ^
-      slope.hashCode ^
-      climb.hashCode ^
-      surface.hashCode ^
-      traffic.hashCode;
+      from.hashCode ^ to.hashCode ^ slope.hashCode ^ climb.hashCode ^ surface.hashCode ^ traffic.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -692,10 +616,7 @@ class YfLane {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfLane &&
-          runtimeType == other.runtimeType &&
-          arrows == other.arrows &&
-          good == other.good;
+      other is YfLane && runtimeType == other.runtimeType && arrows == other.arrows && good == other.good;
 }
 
 /// How long a street really takes the person: 1.3 is a third longer than worked out.
@@ -736,12 +657,7 @@ class YfLeg {
   });
 
   @override
-  int get hashCode =>
-      from.hashCode ^
-      to.hashCode ^
-      metres.hashCode ^
-      seconds.hashCode ^
-      silent.hashCode;
+  int get hashCode => from.hashCode ^ to.hashCode ^ metres.hashCode ^ seconds.hashCode ^ silent.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -762,11 +678,7 @@ class YfMatched {
   final List<Float64List> lines;
   final double metres;
 
-  const YfMatched({
-    required this.on_,
-    required this.lines,
-    required this.metres,
-  });
+  const YfMatched({required this.on_, required this.lines, required this.metres});
 
   @override
   int get hashCode => on_.hashCode ^ lines.hashCode ^ metres.hashCode;
@@ -1147,12 +1059,7 @@ class YfTrip {
     required YfBy by,
     required YfWish wish,
     required PlatformInt64 when,
-  }) => RustLib.instance.api.crateApiRouteYfTripSimple(
-    stops: stops,
-    by: by,
-    wish: wish,
-    when: when,
-  );
+  }) => RustLib.instance.api.crateApiRouteYfTripSimple(stops: stops, by: by, wish: wish, when: when);
 
   @override
   int get hashCode =>
@@ -1430,10 +1337,7 @@ class YfWeather {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfWeather &&
-          runtimeType == other.runtimeType &&
-          celsius == other.celsius &&
-          wind == other.wind;
+      other is YfWeather && runtimeType == other.runtimeType && celsius == other.celsius && wind == other.wind;
 }
 
 /// What somebody wants from a way.

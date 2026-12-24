@@ -12,28 +12,17 @@ import 'stop.dart';
 // These functions are ignored because they are not marked as `pub`: `holiday`, `open`
 
 /// Whether a day (days since 1970) is a public holiday at a place.
-YfHoliday yfHoliday({
-  required double lon,
-  required double lat,
-  required PlatformInt64 date,
-}) =>
+YfHoliday yfHoliday({required double lon, required double lat, required PlatformInt64 date}) =>
     RustLib.instance.api.crateApiHoursYfHoliday(lon: lon, lat: lat, date: date);
 
 /// The day by the clock of a place at a moment, in days since 1970.
-PlatformInt64 yfDateAt({
-  required double lon,
-  required double lat,
-  required PlatformInt64 when,
-}) =>
+PlatformInt64 yfDateAt({required double lon, required double lat, required PlatformInt64 when}) =>
     RustLib.instance.api.crateApiHoursYfDateAt(lon: lon, lat: lat, when: when);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfHours>>
 abstract class YfHours implements RustOpaqueInterface {
   /// What to say to somebody who leaves at `leave` and is there at `arrive`.
-  YfAdvice advice({
-    required PlatformInt64 leave,
-    required PlatformInt64 arrive,
-  });
+  YfAdvice advice({required PlatformInt64 leave, required PlatformInt64 arrive});
 
   /// The hours of `many` days from `from` on, days since 1970 by the clock of the place.
   List<YfDayHours> days({required PlatformInt64 from, required int many});
@@ -42,15 +31,8 @@ abstract class YfHours implements RustOpaqueInterface {
   YfOpenNow now({required PlatformInt64 when});
 
   /// `text` as in `YfPlace.hours`. An error when it cannot be read: then show the text as it is.
-  static YfHours read({
-    required String text,
-    required double lon,
-    required double lat,
-  }) => RustLib.instance.api.crateApiHoursYfHoursRead(
-    text: text,
-    lon: lon,
-    lat: lat,
-  );
+  static YfHours read({required String text, required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiHoursYfHoursRead(text: text, lon: lon, lat: lat);
 }
 
 class YfAdvice {
@@ -59,16 +41,10 @@ class YfAdvice {
   final PlatformInt64 minutes;
   final PlatformInt64? opens;
 
-  const YfAdvice({
-    required this.kind,
-    this.at,
-    required this.minutes,
-    this.opens,
-  });
+  const YfAdvice({required this.kind, this.at, required this.minutes, this.opens});
 
   @override
-  int get hashCode =>
-      kind.hashCode ^ at.hashCode ^ minutes.hashCode ^ opens.hashCode;
+  int get hashCode => kind.hashCode ^ at.hashCode ^ minutes.hashCode ^ opens.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -107,11 +83,7 @@ class YfDayHours {
   final List<YfSpan> spans;
   final YfHoliday holiday;
 
-  const YfDayHours({
-    required this.date,
-    required this.spans,
-    required this.holiday,
-  });
+  const YfDayHours({required this.date, required this.spans, required this.holiday});
 
   @override
   int get hashCode => date.hashCode ^ spans.hashCode ^ holiday.hashCode;
@@ -151,16 +123,10 @@ class YfOpenNow {
   final String note;
   final YfHoliday holiday;
 
-  const YfOpenNow({
-    required this.open,
-    this.until,
-    required this.note,
-    required this.holiday,
-  });
+  const YfOpenNow({required this.open, this.until, required this.note, required this.holiday});
 
   @override
-  int get hashCode =>
-      open.hashCode ^ until.hashCode ^ note.hashCode ^ holiday.hashCode;
+  int get hashCode => open.hashCode ^ until.hashCode ^ note.hashCode ^ holiday.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -181,16 +147,10 @@ class YfSpan {
   final YfOpen open;
   final String note;
 
-  const YfSpan({
-    required this.from,
-    required this.to,
-    required this.open,
-    required this.note,
-  });
+  const YfSpan({required this.from, required this.to, required this.open, required this.note});
 
   @override
-  int get hashCode =>
-      from.hashCode ^ to.hashCode ^ open.hashCode ^ note.hashCode;
+  int get hashCode => from.hashCode ^ to.hashCode ^ open.hashCode ^ note.hashCode;
 
   @override
   bool operator ==(Object other) =>

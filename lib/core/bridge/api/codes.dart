@@ -10,37 +10,19 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `from`
 
 /// A point as a code. Empty where the form does not reach: DIGIPIN is for India, UTM and MGRS end near the poles.
-String yfWriteCode({
-  required double lon,
-  required double lat,
-  required YfForm form,
-}) => RustLib.instance.api.crateApiCodesYfWriteCode(
-  lon: lon,
-  lat: lat,
-  form: form,
-);
+String yfWriteCode({required double lon, required double lat, required YfForm form}) =>
+    RustLib.instance.api.crateApiCodesYfWriteCode(lon: lon, lat: lat, form: form);
 
 /// Reads any code. `near` completes a short Plus Code. Gives longitude and latitude.
-(double, double)? yfReadCode({
-  required String text,
-  required double nearLon,
-  required double nearLat,
-}) => RustLib.instance.api.crateApiCodesYfReadCode(
-  text: text,
-  nearLon: nearLon,
-  nearLat: nearLat,
-);
+(double, double)? yfReadCode({required String text, required double nearLon, required double nearLat}) =>
+    RustLib.instance.api.crateApiCodesYfReadCode(text: text, nearLon: nearLon, nearLat: nearLat);
 
 /// Reads a link of Google Maps, Apple Maps, OpenStreetMap, WhatsApp, Waze, Organic Maps, `geo:` and others, also in the
 /// middle of a message.
-YfLink? yfReadLink({required String text}) =>
-    RustLib.instance.api.crateApiCodesYfReadLink(text: text);
+YfLink? yfReadLink({required String text}) => RustLib.instance.api.crateApiCodesYfReadLink(text: text);
 
-YfZone yfZone({
-  required double lon,
-  required double lat,
-  required PlatformInt64 when,
-}) => RustLib.instance.api.crateApiCodesYfZone(lon: lon, lat: lat, when: when);
+YfZone yfZone({required double lon, required double lat, required PlatformInt64 when}) =>
+    RustLib.instance.api.crateApiCodesYfZone(lon: lon, lat: lat, when: when);
 
 enum YfForm { degrees, seconds, minutes, utm, mgrs, plus, geohash, digipin }
 
@@ -57,12 +39,7 @@ class YfLink {
   /// `thing`: as `YfPlace::id`.
   final PlatformInt64 id;
 
-  const YfLink({
-    required this.what,
-    this.at,
-    required this.text,
-    required this.id,
-  });
+  const YfLink({required this.what, this.at, required this.text, required this.id});
 
   @override
   int get hashCode => what.hashCode ^ at.hashCode ^ text.hashCode ^ id.hashCode;
@@ -92,16 +69,10 @@ class YfZone {
   /// Seconds that the clock there is before UTC at the moment asked, with summer time.
   final int offset;
 
-  const YfZone({
-    required this.country,
-    required this.state,
-    required this.zone,
-    required this.offset,
-  });
+  const YfZone({required this.country, required this.state, required this.zone, required this.offset});
 
   @override
-  int get hashCode =>
-      country.hashCode ^ state.hashCode ^ zone.hashCode ^ offset.hashCode;
+  int get hashCode => country.hashCode ^ state.hashCode ^ zone.hashCode ^ offset.hashCode;
 
   @override
   bool operator ==(Object other) =>

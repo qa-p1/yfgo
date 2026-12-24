@@ -36,28 +36,14 @@ abstract class YfGuide implements RustOpaqueInterface {
   void newWay({required YfWay way});
 
   /// Goes on after the app was closed, with the way (`YfWay.save`) and the last `state`.
-  static Future<YfGuide> resume({
-    required YfWay way,
-    required String words,
-    required String state,
-  }) => RustLib.instance.api.crateApiGuideYfGuideResume(
-    way: way,
-    words: words,
-    state: state,
-  );
+  static Future<YfGuide> resume({required YfWay way, required String words, required String state}) =>
+      RustLib.instance.api.crateApiGuideYfGuideResume(way: way, words: words, state: state);
 
   void set_({required YfGuideWays ways});
 
   /// `words` is the text of `assets/talk/<language>.json`.
-  static Future<YfGuide> start({
-    required YfWay way,
-    required String words,
-    required YfGuideWays ways,
-  }) => RustLib.instance.api.crateApiGuideYfGuideStart(
-    way: way,
-    words: words,
-    ways: ways,
-  );
+  static Future<YfGuide> start({required YfWay way, required String words, required YfGuideWays ways}) =>
+      RustLib.instance.api.crateApiGuideYfGuideStart(way: way, words: words, ways: ways);
 
   /// A small text to write down every few seconds.
   String state();
@@ -75,16 +61,10 @@ class YfAlert {
   final double lat;
   final double metres;
 
-  const YfAlert({
-    required this.kind,
-    required this.lon,
-    required this.lat,
-    required this.metres,
-  });
+  const YfAlert({required this.kind, required this.lon, required this.lat, required this.metres});
 
   @override
-  int get hashCode =>
-      kind.hashCode ^ lon.hashCode ^ lat.hashCode ^ metres.hashCode;
+  int get hashCode => kind.hashCode ^ lon.hashCode ^ lat.hashCode ^ metres.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -109,16 +89,10 @@ class YfGuideWays {
   final String country;
   final bool alerts;
 
-  const YfGuideWays({
-    required this.units,
-    required this.level,
-    required this.country,
-    required this.alerts,
-  });
+  const YfGuideWays({required this.units, required this.level, required this.country, required this.alerts});
 
   @override
-  int get hashCode =>
-      units.hashCode ^ level.hashCode ^ country.hashCode ^ alerts.hashCode;
+  int get hashCode => units.hashCode ^ level.hashCode ^ country.hashCode ^ alerts.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -143,16 +117,10 @@ class YfLandmark {
   /// How known it is, from 0 to 1.
   final double known;
 
-  const YfLandmark({
-    required this.name,
-    required this.lon,
-    required this.lat,
-    required this.known,
-  });
+  const YfLandmark({required this.name, required this.lon, required this.lat, required this.known});
 
   @override
-  int get hashCode =>
-      name.hashCode ^ lon.hashCode ^ lat.hashCode ^ known.hashCode;
+  int get hashCode => name.hashCode ^ lon.hashCode ^ lat.hashCode ^ known.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -332,12 +300,7 @@ class YfTurn {
   });
 
   @override
-  int get hashCode =>
-      index.hashCode ^
-      step.hashCode ^
-      metres.hashCode ^
-      seconds.hashCode ^
-      text.hashCode;
+  int get hashCode => index.hashCode ^ step.hashCode ^ metres.hashCode ^ seconds.hashCode ^ text.hashCode;
 
   @override
   bool operator ==(Object other) =>

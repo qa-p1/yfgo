@@ -1,0 +1,369 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:maplibre/maplibre.dart' as ml;
+
+import '../core/log.dart';
+import 'geo.dart';
+import 'style.dart';
+
+/// Where the map looks.
+class Cam {
+  const Cam(this.at, this.zoom, {this.bearing = 0, this.pitch = 0});
+  final Point at;
+  final double zoom, bearing, pitch;
+
+  @override
+  bool operator ==(Object other) =>
+      other is Cam && other.at == at && other.zoom == zoom && other.bearing == bearing && other.pitch == pitch;
+  @override
+  int get hashCode => Object.hash(at, zoom, bearing, pitch);
+}
+
+/// What was under the finger.
+class MapTap {
+  const MapTap(this.at, this.on, {this.long = false, this.what = const []});
+  final Point at;
+
+  /// Where on the screen.
+  final Offset on;
+  final bool long;
+
+  /// The things of the map there, topmost first.
+  final List<MapThing> what;
+}
+
+/// Something that the map draws: a place, a pin, a station.
+class MapThing {
+  const MapThing(this.layer, this.about, this.at);
+  final String layer;
+  final Map<String, Object?> about;
+  final Point? at;
+}
+
+enum Follow { off, centre, turn, tilt }
+
+/// A pin. [icon] is a kind (`cafe`), a number (`3`) or `flag`.
+class Pin {
+  const Pin(this.at, {this.icon = 'place', this.text = '', this.id = '', this.size = 1, this.order = 0});
+  final Point at;
+  final String icon, text, id;
+  final double size;
+  final int order;
+}
+
+/// Everything a page may do with the map. What is put on it stays there when the look changes, until it is wiped.
+class MapHands extends ChangeNotifier {
+  ml.MapController? _map;
+  ml.StyleController? _style;
+  final Map<String, Map<String, Object?>> _drawn = {};
+  final Map<String, Map<String, Object?>> _sources = {};
+  final List<Map<String, Object?>> _layers = [];
+
+  /// Where the map looks, on every frame in which it moves.
+  final ValueNotifier<Cam?> cam = ValueNotifier(null);
+
+  /// It moves because of a finger, and not by itself.
+  final ValueNotifier<bool> byHand = ValueNotifier(false);
+  final ValueNotifier<Follow> follow = ValueNotifier(Follow.off);
+
+  /// What lies over the lower part of the map: the sheet. And on the left: the panel of a computer.
+  final ValueNotifier<EdgeInsets> covered = ValueNotifier(EdgeInsets.zero);
+  final _taps = StreamController<MapTap>.broadcast();
+
+  /// Taps that no tool took.
+  Stream<MapTap> get taps => _taps.stream;
+
+  /// A tool sets this to get all taps itself. It gives back whether it took it.
+  bool Function(MapTap tap)? onTap;
+
+  bool get ready => _style != null;
+  ml.MapController? get engine => _map;
+
+  // Told by the map widget.
+
+  void attach(ml.MapController map) => _map = map;
+  void styleIs(ml.StyleController? style) {
+    _style = style;
+    if (style != null) {
+      // What was put while the style was loading.
+      for (final e in _late.entries) {
+        _send(e.key, e.value);
+      }
+      _late.clear();
+      notifyListeners();
+    }
+  }
+
+  final Map<String, Map<String, Object?>> _late = {};
+  void detach(ml.MapController map) {
+    if (_map != map) return;
+    _map = null;
+    _style = null;
+  }
+
+  void tapped(MapTap t) {
+    if (onTap?.call(t) ?? false) return;
+    _taps.add(t);
+  }
+
+  Map<String, Object?> get drawn => _drawn;
+  Map<String, Map<String, Object?>> get sources => _sources;
+  List<Map<String, Object?>> get layers => _layers;
+
+  // The camera.
+
+  static ml.Geographic _geo(Point p) => ml.Geographic(lon: p.$1, lat: p.$2);
+
+  /// Goes there: a short flight for what is near, a quick jump for what is far, as `docs/design.md` says.
+  Future<void> fly(Point to, {double? zoom, double? bearing, double? pitch, bool quick = false}) async {
+    final m = _map;
+    final now = cam.value;
+    cam.value = Cam(
+      to,
+      zoom ?? now?.zoom ?? 15,
+      bearing: bearing ?? now?.bearing ?? 0,
+      pitch: pitch ?? now?.pitch ?? 0,
+    );
+    if (m == null) return;
+    final update = ml.CameraUpdate.position(center: _geo(to), zoom: zoom, bearing: bearing, pitch: pitch);
+    await _go(update, now == null || quick ? 0 : _time(now.at, to));
+  }
+
+  /// Shows all of these points in the part of the map that is not covered.
+  Future<void> fit(
+    List<Point> points, {
+    double most = 17,
+    double margin = 44,
+    double? pitch,
+    bool quick = false,
+  }) async {
+    if (points.isEmpty) return;
+    if (points.length == 1) return fly(points.first, zoom: math.min(most, 16), pitch: pitch, quick: quick);
+    final now = cam.value;
+    final update = ml.CameraUpdate.points(
+      [for (final p in points) _geo(p)],
+      margin: EdgeInsets.all(margin),
+      maxZoom: most,
+      bearing: 0,
+      pitch: pitch ?? 0,
+    );
+    if (_map == null) {
+      final x = points.map((p) => p.$1), y = points.map((p) => p.$2);
+      cam.value = Cam((
+        (x.reduce(math.min) + x.reduce(math.max)) / 2,
+        (y.reduce(math.min) + y.reduce(math.max)) / 2,
+      ), 13);
+      return;
+    }
+    await _go(update, now == null || quick ? 0 : _time(now.at, points.first));
+  }
+
+  static int _time(Point a, Point b) => metresBetween(a, b) > 80000 ? 0 : 620;
+
+  bool still = false;
+
+  Future<void> _go(ml.CameraUpdate to, int time) async {
+    final m = _map;
+    if (m == null) return;
+    try {
+      if (time == 0 || still) {
+        await m.moveCamera(to);
+      } else {
+        await m.animateCamera(
+          to,
+          animation: ml.CameraAnimation.ease(duration: Duration(milliseconds: time)),
+        );
+      }
+    } on Object catch (e) {
+      Log.warn('map', e); // the map went away in the middle of a flight
+    }
+  }
+
+  /// Follows something every second or so, in one smooth move.
+  Future<void> glide(Point to, {double? zoom, double? bearing, double? pitch, int time = 950}) async {
+    await _map
+        ?.animateCamera(
+          ml.CameraUpdate.position(center: _geo(to), zoom: zoom, bearing: bearing, pitch: pitch),
+          animation: ml.CameraAnimation.ease(
+            duration: Duration(milliseconds: time),
+            curve: const Cubic(0, 0, 1, 1),
+          ),
+        )
+        .then((_) {}, onError: (Object e) => Log.warn('map', e));
+  }
+
+  Future<void> zoomBy(double levels) async {
+    final c = cam.value;
+    if (c != null) await _go(ml.CameraUpdate.position(zoom: (c.zoom + levels).clamp(0, 22)), 200);
+  }
+
+  /// The box that is seen: west, south, east, north. West is more than east over the line of 180 degrees.
+  (double, double, double, double) get seen {
+    final m = _map;
+    if (m != null && _style != null) {
+      final b = m.getVisibleBounds();
+      return (b.west, b.south, b.east, b.north);
+    }
+    final c = cam.value ?? const Cam((77.21795, 28.63165), 14);
+    final half = 180 / math.pow(2, c.zoom);
+    return (c.at.$1 - half, math.max(-85, c.at.$2 - half), c.at.$1 + half, math.min(85, c.at.$2 + half));
+  }
+
+  /// The middle of the part that is not covered.
+  Point get middle => cam.value?.at ?? const (77.21795, 28.63165);
+
+  Offset? onScreen(Point p) => _style == null ? null : _map?.toScreenLocation(_geo(p));
+  Point? under(Offset o) {
+    if (_style == null) return null;
+    final g = _map?.toLngLat(o);
+    return g == null ? null : (g.lon, g.lat);
+  }
+
+  // Drawing.
+
+  /// Puts GeoJSON on one of [overlays].
+  void put(String overlay, Map<String, Object?> data) {
+    assert(overlays.contains(overlay) || _sources.containsKey(overlay), 'there is no overlay "$overlay"');
+    if (_sources.containsKey(overlay)) {
+      _sources[overlay] = {..._sources[overlay]!, 'data': data};
+    } else {
+      _drawn[overlay] = data;
+    }
+    _style == null ? _late[overlay] = data : _send(overlay, data);
+  }
+
+  Future<void> _send(String overlay, Map<String, Object?> data) async {
+    try {
+      await _style?.sources.updateGeoJsonData(overlay, ml.GeoJsonData.json(data));
+    } on Object catch (e) {
+      Log.warn('map', e);
+    }
+  }
+
+  void line(String overlay, List<Point> l, {String? colour, double? width, bool dots = false}) => put(
+    overlay,
+    collection([
+      if (l.length > 1) lineOf(l, {'c': ?colour, 'w': ?width, if (dots) 'dash': 1}),
+    ]),
+  );
+  void shape(String overlay, List<List<Point>> rings, {String? colour, double? filled, double? edge}) => put(
+    overlay,
+    collection([
+      if (rings.isNotEmpty) shapeOf(rings, {'c': ?colour, 'o': ?filled, 'edge': ?edge}),
+    ]),
+  );
+
+  void mark(List<Pin> pins) => put(
+    'pins',
+    collection([
+      for (final p in pins)
+        pointAt(p.at, {'icon': 'pin-${p.icon}', 't': p.text, 'id': p.id, 's': p.size, 'k': -p.order}),
+    ]),
+  );
+
+  /// Takes everything off, or only these.
+  void wipe([
+    List<String> which = const [
+      'area',
+      'reach',
+      'shade',
+      'alts',
+      'route',
+      'lines',
+      'dots',
+      'pins',
+      'rain',
+      'planes',
+      'measure',
+      'fog',
+    ],
+  ]) {
+    for (final o in which) {
+      if (_drawn.containsKey(o)) {
+        put(o, collection(const []));
+        _drawn.remove(o);
+      }
+    }
+  }
+
+  /// Adds a source and its layers, for a [MapLayer]. A layer with `"below": "<id>"` goes under that one.
+  Future<void> addLayers(Map<String, Map<String, Object?>> sources, List<Map<String, Object?>> layers) async {
+    _sources.addAll(sources);
+    for (final l in layers) {
+      _layers.removeWhere((x) => x['id'] == l['id']);
+      _layers.add(l);
+    }
+    final s = _style;
+    if (s == null) return;
+    try {
+      for (final e in sources.entries) {
+        if (s.sources[e.key] == null) await s.sources.add(ml.Source.fromJson(e.key, e.value));
+      }
+      for (final l in layers) {
+        if (s.layers[l['id']! as String] == null) {
+          final below = l['below'] as String?;
+          await s.layers.add(
+            ml.StyleLayer.fromJson({...l}..remove('below')),
+            belowLayerId: below != null && s.layers[below] != null ? below : null,
+          );
+        }
+      }
+    } on Object catch (e) {
+      Log.warn('map', e);
+    }
+  }
+
+  Future<void> removeLayers(Iterable<String> sources, Iterable<String> layers) async {
+    _layers.removeWhere((l) => layers.contains(l['id']));
+    sources.forEach(_sources.remove);
+    final s = _style;
+    if (s == null) return;
+    try {
+      for (final l in layers) {
+        if (s.layers[l] != null) await s.layers.remove(l);
+      }
+      for (final o in sources) {
+        if (s.sources[o] != null) await s.sources.remove(o);
+      }
+    } on Object catch (e) {
+      Log.warn('map', e);
+    }
+  }
+
+  /// What the map draws at a point of the screen, topmost first.
+  Future<List<MapThing>> thingsAt(Offset o, {double around = 14, List<String>? layers}) async {
+    final m = _map;
+    if (m == null || _style == null) return const [];
+    try {
+      final l = await m.queryRenderedFeatures(
+        ml.QueryGeometry.rect(Rect.fromCircle(center: o, radius: around)),
+        layerIds: layers,
+      );
+      return [
+        for (final f in l)
+          MapThing(f.layerId ?? '', f.properties.cast<String, Object?>(), switch (f.geometry) {
+            ml.Point(:final position) => (position.x.toDouble(), position.y.toDouble()),
+            _ => null,
+          }),
+      ];
+    } on Object catch (e) {
+      Log.warn('map', e);
+      return const [];
+    }
+  }
+
+  /// The map as a PNG, without the pages over it.
+  Future<List<int>?> picture({double scale = 2}) async => _map?.takeSnapshot(pixelRatio: scale);
+
+  @override
+  void dispose() {
+    _taps.close();
+    cam.dispose();
+    byHand.dispose();
+    follow.dispose();
+    covered.dispose();
+    super.dispose();
+  }
+}

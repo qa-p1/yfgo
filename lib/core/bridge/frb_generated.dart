@@ -23,8 +23,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'frb_generated.dart';
-import 'frb_generated.io.dart'
-    if (dart.library.js_interop) 'frb_generated.web.dart';
+import 'frb_generated.io.dart' if (dart.library.js_interop) 'frb_generated.web.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
@@ -63,12 +62,10 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   static void dispose() => instance.disposeImpl();
 
   @override
-  ApiImplConstructor<RustLibApiImpl, RustLibWire> get apiImplConstructor =>
-      RustLibApiImpl.new;
+  ApiImplConstructor<RustLibApiImpl, RustLibWire> get apiImplConstructor => RustLibApiImpl.new;
 
   @override
-  WireConstructor<RustLibWire> get wireConstructor =>
-      RustLibWire.fromExternalLibrary;
+  WireConstructor<RustLibWire> get wireConstructor => RustLibWire.fromExternalLibrary;
 
   @override
   Future<void> executeRustInitializers() async {
@@ -76,8 +73,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   }
 
   @override
-  ExternalLibraryLoaderConfig get defaultExternalLibraryLoaderConfig =>
-      kDefaultExternalLibraryLoaderConfig;
+  ExternalLibraryLoaderConfig get defaultExternalLibraryLoaderConfig => kDefaultExternalLibraryLoaderConfig;
 
   @override
   String get codegenVersion => '2.13.0';
@@ -85,13 +81,12 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   @override
   int get rustContentHash => -635887697;
 
-  static const kDefaultExternalLibraryLoaderConfig =
-      ExternalLibraryLoaderConfig(
-        stem: 'rust_lib_yfgo',
-        ioDirectory: 'rust/bridge/target/release/',
-        webPrefix: 'pkg/',
-        wasmBindgenName: 'wasm_bindgen',
-      );
+  static const kDefaultExternalLibraryLoaderConfig = ExternalLibraryLoaderConfig(
+    stem: 'rust_lib_yfgo',
+    ioDirectory: 'rust/bridge/target/release/',
+    webPrefix: 'pkg/',
+    wasmBindgenName: 'wasm_bindgen',
+  );
 }
 
 abstract class RustLibApi extends BaseApi {
@@ -105,9 +100,7 @@ abstract class RustLibApi extends BaseApi {
     required double eye,
   });
 
-  Future<YfBuildings> crateApiSkyYfBuildingsFromPieces({
-    required List<YfPieceAt> pieces,
-  });
+  Future<YfBuildings> crateApiSkyYfBuildingsFromPieces({required List<YfPieceAt> pieces});
 
   bool crateApiSkyYfBuildingsInShade({
     required YfBuildings that,
@@ -116,19 +109,14 @@ abstract class RustLibApi extends BaseApi {
     required YfAngles sun,
   });
 
-  Future<YfBuildings> crateApiSkyYfBuildingsNew({
-    required List<YfBuilding> list,
-  });
+  Future<YfBuildings> crateApiSkyYfBuildingsNew({required List<YfBuilding> list});
 
   Future<List<List<List<(double, double)>>>> crateApiSkyYfBuildingsShade({
     required YfBuildings that,
     required YfAngles sun,
   });
 
-  Future<String> crateApiSkyYfBuildingsShadeJson({
-    required YfBuildings that,
-    required YfAngles sun,
-  });
+  Future<String> crateApiSkyYfBuildingsShadeJson({required YfBuildings that, required YfAngles sun});
 
   Future<double> crateApiSkyYfBuildingsShare({
     required YfBuildings that,
@@ -140,17 +128,9 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiTilesYfCacheClear({required YfCache that});
 
-  Future<YfKept?> crateApiTilesYfCacheGet({
-    required YfCache that,
-    required int z,
-    required int x,
-    required int y,
-  });
+  Future<YfKept?> crateApiTilesYfCacheGet({required YfCache that, required int z, required int x, required int y});
 
-  Future<YfCache> crateApiTilesYfCacheOpen({
-    required String file,
-    required PlatformInt64 most,
-  });
+  Future<YfCache> crateApiTilesYfCacheOpen({required String file, required PlatformInt64 most});
 
   Future<void> crateApiTilesYfCachePut({
     required YfCache that,
@@ -169,16 +149,9 @@ abstract class RustLibApi extends BaseApi {
 
   Future<YfFog> crateApiVisitsYfFogDefault();
 
-  bool crateApiVisitsYfFogHas({
-    required YfFog that,
-    required double lon,
-    required double lat,
-  });
+  bool crateApiVisitsYfFogHas({required YfFog that, required double lon, required double lat});
 
-  Future<void> crateApiVisitsYfFogJoin({
-    required YfFog that,
-    required YfFog other,
-  });
+  Future<void> crateApiVisitsYfFogJoin({required YfFog that, required YfFog other});
 
   Future<double> crateApiVisitsYfFogKm2({required YfFog that});
 
@@ -192,64 +165,33 @@ abstract class RustLibApi extends BaseApi {
     required int zoom,
   });
 
-  Future<YfShape> crateApiVisitsYfFogShape({
-    required YfFog that,
-    required YfBounds bounds,
-  });
+  Future<YfShape> crateApiVisitsYfFogShape({required YfFog that, required YfBounds bounds});
 
-  Future<YfKnown> crateApiVisitsYfFogStreets({
-    required YfFog that,
-    required List<List<(double, double)>> streets,
-  });
+  Future<YfKnown> crateApiVisitsYfFogStreets({required YfFog that, required List<List<(double, double)>> streets});
 
   Future<Uint8List> crateApiVisitsYfFogWrite({required YfFog that});
 
-  YfNow crateApiGuideYfGuideAt({
-    required YfGuide that,
-    required YfFix fix,
-    YfOn? street,
-  });
+  YfNow crateApiGuideYfGuideAt({required YfGuide that, required YfFix fix, YfOn? street});
 
   Float64List crateApiGuideYfGuideCorners({required YfGuide that});
 
-  Future<void> crateApiGuideYfGuideLandmarks({
-    required YfGuide that,
-    required List<YfLandmark> near,
-  });
+  Future<void> crateApiGuideYfGuideLandmarks({required YfGuide that, required List<YfLandmark> near});
 
   void crateApiGuideYfGuideNewWay({required YfGuide that, required YfWay way});
 
-  Future<YfGuide> crateApiGuideYfGuideResume({
-    required YfWay way,
-    required String words,
-    required String state,
-  });
+  Future<YfGuide> crateApiGuideYfGuideResume({required YfWay way, required String words, required String state});
 
-  void crateApiGuideYfGuideSet({
-    required YfGuide that,
-    required YfGuideWays ways,
-  });
+  void crateApiGuideYfGuideSet({required YfGuide that, required YfGuideWays ways});
 
-  Future<YfGuide> crateApiGuideYfGuideStart({
-    required YfWay way,
-    required String words,
-    required YfGuideWays ways,
-  });
+  Future<YfGuide> crateApiGuideYfGuideStart({required YfWay way, required String words, required YfGuideWays ways});
 
   String crateApiGuideYfGuideState({required YfGuide that});
 
   YfNow crateApiGuideYfGuideTick({required YfGuide that, required double when});
 
-  void crateApiGuideYfGuideWords({
-    required YfGuide that,
-    required String words,
-  });
+  void crateApiGuideYfGuideWords({required YfGuide that, required String words});
 
-  Future<double?> crateApiViewYfHeightsAt({
-    required YfHeights that,
-    required double lon,
-    required double lat,
-  });
+  Future<double?> crateApiViewYfHeightsAt({required YfHeights that, required double lon, required double lat});
 
   Future<YfModel> crateApiViewYfHeightsCity({
     required YfHeights that,
@@ -274,15 +216,9 @@ abstract class RustLibApi extends BaseApi {
     required List<int> picture,
   });
 
-  Future<List<YfPieceId>> crateApiViewYfHeightsMissing({
-    required YfHeights that,
-    required List<(double, double)> line,
-  });
+  Future<List<YfPieceId>> crateApiViewYfHeightsMissing({required YfHeights that, required List<(double, double)> line});
 
-  Future<YfHeights> crateApiViewYfHeightsOpen({
-    required List<String> files,
-    required int zoom,
-  });
+  Future<YfHeights> crateApiViewYfHeightsOpen({required List<String> files, required int zoom});
 
   Future<List<YfPeakSeen>> crateApiViewYfHeightsPeaks({
     required YfHeights that,
@@ -314,11 +250,7 @@ abstract class RustLibApi extends BaseApi {
     required int y,
   });
 
-  Future<YfSteep?> crateApiViewYfHeightsSteep({
-    required YfHeights that,
-    required double lon,
-    required double lat,
-  });
+  Future<YfSteep?> crateApiViewYfHeightsSteep({required YfHeights that, required double lon, required double lat});
 
   int crateApiViewYfHeightsZoom({required YfHeights that});
 
@@ -328,22 +260,11 @@ abstract class RustLibApi extends BaseApi {
     required PlatformInt64 arrive,
   });
 
-  List<YfDayHours> crateApiHoursYfHoursDays({
-    required YfHours that,
-    required PlatformInt64 from,
-    required int many,
-  });
+  List<YfDayHours> crateApiHoursYfHoursDays({required YfHours that, required PlatformInt64 from, required int many});
 
-  YfOpenNow crateApiHoursYfHoursNow({
-    required YfHours that,
-    required PlatformInt64 when,
-  });
+  YfOpenNow crateApiHoursYfHoursNow({required YfHours that, required PlatformInt64 when});
 
-  YfHours crateApiHoursYfHoursRead({
-    required String text,
-    required double lon,
-    required double lat,
-  });
+  YfHours crateApiHoursYfHoursRead({required String text, required double lon, required double lat});
 
   Future<YfHowFar> crateApiPackYfHowFarDefault();
 
@@ -351,11 +272,7 @@ abstract class RustLibApi extends BaseApi {
 
   double crateApiPackYfHowFarPart({required YfHowFar that});
 
-  Future<YfAddress> crateApiSearchYfIndexAt({
-    required YfIndex that,
-    required double lon,
-    required double lat,
-  });
+  Future<YfAddress> crateApiSearchYfIndexAt({required YfIndex that, required double lon, required double lat});
 
   PlatformInt64 crateApiSearchYfIndexCount({required YfIndex that});
 
@@ -365,11 +282,7 @@ abstract class RustLibApi extends BaseApi {
     required YfStop stop,
   });
 
-  Future<YfAnswer> crateApiSearchYfIndexFind({
-    required YfIndex that,
-    required YfAsk ask,
-    required YfStop stop,
-  });
+  Future<YfAnswer> crateApiSearchYfIndexFind({required YfIndex that, required YfAsk ask, required YfStop stop});
 
   Future<List<YfNear>> crateApiSearchYfIndexNear({
     required YfIndex that,
@@ -411,32 +324,19 @@ abstract class RustLibApi extends BaseApi {
     required List<int> bytes,
   });
 
-  Future<YfJob?> crateApiAreaYfJobGoOn({
-    required String to,
-    required String id,
-  });
+  Future<YfJob?> crateApiAreaYfJobGoOn({required String to, required String id});
 
   Future<List<YfRange>> crateApiAreaYfJobLeft({required YfJob that});
 
   YfProgress crateApiAreaYfJobProgress({required YfJob that});
 
-  Future<List<YfLand>> crateApiAreaYfLandsList({
-    required YfLands that,
-    required String language,
-    String? country,
-  });
+  Future<List<YfLand>> crateApiAreaYfLandsList({required YfLands that, required String language, String? country});
 
   Future<YfLands> crateApiAreaYfLandsRead({required List<int> bytes});
 
-  Future<YfShape?> crateApiAreaYfLandsShape({
-    required YfLands that,
-    required String code,
-  });
+  Future<YfShape?> crateApiAreaYfLandsShape({required YfLands that, required String code});
 
-  Future<String> crateApiFilesYfLayerForMap({
-    required YfLayer that,
-    required double off,
-  });
+  Future<String> crateApiFilesYfLayerForMap({required YfLayer that, required double off});
 
   Future<List<YfLineAbout>> crateApiFilesYfLayerLines({required YfLayer that});
 
@@ -450,25 +350,13 @@ abstract class RustLibApi extends BaseApi {
 
   String crateApiFilesYfLayerName({required YfLayer that});
 
-  Future<YfLayer> crateApiFilesYfLayerOpen({
-    required String path,
-    required String name,
-  });
+  Future<YfLayer> crateApiFilesYfLayerOpen({required String path, required String name});
 
-  Future<YfLayer> crateApiFilesYfLayerRead({
-    required List<int> data,
-    required String name,
-  });
+  Future<YfLayer> crateApiFilesYfLayerRead({required List<int> data, required String name});
 
-  Future<List<List<YfTrackStep>>> crateApiFilesYfLayerSteps({
-    required YfLayer that,
-    required int line,
-  });
+  Future<List<List<YfTrackStep>>> crateApiFilesYfLayerSteps({required YfLayer that, required int line});
 
-  Future<Uint8List> crateApiFilesYfLayerWrite({
-    required YfLayer that,
-    required YfFileForm form,
-  });
+  Future<Uint8List> crateApiFilesYfLayerWrite({required YfLayer that, required YfFileForm form});
 
   Future<YfModel> crateApiViewYfModelFlat({
     required YfBounds bounds,
@@ -480,15 +368,9 @@ abstract class RustLibApi extends BaseApi {
 
   Future<Uint8List> crateApiViewYfModelStl({required YfModel that});
 
-  Future<Uint8List> crateApiViewYfModelThreeMf({
-    required YfModel that,
-    required String name,
-  });
+  Future<Uint8List> crateApiViewYfModelThreeMf({required YfModel that, required String name});
 
-  Future<PlatformInt64> crateApiRouteYfPackingFinish({
-    required YfPacking that,
-    required YfStop stop,
-  });
+  Future<PlatformInt64> crateApiRouteYfPackingFinish({required YfPacking that, required YfStop stop});
 
   Future<void> crateApiRouteYfPackingGive({
     required YfPacking that,
@@ -510,11 +392,7 @@ abstract class RustLibApi extends BaseApi {
 
   PlatformInt64 crateApiAreaYfPiecesCount({required YfPieces that});
 
-  Future<void> crateApiAreaYfPiecesMarkSame({
-    required YfPieces that,
-    required String oldMap,
-    required YfSums sums,
-  });
+  Future<void> crateApiAreaYfPiecesMarkSame({required YfPieces that, required String oldMap, required YfSums sums});
 
   Future<PlatformInt64> crateApiAreaYfPiecesToLoad({required YfPieces that});
 
@@ -534,9 +412,7 @@ abstract class RustLibApi extends BaseApi {
     required List<int> bytes,
   });
 
-  Future<List<YfRange>> crateApiPackYfPlacesLoadLeft({
-    required YfPlacesLoad that,
-  });
+  Future<List<YfRange>> crateApiPackYfPlacesLoadLeft({required YfPlacesLoad that});
 
   Future<YfPlanet> crateApiTilesYfPlanetDefault();
 
@@ -546,10 +422,7 @@ abstract class RustLibApi extends BaseApi {
     required List<int> bytes,
   });
 
-  Future<YfPlanet> crateApiTilesYfPlanetLoad({
-    required String id,
-    required List<int> saved,
-  });
+  Future<YfPlanet> crateApiTilesYfPlanetLoad({required String id, required List<int> saved});
 
   YfPlanet crateApiTilesYfPlanetNew();
 
@@ -560,20 +433,11 @@ abstract class RustLibApi extends BaseApi {
     required int y,
   });
 
-  Future<Uint8List> crateApiTilesYfPlanetSave({
-    required YfPlanet that,
-    required String id,
-  });
+  Future<Uint8List> crateApiTilesYfPlanetSave({required YfPlanet that, required String id});
 
-  Future<Uint8List> crateApiTilesYfPlanetUnpack({
-    required YfPlanet that,
-    required List<int> bytes,
-  });
+  Future<Uint8List> crateApiTilesYfPlanetUnpack({required YfPlanet that, required List<int> bytes});
 
-  Float64List crateApiRouteYfReachAt({
-    required YfReach that,
-    required List<double> places,
-  });
+  Float64List crateApiRouteYfReachAt({required YfReach that, required List<double> places});
 
   Future<List<Float64List>> crateApiRouteYfReachEdge({
     required YfReach that,
@@ -615,11 +479,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiRouteYfRoadsForget({required YfRoads that});
 
-  Future<YfMatched> crateApiRouteYfRoadsMatched({
-    required YfRoads that,
-    required List<YfFix> track,
-    YfBy? by,
-  });
+  Future<YfMatched> crateApiRouteYfRoadsMatched({required YfRoads that, required List<YfFix> track, YfBy? by});
 
   Future<YfRoads> crateApiRouteYfRoadsOpen({required List<String> files});
 
@@ -689,11 +549,7 @@ abstract class RustLibApi extends BaseApi {
     required String language,
   });
 
-  Future<List<YfWay>> crateApiRouteYfRoadsWays({
-    required YfRoads that,
-    required YfTrip trip,
-    required YfStop stop,
-  });
+  Future<List<YfWay>> crateApiRouteYfRoadsWays({required YfRoads that, required YfTrip trip, required YfStop stop});
 
   YfShape crateApiAreaYfShapeAll({required List<String> shapes});
 
@@ -703,33 +559,21 @@ abstract class RustLibApi extends BaseApi {
     required List<YfStopAt> stops,
   });
 
-  YfShape crateApiAreaYfShapeBorders({
-    required List<List<(double, double)>> rings,
-  });
+  YfShape crateApiAreaYfShapeBorders({required List<List<(double, double)>> rings});
 
   YfBounds? crateApiAreaYfShapeBounds({required YfShape that});
 
-  YfShape crateApiAreaYfShapeCircle({
-    required double lon,
-    required double lat,
-    required double metres,
-  });
+  YfShape crateApiAreaYfShapeCircle({required double lon, required double lat, required double metres});
 
   YfShape crateApiAreaYfShapeFromJson({required String text});
 
-  bool crateApiAreaYfShapeHas({
-    required YfShape that,
-    required double lon,
-    required double lat,
-  });
+  bool crateApiAreaYfShapeHas({required YfShape that, required double lon, required double lat});
 
   Future<double> crateApiAreaYfShapeKm2({required YfShape that});
 
   YfShape crateApiAreaYfShapeLine({required List<(double, double)> points});
 
-  List<List<(double, double)>> crateApiAreaYfShapeRings({
-    required YfShape that,
-  });
+  List<List<(double, double)>> crateApiAreaYfShapeRings({required YfShape that});
 
   YfShape crateApiAreaYfShapeSquare({required YfBounds bounds});
 
@@ -741,10 +585,7 @@ abstract class RustLibApi extends BaseApi {
     required List<YfStopAt> stops,
   });
 
-  double crateApiViewYfSkylineCovered({
-    required YfSkyline that,
-    required double azimuth,
-  });
+  double crateApiViewYfSkylineCovered({required YfSkyline that, required double azimuth});
 
   List<(double, double)> crateApiViewYfSkylineEdge({required YfSkyline that});
 
@@ -777,12 +618,7 @@ abstract class RustLibApi extends BaseApi {
 
   YfSums crateApiAreaYfSumsNew();
 
-  Future<Uint8List?> crateApiTilesYfTilesGet({
-    required YfTiles that,
-    required int z,
-    required int x,
-    required int y,
-  });
+  Future<Uint8List?> crateApiTilesYfTilesGet({required YfTiles that, required int z, required int x, required int y});
 
   PlatformInt64? crateApiTilesYfTilesMade({required YfTiles that});
 
@@ -812,10 +648,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<YfTimes> crateApiTransitYfTimesOpen({required List<String> files});
 
-  Future<List<YfRide>> crateApiTransitYfTimesPlan({
-    required YfTimes that,
-    required YfRideAsk ask,
-  });
+  Future<List<YfRide>> crateApiTransitYfTimesPlan({required YfTimes that, required YfRideAsk ask});
 
   Future<List<YfRide>> crateApiTransitYfTimesPlanOn({
     required YfTimes that,
@@ -824,9 +657,7 @@ abstract class RustLibApi extends BaseApi {
     required YfStop stop,
   });
 
-  (PlatformInt64, PlatformInt64)? crateApiTransitYfTimesValid({
-    required YfTimes that,
-  });
+  (PlatformInt64, PlatformInt64)? crateApiTransitYfTimesValid({required YfTimes that});
 
   YfWayAbout crateApiRouteYfWayAbout({required YfWay that});
 
@@ -842,16 +673,9 @@ abstract class RustLibApi extends BaseApi {
 
   List<YfPiece> crateApiRouteYfWayPieces({required YfWay that});
 
-  YfCost crateApiRouteYfWayPrice({
-    required YfWay that,
-    required YfVehicle vehicle,
-    required YfPrices prices,
-  });
+  YfCost crateApiRouteYfWayPrice({required YfWay that, required YfVehicle vehicle, required YfPrices prices});
 
-  Float64List crateApiRouteYfWayProfile({
-    required YfWay that,
-    required int steps,
-  });
+  Float64List crateApiRouteYfWayProfile({required YfWay that, required int steps});
 
   Future<Uint8List> crateApiRouteYfWaySave({required YfWay that});
 
@@ -859,16 +683,11 @@ abstract class RustLibApi extends BaseApi {
 
   List<YfStep> crateApiRouteYfWaySteps({required YfWay that});
 
-  Future<PlatformInt64> crateApiPackYfWorldPlacesBytes({
-    required YfWorldPlaces that,
-    required YfShape shape,
-  });
+  Future<PlatformInt64> crateApiPackYfWorldPlacesBytes({required YfWorldPlaces that, required YfShape shape});
 
   PlatformInt64 crateApiPackYfWorldPlacesMade({required YfWorldPlaces that});
 
-  Future<YfWorldPlaces> crateApiPackYfWorldPlacesRead({
-    required List<int> bytes,
-  });
+  Future<YfWorldPlaces> crateApiPackYfWorldPlacesRead({required List<int> bytes});
 
   String crateApiAboutCoreVersion();
 
@@ -876,9 +695,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiAboutInitApp();
 
-  (double, double)? crateApiRouteLearntStep({
-    required List<(double, int, double)> walks,
-  });
+  (double, double)? crateApiRouteLearntStep({required List<(double, int, double)> walks});
 
   (double, double) crateApiRouteLearntUse({required List<YfFill> fills});
 
@@ -890,10 +707,7 @@ abstract class RustLibApi extends BaseApi {
 
   String crateApiGuideSentence({required String words, required String key});
 
-  (double, double) crateApiViewYfAntipode({
-    required double lon,
-    required double lat,
-  });
+  (double, double) crateApiViewYfAntipode({required double lon, required double lat});
 
   double crateApiViewYfArea({required List<(double, double)> ring});
 
@@ -901,18 +715,11 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiSearchYfCheckIndex({required String file});
 
-  Future<void> crateApiAreaYfCheckMap({
-    required String file,
-    required YfStop stop,
-  });
+  Future<void> crateApiAreaYfCheckMap({required String file, required YfStop stop});
 
   YfClimb crateApiViewYfClimb({required List<YfHeightAt> profile});
 
-  PlatformInt64 crateApiHoursYfDateAt({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  });
+  PlatformInt64 crateApiHoursYfDateAt({required double lon, required double lat, required PlatformInt64 when});
 
   Future<List<YfDayPart>> crateApiVisitsYfDay({required List<YfSeenAt> fixes});
 
@@ -926,11 +733,7 @@ abstract class RustLibApi extends BaseApi {
 
   List<YfFlag> crateApiSearchYfFlags();
 
-  YfHoliday crateApiHoursYfHoliday({
-    required double lon,
-    required double lat,
-    required PlatformInt64 date,
-  });
+  YfHoliday crateApiHoursYfHoliday({required double lon, required double lat, required PlatformInt64 date});
 
   double crateApiViewYfHorizon({required double eye});
 
@@ -953,23 +756,13 @@ abstract class RustLibApi extends BaseApi {
     required YfHowFar howFar,
   });
 
-  Future<YfSizeStep> crateApiAreaYfMapSize({
-    required YfPlanet planet,
-    required YfShape shape,
-    required int deepest,
-  });
+  Future<YfSizeStep> crateApiAreaYfMapSize({required YfPlanet planet, required YfShape shape, required int deepest});
 
   Future<YfMark> crateApiFilesYfMarkDefault();
 
-  (double, double)? crateApiViewYfMiddle({
-    required List<List<(double, double)>> rings,
-  });
+  (double, double)? crateApiViewYfMiddle({required List<List<(double, double)>> rings});
 
-  YfMoon crateApiSkyYfMoon({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  });
+  YfMoon crateApiSkyYfMoon({required double lon, required double lat, required PlatformInt64 when});
 
   (PlatformInt64?, PlatformInt64?) crateApiSkyYfMoonDay({
     required double lon,
@@ -984,21 +777,11 @@ abstract class RustLibApi extends BaseApi {
     required double turn,
   });
 
-  PlatformInt64 crateApiSkyYfNextMoon({
-    required PlatformInt64 when,
-    required int quarter,
-  });
+  PlatformInt64 crateApiSkyYfNextMoon({required PlatformInt64 when, required int quarter});
 
-  Future<YfPiecesStep> crateApiAreaYfPieces({
-    required YfPlanet planet,
-    required YfShape shape,
-    required int deepest,
-  });
+  Future<YfPiecesStep> crateApiAreaYfPieces({required YfPlanet planet, required YfShape shape, required int deepest});
 
-  YfPrayerMethod crateApiSkyYfPrayerMethod({
-    required double lon,
-    required double lat,
-  });
+  YfPrayerMethod crateApiSkyYfPrayerMethod({required double lon, required double lat});
 
   YfPrayers crateApiSkyYfPrayers({
     required double lon,
@@ -1009,41 +792,19 @@ abstract class RustLibApi extends BaseApi {
 
   double crateApiSkyYfQibla({required double lon, required double lat});
 
-  (double, double)? crateApiCodesYfReadCode({
-    required String text,
-    required double nearLon,
-    required double nearLat,
-  });
+  (double, double)? crateApiCodesYfReadCode({required String text, required double nearLon, required double nearLat});
 
   YfLink? crateApiCodesYfReadLink({required String text});
 
-  Future<YfShape> crateApiSkyYfShadeShape({
-    required YfBuildings buildings,
-    required YfAngles sun,
-  });
+  Future<YfShape> crateApiSkyYfShadeShape({required YfBuildings buildings, required YfAngles sun});
 
-  Future<List<(double, double)>> crateApiViewYfSimplify({
-    required List<(double, double)> line,
-    required double off,
-  });
+  Future<List<(double, double)>> crateApiViewYfSimplify({required List<(double, double)> line, required double off});
 
-  YfAngles crateApiSkyYfSun({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  });
+  YfAngles crateApiSkyYfSun({required double lon, required double lat, required PlatformInt64 when});
 
-  YfSunDay crateApiSkyYfSunDay({
-    required double lon,
-    required double lat,
-    required PlatformInt64 date,
-  });
+  YfSunDay crateApiSkyYfSunDay({required double lon, required double lat, required PlatformInt64 date});
 
-  List<YfLight> crateApiSkyYfTonight({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  });
+  List<YfLight> crateApiSkyYfTonight({required double lon, required double lat, required PlatformInt64 when});
 
   YfTrip crateApiRouteYfTripSimple({
     required List<(double, double)> stops,
@@ -1052,23 +813,13 @@ abstract class RustLibApi extends BaseApi {
     required PlatformInt64 when,
   });
 
-  String crateApiCodesYfWriteCode({
-    required double lon,
-    required double lat,
-    required YfForm form,
-  });
+  String crateApiCodesYfWriteCode({required double lon, required double lat, required YfForm form});
 
-  YfZone crateApiCodesYfZone({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  });
+  YfZone crateApiCodesYfZone({required double lon, required double lat, required PlatformInt64 when});
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfBuildings;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfBuildings;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfBuildings;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfBuildings;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfBuildingsPtr;
 
@@ -1090,11 +841,9 @@ abstract class RustLibApi extends BaseApi {
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfGuidePtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfHeights;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfHeights;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfHeights;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfHeights;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHeightsPtr;
 
@@ -1104,11 +853,9 @@ abstract class RustLibApi extends BaseApi {
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHoursPtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfHowFar;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfHowFar;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfHowFar;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfHowFar;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHowFarPtr;
 
@@ -1142,35 +889,27 @@ abstract class RustLibApi extends BaseApi {
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfModelPtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPacking;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPacking;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPacking;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPacking;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPackingPtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPieces;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPieces;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPieces;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPieces;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPiecesPtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPlacesLoad;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPlacesLoad;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPlacesLoad;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPlacesLoad;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPlacesLoadPtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPlanet;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPlanet;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPlanet;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPlanet;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPlanetPtr;
 
@@ -1192,11 +931,9 @@ abstract class RustLibApi extends BaseApi {
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfShapePtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfSkyline;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfSkyline;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfSkyline;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfSkyline;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfSkylinePtr;
 
@@ -1230,14 +967,11 @@ abstract class RustLibApi extends BaseApi {
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWayPtr;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfWorldPlaces;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfWorldPlaces;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfWorldPlaces;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfWorldPlaces;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfWorldPlacesPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWorldPlacesPtr;
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -1260,10 +994,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_u_32,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_u_32, decodeErrorData: null),
         constMeta: kCrateApiSkyYfBuildingsCountConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -1296,10 +1027,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(eye, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiSkyYfBuildingsCoveredConstMeta,
         argValues: [that, lon, lat, azimuth, eye],
         apiImpl: this,
@@ -1308,26 +1036,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSkyYfBuildingsCoveredConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfBuildings_covered",
-        argNames: ["that", "lon", "lat", "azimuth", "eye"],
-      );
+      const TaskConstMeta(debugName: "YfBuildings_covered", argNames: ["that", "lon", "lat", "azimuth", "eye"]);
 
   @override
-  Future<YfBuildings> crateApiSkyYfBuildingsFromPieces({
-    required List<YfPieceAt> pieces,
-  }) {
+  Future<YfBuildings> crateApiSkyYfBuildingsFromPieces({required List<YfPieceAt> pieces}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_yf_piece_at(pieces, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 3,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -1342,10 +1060,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSkyYfBuildingsFromPiecesConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfBuildings_from_pieces",
-        argNames: ["pieces"],
-      );
+      const TaskConstMeta(debugName: "YfBuildings_from_pieces", argNames: ["pieces"]);
 
   @override
   bool crateApiSkyYfBuildingsInShade({
@@ -1367,10 +1082,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_box_autoadd_yf_angles(sun, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_bool,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_bool, decodeErrorData: null),
         constMeta: kCrateApiSkyYfBuildingsInShadeConstMeta,
         argValues: [that, lon, lat, sun],
         apiImpl: this,
@@ -1379,26 +1091,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSkyYfBuildingsInShadeConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfBuildings_in_shade",
-        argNames: ["that", "lon", "lat", "sun"],
-      );
+      const TaskConstMeta(debugName: "YfBuildings_in_shade", argNames: ["that", "lon", "lat", "sun"]);
 
   @override
-  Future<YfBuildings> crateApiSkyYfBuildingsNew({
-    required List<YfBuilding> list,
-  }) {
+  Future<YfBuildings> crateApiSkyYfBuildingsNew({required List<YfBuilding> list}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_yf_building(list, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 5,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -1429,17 +1131,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             serializer,
           );
           sse_encode_box_autoadd_yf_angles(sun, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 6,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_list_list_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_list_list_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiSkyYfBuildingsShadeConstMeta,
         argValues: [that, sun],
         apiImpl: this,
@@ -1448,16 +1142,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSkyYfBuildingsShadeConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfBuildings_shade",
-        argNames: ["that", "sun"],
-      );
+      const TaskConstMeta(debugName: "YfBuildings_shade", argNames: ["that", "sun"]);
 
   @override
-  Future<String> crateApiSkyYfBuildingsShadeJson({
-    required YfBuildings that,
-    required YfAngles sun,
-  }) {
+  Future<String> crateApiSkyYfBuildingsShadeJson({required YfBuildings that, required YfAngles sun}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -1467,17 +1155,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             serializer,
           );
           sse_encode_box_autoadd_yf_angles(sun, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 7,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiSkyYfBuildingsShadeJsonConstMeta,
         argValues: [that, sun],
         apiImpl: this,
@@ -1486,10 +1166,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSkyYfBuildingsShadeJsonConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfBuildings_shade_json",
-        argNames: ["that", "sun"],
-      );
+      const TaskConstMeta(debugName: "YfBuildings_shade_json", argNames: ["that", "sun"]);
 
   @override
   Future<double> crateApiSkyYfBuildingsShare({
@@ -1507,17 +1184,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           sse_encode_list_record_f_64_f_64(line, serializer);
           sse_encode_box_autoadd_yf_angles(sun, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 8,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiSkyYfBuildingsShareConstMeta,
         argValues: [that, line, sun],
         apiImpl: this,
@@ -1526,10 +1195,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSkyYfBuildingsShareConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfBuildings_share",
-        argNames: ["that", "line", "sun"],
-      );
+      const TaskConstMeta(debugName: "YfBuildings_share", argNames: ["that", "line", "sun"]);
 
   @override
   PlatformInt64 crateApiTilesYfCacheBytes({required YfCache that}) {
@@ -1537,16 +1203,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 9)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiTilesYfCacheBytesConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -1563,21 +1223,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 10,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 10, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTilesYfCacheClearConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -1589,34 +1238,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfCache_clear", argNames: ["that"]);
 
   @override
-  Future<YfKept?> crateApiTilesYfCacheGet({
-    required YfCache that,
-    required int z,
-    required int x,
-    required int y,
-  }) {
+  Future<YfKept?> crateApiTilesYfCacheGet({required YfCache that, required int z, required int x, required int y}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 11,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 11, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_yf_kept,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_yf_kept, decodeErrorData: null),
         constMeta: kCrateApiTilesYfCacheGetConstMeta,
         argValues: [that, z, x, y],
         apiImpl: this,
@@ -1624,28 +1257,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfCacheGetConstMeta => const TaskConstMeta(
-    debugName: "YfCache_get",
-    argNames: ["that", "z", "x", "y"],
-  );
+  TaskConstMeta get kCrateApiTilesYfCacheGetConstMeta =>
+      const TaskConstMeta(debugName: "YfCache_get", argNames: ["that", "z", "x", "y"]);
 
   @override
-  Future<YfCache> crateApiTilesYfCacheOpen({
-    required String file,
-    required PlatformInt64 most,
-  }) {
+  Future<YfCache> crateApiTilesYfCacheOpen({required String file, required PlatformInt64 most}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(file, serializer);
           sse_encode_i_64(most, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 12,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 12, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -1659,10 +1282,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfCacheOpenConstMeta => const TaskConstMeta(
-    debugName: "YfCache_open",
-    argNames: ["file", "most"],
-  );
+  TaskConstMeta get kCrateApiTilesYfCacheOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfCache_open", argNames: ["file", "most"]);
 
   @override
   Future<void> crateApiTilesYfCachePut({
@@ -1677,26 +1298,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
           sse_encode_i_64(when, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 13,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTilesYfCachePutConstMeta,
         argValues: [that, z, x, y, bytes, when],
         apiImpl: this,
@@ -1704,10 +1314,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfCachePutConstMeta => const TaskConstMeta(
-    debugName: "YfCache_put",
-    argNames: ["that", "z", "x", "y", "bytes", "when"],
-  );
+  TaskConstMeta get kCrateApiTilesYfCachePutConstMeta =>
+      const TaskConstMeta(debugName: "YfCache_put", argNames: ["that", "z", "x", "y", "bytes", "when"]);
 
   @override
   Future<void> crateApiVisitsYfFogClear({
@@ -1719,23 +1327,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
           sse_encode_list_record_f_64_f_64(line, serializer);
           sse_encode_f_64(wide, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 14,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 14, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogClearConstMeta,
         argValues: [that, line, wide],
         apiImpl: this,
@@ -1743,10 +1340,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogClearConstMeta => const TaskConstMeta(
-    debugName: "YfFog_clear",
-    argNames: ["that", "line", "wide"],
-  );
+  TaskConstMeta get kCrateApiVisitsYfFogClearConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_clear", argNames: ["that", "line", "wide"]);
 
   @override
   Future<YfFog> crateApiVisitsYfFogDefault() {
@@ -1754,16 +1349,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 15,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 15, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiVisitsYfFogDefaultConstMeta,
@@ -1777,27 +1366,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfFog_default", argNames: []);
 
   @override
-  bool crateApiVisitsYfFogHas({
-    required YfFog that,
-    required double lon,
-    required double lat,
-  }) {
+  bool crateApiVisitsYfFogHas({required YfFog that, required double lon, required double lat}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 16)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_bool,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_bool, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogHasConstMeta,
         argValues: [that, lon, lat],
         apiImpl: this,
@@ -1805,39 +1384,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogHasConstMeta => const TaskConstMeta(
-    debugName: "YfFog_has",
-    argNames: ["that", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiVisitsYfFogHasConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_has", argNames: ["that", "lon", "lat"]);
 
   @override
-  Future<void> crateApiVisitsYfFogJoin({
-    required YfFog that,
-    required YfFog other,
-  }) {
+  Future<void> crateApiVisitsYfFogJoin({required YfFog that, required YfFog other}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            other,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 17,
-            port: port_,
-          );
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(other, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 17, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogJoinConstMeta,
         argValues: [that, other],
         apiImpl: this,
@@ -1854,21 +1414,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 18,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 18, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogKm2ConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -1876,8 +1425,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogKm2ConstMeta =>
-      const TaskConstMeta(debugName: "YfFog_km2", argNames: ["that"]);
+  TaskConstMeta get kCrateApiVisitsYfFogKm2ConstMeta => const TaskConstMeta(debugName: "YfFog_km2", argNames: ["that"]);
 
   @override
   YfFog crateApiVisitsYfFogNew() {
@@ -1888,8 +1436,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 19)!;
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiVisitsYfFogNewConstMeta,
@@ -1899,8 +1446,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogNewConstMeta =>
-      const TaskConstMeta(debugName: "YfFog_new", argNames: []);
+  TaskConstMeta get kCrateApiVisitsYfFogNewConstMeta => const TaskConstMeta(debugName: "YfFog_new", argNames: []);
 
   @override
   Future<YfFog> crateApiVisitsYfFogRead({required List<int> bytes}) {
@@ -1909,16 +1455,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 20,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 20, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiVisitsYfFogReadConstMeta,
@@ -1941,23 +1481,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
           sse_encode_box_autoadd_yf_bounds(bounds, serializer);
           sse_encode_u_8(zoom, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 21,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_list_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_list_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogRingsConstMeta,
         argValues: [that, bounds, zoom],
         apiImpl: this,
@@ -1965,31 +1494,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogRingsConstMeta => const TaskConstMeta(
-    debugName: "YfFog_rings",
-    argNames: ["that", "bounds", "zoom"],
-  );
+  TaskConstMeta get kCrateApiVisitsYfFogRingsConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_rings", argNames: ["that", "bounds", "zoom"]);
 
   @override
-  Future<YfShape> crateApiVisitsYfFogShape({
-    required YfFog that,
-    required YfBounds bounds,
-  }) {
+  Future<YfShape> crateApiVisitsYfFogShape({required YfFog that, required YfBounds bounds}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
           sse_encode_box_autoadd_yf_bounds(bounds, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 22,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 22, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -2003,36 +1519,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogShapeConstMeta => const TaskConstMeta(
-    debugName: "YfFog_shape",
-    argNames: ["that", "bounds"],
-  );
+  TaskConstMeta get kCrateApiVisitsYfFogShapeConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_shape", argNames: ["that", "bounds"]);
 
   @override
-  Future<YfKnown> crateApiVisitsYfFogStreets({
-    required YfFog that,
-    required List<List<(double, double)>> streets,
-  }) {
+  Future<YfKnown> crateApiVisitsYfFogStreets({required YfFog that, required List<List<(double, double)>> streets}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
           sse_encode_list_list_record_f_64_f_64(streets, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 23,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 23, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_known,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_known, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogStreetsConstMeta,
         argValues: [that, streets],
         apiImpl: this,
@@ -2040,10 +1540,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfFogStreetsConstMeta => const TaskConstMeta(
-    debugName: "YfFog_streets",
-    argNames: ["that", "streets"],
-  );
+  TaskConstMeta get kCrateApiVisitsYfFogStreetsConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_streets", argNames: ["that", "streets"]);
 
   @override
   Future<Uint8List> crateApiVisitsYfFogWrite({required YfFog that}) {
@@ -2051,21 +1549,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 24,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 24, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfFogWriteConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -2077,27 +1564,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfFog_write", argNames: ["that"]);
 
   @override
-  YfNow crateApiGuideYfGuideAt({
-    required YfGuide that,
-    required YfFix fix,
-    YfOn? street,
-  }) {
+  YfNow crateApiGuideYfGuideAt({required YfGuide that, required YfFix fix, YfOn? street}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           sse_encode_box_autoadd_yf_fix(fix, serializer);
           sse_encode_opt_box_autoadd_yf_on(street, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 25)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_now,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_now, decodeErrorData: null),
         constMeta: kCrateApiGuideYfGuideAtConstMeta,
         argValues: [that, fix, street],
         apiImpl: this,
@@ -2105,10 +1582,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiGuideYfGuideAtConstMeta => const TaskConstMeta(
-    debugName: "YfGuide_at",
-    argNames: ["that", "fix", "street"],
-  );
+  TaskConstMeta get kCrateApiGuideYfGuideAtConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_at", argNames: ["that", "fix", "street"]);
 
   @override
   Float64List crateApiGuideYfGuideCorners({required YfGuide that}) {
@@ -2116,16 +1591,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_64_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_64_strict, decodeErrorData: null),
         constMeta: kCrateApiGuideYfGuideCornersConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -2137,30 +1606,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfGuide_corners", argNames: ["that"]);
 
   @override
-  Future<void> crateApiGuideYfGuideLandmarks({
-    required YfGuide that,
-    required List<YfLandmark> near,
-  }) {
+  Future<void> crateApiGuideYfGuideLandmarks({required YfGuide that, required List<YfLandmark> near}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           sse_encode_list_yf_landmark(near, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 27,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 27, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiGuideYfGuideLandmarksConstMeta,
         argValues: [that, near],
         apiImpl: this,
@@ -2169,10 +1624,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiGuideYfGuideLandmarksConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfGuide_landmarks",
-        argNames: ["that", "near"],
-      );
+      const TaskConstMeta(debugName: "YfGuide_landmarks", argNames: ["that", "near"]);
 
   @override
   void crateApiGuideYfGuideNewWay({required YfGuide that, required YfWay way}) {
@@ -2180,20 +1632,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            way,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(way, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 28)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiGuideYfGuideNewWayConstMeta,
         argValues: [that, way],
         apiImpl: this,
@@ -2201,33 +1644,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiGuideYfGuideNewWayConstMeta => const TaskConstMeta(
-    debugName: "YfGuide_new_way",
-    argNames: ["that", "way"],
-  );
+  TaskConstMeta get kCrateApiGuideYfGuideNewWayConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_new_way", argNames: ["that", "way"]);
 
   @override
-  Future<YfGuide> crateApiGuideYfGuideResume({
-    required YfWay way,
-    required String words,
-    required String state,
-  }) {
+  Future<YfGuide> crateApiGuideYfGuideResume({required YfWay way, required String words, required String state}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            way,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(way, serializer);
           sse_encode_String(words, serializer);
           sse_encode_String(state, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 29,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 29, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -2241,31 +1670,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiGuideYfGuideResumeConstMeta => const TaskConstMeta(
-    debugName: "YfGuide_resume",
-    argNames: ["way", "words", "state"],
-  );
+  TaskConstMeta get kCrateApiGuideYfGuideResumeConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_resume", argNames: ["way", "words", "state"]);
 
   @override
-  void crateApiGuideYfGuideSet({
-    required YfGuide that,
-    required YfGuideWays ways,
-  }) {
+  void crateApiGuideYfGuideSet({required YfGuide that, required YfGuideWays ways}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           sse_encode_box_autoadd_yf_guide_ways(ways, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 30)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiGuideYfGuideSetConstMeta,
         argValues: [that, ways],
         apiImpl: this,
@@ -2277,27 +1695,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfGuide_set", argNames: ["that", "ways"]);
 
   @override
-  Future<YfGuide> crateApiGuideYfGuideStart({
-    required YfWay way,
-    required String words,
-    required YfGuideWays ways,
-  }) {
+  Future<YfGuide> crateApiGuideYfGuideStart({required YfWay way, required String words, required YfGuideWays ways}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            way,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(way, serializer);
           sse_encode_String(words, serializer);
           sse_encode_box_autoadd_yf_guide_ways(ways, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 31,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 31, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -2311,10 +1717,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiGuideYfGuideStartConstMeta => const TaskConstMeta(
-    debugName: "YfGuide_start",
-    argNames: ["way", "words", "ways"],
-  );
+  TaskConstMeta get kCrateApiGuideYfGuideStartConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_start", argNames: ["way", "words", "ways"]);
 
   @override
   String crateApiGuideYfGuideState({required YfGuide that}) {
@@ -2322,16 +1726,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 32)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiGuideYfGuideStateConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -2343,25 +1741,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfGuide_state", argNames: ["that"]);
 
   @override
-  YfNow crateApiGuideYfGuideTick({
-    required YfGuide that,
-    required double when,
-  }) {
+  YfNow crateApiGuideYfGuideTick({required YfGuide that, required double when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           sse_encode_f_64(when, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 33)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_now,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_now, decodeErrorData: null),
         constMeta: kCrateApiGuideYfGuideTickConstMeta,
         argValues: [that, when],
         apiImpl: this,
@@ -2369,31 +1758,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiGuideYfGuideTickConstMeta => const TaskConstMeta(
-    debugName: "YfGuide_tick",
-    argNames: ["that", "when"],
-  );
+  TaskConstMeta get kCrateApiGuideYfGuideTickConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_tick", argNames: ["that", "when"]);
 
   @override
-  void crateApiGuideYfGuideWords({
-    required YfGuide that,
-    required String words,
-  }) {
+  void crateApiGuideYfGuideWords({required YfGuide that, required String words}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(that, serializer);
           sse_encode_String(words, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 34)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiGuideYfGuideWordsConstMeta,
         argValues: [that, words],
         apiImpl: this,
@@ -2401,38 +1779,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiGuideYfGuideWordsConstMeta => const TaskConstMeta(
-    debugName: "YfGuide_words",
-    argNames: ["that", "words"],
-  );
+  TaskConstMeta get kCrateApiGuideYfGuideWordsConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_words", argNames: ["that", "words"]);
 
   @override
-  Future<double?> crateApiViewYfHeightsAt({
-    required YfHeights that,
-    required double lon,
-    required double lat,
-  }) {
+  Future<double?> crateApiViewYfHeightsAt({required YfHeights that, required double lon, required double lat}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 35,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 35, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsAtConstMeta,
         argValues: [that, lon, lat],
         apiImpl: this,
@@ -2440,10 +1801,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHeightsAtConstMeta => const TaskConstMeta(
-    debugName: "YfHeights_at",
-    argNames: ["that", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiViewYfHeightsAtConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_at", argNames: ["that", "lon", "lat"]);
 
   @override
   Future<YfModel> crateApiViewYfHeightsCity({
@@ -2456,19 +1815,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_box_autoadd_yf_bounds(bounds, serializer);
           sse_encode_list_yf_piece_at(pieces, serializer);
           sse_encode_box_autoadd_yf_model_wish(wish, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 36,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 36, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -2482,10 +1833,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHeightsCityConstMeta => const TaskConstMeta(
-    debugName: "YfHeights_city",
-    argNames: ["that", "bounds", "pieces", "wish"],
-  );
+  TaskConstMeta get kCrateApiViewYfHeightsCityConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_city", argNames: ["that", "bounds", "pieces", "wish"]);
 
   @override
   Future<Uint8List?> crateApiViewYfHeightsContours({
@@ -2499,25 +1848,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
           sse_encode_f_64(step, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 37,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 37, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_list_prim_u_8_strict, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsContoursConstMeta,
         argValues: [that, z, x, y, step],
         apiImpl: this,
@@ -2526,10 +1864,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiViewYfHeightsContoursConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfHeights_contours",
-        argNames: ["that", "z", "x", "y", "step"],
-      );
+      const TaskConstMeta(debugName: "YfHeights_contours", argNames: ["that", "z", "x", "y", "step"]);
 
   @override
   Future<void> crateApiViewYfHeightsGive({
@@ -2543,25 +1878,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
           sse_encode_list_prim_u_8_loose(picture, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 38,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 38, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiViewYfHeightsGiveConstMeta,
         argValues: [that, z, x, y, picture],
         apiImpl: this,
@@ -2569,10 +1893,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHeightsGiveConstMeta => const TaskConstMeta(
-    debugName: "YfHeights_give",
-    argNames: ["that", "z", "x", "y", "picture"],
-  );
+  TaskConstMeta get kCrateApiViewYfHeightsGiveConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_give", argNames: ["that", "z", "x", "y", "picture"]);
 
   @override
   Future<List<YfPieceId>> crateApiViewYfHeightsMissing({
@@ -2583,22 +1905,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_list_record_f_64_f_64(line, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 39,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 39, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_piece_id,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_piece_id, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsMissingConstMeta,
         argValues: [that, line],
         apiImpl: this,
@@ -2607,28 +1918,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiViewYfHeightsMissingConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfHeights_missing",
-        argNames: ["that", "line"],
-      );
+      const TaskConstMeta(debugName: "YfHeights_missing", argNames: ["that", "line"]);
 
   @override
-  Future<YfHeights> crateApiViewYfHeightsOpen({
-    required List<String> files,
-    required int zoom,
-  }) {
+  Future<YfHeights> crateApiViewYfHeightsOpen({required List<String> files, required int zoom}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_String(files, serializer);
           sse_encode_u_8(zoom, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 40,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 40, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -2642,10 +1942,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHeightsOpenConstMeta => const TaskConstMeta(
-    debugName: "YfHeights_open",
-    argNames: ["files", "zoom"],
-  );
+  TaskConstMeta get kCrateApiViewYfHeightsOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_open", argNames: ["files", "zoom"]);
 
   @override
   Future<List<YfPeakSeen>> crateApiViewYfHeightsPeaks({
@@ -2659,10 +1957,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
             skyline,
             serializer,
@@ -2670,17 +1965,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_yf_peak(peaks, serializer);
           sse_encode_f_64(far, serializer);
           sse_encode_f_64(apart, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 41,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 41, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_peak_seen,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_peak_seen, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsPeaksConstMeta,
         argValues: [that, skyline, peaks, far, apart],
         apiImpl: this,
@@ -2688,10 +1975,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHeightsPeaksConstMeta => const TaskConstMeta(
-    debugName: "YfHeights_peaks",
-    argNames: ["that", "skyline", "peaks", "far", "apart"],
-  );
+  TaskConstMeta get kCrateApiViewYfHeightsPeaksConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_peaks", argNames: ["that", "skyline", "peaks", "far", "apart"]);
 
   @override
   Future<List<YfHeightAt>> crateApiViewYfHeightsProfile({
@@ -2703,23 +1988,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_list_record_f_64_f_64(line, serializer);
           sse_encode_u_32(most, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 42,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 42, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_height_at,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_height_at, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsProfileConstMeta,
         argValues: [that, line, most],
         apiImpl: this,
@@ -2728,10 +2002,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiViewYfHeightsProfileConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfHeights_profile",
-        argNames: ["that", "line", "most"],
-      );
+      const TaskConstMeta(debugName: "YfHeights_profile", argNames: ["that", "line", "most"]);
 
   @override
   Future<YfSkyline?> crateApiViewYfHeightsSkyline({
@@ -2746,24 +2017,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_f_64(eye, serializer);
           sse_encode_f_64(far, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 43,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 43, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -2778,10 +2038,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiViewYfHeightsSkylineConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfHeights_skyline",
-        argNames: ["that", "lon", "lat", "eye", "far", "stop"],
-      );
+      const TaskConstMeta(debugName: "YfHeights_skyline", argNames: ["that", "lon", "lat", "eye", "far", "stop"]);
 
   @override
   Future<Uint8List?> crateApiViewYfHeightsSlopes({
@@ -2794,24 +2051,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 44,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 44, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_list_prim_u_8_strict, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsSlopesConstMeta,
         argValues: [that, z, x, y],
         apiImpl: this,
@@ -2820,38 +2066,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiViewYfHeightsSlopesConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfHeights_slopes",
-        argNames: ["that", "z", "x", "y"],
-      );
+      const TaskConstMeta(debugName: "YfHeights_slopes", argNames: ["that", "z", "x", "y"]);
 
   @override
-  Future<YfSteep?> crateApiViewYfHeightsSteep({
-    required YfHeights that,
-    required double lon,
-    required double lat,
-  }) {
+  Future<YfSteep?> crateApiViewYfHeightsSteep({required YfHeights that, required double lon, required double lat}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 45,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 45, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_yf_steep,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_yf_steep, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsSteepConstMeta,
         argValues: [that, lon, lat],
         apiImpl: this,
@@ -2859,10 +2087,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHeightsSteepConstMeta => const TaskConstMeta(
-    debugName: "YfHeights_steep",
-    argNames: ["that", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiViewYfHeightsSteepConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_steep", argNames: ["that", "lon", "lat"]);
 
   @override
   int crateApiViewYfHeightsZoom({required YfHeights that}) {
@@ -2870,16 +2096,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 46)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_u_8,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_u_8, decodeErrorData: null),
         constMeta: kCrateApiViewYfHeightsZoomConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -2900,18 +2120,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(that, serializer);
           sse_encode_i_64(leave, serializer);
           sse_encode_i_64(arrive, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 47)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_advice,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_advice, decodeErrorData: null),
         constMeta: kCrateApiHoursYfHoursAdviceConstMeta,
         argValues: [that, leave, arrive],
         apiImpl: this,
@@ -2919,33 +2133,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiHoursYfHoursAdviceConstMeta => const TaskConstMeta(
-    debugName: "YfHours_advice",
-    argNames: ["that", "leave", "arrive"],
-  );
+  TaskConstMeta get kCrateApiHoursYfHoursAdviceConstMeta =>
+      const TaskConstMeta(debugName: "YfHours_advice", argNames: ["that", "leave", "arrive"]);
 
   @override
-  List<YfDayHours> crateApiHoursYfHoursDays({
-    required YfHours that,
-    required PlatformInt64 from,
-    required int many,
-  }) {
+  List<YfDayHours> crateApiHoursYfHoursDays({required YfHours that, required PlatformInt64 from, required int many}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(that, serializer);
           sse_encode_i_64(from, serializer);
           sse_encode_u_32(many, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 48)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_day_hours,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_day_hours, decodeErrorData: null),
         constMeta: kCrateApiHoursYfHoursDaysConstMeta,
         argValues: [that, from, many],
         apiImpl: this,
@@ -2953,31 +2155,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiHoursYfHoursDaysConstMeta => const TaskConstMeta(
-    debugName: "YfHours_days",
-    argNames: ["that", "from", "many"],
-  );
+  TaskConstMeta get kCrateApiHoursYfHoursDaysConstMeta =>
+      const TaskConstMeta(debugName: "YfHours_days", argNames: ["that", "from", "many"]);
 
   @override
-  YfOpenNow crateApiHoursYfHoursNow({
-    required YfHours that,
-    required PlatformInt64 when,
-  }) {
+  YfOpenNow crateApiHoursYfHoursNow({required YfHours that, required PlatformInt64 when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(that, serializer);
           sse_encode_i_64(when, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 49)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_open_now,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_open_now, decodeErrorData: null),
         constMeta: kCrateApiHoursYfHoursNowConstMeta,
         argValues: [that, when],
         apiImpl: this,
@@ -2989,11 +2180,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfHours_now", argNames: ["that", "when"]);
 
   @override
-  YfHours crateApiHoursYfHoursRead({
-    required String text,
-    required double lon,
-    required double lat,
-  }) {
+  YfHours crateApiHoursYfHoursRead({required String text, required double lon, required double lat}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -3015,10 +2202,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiHoursYfHoursReadConstMeta => const TaskConstMeta(
-    debugName: "YfHours_read",
-    argNames: ["text", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiHoursYfHoursReadConstMeta =>
+      const TaskConstMeta(debugName: "YfHours_read", argNames: ["text", "lon", "lat"]);
 
   @override
   Future<YfHowFar> crateApiPackYfHowFarDefault() {
@@ -3026,12 +2211,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 51,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 51, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3068,8 +2248,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiPackYfHowFarNewConstMeta =>
-      const TaskConstMeta(debugName: "YfHowFar_new", argNames: []);
+  TaskConstMeta get kCrateApiPackYfHowFarNewConstMeta => const TaskConstMeta(debugName: "YfHowFar_new", argNames: []);
 
   @override
   double crateApiPackYfHowFarPart({required YfHowFar that}) {
@@ -3077,16 +2256,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 53)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiPackYfHowFarPartConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3098,32 +2271,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfHowFar_part", argNames: ["that"]);
 
   @override
-  Future<YfAddress> crateApiSearchYfIndexAt({
-    required YfIndex that,
-    required double lon,
-    required double lat,
-  }) {
+  Future<YfAddress> crateApiSearchYfIndexAt({required YfIndex that, required double lon, required double lat}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 54,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 54, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_address,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_address, decodeErrorData: null),
         constMeta: kCrateApiSearchYfIndexAtConstMeta,
         argValues: [that, lon, lat],
         apiImpl: this,
@@ -3131,10 +2289,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSearchYfIndexAtConstMeta => const TaskConstMeta(
-    debugName: "YfIndex_at",
-    argNames: ["that", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiSearchYfIndexAtConstMeta =>
+      const TaskConstMeta(debugName: "YfIndex_at", argNames: ["that", "lon", "lat"]);
 
   @override
   PlatformInt64 crateApiSearchYfIndexCount({required YfIndex that}) {
@@ -3142,16 +2298,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 55)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiSearchYfIndexCountConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3172,26 +2322,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(that, serializer);
           sse_encode_box_autoadd_yf_filter(only, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 56,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 56, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiSearchYfIndexCountInsideConstMeta,
         argValues: [that, only, stop],
         apiImpl: this,
@@ -3200,41 +2336,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiSearchYfIndexCountInsideConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfIndex_count_inside",
-        argNames: ["that", "only", "stop"],
-      );
+      const TaskConstMeta(debugName: "YfIndex_count_inside", argNames: ["that", "only", "stop"]);
 
   @override
-  Future<YfAnswer> crateApiSearchYfIndexFind({
-    required YfIndex that,
-    required YfAsk ask,
-    required YfStop stop,
-  }) {
+  Future<YfAnswer> crateApiSearchYfIndexFind({required YfIndex that, required YfAsk ask, required YfStop stop}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(that, serializer);
           sse_encode_box_autoadd_yf_ask(ask, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 57,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 57, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_answer,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_answer, decodeErrorData: null),
         constMeta: kCrateApiSearchYfIndexFindConstMeta,
         argValues: [that, ask, stop],
         apiImpl: this,
@@ -3242,10 +2357,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSearchYfIndexFindConstMeta => const TaskConstMeta(
-    debugName: "YfIndex_find",
-    argNames: ["that", "ask", "stop"],
-  );
+  TaskConstMeta get kCrateApiSearchYfIndexFindConstMeta =>
+      const TaskConstMeta(debugName: "YfIndex_find", argNames: ["that", "ask", "stop"]);
 
   @override
   Future<List<YfNear>> crateApiSearchYfIndexNear({
@@ -3261,27 +2374,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_box_autoadd_yf_filter(only, serializer);
           sse_encode_f_64(within, serializer);
           sse_encode_u_32(most, serializer);
           sse_encode_i_64(when, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 58,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 58, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_near,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_near, decodeErrorData: null),
         constMeta: kCrateApiSearchYfIndexNearConstMeta,
         argValues: [that, lon, lat, only, within, most, when],
         apiImpl: this,
@@ -3301,12 +2403,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_String(files, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 59,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 59, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3334,24 +2431,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(that, serializer);
           sse_encode_i_64(id, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 60,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 60, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_yf_place,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_yf_place, decodeErrorData: null),
         constMeta: kCrateApiSearchYfIndexPlaceConstMeta,
         argValues: [that, id, lon, lat],
         apiImpl: this,
@@ -3359,10 +2445,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSearchYfIndexPlaceConstMeta => const TaskConstMeta(
-    debugName: "YfIndex_place",
-    argNames: ["that", "id", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiSearchYfIndexPlaceConstMeta =>
+      const TaskConstMeta(debugName: "YfIndex_place", argNames: ["that", "id", "lon", "lat"]);
 
   @override
   Future<YfJob> crateApiAreaYfJobBegin({
@@ -3393,44 +2477,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           sse_encode_list_prim_u_8_loose(about, serializer);
           sse_encode_i_64(made, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            shape,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(shape, serializer);
           sse_encode_opt_String(oldMap, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-            sums,
-            serializer,
-          );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 61,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(sums, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 61, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiAreaYfJobBeginConstMeta,
-        argValues: [
-          to,
-          id,
-          planet,
-          pieces,
-          about,
-          made,
-          shape,
-          oldMap,
-          sums,
-          stop,
-        ],
+        argValues: [to, id, planet, pieces, about, made, shape, oldMap, sums, stop],
         apiImpl: this,
       ),
     );
@@ -3438,18 +2496,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiAreaYfJobBeginConstMeta => const TaskConstMeta(
     debugName: "YfJob_begin",
-    argNames: [
-      "to",
-      "id",
-      "planet",
-      "pieces",
-      "about",
-      "made",
-      "shape",
-      "oldMap",
-      "sums",
-      "stop",
-    ],
+    argNames: ["to", "id", "planet", "pieces", "about", "made", "shape", "oldMap", "sums", "stop"],
   );
 
   @override
@@ -3458,21 +2505,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 62,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 62, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfJobFinishConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3493,23 +2529,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(that, serializer);
           sse_encode_i_64(from, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 63,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 63, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_progress,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_progress, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfJobGiveConstMeta,
         argValues: [that, from, bytes],
         apiImpl: this,
@@ -3517,28 +2542,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfJobGiveConstMeta => const TaskConstMeta(
-    debugName: "YfJob_give",
-    argNames: ["that", "from", "bytes"],
-  );
+  TaskConstMeta get kCrateApiAreaYfJobGiveConstMeta =>
+      const TaskConstMeta(debugName: "YfJob_give", argNames: ["that", "from", "bytes"]);
 
   @override
-  Future<YfJob?> crateApiAreaYfJobGoOn({
-    required String to,
-    required String id,
-  }) {
+  Future<YfJob?> crateApiAreaYfJobGoOn({required String to, required String id}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(to, serializer);
           sse_encode_String(id, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 64,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 64, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3561,21 +2576,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 65,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 65, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_range,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_range, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfJobLeftConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3583,8 +2587,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfJobLeftConstMeta =>
-      const TaskConstMeta(debugName: "YfJob_left", argNames: ["that"]);
+  TaskConstMeta get kCrateApiAreaYfJobLeftConstMeta => const TaskConstMeta(debugName: "YfJob_left", argNames: ["that"]);
 
   @override
   YfProgress crateApiAreaYfJobProgress({required YfJob that}) {
@@ -3592,16 +2595,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 66)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_progress,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_progress, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfJobProgressConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3613,32 +2610,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfJob_progress", argNames: ["that"]);
 
   @override
-  Future<List<YfLand>> crateApiAreaYfLandsList({
-    required YfLands that,
-    required String language,
-    String? country,
-  }) {
+  Future<List<YfLand>> crateApiAreaYfLandsList({required YfLands that, required String language, String? country}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(that, serializer);
           sse_encode_String(language, serializer);
           sse_encode_opt_String(country, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 67,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 67, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_land,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_land, decodeErrorData: null),
         constMeta: kCrateApiAreaYfLandsListConstMeta,
         argValues: [that, language, country],
         apiImpl: this,
@@ -3646,10 +2628,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfLandsListConstMeta => const TaskConstMeta(
-    debugName: "YfLands_list",
-    argNames: ["that", "language", "country"],
-  );
+  TaskConstMeta get kCrateApiAreaYfLandsListConstMeta =>
+      const TaskConstMeta(debugName: "YfLands_list", argNames: ["that", "language", "country"]);
 
   @override
   Future<YfLands> crateApiAreaYfLandsRead({required List<int> bytes}) {
@@ -3658,12 +2638,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 68,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 68, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3681,25 +2656,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfLands_read", argNames: ["bytes"]);
 
   @override
-  Future<YfShape?> crateApiAreaYfLandsShape({
-    required YfLands that,
-    required String code,
-  }) {
+  Future<YfShape?> crateApiAreaYfLandsShape({required YfLands that, required String code}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(that, serializer);
           sse_encode_String(code, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 69,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 69, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3713,36 +2677,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfLandsShapeConstMeta => const TaskConstMeta(
-    debugName: "YfLands_shape",
-    argNames: ["that", "code"],
-  );
+  TaskConstMeta get kCrateApiAreaYfLandsShapeConstMeta =>
+      const TaskConstMeta(debugName: "YfLands_shape", argNames: ["that", "code"]);
 
   @override
-  Future<String> crateApiFilesYfLayerForMap({
-    required YfLayer that,
-    required double off,
-  }) {
+  Future<String> crateApiFilesYfLayerForMap({required YfLayer that, required double off}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(that, serializer);
           sse_encode_f_64(off, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 70,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 70, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiFilesYfLayerForMapConstMeta,
         argValues: [that, off],
         apiImpl: this,
@@ -3750,10 +2698,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiFilesYfLayerForMapConstMeta => const TaskConstMeta(
-    debugName: "YfLayer_for_map",
-    argNames: ["that", "off"],
-  );
+  TaskConstMeta get kCrateApiFilesYfLayerForMapConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_for_map", argNames: ["that", "off"]);
 
   @override
   Future<List<YfLineAbout>> crateApiFilesYfLayerLines({required YfLayer that}) {
@@ -3761,21 +2707,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 71,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 71, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_line_about,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_line_about, decodeErrorData: null),
         constMeta: kCrateApiFilesYfLayerLinesConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3799,12 +2734,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_String(name, serializer);
           sse_encode_list_yf_mark(marks, serializer);
           sse_encode_list_yf_file_line(lines, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 72,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 72, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3818,10 +2748,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiFilesYfLayerMakeConstMeta => const TaskConstMeta(
-    debugName: "YfLayer_make",
-    argNames: ["name", "marks", "lines"],
-  );
+  TaskConstMeta get kCrateApiFilesYfLayerMakeConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_make", argNames: ["name", "marks", "lines"]);
 
   @override
   Future<List<YfMark>> crateApiFilesYfLayerMarks({required YfLayer that}) {
@@ -3829,21 +2757,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 73,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 73, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_mark,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_mark, decodeErrorData: null),
         constMeta: kCrateApiFilesYfLayerMarksConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3860,16 +2777,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 74)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiFilesYfLayerNameConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -3881,22 +2792,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfLayer_name", argNames: ["that"]);
 
   @override
-  Future<YfLayer> crateApiFilesYfLayerOpen({
-    required String path,
-    required String name,
-  }) {
+  Future<YfLayer> crateApiFilesYfLayerOpen({required String path, required String name}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(path, serializer);
           sse_encode_String(name, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 75,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 75, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3910,28 +2813,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiFilesYfLayerOpenConstMeta => const TaskConstMeta(
-    debugName: "YfLayer_open",
-    argNames: ["path", "name"],
-  );
+  TaskConstMeta get kCrateApiFilesYfLayerOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_open", argNames: ["path", "name"]);
 
   @override
-  Future<YfLayer> crateApiFilesYfLayerRead({
-    required List<int> data,
-    required String name,
-  }) {
+  Future<YfLayer> crateApiFilesYfLayerRead({required List<int> data, required String name}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_prim_u_8_loose(data, serializer);
           sse_encode_String(name, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 76,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 76, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -3945,36 +2838,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiFilesYfLayerReadConstMeta => const TaskConstMeta(
-    debugName: "YfLayer_read",
-    argNames: ["data", "name"],
-  );
+  TaskConstMeta get kCrateApiFilesYfLayerReadConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_read", argNames: ["data", "name"]);
 
   @override
-  Future<List<List<YfTrackStep>>> crateApiFilesYfLayerSteps({
-    required YfLayer that,
-    required int line,
-  }) {
+  Future<List<List<YfTrackStep>>> crateApiFilesYfLayerSteps({required YfLayer that, required int line}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(that, serializer);
           sse_encode_u_32(line, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 77,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 77, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_list_yf_track_step,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_list_yf_track_step, decodeErrorData: null),
         constMeta: kCrateApiFilesYfLayerStepsConstMeta,
         argValues: [that, line],
         apiImpl: this,
@@ -3982,36 +2859,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiFilesYfLayerStepsConstMeta => const TaskConstMeta(
-    debugName: "YfLayer_steps",
-    argNames: ["that", "line"],
-  );
+  TaskConstMeta get kCrateApiFilesYfLayerStepsConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_steps", argNames: ["that", "line"]);
 
   @override
-  Future<Uint8List> crateApiFilesYfLayerWrite({
-    required YfLayer that,
-    required YfFileForm form,
-  }) {
+  Future<Uint8List> crateApiFilesYfLayerWrite({required YfLayer that, required YfFileForm form}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(that, serializer);
           sse_encode_yf_file_form(form, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 78,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 78, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiFilesYfLayerWriteConstMeta,
         argValues: [that, form],
         apiImpl: this,
@@ -4019,10 +2880,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiFilesYfLayerWriteConstMeta => const TaskConstMeta(
-    debugName: "YfLayer_write",
-    argNames: ["that", "form"],
-  );
+  TaskConstMeta get kCrateApiFilesYfLayerWriteConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_write", argNames: ["that", "form"]);
 
   @override
   Future<YfModel> crateApiViewYfModelFlat({
@@ -4037,12 +2896,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_box_autoadd_yf_bounds(bounds, serializer);
           sse_encode_list_yf_building(buildings, serializer);
           sse_encode_box_autoadd_yf_model_wish(wish, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 79,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 79, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4056,10 +2910,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfModelFlatConstMeta => const TaskConstMeta(
-    debugName: "YfModel_flat",
-    argNames: ["bounds", "buildings", "wish"],
-  );
+  TaskConstMeta get kCrateApiViewYfModelFlatConstMeta =>
+      const TaskConstMeta(debugName: "YfModel_flat", argNames: ["bounds", "buildings", "wish"]);
 
   @override
   PlatformInt64 crateApiViewYfModelSides({required YfModel that}) {
@@ -4067,16 +2919,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 80)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfModelSidesConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4093,21 +2939,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 81,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 81, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: null),
         constMeta: kCrateApiViewYfModelStlConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4119,30 +2954,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfModel_stl", argNames: ["that"]);
 
   @override
-  Future<Uint8List> crateApiViewYfModelThreeMf({
-    required YfModel that,
-    required String name,
-  }) {
+  Future<Uint8List> crateApiViewYfModelThreeMf({required YfModel that, required String name}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(that, serializer);
           sse_encode_String(name, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 82,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 82, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiViewYfModelThreeMfConstMeta,
         argValues: [that, name],
         apiImpl: this,
@@ -4150,39 +2971,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfModelThreeMfConstMeta => const TaskConstMeta(
-    debugName: "YfModel_three_mf",
-    argNames: ["that", "name"],
-  );
+  TaskConstMeta get kCrateApiViewYfModelThreeMfConstMeta =>
+      const TaskConstMeta(debugName: "YfModel_three_mf", argNames: ["that", "name"]);
 
   @override
-  Future<PlatformInt64> crateApiRouteYfPackingFinish({
-    required YfPacking that,
-    required YfStop stop,
-  }) {
+  Future<PlatformInt64> crateApiRouteYfPackingFinish({required YfPacking that, required YfStop stop}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-            that,
-            serializer,
-          );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 83,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(that, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 83, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfPackingFinishConstMeta,
         argValues: [that, stop],
         apiImpl: this,
@@ -4191,10 +2993,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiRouteYfPackingFinishConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfPacking_finish",
-        argNames: ["that", "stop"],
-      );
+      const TaskConstMeta(debugName: "YfPacking_finish", argNames: ["that", "stop"]);
 
   @override
   Future<void> crateApiRouteYfPackingGive({
@@ -4206,23 +3005,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(that, serializer);
           sse_encode_i_64(from, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 84,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 84, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfPackingGiveConstMeta,
         argValues: [that, from, bytes],
         apiImpl: this,
@@ -4230,10 +3018,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfPackingGiveConstMeta => const TaskConstMeta(
-    debugName: "YfPacking_give",
-    argNames: ["that", "from", "bytes"],
-  );
+  TaskConstMeta get kCrateApiRouteYfPackingGiveConstMeta =>
+      const TaskConstMeta(debugName: "YfPacking_give", argNames: ["that", "from", "bytes"]);
 
   @override
   Future<YfPacking> crateApiRouteYfPackingOpen({
@@ -4248,12 +3034,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_yf_part(files, serializer);
           sse_encode_list_list_prim_f_64_strict(shapes, serializer);
           sse_encode_String(to, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 85,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 85, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4267,10 +3048,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfPackingOpenConstMeta => const TaskConstMeta(
-    debugName: "YfPacking_open",
-    argNames: ["files", "shapes", "to"],
-  );
+  TaskConstMeta get kCrateApiRouteYfPackingOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfPacking_open", argNames: ["files", "shapes", "to"]);
 
   @override
   Future<List<YfRange>> crateApiRouteYfPackingWants({required YfPacking that}) {
@@ -4278,21 +3057,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 86,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 86, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_range,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_range, decodeErrorData: null),
         constMeta: kCrateApiRouteYfPackingWantsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4309,16 +3077,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 87)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_range,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_range, decodeErrorData: null),
         constMeta: kCrateApiAreaYfPiecesAboutAtConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4335,16 +3097,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 88)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiAreaYfPiecesBytesConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4361,16 +3117,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(that, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 89)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiAreaYfPiecesCountConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4382,11 +3132,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfPieces_count", argNames: ["that"]);
 
   @override
-  Future<void> crateApiAreaYfPiecesMarkSame({
-    required YfPieces that,
-    required String oldMap,
-    required YfSums sums,
-  }) {
+  Future<void> crateApiAreaYfPiecesMarkSame({required YfPieces that, required String oldMap, required YfSums sums}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -4396,21 +3142,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             serializer,
           );
           sse_encode_String(oldMap, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-            sums,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 90,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(sums, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 90, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfPiecesMarkSameConstMeta,
         argValues: [that, oldMap, sums],
         apiImpl: this,
@@ -4419,10 +3154,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiAreaYfPiecesMarkSameConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfPieces_mark_same",
-        argNames: ["that", "oldMap", "sums"],
-      );
+      const TaskConstMeta(debugName: "YfPieces_mark_same", argNames: ["that", "oldMap", "sums"]);
 
   @override
   Future<PlatformInt64> crateApiAreaYfPiecesToLoad({required YfPieces that}) {
@@ -4430,21 +3162,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 91,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 91, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiAreaYfPiecesToLoadConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4470,16 +3191,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             world,
             serializer,
           );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            shape,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 92,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(shape, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 92, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4494,10 +3207,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiPackYfPlacesLoadBeginConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfPlacesLoad_begin",
-        argNames: ["folder", "world", "shape"],
-      );
+      const TaskConstMeta(debugName: "YfPlacesLoad_begin", argNames: ["folder", "world", "shape"]);
 
   @override
   PlatformInt64 crateApiPackYfPlacesLoadBytes({required YfPlacesLoad that}) {
@@ -4511,10 +3221,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 93)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiPackYfPlacesLoadBytesConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4537,10 +3244,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 94)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiPackYfPlacesLoadDoneConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4567,17 +3271,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
           sse_encode_i_64(from, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 95,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 95, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiPackYfPlacesLoadGiveConstMeta,
         argValues: [that, from, bytes],
         apiImpl: this,
@@ -4586,15 +3282,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiPackYfPlacesLoadGiveConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfPlacesLoad_give",
-        argNames: ["that", "from", "bytes"],
-      );
+      const TaskConstMeta(debugName: "YfPlacesLoad_give", argNames: ["that", "from", "bytes"]);
 
   @override
-  Future<List<YfRange>> crateApiPackYfPlacesLoadLeft({
-    required YfPlacesLoad that,
-  }) {
+  Future<List<YfRange>> crateApiPackYfPlacesLoadLeft({required YfPlacesLoad that}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -4603,17 +3294,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             that,
             serializer,
           );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 96,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 96, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_range,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_range, decodeErrorData: null),
         constMeta: kCrateApiPackYfPlacesLoadLeftConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4630,12 +3313,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 97,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 97, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4662,23 +3340,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(that, serializer);
           sse_encode_i_64(from, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 98,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 98, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTilesYfPlanetGiveConstMeta,
         argValues: [that, from, bytes],
         apiImpl: this,
@@ -4686,28 +3353,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfPlanetGiveConstMeta => const TaskConstMeta(
-    debugName: "YfPlanet_give",
-    argNames: ["that", "from", "bytes"],
-  );
+  TaskConstMeta get kCrateApiTilesYfPlanetGiveConstMeta =>
+      const TaskConstMeta(debugName: "YfPlanet_give", argNames: ["that", "from", "bytes"]);
 
   @override
-  Future<YfPlanet> crateApiTilesYfPlanetLoad({
-    required String id,
-    required List<int> saved,
-  }) {
+  Future<YfPlanet> crateApiTilesYfPlanetLoad({required String id, required List<int> saved}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(id, serializer);
           sse_encode_list_prim_u_8_loose(saved, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 99,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 99, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4721,10 +3378,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfPlanetLoadConstMeta => const TaskConstMeta(
-    debugName: "YfPlanet_load",
-    argNames: ["id", "saved"],
-  );
+  TaskConstMeta get kCrateApiTilesYfPlanetLoadConstMeta =>
+      const TaskConstMeta(debugName: "YfPlanet_load", argNames: ["id", "saved"]);
 
   @override
   YfPlanet crateApiTilesYfPlanetNew() {
@@ -4732,11 +3387,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 100,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 100)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4750,8 +3401,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfPlanetNewConstMeta =>
-      const TaskConstMeta(debugName: "YfPlanet_new", argNames: []);
+  TaskConstMeta get kCrateApiTilesYfPlanetNewConstMeta => const TaskConstMeta(debugName: "YfPlanet_new", argNames: []);
 
   @override
   Future<YfPieceStep> crateApiTilesYfPlanetPiece({
@@ -4764,24 +3414,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 101,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 101, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_piece_step,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_piece_step, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTilesYfPlanetPieceConstMeta,
         argValues: [that, z, x, y],
         apiImpl: this,
@@ -4789,36 +3428,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfPlanetPieceConstMeta => const TaskConstMeta(
-    debugName: "YfPlanet_piece",
-    argNames: ["that", "z", "x", "y"],
-  );
+  TaskConstMeta get kCrateApiTilesYfPlanetPieceConstMeta =>
+      const TaskConstMeta(debugName: "YfPlanet_piece", argNames: ["that", "z", "x", "y"]);
 
   @override
-  Future<Uint8List> crateApiTilesYfPlanetSave({
-    required YfPlanet that,
-    required String id,
-  }) {
+  Future<Uint8List> crateApiTilesYfPlanetSave({required YfPlanet that, required String id}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(that, serializer);
           sse_encode_String(id, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 102,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 102, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: null),
         constMeta: kCrateApiTilesYfPlanetSaveConstMeta,
         argValues: [that, id],
         apiImpl: this,
@@ -4830,30 +3453,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfPlanet_save", argNames: ["that", "id"]);
 
   @override
-  Future<Uint8List> crateApiTilesYfPlanetUnpack({
-    required YfPlanet that,
-    required List<int> bytes,
-  }) {
+  Future<Uint8List> crateApiTilesYfPlanetUnpack({required YfPlanet that, required List<int> bytes}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(that, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 103,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 103, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTilesYfPlanetUnpackConstMeta,
         argValues: [that, bytes],
         apiImpl: this,
@@ -4862,35 +3471,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiTilesYfPlanetUnpackConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfPlanet_unpack",
-        argNames: ["that", "bytes"],
-      );
+      const TaskConstMeta(debugName: "YfPlanet_unpack", argNames: ["that", "bytes"]);
 
   @override
-  Float64List crateApiRouteYfReachAt({
-    required YfReach that,
-    required List<double> places,
-  }) {
+  Float64List crateApiRouteYfReachAt({required YfReach that, required List<double> places}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(that, serializer);
           sse_encode_list_prim_f_64_loose(places, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 104,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 104)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_64_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_64_strict, decodeErrorData: null),
         constMeta: kCrateApiRouteYfReachAtConstMeta,
         argValues: [that, places],
         apiImpl: this,
@@ -4898,10 +3491,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfReachAtConstMeta => const TaskConstMeta(
-    debugName: "YfReach_at",
-    argNames: ["that", "places"],
-  );
+  TaskConstMeta get kCrateApiRouteYfReachAtConstMeta =>
+      const TaskConstMeta(debugName: "YfReach_at", argNames: ["that", "places"]);
 
   @override
   Future<List<Float64List>> crateApiRouteYfReachEdge({
@@ -4913,23 +3504,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(that, serializer);
           sse_encode_f_64(limit, serializer);
           sse_encode_u_32(steps, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 105,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 105, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_list_prim_f_64_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_list_prim_f_64_strict, decodeErrorData: null),
         constMeta: kCrateApiRouteYfReachEdgeConstMeta,
         argValues: [that, limit, steps],
         apiImpl: this,
@@ -4937,10 +3517,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfReachEdgeConstMeta => const TaskConstMeta(
-    debugName: "YfReach_edge",
-    argNames: ["that", "limit", "steps"],
-  );
+  TaskConstMeta get kCrateApiRouteYfReachEdgeConstMeta =>
+      const TaskConstMeta(debugName: "YfReach_edge", argNames: ["that", "limit", "steps"]);
 
   @override
   double crateApiRouteYfReachMetres({required YfReach that}) {
@@ -4948,20 +3526,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 106,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 106)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiRouteYfReachMetresConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -4978,21 +3546,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 107,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 107, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_reached,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_reached, decodeErrorData: null),
         constMeta: kCrateApiRouteYfReachStreetsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -5016,31 +3573,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(at, serializer);
           sse_encode_f_64(heading, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            old,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(old, serializer);
           sse_encode_f_64(gone, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 108,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 108, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiRouteYfRoadsAgainConstMeta,
@@ -5050,10 +3592,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsAgainConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_again",
-    argNames: ["that", "at", "heading", "old", "gone", "stop"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsAgainConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_again", argNames: ["that", "at", "heading", "old", "gone", "stop"]);
 
   @override
   Future<YfCharged> crateApiRouteYfRoadsCharged({
@@ -5067,28 +3607,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_yf_trip(trip, serializer);
           sse_encode_list_yf_charger(chargers, serializer);
           sse_encode_box_autoadd_yf_charging(how, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 109,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 109, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_charged,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_charged, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfRoadsChargedConstMeta,
         argValues: [that, trip, chargers, how, stop],
         apiImpl: this,
@@ -5097,10 +3623,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiRouteYfRoadsChargedConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfRoads_charged",
-        argNames: ["that", "trip", "chargers", "how", "stop"],
-      );
+      const TaskConstMeta(debugName: "YfRoads_charged", argNames: ["that", "trip", "chargers", "how", "stop"]);
 
   @override
   Future<YfDrawn> crateApiRouteYfRoadsDraw({
@@ -5117,31 +3640,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(middle, serializer);
           sse_encode_yf_draw_form(form, serializer);
           sse_encode_String(words, serializer);
           sse_encode_list_prim_f_64_loose(own, serializer);
           sse_encode_f_64(metres, serializer);
           sse_encode_yf_by(by, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 110,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 110, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_drawn,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_drawn, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfRoadsDrawConstMeta,
         argValues: [that, middle, form, words, own, metres, by, stop],
         apiImpl: this,
@@ -5151,16 +3660,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiRouteYfRoadsDrawConstMeta => const TaskConstMeta(
     debugName: "YfRoads_draw",
-    argNames: [
-      "that",
-      "middle",
-      "form",
-      "words",
-      "own",
-      "metres",
-      "by",
-      "stop",
-    ],
+    argNames: ["that", "middle", "form", "words", "own", "metres", "by", "stop"],
   );
 
   @override
@@ -5169,21 +3669,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 111,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 111, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiRouteYfRoadsForgetConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -5195,32 +3684,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfRoads_forget", argNames: ["that"]);
 
   @override
-  Future<YfMatched> crateApiRouteYfRoadsMatched({
-    required YfRoads that,
-    required List<YfFix> track,
-    YfBy? by,
-  }) {
+  Future<YfMatched> crateApiRouteYfRoadsMatched({required YfRoads that, required List<YfFix> track, YfBy? by}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_list_yf_fix(track, serializer);
           sse_encode_opt_box_autoadd_yf_by(by, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 112,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 112, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_matched,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_matched, decodeErrorData: null),
         constMeta: kCrateApiRouteYfRoadsMatchedConstMeta,
         argValues: [that, track, by],
         apiImpl: this,
@@ -5229,10 +3703,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiRouteYfRoadsMatchedConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfRoads_matched",
-        argNames: ["that", "track", "by"],
-      );
+      const TaskConstMeta(debugName: "YfRoads_matched", argNames: ["that", "track", "by"]);
 
   @override
   Future<YfRoads> crateApiRouteYfRoadsOpen({required List<String> files}) {
@@ -5241,12 +3712,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_String(files, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 113,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 113, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5276,29 +3742,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_list_record_f_64_f_64(stops, serializer);
           sse_encode_list_bool(fixed, serializer);
           sse_encode_yf_by(by, serializer);
           sse_encode_bool(back, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 114,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 114, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_32_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_32_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfRoadsOrderConstMeta,
         argValues: [that, stops, fixed, by, back, stop],
         apiImpl: this,
@@ -5306,10 +3758,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsOrderConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_order",
-    argNames: ["that", "stops", "fixed", "by", "back", "stop"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsOrderConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_order", argNames: ["that", "stops", "fixed", "by", "back", "stop"]);
 
   @override
   Future<YfReach> crateApiRouteYfRoadsRange({
@@ -5325,25 +3775,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
           sse_encode_box_autoadd_yf_vehicle(vehicle, serializer);
           sse_encode_f_64(units, serializer);
           sse_encode_box_autoadd_yf_weather(weather, serializer);
           sse_encode_bool(thereAndBack, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 115,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 115, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5359,15 +3798,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiRouteYfRoadsRangeConstMeta => const TaskConstMeta(
     debugName: "YfRoads_range",
-    argNames: [
-      "that",
-      "from",
-      "vehicle",
-      "units",
-      "weather",
-      "thereAndBack",
-      "stop",
-    ],
+    argNames: ["that", "from", "vehicle", "units", "weather", "thereAndBack", "stop"],
   );
 
   @override
@@ -5383,24 +3814,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
           sse_encode_yf_by(by, serializer);
           sse_encode_yf_wish(wish, serializer);
           sse_encode_f_64(seconds, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 116,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 116, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5414,10 +3834,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsReachConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_reach",
-    argNames: ["that", "from", "by", "wish", "seconds", "stop"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsReachConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_reach", argNames: ["that", "from", "by", "wish", "seconds", "stop"]);
 
   @override
   Future<YfWay> crateApiRouteYfRoadsRound({
@@ -5434,30 +3852,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
           sse_encode_f_64(seconds, serializer);
           sse_encode_yf_by(by, serializer);
           sse_encode_yf_wish(wish, serializer);
           sse_encode_u_32(seed, serializer);
           sse_encode_list_list_prim_f_64_strict(visited, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 117,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 117, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiRouteYfRoadsRoundConstMeta,
@@ -5469,16 +3875,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiRouteYfRoadsRoundConstMeta => const TaskConstMeta(
     debugName: "YfRoads_round",
-    argNames: [
-      "that",
-      "from",
-      "seconds",
-      "by",
-      "wish",
-      "seed",
-      "visited",
-      "stop",
-    ],
+    argNames: ["that", "from", "seconds", "by", "wish", "seed", "visited", "stop"],
   );
 
   @override
@@ -5492,26 +3889,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_list_prim_f_64_loose(line, serializer);
           sse_encode_yf_by(by, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 118,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 118, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiRouteYfRoadsShapedConstMeta,
@@ -5521,10 +3906,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsShapedConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_shaped",
-    argNames: ["that", "line", "by", "stop"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsShapedConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_shaped", argNames: ["that", "line", "by", "stop"]);
 
   @override
   Future<YfWay> crateApiRouteYfRoadsStraight({
@@ -5537,26 +3920,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
           sse_encode_f_64(most, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 119,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 119, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiRouteYfRoadsStraightConstMeta,
@@ -5567,10 +3938,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiRouteYfRoadsStraightConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfRoads_straight",
-        argNames: ["that", "from", "most", "stop"],
-      );
+      const TaskConstMeta(debugName: "YfRoads_straight", argNames: ["that", "from", "most", "stop"]);
 
   @override
   Future<Float64List> crateApiRouteYfRoadsTable({
@@ -5583,27 +3951,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_list_record_f_64_f_64(stops, serializer);
           sse_encode_yf_by(by, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 120,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 120, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_64_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_64_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfRoadsTableConstMeta,
         argValues: [that, stops, by, stop],
         apiImpl: this,
@@ -5611,10 +3965,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsTableConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_table",
-    argNames: ["that", "stops", "by", "stop"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsTableConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_table", argNames: ["that", "stops", "by", "stop"]);
 
   @override
   Future<void> crateApiRouteYfRoadsUseMap({
@@ -5626,23 +3978,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_list_String(files, serializer);
           sse_encode_String(language, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 121,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 121, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfRoadsUseMapConstMeta,
         argValues: [that, files, language],
         apiImpl: this,
@@ -5650,36 +3991,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsUseMapConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_use_map",
-    argNames: ["that", "files", "language"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsUseMapConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_use_map", argNames: ["that", "files", "language"]);
 
   @override
-  Future<List<YfWay>> crateApiRouteYfRoadsWays({
-    required YfRoads that,
-    required YfTrip trip,
-    required YfStop stop,
-  }) {
+  Future<List<YfWay>> crateApiRouteYfRoadsWays({required YfRoads that, required YfTrip trip, required YfStop stop}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(that, serializer);
           sse_encode_box_autoadd_yf_trip(trip, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 122,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 122, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5693,10 +4017,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfRoadsWaysConstMeta => const TaskConstMeta(
-    debugName: "YfRoads_ways",
-    argNames: ["that", "trip", "stop"],
-  );
+  TaskConstMeta get kCrateApiRouteYfRoadsWaysConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_ways", argNames: ["that", "trip", "stop"]);
 
   @override
   YfShape crateApiAreaYfShapeAll({required List<String> shapes}) {
@@ -5705,11 +4027,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_String(shapes, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 123,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 123)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5739,11 +4057,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_record_f_64_f_64(line, serializer);
           sse_encode_f_64(metres, serializer);
           sse_encode_list_yf_stop_at(stops, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 124,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 124)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5757,25 +4071,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfShapeBandConstMeta => const TaskConstMeta(
-    debugName: "YfShape_band",
-    argNames: ["line", "metres", "stops"],
-  );
+  TaskConstMeta get kCrateApiAreaYfShapeBandConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_band", argNames: ["line", "metres", "stops"]);
 
   @override
-  YfShape crateApiAreaYfShapeBorders({
-    required List<List<(double, double)>> rings,
-  }) {
+  YfShape crateApiAreaYfShapeBorders({required List<List<(double, double)>> rings}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_list_record_f_64_f_64(rings, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 125,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 125)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5798,20 +4104,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 126,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 126)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_yf_bounds,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_yf_bounds, decodeErrorData: null),
         constMeta: kCrateApiAreaYfShapeBoundsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -5823,11 +4119,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfShape_bounds", argNames: ["that"]);
 
   @override
-  YfShape crateApiAreaYfShapeCircle({
-    required double lon,
-    required double lat,
-    required double metres,
-  }) {
+  YfShape crateApiAreaYfShapeCircle({required double lon, required double lat, required double metres}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -5835,11 +4127,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_f_64(metres, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 127,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 127)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5853,10 +4141,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfShapeCircleConstMeta => const TaskConstMeta(
-    debugName: "YfShape_circle",
-    argNames: ["lon", "lat", "metres"],
-  );
+  TaskConstMeta get kCrateApiAreaYfShapeCircleConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_circle", argNames: ["lon", "lat", "metres"]);
 
   @override
   YfShape crateApiAreaYfShapeFromJson({required String text}) {
@@ -5865,11 +4151,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(text, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 128,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 128)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5887,31 +4169,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfShape_from_json", argNames: ["text"]);
 
   @override
-  bool crateApiAreaYfShapeHas({
-    required YfShape that,
-    required double lon,
-    required double lat,
-  }) {
+  bool crateApiAreaYfShapeHas({required YfShape that, required double lon, required double lat}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(that, serializer);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 129,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 129)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_bool,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_bool, decodeErrorData: null),
         constMeta: kCrateApiAreaYfShapeHasConstMeta,
         argValues: [that, lon, lat],
         apiImpl: this,
@@ -5919,10 +4187,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfShapeHasConstMeta => const TaskConstMeta(
-    debugName: "YfShape_has",
-    argNames: ["that", "lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiAreaYfShapeHasConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_has", argNames: ["that", "lon", "lat"]);
 
   @override
   Future<double> crateApiAreaYfShapeKm2({required YfShape that}) {
@@ -5930,21 +4196,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 130,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 130, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiAreaYfShapeKm2ConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -5962,11 +4217,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_record_f_64_f_64(points, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 131,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 131)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -5984,27 +4235,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfShape_line", argNames: ["points"]);
 
   @override
-  List<List<(double, double)>> crateApiAreaYfShapeRings({
-    required YfShape that,
-  }) {
+  List<List<(double, double)>> crateApiAreaYfShapeRings({required YfShape that}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 132,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 132)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_list_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_list_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiAreaYfShapeRingsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6022,11 +4261,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_yf_bounds(bounds, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 133,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 133)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -6049,20 +4284,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 134,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 134)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiAreaYfShapeToJsonConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6086,11 +4311,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_record_f_64_f_64(line, serializer);
           sse_encode_f_64(metres, serializer);
           sse_encode_list_yf_stop_at(stops, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 135,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 135)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -6104,35 +4325,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfShapeTripConstMeta => const TaskConstMeta(
-    debugName: "YfShape_trip",
-    argNames: ["line", "metres", "stops"],
-  );
+  TaskConstMeta get kCrateApiAreaYfShapeTripConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_trip", argNames: ["line", "metres", "stops"]);
 
   @override
-  double crateApiViewYfSkylineCovered({
-    required YfSkyline that,
-    required double azimuth,
-  }) {
+  double crateApiViewYfSkylineCovered({required YfSkyline that, required double azimuth}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(that, serializer);
           sse_encode_f_64(azimuth, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 136,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 136)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfSkylineCoveredConstMeta,
         argValues: [that, azimuth],
         apiImpl: this,
@@ -6141,10 +4347,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiViewYfSkylineCoveredConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfSkyline_covered",
-        argNames: ["that", "azimuth"],
-      );
+      const TaskConstMeta(debugName: "YfSkyline_covered", argNames: ["that", "azimuth"]);
 
   @override
   List<(double, double)> crateApiViewYfSkylineEdge({required YfSkyline that}) {
@@ -6152,20 +4355,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 137,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 137)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_record_f_32_f_32,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_record_f_32_f_32, decodeErrorData: null),
         constMeta: kCrateApiViewYfSkylineEdgeConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6182,20 +4375,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 138,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 138)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfSkylineEyeConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6212,16 +4395,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 139,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 139, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiStopYfStopDefaultConstMeta,
@@ -6240,15 +4417,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 140,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 140)!;
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiStopYfStopNewConstMeta,
@@ -6258,8 +4430,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiStopYfStopNewConstMeta =>
-      const TaskConstMeta(debugName: "YfStop_new", argNames: []);
+  TaskConstMeta get kCrateApiStopYfStopNewConstMeta => const TaskConstMeta(debugName: "YfStop_new", argNames: []);
 
   @override
   void crateApiStopYfStopStop({required YfStop that}) {
@@ -6267,20 +4438,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 141,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 141)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiStopYfStopStopConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6297,20 +4458,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 142,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 142)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_bool,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_bool, decodeErrorData: null),
         constMeta: kCrateApiStopYfStopStoppedConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6327,16 +4478,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 143,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 143, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiAreaYfSumsDefaultConstMeta,
@@ -6360,24 +4505,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(that, serializer);
           sse_encode_u_32(part_, serializer);
           sse_encode_i_64(from, serializer);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 144,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 144, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfSumsGiveConstMeta,
         argValues: [that, part_, from, bytes],
         apiImpl: this,
@@ -6385,10 +4519,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfSumsGiveConstMeta => const TaskConstMeta(
-    debugName: "YfSums_give",
-    argNames: ["that", "part_", "from", "bytes"],
-  );
+  TaskConstMeta get kCrateApiAreaYfSumsGiveConstMeta =>
+      const TaskConstMeta(debugName: "YfSums_give", argNames: ["that", "part_", "from", "bytes"]);
 
   @override
   Future<List<YfRange>> crateApiAreaYfSumsNeed({
@@ -6402,10 +4534,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(that, serializer);
           sse_encode_u_32(part_, serializer);
           sse_encode_i_64(from, serializer);
           sse_encode_i_64(to, serializer);
@@ -6413,17 +4542,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pieces,
             serializer,
           );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 145,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 145, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_range,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_range, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfSumsNeedConstMeta,
         argValues: [that, part_, from, to, pieces],
         apiImpl: this,
@@ -6431,10 +4552,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfSumsNeedConstMeta => const TaskConstMeta(
-    debugName: "YfSums_need",
-    argNames: ["that", "part_", "from", "to", "pieces"],
-  );
+  TaskConstMeta get kCrateApiAreaYfSumsNeedConstMeta =>
+      const TaskConstMeta(debugName: "YfSums_need", argNames: ["that", "part_", "from", "to", "pieces"]);
 
   @override
   YfSums crateApiAreaYfSumsNew() {
@@ -6442,15 +4561,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 146,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 146)!;
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiAreaYfSumsNewConstMeta,
@@ -6460,38 +4574,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfSumsNewConstMeta =>
-      const TaskConstMeta(debugName: "YfSums_new", argNames: []);
+  TaskConstMeta get kCrateApiAreaYfSumsNewConstMeta => const TaskConstMeta(debugName: "YfSums_new", argNames: []);
 
   @override
-  Future<Uint8List?> crateApiTilesYfTilesGet({
-    required YfTiles that,
-    required int z,
-    required int x,
-    required int y,
-  }) {
+  Future<Uint8List?> crateApiTilesYfTilesGet({required YfTiles that, required int z, required int x, required int y}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(that, serializer);
           sse_encode_u_8(z, serializer);
           sse_encode_u_32(x, serializer);
           sse_encode_u_32(y, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 147,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 147, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_list_prim_u_8_strict, decodeErrorData: null),
         constMeta: kCrateApiTilesYfTilesGetConstMeta,
         argValues: [that, z, x, y],
         apiImpl: this,
@@ -6499,10 +4596,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTilesYfTilesGetConstMeta => const TaskConstMeta(
-    debugName: "YfTiles_get",
-    argNames: ["that", "z", "x", "y"],
-  );
+  TaskConstMeta get kCrateApiTilesYfTilesGetConstMeta =>
+      const TaskConstMeta(debugName: "YfTiles_get", argNames: ["that", "z", "x", "y"]);
 
   @override
   PlatformInt64? crateApiTilesYfTilesMade({required YfTiles that}) {
@@ -6510,20 +4605,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 148,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 148)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_i_64, decodeErrorData: null),
         constMeta: kCrateApiTilesYfTilesMadeConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6540,20 +4625,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 149,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 149)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_String, decodeErrorData: null),
         constMeta: kCrateApiTilesYfTilesMissingConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6571,12 +4646,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_String(files, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 150,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 150, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -6599,20 +4669,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 151,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 151)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_record_u_8_u_8,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_record_u_8_u_8, decodeErrorData: null),
         constMeta: kCrateApiTilesYfTilesZoomConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6633,23 +4693,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(that, serializer);
           sse_encode_box_autoadd_record_f_64_f_64(at, serializer);
           sse_encode_f_64(metres, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 152,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 152, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_station,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_station, decodeErrorData: null),
         constMeta: kCrateApiTransitYfTimesAroundConstMeta,
         argValues: [that, at, metres],
         apiImpl: this,
@@ -6658,10 +4707,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiTransitYfTimesAroundConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfTimes_around",
-        argNames: ["that", "at", "metres"],
-      );
+      const TaskConstMeta(debugName: "YfTimes_around", argNames: ["that", "at", "metres"]);
 
   @override
   Future<List<YfLeave>> crateApiTransitYfTimesBoard({
@@ -6673,23 +4719,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(that, serializer);
           sse_encode_String(stop, serializer);
           sse_encode_i_64(when, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 153,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 153, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_leave,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_leave, decodeErrorData: null),
         constMeta: kCrateApiTransitYfTimesBoardConstMeta,
         argValues: [that, stop, when],
         apiImpl: this,
@@ -6698,10 +4733,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiTransitYfTimesBoardConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfTimes_board",
-        argNames: ["that", "stop", "when"],
-      );
+      const TaskConstMeta(debugName: "YfTimes_board", argNames: ["that", "stop", "when"]);
 
   @override
   Future<List<YfRuns>> crateApiTransitYfTimesFirstLast({
@@ -6713,23 +4745,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(that, serializer);
           sse_encode_String(stop, serializer);
           sse_encode_i_64(when, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 154,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 154, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_runs,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_runs, decodeErrorData: null),
         constMeta: kCrateApiTransitYfTimesFirstLastConstMeta,
         argValues: [that, stop, when],
         apiImpl: this,
@@ -6738,10 +4759,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiTransitYfTimesFirstLastConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfTimes_first_last",
-        argNames: ["that", "stop", "when"],
-      );
+      const TaskConstMeta(debugName: "YfTimes_first_last", argNames: ["that", "stop", "when"]);
 
   @override
   Future<YfTimes> crateApiTransitYfTimesOpen({required List<String> files}) {
@@ -6750,12 +4768,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_String(files, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 155,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 155, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -6773,30 +4786,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfTimes_open", argNames: ["files"]);
 
   @override
-  Future<List<YfRide>> crateApiTransitYfTimesPlan({
-    required YfTimes that,
-    required YfRideAsk ask,
-  }) {
+  Future<List<YfRide>> crateApiTransitYfTimesPlan({required YfTimes that, required YfRideAsk ask}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(that, serializer);
           sse_encode_box_autoadd_yf_ride_ask(ask, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 156,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 156, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_ride,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_ride, decodeErrorData: null),
         constMeta: kCrateApiTransitYfTimesPlanConstMeta,
         argValues: [that, ask],
         apiImpl: this,
@@ -6818,30 +4817,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(that, serializer);
           sse_encode_box_autoadd_yf_ride_ask(ask, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-            roads,
-            serializer,
-          );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 157,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(roads, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 157, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_ride,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_ride, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTransitYfTimesPlanOnConstMeta,
         argValues: [that, ask, roads, stop],
         apiImpl: this,
@@ -6850,33 +4832,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiTransitYfTimesPlanOnConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfTimes_plan_on",
-        argNames: ["that", "ask", "roads", "stop"],
-      );
+      const TaskConstMeta(debugName: "YfTimes_plan_on", argNames: ["that", "ask", "roads", "stop"]);
 
   @override
-  (PlatformInt64, PlatformInt64)? crateApiTransitYfTimesValid({
-    required YfTimes that,
-  }) {
+  (PlatformInt64, PlatformInt64)? crateApiTransitYfTimesValid({required YfTimes that}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 158,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 158)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_record_i_64_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_record_i_64_i_64, decodeErrorData: null),
         constMeta: kCrateApiTransitYfTimesValidConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6893,20 +4860,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 159,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 159)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_way_about,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_way_about, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayAboutConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6923,20 +4880,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 160,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 160)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_hardness,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_hardness, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayHardnessConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6953,20 +4900,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 161,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 161)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_32_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_32_strict, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayHeightsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -6983,20 +4920,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 162,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 162)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_leg,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_leg, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayLegsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7013,20 +4940,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 163,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 163)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_64_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_64_strict, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayLineConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7044,16 +4961,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 164,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 164, port: port_);
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeSuccessData: sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiRouteYfWayLoadConstMeta,
@@ -7072,20 +4983,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 165,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 165)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_piece,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_piece, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayPiecesConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7097,31 +4998,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfWay_pieces", argNames: ["that"]);
 
   @override
-  YfCost crateApiRouteYfWayPrice({
-    required YfWay that,
-    required YfVehicle vehicle,
-    required YfPrices prices,
-  }) {
+  YfCost crateApiRouteYfWayPrice({required YfWay that, required YfVehicle vehicle, required YfPrices prices}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
           sse_encode_box_autoadd_yf_vehicle(vehicle, serializer);
           sse_encode_box_autoadd_yf_prices(prices, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 166,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 166)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_cost,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_cost, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayPriceConstMeta,
         argValues: [that, vehicle, prices],
         apiImpl: this,
@@ -7129,35 +5016,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfWayPriceConstMeta => const TaskConstMeta(
-    debugName: "YfWay_price",
-    argNames: ["that", "vehicle", "prices"],
-  );
+  TaskConstMeta get kCrateApiRouteYfWayPriceConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_price", argNames: ["that", "vehicle", "prices"]);
 
   @override
-  Float64List crateApiRouteYfWayProfile({
-    required YfWay that,
-    required int steps,
-  }) {
+  Float64List crateApiRouteYfWayProfile({required YfWay that, required int steps}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
           sse_encode_u_32(steps, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 167,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 167)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_64_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_64_strict, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayProfileConstMeta,
         argValues: [that, steps],
         apiImpl: this,
@@ -7165,10 +5037,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfWayProfileConstMeta => const TaskConstMeta(
-    debugName: "YfWay_profile",
-    argNames: ["that", "steps"],
-  );
+  TaskConstMeta get kCrateApiRouteYfWayProfileConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_profile", argNames: ["that", "steps"]);
 
   @override
   Future<Uint8List> crateApiRouteYfWaySave({required YfWay that}) {
@@ -7176,21 +5046,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 168,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 168, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_8_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteYfWaySaveConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7207,20 +5066,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 169,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 169)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_f_64_strict,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_f_64_strict, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWaySecondsAlongConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7237,20 +5086,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            that,
-            serializer,
-          );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 170,
-          )!;
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 170)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_step,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_step, decodeErrorData: null),
         constMeta: kCrateApiRouteYfWayStepsConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7262,10 +5101,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfWay_steps", argNames: ["that"]);
 
   @override
-  Future<PlatformInt64> crateApiPackYfWorldPlacesBytes({
-    required YfWorldPlaces that,
-    required YfShape shape,
-  }) {
+  Future<PlatformInt64> crateApiPackYfWorldPlacesBytes({required YfWorldPlaces that, required YfShape shape}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -7274,21 +5110,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             that,
             serializer,
           );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            shape,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 171,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(shape, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 171, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiPackYfWorldPlacesBytesConstMeta,
         argValues: [that, shape],
         apiImpl: this,
@@ -7297,10 +5122,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   TaskConstMeta get kCrateApiPackYfWorldPlacesBytesConstMeta =>
-      const TaskConstMeta(
-        debugName: "YfWorldPlaces_bytes",
-        argNames: ["that", "shape"],
-      );
+      const TaskConstMeta(debugName: "YfWorldPlaces_bytes", argNames: ["that", "shape"]);
 
   @override
   PlatformInt64 crateApiPackYfWorldPlacesMade({required YfWorldPlaces that}) {
@@ -7312,16 +5134,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             that,
             serializer,
           );
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 172,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 172)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiPackYfWorldPlacesMadeConstMeta,
         argValues: [that],
         apiImpl: this,
@@ -7333,20 +5148,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "YfWorldPlaces_made", argNames: ["that"]);
 
   @override
-  Future<YfWorldPlaces> crateApiPackYfWorldPlacesRead({
-    required List<int> bytes,
-  }) {
+  Future<YfWorldPlaces> crateApiPackYfWorldPlacesRead({required List<int> bytes}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_prim_u_8_loose(bytes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 173,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 173, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -7369,16 +5177,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 174,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 174)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiAboutCoreVersionConstMeta,
         argValues: [],
         apiImpl: this,
@@ -7386,8 +5187,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAboutCoreVersionConstMeta =>
-      const TaskConstMeta(debugName: "core_version", argNames: []);
+  TaskConstMeta get kCrateApiAboutCoreVersionConstMeta => const TaskConstMeta(debugName: "core_version", argNames: []);
 
   @override
   (bool, bool) crateApiGuideCountryOfGuide({required String country}) {
@@ -7396,16 +5196,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(country, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 175,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 175)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_record_bool_bool,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_record_bool_bool, decodeErrorData: null),
         constMeta: kCrateApiGuideCountryOfGuideConstMeta,
         argValues: [country],
         apiImpl: this,
@@ -7422,17 +5215,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 176,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 176, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiAboutInitAppConstMeta,
         argValues: [],
         apiImpl: this,
@@ -7440,28 +5225,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAboutInitAppConstMeta =>
-      const TaskConstMeta(debugName: "init_app", argNames: []);
+  TaskConstMeta get kCrateApiAboutInitAppConstMeta => const TaskConstMeta(debugName: "init_app", argNames: []);
 
   @override
-  (double, double)? crateApiRouteLearntStep({
-    required List<(double, int, double)> walks,
-  }) {
+  (double, double)? crateApiRouteLearntStep({required List<(double, int, double)> walks}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_record_f_64_u_32_f_64(walks, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 177,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 177)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiRouteLearntStepConstMeta,
         argValues: [walks],
         apiImpl: this,
@@ -7479,16 +5254,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_yf_fill(fills, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 178,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 178)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_record_f_64_f_64,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_record_f_64_f_64, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiRouteLearntUseConstMeta,
         argValues: [fills],
         apiImpl: this,
@@ -7512,17 +5280,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_String(files, serializer);
           sse_encode_list_list_prim_f_64_strict(shapes, serializer);
           sse_encode_String(to, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 179,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 179, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_prim_u_32_strict,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_32_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTransitMakeTimesConstMeta,
         argValues: [files, shapes, to],
         apiImpl: this,
@@ -7530,10 +5290,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiTransitMakeTimesConstMeta => const TaskConstMeta(
-    debugName: "make_times",
-    argNames: ["files", "shapes", "to"],
-  );
+  TaskConstMeta get kCrateApiTransitMakeTimesConstMeta =>
+      const TaskConstMeta(debugName: "make_times", argNames: ["files", "shapes", "to"]);
 
   @override
   String crateApiGuideSentence({required String words, required String key}) {
@@ -7543,16 +5301,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(words, serializer);
           sse_encode_String(key, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 180,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 180)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiGuideSentenceConstMeta,
         argValues: [words, key],
         apiImpl: this,
@@ -7564,26 +5315,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "sentence", argNames: ["words", "key"]);
 
   @override
-  (double, double) crateApiViewYfAntipode({
-    required double lon,
-    required double lat,
-  }) {
+  (double, double) crateApiViewYfAntipode({required double lon, required double lat}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 181,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 181)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfAntipodeConstMeta,
         argValues: [lon, lat],
         apiImpl: this,
@@ -7601,16 +5342,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_record_f_64_f_64(ring, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 182,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 182)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfAreaConstMeta,
         argValues: [ring],
         apiImpl: this,
@@ -7618,8 +5352,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfAreaConstMeta =>
-      const TaskConstMeta(debugName: "yf_area", argNames: ["ring"]);
+  TaskConstMeta get kCrateApiViewYfAreaConstMeta => const TaskConstMeta(debugName: "yf_area", argNames: ["ring"]);
 
   @override
   YfAvoid crateApiRouteYfAvoidNothing() {
@@ -7627,16 +5360,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 183,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 183)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_avoid,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_avoid, decodeErrorData: null),
         constMeta: kCrateApiRouteYfAvoidNothingConstMeta,
         argValues: [],
         apiImpl: this,
@@ -7654,17 +5380,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(file, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 184,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 184, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiSearchYfCheckIndexConstMeta,
         argValues: [file],
         apiImpl: this,
@@ -7676,30 +5394,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "yf_check_index", argNames: ["file"]);
 
   @override
-  Future<void> crateApiAreaYfCheckMap({
-    required String file,
-    required YfStop stop,
-  }) {
+  Future<void> crateApiAreaYfCheckMap({required String file, required YfStop stop}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(file, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 185,
-            port: port_,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 185, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfCheckMapConstMeta,
         argValues: [file, stop],
         apiImpl: this,
@@ -7707,10 +5411,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfCheckMapConstMeta => const TaskConstMeta(
-    debugName: "yf_check_map",
-    argNames: ["file", "stop"],
-  );
+  TaskConstMeta get kCrateApiAreaYfCheckMapConstMeta =>
+      const TaskConstMeta(debugName: "yf_check_map", argNames: ["file", "stop"]);
 
   @override
   YfClimb crateApiViewYfClimb({required List<YfHeightAt> profile}) {
@@ -7719,16 +5421,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_yf_height_at(profile, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 186,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 186)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_climb,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_climb, decodeErrorData: null),
         constMeta: kCrateApiViewYfClimbConstMeta,
         argValues: [profile],
         apiImpl: this,
@@ -7736,15 +5431,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfClimbConstMeta =>
-      const TaskConstMeta(debugName: "yf_climb", argNames: ["profile"]);
+  TaskConstMeta get kCrateApiViewYfClimbConstMeta => const TaskConstMeta(debugName: "yf_climb", argNames: ["profile"]);
 
   @override
-  PlatformInt64 crateApiHoursYfDateAt({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  }) {
+  PlatformInt64 crateApiHoursYfDateAt({required double lon, required double lat, required PlatformInt64 when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -7752,16 +5442,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(when, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 187,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 187)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiHoursYfDateAtConstMeta,
         argValues: [lon, lat, when],
         apiImpl: this,
@@ -7769,10 +5452,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiHoursYfDateAtConstMeta => const TaskConstMeta(
-    debugName: "yf_date_at",
-    argNames: ["lon", "lat", "when"],
-  );
+  TaskConstMeta get kCrateApiHoursYfDateAtConstMeta =>
+      const TaskConstMeta(debugName: "yf_date_at", argNames: ["lon", "lat", "when"]);
 
   @override
   Future<List<YfDayPart>> crateApiVisitsYfDay({required List<YfSeenAt> fixes}) {
@@ -7781,17 +5462,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_yf_seen_at(fixes, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 188,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 188, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_day_part,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_day_part, decodeErrorData: null),
         constMeta: kCrateApiVisitsYfDayConstMeta,
         argValues: [fixes],
         apiImpl: this,
@@ -7799,8 +5472,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiVisitsYfDayConstMeta =>
-      const TaskConstMeta(debugName: "yf_day", argNames: ["fixes"]);
+  TaskConstMeta get kCrateApiVisitsYfDayConstMeta => const TaskConstMeta(debugName: "yf_day", argNames: ["fixes"]);
 
   @override
   Future<void> crateApiAreaYfDropJob({required String to}) {
@@ -7809,17 +5481,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(to, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 189,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 189, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_unit, decodeErrorData: null),
         constMeta: kCrateApiAreaYfDropJobConstMeta,
         argValues: [to],
         apiImpl: this,
@@ -7827,8 +5491,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfDropJobConstMeta =>
-      const TaskConstMeta(debugName: "yf_drop_job", argNames: ["to"]);
+  TaskConstMeta get kCrateApiAreaYfDropJobConstMeta => const TaskConstMeta(debugName: "yf_drop_job", argNames: ["to"]);
 
   @override
   String crateApiFilesYfFileEnd({required YfFileForm form}) {
@@ -7837,16 +5500,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_yf_file_form(form, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 190,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 190)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiFilesYfFileEndConstMeta,
         argValues: [form],
         apiImpl: this,
@@ -7864,16 +5520,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(name, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 191,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 191)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiFilesYfFileNameConstMeta,
         argValues: [name],
         apiImpl: this,
@@ -7890,17 +5539,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 192,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 192, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_filter,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_filter, decodeErrorData: null),
         constMeta: kCrateApiSearchYfFilterDefaultConstMeta,
         argValues: [],
         apiImpl: this,
@@ -7917,16 +5558,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 193,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 193)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_flag,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_flag, decodeErrorData: null),
         constMeta: kCrateApiSearchYfFlagsConstMeta,
         argValues: [],
         apiImpl: this,
@@ -7934,15 +5568,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSearchYfFlagsConstMeta =>
-      const TaskConstMeta(debugName: "yf_flags", argNames: []);
+  TaskConstMeta get kCrateApiSearchYfFlagsConstMeta => const TaskConstMeta(debugName: "yf_flags", argNames: []);
 
   @override
-  YfHoliday crateApiHoursYfHoliday({
-    required double lon,
-    required double lat,
-    required PlatformInt64 date,
-  }) {
+  YfHoliday crateApiHoursYfHoliday({required double lon, required double lat, required PlatformInt64 date}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -7950,16 +5579,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(date, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 194,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 194)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_holiday,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_holiday, decodeErrorData: null),
         constMeta: kCrateApiHoursYfHolidayConstMeta,
         argValues: [lon, lat, date],
         apiImpl: this,
@@ -7967,10 +5589,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiHoursYfHolidayConstMeta => const TaskConstMeta(
-    debugName: "yf_holiday",
-    argNames: ["lon", "lat", "date"],
-  );
+  TaskConstMeta get kCrateApiHoursYfHolidayConstMeta =>
+      const TaskConstMeta(debugName: "yf_holiday", argNames: ["lon", "lat", "date"]);
 
   @override
   double crateApiViewYfHorizon({required double eye}) {
@@ -7979,16 +5599,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_f_64(eye, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 195,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 195)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfHorizonConstMeta,
         argValues: [eye],
         apiImpl: this,
@@ -7996,8 +5609,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfHorizonConstMeta =>
-      const TaskConstMeta(debugName: "yf_horizon", argNames: ["eye"]);
+  TaskConstMeta get kCrateApiViewYfHorizonConstMeta => const TaskConstMeta(debugName: "yf_horizon", argNames: ["eye"]);
 
   @override
   List<YfKind> crateApiSearchYfKinds({required String language}) {
@@ -8006,16 +5618,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(language, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 196,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 196)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_kind,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_kind, decodeErrorData: null),
         constMeta: kCrateApiSearchYfKindsConstMeta,
         argValues: [language],
         apiImpl: this,
@@ -8041,16 +5646,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lat, serializer);
           sse_encode_f_64(azimuth, serializer);
           sse_encode_f_64(metres, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 197,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 197)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiSkyYfLineToConstMeta,
         argValues: [lon, lat, azimuth, metres],
         apiImpl: this,
@@ -8058,10 +5656,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfLineToConstMeta => const TaskConstMeta(
-    debugName: "yf_line_to",
-    argNames: ["lon", "lat", "azimuth", "metres"],
-  );
+  TaskConstMeta get kCrateApiSkyYfLineToConstMeta =>
+      const TaskConstMeta(debugName: "yf_line_to", argNames: ["lon", "lat", "azimuth", "metres"]);
 
   @override
   Future<PlatformInt64> crateApiPackYfMakeIndex({
@@ -8082,31 +5678,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             places,
             serializer,
           );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            shape,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(shape, serializer);
           sse_encode_String(to, serializer);
           sse_encode_i_64(made, serializer);
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-            stop,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
           sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
             howFar,
             serializer,
           );
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 198,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 198, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiPackYfMakeIndexConstMeta,
         argValues: [map, places, shape, to, made, stop, howFar],
         apiImpl: this,
@@ -8120,11 +5702,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<YfSizeStep> crateApiAreaYfMapSize({
-    required YfPlanet planet,
-    required YfShape shape,
-    required int deepest,
-  }) {
+  Future<YfSizeStep> crateApiAreaYfMapSize({required YfPlanet planet, required YfShape shape, required int deepest}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -8133,22 +5711,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             planet,
             serializer,
           );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            shape,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(shape, serializer);
           sse_encode_u_8(deepest, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 199,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 199, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_size_step,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_size_step, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfMapSizeConstMeta,
         argValues: [planet, shape, deepest],
         apiImpl: this,
@@ -8156,10 +5723,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfMapSizeConstMeta => const TaskConstMeta(
-    debugName: "yf_map_size",
-    argNames: ["planet", "shape", "deepest"],
-  );
+  TaskConstMeta get kCrateApiAreaYfMapSizeConstMeta =>
+      const TaskConstMeta(debugName: "yf_map_size", argNames: ["planet", "shape", "deepest"]);
 
   @override
   Future<YfMark> crateApiFilesYfMarkDefault() {
@@ -8167,17 +5732,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 200,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 200, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_mark,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_mark, decodeErrorData: null),
         constMeta: kCrateApiFilesYfMarkDefaultConstMeta,
         argValues: [],
         apiImpl: this,
@@ -8189,24 +5746,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "yf_mark_default", argNames: []);
 
   @override
-  (double, double)? crateApiViewYfMiddle({
-    required List<List<(double, double)>> rings,
-  }) {
+  (double, double)? crateApiViewYfMiddle({required List<List<(double, double)>> rings}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_list_record_f_64_f_64(rings, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 201,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 201)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfMiddleConstMeta,
         argValues: [rings],
         apiImpl: this,
@@ -8214,15 +5762,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfMiddleConstMeta =>
-      const TaskConstMeta(debugName: "yf_middle", argNames: ["rings"]);
+  TaskConstMeta get kCrateApiViewYfMiddleConstMeta => const TaskConstMeta(debugName: "yf_middle", argNames: ["rings"]);
 
   @override
-  YfMoon crateApiSkyYfMoon({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  }) {
+  YfMoon crateApiSkyYfMoon({required double lon, required double lat, required PlatformInt64 when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8230,16 +5773,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(when, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 202,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 202)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_moon,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_moon, decodeErrorData: null),
         constMeta: kCrateApiSkyYfMoonConstMeta,
         argValues: [lon, lat, when],
         apiImpl: this,
@@ -8247,10 +5783,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfMoonConstMeta => const TaskConstMeta(
-    debugName: "yf_moon",
-    argNames: ["lon", "lat", "when"],
-  );
+  TaskConstMeta get kCrateApiSkyYfMoonConstMeta =>
+      const TaskConstMeta(debugName: "yf_moon", argNames: ["lon", "lat", "when"]);
 
   @override
   (PlatformInt64?, PlatformInt64?) crateApiSkyYfMoonDay({
@@ -8265,15 +5799,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(date, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 203,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 203)!;
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64,
+          decodeSuccessData: sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiSkyYfMoonDayConstMeta,
@@ -8283,10 +5812,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfMoonDayConstMeta => const TaskConstMeta(
-    debugName: "yf_moon_day",
-    argNames: ["lon", "lat", "date"],
-  );
+  TaskConstMeta get kCrateApiSkyYfMoonDayConstMeta =>
+      const TaskConstMeta(debugName: "yf_moon_day", argNames: ["lon", "lat", "date"]);
 
   @override
   List<List<(double, double)>> crateApiViewYfMoved({
@@ -8303,16 +5830,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_f_64(turn, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 204,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 204)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_list_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_list_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfMovedConstMeta,
         argValues: [rings, lon, lat, turn],
         apiImpl: this,
@@ -8320,32 +5840,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiViewYfMovedConstMeta => const TaskConstMeta(
-    debugName: "yf_moved",
-    argNames: ["rings", "lon", "lat", "turn"],
-  );
+  TaskConstMeta get kCrateApiViewYfMovedConstMeta =>
+      const TaskConstMeta(debugName: "yf_moved", argNames: ["rings", "lon", "lat", "turn"]);
 
   @override
-  PlatformInt64 crateApiSkyYfNextMoon({
-    required PlatformInt64 when,
-    required int quarter,
-  }) {
+  PlatformInt64 crateApiSkyYfNextMoon({required PlatformInt64 when, required int quarter}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_i_64(when, serializer);
           sse_encode_u_8(quarter, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 205,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 205)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_i_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_i_64, decodeErrorData: null),
         constMeta: kCrateApiSkyYfNextMoonConstMeta,
         argValues: [when, quarter],
         apiImpl: this,
@@ -8353,17 +5861,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfNextMoonConstMeta => const TaskConstMeta(
-    debugName: "yf_next_moon",
-    argNames: ["when", "quarter"],
-  );
+  TaskConstMeta get kCrateApiSkyYfNextMoonConstMeta =>
+      const TaskConstMeta(debugName: "yf_next_moon", argNames: ["when", "quarter"]);
 
   @override
-  Future<YfPiecesStep> crateApiAreaYfPieces({
-    required YfPlanet planet,
-    required YfShape shape,
-    required int deepest,
-  }) {
+  Future<YfPiecesStep> crateApiAreaYfPieces({required YfPlanet planet, required YfShape shape, required int deepest}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -8372,22 +5874,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             planet,
             serializer,
           );
-          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            shape,
-            serializer,
-          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(shape, serializer);
           sse_encode_u_8(deepest, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 206,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 206, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_pieces_step,
-          decodeErrorData: sse_decode_yf_error,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_pieces_step, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiAreaYfPiecesConstMeta,
         argValues: [planet, shape, deepest],
         apiImpl: this,
@@ -8395,32 +5886,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiAreaYfPiecesConstMeta => const TaskConstMeta(
-    debugName: "yf_pieces",
-    argNames: ["planet", "shape", "deepest"],
-  );
+  TaskConstMeta get kCrateApiAreaYfPiecesConstMeta =>
+      const TaskConstMeta(debugName: "yf_pieces", argNames: ["planet", "shape", "deepest"]);
 
   @override
-  YfPrayerMethod crateApiSkyYfPrayerMethod({
-    required double lon,
-    required double lat,
-  }) {
+  YfPrayerMethod crateApiSkyYfPrayerMethod({required double lon, required double lat}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 207,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 207)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_prayer_method,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_prayer_method, decodeErrorData: null),
         constMeta: kCrateApiSkyYfPrayerMethodConstMeta,
         argValues: [lon, lat],
         apiImpl: this,
@@ -8428,10 +5907,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfPrayerMethodConstMeta => const TaskConstMeta(
-    debugName: "yf_prayer_method",
-    argNames: ["lon", "lat"],
-  );
+  TaskConstMeta get kCrateApiSkyYfPrayerMethodConstMeta =>
+      const TaskConstMeta(debugName: "yf_prayer_method", argNames: ["lon", "lat"]);
 
   @override
   YfPrayers crateApiSkyYfPrayers({
@@ -8448,16 +5925,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(date, serializer);
           sse_encode_box_autoadd_yf_prayer_method(method, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 208,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 208)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_prayers,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_prayers, decodeErrorData: null),
         constMeta: kCrateApiSkyYfPrayersConstMeta,
         argValues: [lon, lat, date, method],
         apiImpl: this,
@@ -8465,10 +5935,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfPrayersConstMeta => const TaskConstMeta(
-    debugName: "yf_prayers",
-    argNames: ["lon", "lat", "date", "method"],
-  );
+  TaskConstMeta get kCrateApiSkyYfPrayersConstMeta =>
+      const TaskConstMeta(debugName: "yf_prayers", argNames: ["lon", "lat", "date", "method"]);
 
   @override
   double crateApiSkyYfQibla({required double lon, required double lat}) {
@@ -8478,16 +5946,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 209,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 209)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_f_64, decodeErrorData: null),
         constMeta: kCrateApiSkyYfQiblaConstMeta,
         argValues: [lon, lat],
         apiImpl: this,
@@ -8499,11 +5960,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "yf_qibla", argNames: ["lon", "lat"]);
 
   @override
-  (double, double)? crateApiCodesYfReadCode({
-    required String text,
-    required double nearLon,
-    required double nearLat,
-  }) {
+  (double, double)? crateApiCodesYfReadCode({required String text, required double nearLon, required double nearLat}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8511,16 +5968,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_String(text, serializer);
           sse_encode_f_64(nearLon, serializer);
           sse_encode_f_64(nearLat, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 210,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 210)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiCodesYfReadCodeConstMeta,
         argValues: [text, nearLon, nearLat],
         apiImpl: this,
@@ -8528,10 +5978,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiCodesYfReadCodeConstMeta => const TaskConstMeta(
-    debugName: "yf_read_code",
-    argNames: ["text", "nearLon", "nearLat"],
-  );
+  TaskConstMeta get kCrateApiCodesYfReadCodeConstMeta =>
+      const TaskConstMeta(debugName: "yf_read_code", argNames: ["text", "nearLon", "nearLat"]);
 
   @override
   YfLink? crateApiCodesYfReadLink({required String text}) {
@@ -8540,16 +5988,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(text, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 211,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 211)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_opt_box_autoadd_yf_link,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_opt_box_autoadd_yf_link, decodeErrorData: null),
         constMeta: kCrateApiCodesYfReadLinkConstMeta,
         argValues: [text],
         apiImpl: this,
@@ -8561,10 +6002,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "yf_read_link", argNames: ["text"]);
 
   @override
-  Future<YfShape> crateApiSkyYfShadeShape({
-    required YfBuildings buildings,
-    required YfAngles sun,
-  }) {
+  Future<YfShape> crateApiSkyYfShadeShape({required YfBuildings buildings, required YfAngles sun}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -8574,12 +6012,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             serializer,
           );
           sse_encode_box_autoadd_yf_angles(sun, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 212,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 212, port: port_);
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -8593,33 +6026,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfShadeShapeConstMeta => const TaskConstMeta(
-    debugName: "yf_shade_shape",
-    argNames: ["buildings", "sun"],
-  );
+  TaskConstMeta get kCrateApiSkyYfShadeShapeConstMeta =>
+      const TaskConstMeta(debugName: "yf_shade_shape", argNames: ["buildings", "sun"]);
 
   @override
-  Future<List<(double, double)>> crateApiViewYfSimplify({
-    required List<(double, double)> line,
-    required double off,
-  }) {
+  Future<List<(double, double)>> crateApiViewYfSimplify({required List<(double, double)> line, required double off}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_record_f_64_f_64(line, serializer);
           sse_encode_f_64(off, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 213,
-            port: port_,
-          );
+          pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 213, port: port_);
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_record_f_64_f_64,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_record_f_64_f_64, decodeErrorData: null),
         constMeta: kCrateApiViewYfSimplifyConstMeta,
         argValues: [line, off],
         apiImpl: this,
@@ -8631,11 +6051,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "yf_simplify", argNames: ["line", "off"]);
 
   @override
-  YfAngles crateApiSkyYfSun({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  }) {
+  YfAngles crateApiSkyYfSun({required double lon, required double lat, required PlatformInt64 when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8643,16 +6059,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(when, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 214,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 214)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_angles,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_angles, decodeErrorData: null),
         constMeta: kCrateApiSkyYfSunConstMeta,
         argValues: [lon, lat, when],
         apiImpl: this,
@@ -8660,17 +6069,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfSunConstMeta => const TaskConstMeta(
-    debugName: "yf_sun",
-    argNames: ["lon", "lat", "when"],
-  );
+  TaskConstMeta get kCrateApiSkyYfSunConstMeta =>
+      const TaskConstMeta(debugName: "yf_sun", argNames: ["lon", "lat", "when"]);
 
   @override
-  YfSunDay crateApiSkyYfSunDay({
-    required double lon,
-    required double lat,
-    required PlatformInt64 date,
-  }) {
+  YfSunDay crateApiSkyYfSunDay({required double lon, required double lat, required PlatformInt64 date}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8678,16 +6081,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(date, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 215,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 215)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_sun_day,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_sun_day, decodeErrorData: null),
         constMeta: kCrateApiSkyYfSunDayConstMeta,
         argValues: [lon, lat, date],
         apiImpl: this,
@@ -8695,17 +6091,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfSunDayConstMeta => const TaskConstMeta(
-    debugName: "yf_sun_day",
-    argNames: ["lon", "lat", "date"],
-  );
+  TaskConstMeta get kCrateApiSkyYfSunDayConstMeta =>
+      const TaskConstMeta(debugName: "yf_sun_day", argNames: ["lon", "lat", "date"]);
 
   @override
-  List<YfLight> crateApiSkyYfTonight({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  }) {
+  List<YfLight> crateApiSkyYfTonight({required double lon, required double lat, required PlatformInt64 when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8713,16 +6103,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(when, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 216,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 216)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_list_yf_light,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_list_yf_light, decodeErrorData: null),
         constMeta: kCrateApiSkyYfTonightConstMeta,
         argValues: [lon, lat, when],
         apiImpl: this,
@@ -8730,10 +6113,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiSkyYfTonightConstMeta => const TaskConstMeta(
-    debugName: "yf_tonight",
-    argNames: ["lon", "lat", "when"],
-  );
+  TaskConstMeta get kCrateApiSkyYfTonightConstMeta =>
+      const TaskConstMeta(debugName: "yf_tonight", argNames: ["lon", "lat", "when"]);
 
   @override
   YfTrip crateApiRouteYfTripSimple({
@@ -8750,16 +6131,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_yf_by(by, serializer);
           sse_encode_yf_wish(wish, serializer);
           sse_encode_i_64(when, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 217,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 217)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_trip,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_trip, decodeErrorData: null),
         constMeta: kCrateApiRouteYfTripSimpleConstMeta,
         argValues: [stops, by, wish, when],
         apiImpl: this,
@@ -8767,17 +6141,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiRouteYfTripSimpleConstMeta => const TaskConstMeta(
-    debugName: "yf_trip_simple",
-    argNames: ["stops", "by", "wish", "when"],
-  );
+  TaskConstMeta get kCrateApiRouteYfTripSimpleConstMeta =>
+      const TaskConstMeta(debugName: "yf_trip_simple", argNames: ["stops", "by", "wish", "when"]);
 
   @override
-  String crateApiCodesYfWriteCode({
-    required double lon,
-    required double lat,
-    required YfForm form,
-  }) {
+  String crateApiCodesYfWriteCode({required double lon, required double lat, required YfForm form}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8785,16 +6153,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_yf_form(form, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 218,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 218)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_String, decodeErrorData: null),
         constMeta: kCrateApiCodesYfWriteCodeConstMeta,
         argValues: [lon, lat, form],
         apiImpl: this,
@@ -8802,17 +6163,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiCodesYfWriteCodeConstMeta => const TaskConstMeta(
-    debugName: "yf_write_code",
-    argNames: ["lon", "lat", "form"],
-  );
+  TaskConstMeta get kCrateApiCodesYfWriteCodeConstMeta =>
+      const TaskConstMeta(debugName: "yf_write_code", argNames: ["lon", "lat", "form"]);
 
   @override
-  YfZone crateApiCodesYfZone({
-    required double lon,
-    required double lat,
-    required PlatformInt64 when,
-  }) {
+  YfZone crateApiCodesYfZone({required double lon, required double lat, required PlatformInt64 when}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -8820,16 +6175,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(lon, serializer);
           sse_encode_f_64(lat, serializer);
           sse_encode_i_64(when, serializer);
-          return pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 219,
-          )!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 219)!;
         },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_yf_zone,
-          decodeErrorData: null,
-        ),
+        codec: SseCodec(decodeSuccessData: sse_decode_yf_zone, decodeErrorData: null),
         constMeta: kCrateApiCodesYfZoneConstMeta,
         argValues: [lon, lat, when],
         apiImpl: this,
@@ -8837,222 +6185,167 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     );
   }
 
-  TaskConstMeta get kCrateApiCodesYfZoneConstMeta => const TaskConstMeta(
-    debugName: "yf_zone",
-    argNames: ["lon", "lat", "when"],
-  );
+  TaskConstMeta get kCrateApiCodesYfZoneConstMeta =>
+      const TaskConstMeta(debugName: "yf_zone", argNames: ["lon", "lat", "when"]);
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfBuildings => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfBuildings =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfBuildings => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfBuildings =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfCache => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfCache =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfCache => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfCache =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfFog => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfFog =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfFog => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfFog =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfGuide => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfGuide =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfGuide => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfGuide =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfHeights => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfHeights =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfHeights => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfHeights =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfHours => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfHours =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfHours => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfHours =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfHowFar => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfHowFar =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfHowFar => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfHowFar =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfIndex => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfIndex =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfIndex => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfIndex =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfJob => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfJob =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfJob => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfJob =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfLands => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfLands =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfLands => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfLands =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfLayer => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfLayer =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfLayer => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfLayer =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfModel => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfModel =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfModel => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfModel =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPacking => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPacking =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPacking => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPacking =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPieces => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPieces =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPieces => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPieces =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPlacesLoad => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPlacesLoad =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPlacesLoad => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPlacesLoad =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfPlanet => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfPlanet =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfPlanet => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfPlanet =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfReach => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfReach =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfReach => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfReach =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfRoads => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfRoads =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfRoads => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfRoads =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfShape => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfShape =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfShape => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfShape =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfSkyline => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfSkyline =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfSkyline => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfSkyline =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfStop => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfStop =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfStop => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfStop =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfSums => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfSums =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfSums => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfSums =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfTiles => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfTiles =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfTiles => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfTiles =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfTimes => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfTimes =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfTimes => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfTimes =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfWay => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfWay =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfWay => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfWay =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_YfWorldPlaces => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces;
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfWorldPlaces =>
+      wire.rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces;
 
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_YfWorldPlaces => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces;
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfWorldPlaces =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces;
 
   @protected
-  YfBuildings
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -9060,125 +6353,85 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfCache
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-    dynamic raw,
-  ) {
+  YfCache dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfCacheImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfFog
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  ) {
+  YfFog dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfGuide
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-    dynamic raw,
-  ) {
+  YfGuide dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfGuideImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHeights
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-    dynamic raw,
-  ) {
+  YfHeights dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHeightsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHours
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-    dynamic raw,
-  ) {
+  YfHours dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHoursImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHowFar
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-    dynamic raw,
-  ) {
+  YfHowFar dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHowFarImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfIndex
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-    dynamic raw,
-  ) {
+  YfIndex dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfIndexImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfJob
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    dynamic raw,
-  ) {
+  YfJob dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfJobImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfLands
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-    dynamic raw,
-  ) {
+  YfLands dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfLandsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfLayer
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-    dynamic raw,
-  ) {
+  YfLayer dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfLayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfModel
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-    dynamic raw,
-  ) {
+  YfModel dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfModelImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPacking
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-    dynamic raw,
-  ) {
+  YfPacking dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPackingImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPieces
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  ) {
+  YfPieces dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPlacesLoad
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -9186,98 +6439,67 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfPlanet
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-    dynamic raw,
-  ) {
+  YfPlanet dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPlanetImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfReach
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-    dynamic raw,
-  ) {
+  YfReach dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfReachImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfRoads
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-    dynamic raw,
-  ) {
+  YfRoads dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfRoadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfShape
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-    dynamic raw,
-  ) {
+  YfShape dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfShapeImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfSkyline
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-    dynamic raw,
-  ) {
+  YfSkyline dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfSkylineImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfStop
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    dynamic raw,
-  ) {
+  YfStop dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfStopImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfSums
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    dynamic raw,
-  ) {
+  YfSums dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfSumsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfTiles
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-    dynamic raw,
-  ) {
+  YfTiles dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfTilesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfTimes
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-    dynamic raw,
-  ) {
+  YfTimes dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfTimesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfWay
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    dynamic raw,
-  ) {
+  YfWay dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfWayImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfWorldPlaces
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -9285,26 +6507,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfFog
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  ) {
+  YfFog dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPieces
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  ) {
+  YfPieces dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfBuildings
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -9312,125 +6527,85 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfCache
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-    dynamic raw,
-  ) {
+  YfCache dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfCacheImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfFog
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  ) {
+  YfFog dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfGuide
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-    dynamic raw,
-  ) {
+  YfGuide dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfGuideImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHeights
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-    dynamic raw,
-  ) {
+  YfHeights dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHeightsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHours
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-    dynamic raw,
-  ) {
+  YfHours dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHoursImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHowFar
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-    dynamic raw,
-  ) {
+  YfHowFar dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHowFarImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfIndex
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-    dynamic raw,
-  ) {
+  YfIndex dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfIndexImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfJob
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    dynamic raw,
-  ) {
+  YfJob dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfJobImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfLands
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-    dynamic raw,
-  ) {
+  YfLands dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfLandsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfLayer
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-    dynamic raw,
-  ) {
+  YfLayer dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfLayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfModel
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-    dynamic raw,
-  ) {
+  YfModel dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfModelImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPacking
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-    dynamic raw,
-  ) {
+  YfPacking dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPackingImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPieces
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  ) {
+  YfPieces dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPlacesLoad
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -9438,98 +6613,67 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfPlanet
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-    dynamic raw,
-  ) {
+  YfPlanet dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPlanetImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfReach
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-    dynamic raw,
-  ) {
+  YfReach dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfReachImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfRoads
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-    dynamic raw,
-  ) {
+  YfRoads dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfRoadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfShape
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-    dynamic raw,
-  ) {
+  YfShape dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfShapeImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfSkyline
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-    dynamic raw,
-  ) {
+  YfSkyline dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfSkylineImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfStop
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    dynamic raw,
-  ) {
+  YfStop dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfStopImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfSums
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    dynamic raw,
-  ) {
+  YfSums dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfSumsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfTiles
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-    dynamic raw,
-  ) {
+  YfTiles dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfTilesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfTimes
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-    dynamic raw,
-  ) {
+  YfTimes dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfTimesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfWay
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    dynamic raw,
-  ) {
+  YfWay dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfWayImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfWorldPlaces
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -9537,235 +6681,157 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfBuildings
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
-    dynamic raw,
-  ) {
+  YfBuildings dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfBuildingsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfCache
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-    dynamic raw,
-  ) {
+  YfCache dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfCacheImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfFog
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  ) {
+  YfFog dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfGuide
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-    dynamic raw,
-  ) {
+  YfGuide dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfGuideImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHeights
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-    dynamic raw,
-  ) {
+  YfHeights dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHeightsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHours
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-    dynamic raw,
-  ) {
+  YfHours dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHoursImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfHowFar
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-    dynamic raw,
-  ) {
+  YfHowFar dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfHowFarImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfIndex
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-    dynamic raw,
-  ) {
+  YfIndex dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfIndexImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfJob
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    dynamic raw,
-  ) {
+  YfJob dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfJobImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfLands
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-    dynamic raw,
-  ) {
+  YfLands dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfLandsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfLayer
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-    dynamic raw,
-  ) {
+  YfLayer dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfLayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfModel
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-    dynamic raw,
-  ) {
+  YfModel dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfModelImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPacking
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-    dynamic raw,
-  ) {
+  YfPacking dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPackingImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPieces
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  ) {
+  YfPieces dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPlacesLoad
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
-    dynamic raw,
-  ) {
+  YfPlacesLoad dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPlacesLoadImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfPlanet
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-    dynamic raw,
-  ) {
+  YfPlanet dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfPlanetImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfReach
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-    dynamic raw,
-  ) {
+  YfReach dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfReachImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfRoads
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-    dynamic raw,
-  ) {
+  YfRoads dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfRoadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfShape
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-    dynamic raw,
-  ) {
+  YfShape dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfShapeImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfSkyline
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-    dynamic raw,
-  ) {
+  YfSkyline dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfSkylineImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfStop
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    dynamic raw,
-  ) {
+  YfStop dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfStopImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfSums
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    dynamic raw,
-  ) {
+  YfSums dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfSumsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfTiles
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-    dynamic raw,
-  ) {
+  YfTiles dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfTilesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfTimes
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-    dynamic raw,
-  ) {
+  YfTimes dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfTimesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfWay
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    dynamic raw,
-  ) {
+  YfWay dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfWayImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
-  YfWorldPlaces
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
-    dynamic raw,
-  ) {
+  YfWorldPlaces dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YfWorldPlacesImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
@@ -9783,25 +6849,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfJob
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-      raw,
-    );
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(raw);
   }
 
   @protected
-  YfPieces
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-      raw,
-    );
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(raw);
   }
 
   @protected
@@ -9810,31 +6870,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
-      raw,
-    );
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(raw);
   }
 
   @protected
-  YfShape
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-      raw,
-    );
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(raw);
   }
 
   @protected
-  YfSkyline
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-      raw,
-    );
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(raw);
   }
 
   @protected
@@ -9862,9 +6914,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (PlatformInt64, PlatformInt64) dco_decode_box_autoadd_record_i_64_i_64(
-    dynamic raw,
-  ) {
+  (PlatformInt64, PlatformInt64) dco_decode_box_autoadd_record_i_64_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_record_i_64_i_64(raw);
   }
@@ -10086,15 +7136,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfWay>
-  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  List<YfWay> dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>)
-        .map(
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
-        )
+        .map(dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay)
         .toList();
   }
 
@@ -10111,31 +7158,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<List<List<(double, double)>>> dco_decode_list_list_list_record_f_64_f_64(
-    dynamic raw,
-  ) {
+  List<List<List<(double, double)>>> dco_decode_list_list_list_record_f_64_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(dco_decode_list_list_record_f_64_f_64)
-        .toList();
+    return (raw as List<dynamic>).map(dco_decode_list_list_record_f_64_f_64).toList();
   }
 
   @protected
   List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(dco_decode_list_prim_f_64_strict)
-        .toList();
+    return (raw as List<dynamic>).map(dco_decode_list_prim_f_64_strict).toList();
   }
 
   @protected
-  List<List<(double, double)>> dco_decode_list_list_record_f_64_f_64(
-    dynamic raw,
-  ) {
+  List<List<(double, double)>> dco_decode_list_list_record_f_64_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(dco_decode_list_record_f_64_f_64)
-        .toList();
+    return (raw as List<dynamic>).map(dco_decode_list_record_f_64_f_64).toList();
   }
 
   @protected
@@ -10147,9 +7184,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   List<YfOn?> dco_decode_list_opt_box_autoadd_yf_on(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(dco_decode_opt_box_autoadd_yf_on)
-        .toList();
+    return (raw as List<dynamic>).map(dco_decode_opt_box_autoadd_yf_on).toList();
   }
 
   @protected
@@ -10207,13 +7242,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<(double, int, double)> dco_decode_list_record_f_64_u_32_f_64(
-    dynamic raw,
-  ) {
+  List<(double, int, double)> dco_decode_list_record_f_64_u_32_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(dco_decode_record_f_64_u_32_f_64)
-        .toList();
+    return (raw as List<dynamic>).map(dco_decode_record_f_64_u_32_f_64).toList();
   }
 
   @protected
@@ -10511,16 +7542,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfJob?
-  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob? dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null
         ? null
-        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-            raw,
-          );
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(raw);
   }
 
   @protected
@@ -10531,9 +7559,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null
         ? null
-        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-            raw,
-          );
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(raw);
   }
 
   @protected
@@ -10550,16 +7576,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfShape?
-  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape? dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null
         ? null
-        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-            raw,
-          );
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(raw);
   }
 
   @protected
@@ -10600,9 +7623,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (PlatformInt64, PlatformInt64)? dco_decode_opt_box_autoadd_record_i_64_i_64(
-    dynamic raw,
-  ) {
+  (PlatformInt64, PlatformInt64)? dco_decode_opt_box_autoadd_record_i_64_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_record_i_64_i_64(raw);
   }
@@ -10770,11 +7791,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 3) {
       throw Exception('Expected 3 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_f_64(arr[0]),
-      dco_decode_u_32(arr[1]),
-      dco_decode_f_64(arr[2]),
-    );
+    return (dco_decode_f_64(arr[0]), dco_decode_u_32(arr[1]), dco_decode_f_64(arr[2]));
   }
 
   @protected
@@ -10788,17 +7805,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (PlatformInt64?, PlatformInt64?)
-  dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw) {
+  (PlatformInt64?, PlatformInt64?) dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
     if (arr.length != 2) {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_opt_box_autoadd_i_64(arr[0]),
-      dco_decode_opt_box_autoadd_i_64(arr[1]),
-    );
+    return (dco_decode_opt_box_autoadd_i_64(arr[0]), dco_decode_opt_box_autoadd_i_64(arr[1]));
   }
 
   @protected
@@ -10855,8 +7868,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAddress dco_decode_yf_address(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfAddress(
       house: dco_decode_String(arr[0]),
       street: dco_decode_String(arr[1]),
@@ -10871,8 +7883,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAdvice dco_decode_yf_advice(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfAdvice(
       kind: dco_decode_yf_advice_kind(arr[0]),
       at: dco_decode_opt_box_autoadd_i_64(arr[1]),
@@ -10891,8 +7902,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAlert dco_decode_yf_alert(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfAlert(
       kind: dco_decode_yf_alert_kind(arr[0]),
       lon: dco_decode_f_64(arr[1]),
@@ -10911,20 +7921,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAngles dco_decode_yf_angles(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfAngles(
-      azimuth: dco_decode_f_64(arr[0]),
-      height: dco_decode_f_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfAngles(azimuth: dco_decode_f_64(arr[0]), height: dco_decode_f_64(arr[1]));
   }
 
   @protected
   YfAnswer dco_decode_yf_answer(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 13)
-      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    if (arr.length != 13) throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
     return YfAnswer(
       lead: dco_decode_opt_box_autoadd_yf_hit(arr[0]),
       kinds: dco_decode_list_yf_kind(arr[1]),
@@ -10952,8 +7957,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAsk dco_decode_yf_ask(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 11)
-      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    if (arr.length != 11) throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
     return YfAsk(
       words: dco_decode_String(arr[0]),
       me: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[1]),
@@ -10973,8 +7977,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAvoid dco_decode_yf_avoid(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 7) throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
     return YfAvoid(
       tolls: dco_decode_bool(arr[0]),
       motorways: dco_decode_bool(arr[1]),
@@ -10990,8 +7993,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfBeside dco_decode_yf_beside(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfBeside(
       name: dco_decode_String(arr[0]),
       lon: dco_decode_f_64(arr[1]),
@@ -11004,8 +8006,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfBounds dco_decode_yf_bounds(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfBounds(
       west: dco_decode_f_64(arr[0]),
       south: dco_decode_f_64(arr[1]),
@@ -11018,8 +8019,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfBuilding dco_decode_yf_building(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfBuilding(
       ring: dco_decode_list_record_f_64_f_64(arr[0]),
       base: dco_decode_f_64(arr[1]),
@@ -11043,8 +8043,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfChargeStop dco_decode_yf_charge_stop(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfChargeStop(
       charger: dco_decode_u_32(arr[0]),
       metres: dco_decode_f_64(arr[1]),
@@ -11059,13 +8058,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfCharged dco_decode_yf_charged(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfCharged(
-      way:
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            arr[0],
-          ),
+      way: dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(arr[0]),
       stops: dco_decode_list_yf_charge_stop(arr[1]),
       arrive: dco_decode_f_64(arr[2]),
       seconds: dco_decode_f_64(arr[3]),
@@ -11076,8 +8071,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfCharger dco_decode_yf_charger(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfCharger(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -11091,8 +8085,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfCharging dco_decode_yf_charging(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfCharging(
       start: dco_decode_f_64(arr[0]),
       lowest: dco_decode_f_64(arr[1]),
@@ -11106,8 +8099,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfChip dco_decode_yf_chip(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfChip(
       id: dco_decode_String(arr[0]),
       what: dco_decode_String(arr[1]),
@@ -11126,8 +8118,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfClimb dco_decode_yf_climb(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
     return YfClimb(up: dco_decode_f_64(arr[0]), down: dco_decode_f_64(arr[1]));
   }
 
@@ -11135,8 +8126,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfCost dco_decode_yf_cost(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 7) throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
     return YfCost(
       fuel: dco_decode_opt_box_autoadd_f_64(arr[0]),
       fuelMoney: dco_decode_opt_box_autoadd_f_64(arr[1]),
@@ -11152,8 +8142,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfDayHours dco_decode_yf_day_hours(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfDayHours(
       date: dco_decode_i_64(arr[0]),
       spans: dco_decode_list_yf_span(arr[1]),
@@ -11165,8 +8154,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfDayPart dco_decode_yf_day_part(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
     return YfDayPart(
       visit: dco_decode_opt_box_autoadd_yf_visit(arr[0]),
       trip: dco_decode_opt_box_autoadd_yf_move(arr[1]),
@@ -11183,13 +8171,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfDrawn dco_decode_yf_drawn(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfDrawn(
-      way:
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-            arr[0],
-          ),
+      way: dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(arr[0]),
       wanted: dco_decode_list_prim_f_64_strict(arr[1]),
       off: dco_decode_f_64(arr[2]),
     );
@@ -11199,12 +8183,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfError dco_decode_yf_error(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfError(
-      code: dco_decode_String(arr[0]),
-      text: dco_decode_String(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfError(code: dco_decode_String(arr[0]), text: dco_decode_String(arr[1]));
   }
 
   @protected
@@ -11217,8 +8197,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfFileLine dco_decode_yf_file_line(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfFileLine(
       name: dco_decode_String(arr[0]),
       text: dco_decode_String(arr[1]),
@@ -11232,8 +8211,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfFill dco_decode_yf_fill(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfFill(
       km: dco_decode_f_64(arr[0]),
       units: dco_decode_f_64(arr[1]),
@@ -11246,8 +8224,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfFilter dco_decode_yf_filter(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfFilter(
       flags: dco_decode_list_String(arr[0]),
       open: dco_decode_bool(arr[1]),
@@ -11260,8 +8237,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfFix dco_decode_yf_fix(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfFix(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -11276,12 +8252,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfFlag dco_decode_yf_flag(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfFlag(
-      id: dco_decode_String(arr[0]),
-      icon: dco_decode_String(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfFlag(id: dco_decode_String(arr[0]), icon: dco_decode_String(arr[1]));
   }
 
   @protected
@@ -11300,8 +8272,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfGlow dco_decode_yf_glow(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
     return YfGlow(from: dco_decode_i_64(arr[0]), to: dco_decode_i_64(arr[1]));
   }
 
@@ -11309,8 +8280,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfGuideWays dco_decode_yf_guide_ways(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfGuideWays(
       units: dco_decode_yf_units(arr[0]),
       level: dco_decode_yf_level(arr[1]),
@@ -11329,8 +8299,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfHardness dco_decode_yf_hardness(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfHardness(
       from: dco_decode_f_64(arr[0]),
       to: dco_decode_f_64(arr[1]),
@@ -11345,20 +8314,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfHeightAt dco_decode_yf_height_at(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfHeightAt(
-      along: dco_decode_f_64(arr[0]),
-      height: dco_decode_f_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfHeightAt(along: dco_decode_f_64(arr[0]), height: dco_decode_f_64(arr[1]));
   }
 
   @protected
   YfHit dco_decode_yf_hit(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfHit(
       place: dco_decode_yf_place(arr[0]),
       metres: dco_decode_f_64(arr[1]),
@@ -11378,20 +8342,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfKept dco_decode_yf_kept(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfKept(
-      bytes: dco_decode_list_prim_u_8_strict(arr[0]),
-      when: dco_decode_i_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfKept(bytes: dco_decode_list_prim_u_8_strict(arr[0]), when: dco_decode_i_64(arr[1]));
   }
 
   @protected
   YfKind dco_decode_yf_kind(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfKind(
       id: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
@@ -11410,33 +8369,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfKnown dco_decode_yf_known(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfKnown(
-      known: dco_decode_f_64(arr[0]),
-      all: dco_decode_f_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfKnown(known: dco_decode_f_64(arr[0]), all: dco_decode_f_64(arr[1]));
   }
 
   @protected
   YfLand dco_decode_yf_land(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return YfLand(
-      code: dco_decode_String(arr[0]),
-      name: dco_decode_String(arr[1]),
-      km2: dco_decode_f_64(arr[2]),
-    );
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfLand(code: dco_decode_String(arr[0]), name: dco_decode_String(arr[1]), km2: dco_decode_f_64(arr[2]));
   }
 
   @protected
   YfLandmark dco_decode_yf_landmark(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfLandmark(
       name: dco_decode_String(arr[0]),
       lon: dco_decode_f_64(arr[1]),
@@ -11449,20 +8398,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfLane dco_decode_yf_lane(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfLane(
-      arrows: dco_decode_list_yf_arrow(arr[0]),
-      good: dco_decode_bool(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfLane(arrows: dco_decode_list_yf_arrow(arr[0]), good: dco_decode_bool(arr[1]));
   }
 
   @protected
   YfLearnt dco_decode_yf_learnt(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfLearnt(
       from: dco_decode_record_f_64_f_64(arr[0]),
       to: dco_decode_record_f_64_f_64(arr[1]),
@@ -11474,8 +8418,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfLeave dco_decode_yf_leave(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 8)
-      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    if (arr.length != 8) throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
     return YfLeave(
       vehicle: dco_decode_yf_ride_vehicle(arr[0]),
       sign: dco_decode_String(arr[1]),
@@ -11492,8 +8435,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfLeg dco_decode_yf_leg(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfLeg(
       from: dco_decode_u_32(arr[0]),
       to: dco_decode_u_32(arr[1]),
@@ -11513,8 +8455,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfLight dco_decode_yf_light(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfLight(
       name: dco_decode_String(arr[0]),
       group: dco_decode_String(arr[1]),
@@ -11534,8 +8475,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfLineAbout dco_decode_yf_line_about(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 13)
-      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    if (arr.length != 13) throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
     return YfLineAbout(
       name: dco_decode_String(arr[0]),
       text: dco_decode_String(arr[1]),
@@ -11557,8 +8497,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfLink dco_decode_yf_link(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfLink(
       what: dco_decode_String(arr[0]),
       at: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[1]),
@@ -11571,8 +8510,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfMark dco_decode_yf_mark(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 9)
-      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    if (arr.length != 9) throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return YfMark(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -11590,8 +8528,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfMatched dco_decode_yf_matched(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfMatched(
       on_: dco_decode_list_opt_box_autoadd_yf_on(arr[0]),
       lines: dco_decode_list_list_prim_f_64_strict(arr[1]),
@@ -11603,21 +8540,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfModelWish dco_decode_yf_model_wish(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return YfModelWish(
-      side: dco_decode_f_64(arr[0]),
-      plate: dco_decode_f_64(arr[1]),
-      higher: dco_decode_f_64(arr[2]),
-    );
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfModelWish(side: dco_decode_f_64(arr[0]), plate: dco_decode_f_64(arr[1]), higher: dco_decode_f_64(arr[2]));
   }
 
   @protected
   YfMoon dco_decode_yf_moon(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfMoon(
       angles: dco_decode_yf_angles(arr[0]),
       lit: dco_decode_f_64(arr[1]),
@@ -11632,8 +8563,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfMove dco_decode_yf_move(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfMove(
       from: dco_decode_i_64(arr[0]),
       to: dco_decode_i_64(arr[1]),
@@ -11654,20 +8584,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfNear dco_decode_yf_near(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfNear(
-      place: dco_decode_yf_place(arr[0]),
-      metres: dco_decode_f_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfNear(place: dco_decode_yf_place(arr[0]), metres: dco_decode_f_64(arr[1]));
   }
 
   @protected
   YfNow dco_decode_yf_now(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 20)
-      throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
+    if (arr.length != 20) throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
     return YfNow(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -11696,8 +8621,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfOn dco_decode_yf_on(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 10)
-      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    if (arr.length != 10) throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
     return YfOn(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -11722,8 +8646,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfOpenNow dco_decode_yf_open_now(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfOpenNow(
       open: dco_decode_yf_open(arr[0]),
       until: dco_decode_opt_box_autoadd_i_64(arr[1]),
@@ -11736,21 +8659,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPart dco_decode_yf_part(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return YfPart(
-      name: dco_decode_String(arr[0]),
-      from: dco_decode_i_64(arr[1]),
-      size: dco_decode_i_64(arr[2]),
-    );
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPart(name: dco_decode_String(arr[0]), from: dco_decode_i_64(arr[1]), size: dco_decode_i_64(arr[2]));
   }
 
   @protected
   YfPeak dco_decode_yf_peak(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfPeak(
       id: dco_decode_i_64(arr[0]),
       name: dco_decode_String(arr[1]),
@@ -11765,8 +8682,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPeakSeen dco_decode_yf_peak_seen(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfPeakSeen(
       peak: dco_decode_yf_peak(arr[0]),
       angles: dco_decode_yf_angles(arr[1]),
@@ -11784,8 +8700,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPiece dco_decode_yf_piece(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 18)
-      throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
+    if (arr.length != 18) throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
     return YfPiece(
       from: dco_decode_u_32(arr[0]),
       to: dco_decode_u_32(arr[1]),
@@ -11812,8 +8727,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPieceAt dco_decode_yf_piece_at(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfPieceAt(
       z: dco_decode_u_8(arr[0]),
       x: dco_decode_u_32(arr[1]),
@@ -11826,21 +8740,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPieceId dco_decode_yf_piece_id(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return YfPieceId(
-      z: dco_decode_u_8(arr[0]),
-      x: dco_decode_u_32(arr[1]),
-      y: dco_decode_u_32(arr[2]),
-    );
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPieceId(z: dco_decode_u_8(arr[0]), x: dco_decode_u_32(arr[1]), y: dco_decode_u_32(arr[2]));
   }
 
   @protected
   YfPieceStep dco_decode_yf_piece_step(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfPieceStep(
       need: dco_decode_list_yf_range(arr[0]),
       done: dco_decode_bool(arr[1]),
@@ -11852,8 +8760,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPiecesStep dco_decode_yf_pieces_step(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
     return YfPiecesStep(
       need: dco_decode_list_yf_range(arr[0]),
       pieces:
@@ -11867,8 +8774,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPlace dco_decode_yf_place(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 22)
-      throw Exception('unexpected arr length: expect 22 but see ${arr.length}');
+    if (arr.length != 22) throw Exception('unexpected arr length: expect 22 but see ${arr.length}');
     return YfPlace(
       id: dco_decode_i_64(arr[0]),
       name: dco_decode_String(arr[1]),
@@ -11899,8 +8805,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPrayerMethod dco_decode_yf_prayer_method(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfPrayerMethod(
       fajr: dco_decode_f_64(arr[0]),
       isha: dco_decode_f_64(arr[1]),
@@ -11914,8 +8819,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPrayers dco_decode_yf_prayers(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfPrayers(
       fajr: dco_decode_opt_box_autoadd_i_64(arr[0]),
       sunrise: dco_decode_opt_box_autoadd_i_64(arr[1]),
@@ -11930,8 +8834,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfPrices dco_decode_yf_prices(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfPrices(
       fuel: dco_decode_opt_box_autoadd_f_64(arr[0]),
       tollKm: dco_decode_opt_box_autoadd_f_64(arr[1]),
@@ -11943,20 +8846,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfProgress dco_decode_yf_progress(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfProgress(
-      done: dco_decode_i_64(arr[0]),
-      all: dco_decode_i_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfProgress(done: dco_decode_i_64(arr[0]), all: dco_decode_i_64(arr[1]));
   }
 
   @protected
   YfRange dco_decode_yf_range(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
     return YfRange(from: dco_decode_i_64(arr[0]), to: dco_decode_i_64(arr[1]));
   }
 
@@ -11964,8 +8862,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfReached dco_decode_yf_reached(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfReached(
       line: dco_decode_list_prim_f_64_strict(arr[0]),
       from: dco_decode_f_64(arr[1]),
@@ -11977,8 +8874,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfRide dco_decode_yf_ride(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 7) throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
     return YfRide(
       parts: dco_decode_list_yf_ride_part(arr[0]),
       leave: dco_decode_i_64(arr[1]),
@@ -11994,8 +8890,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfRideAsk dco_decode_yf_ride_ask(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 9)
-      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    if (arr.length != 9) throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return YfRideAsk(
       from: dco_decode_record_f_64_f_64(arr[0]),
       to: dco_decode_record_f_64_f_64(arr[1]),
@@ -12013,8 +8908,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfRidePart dco_decode_yf_ride_part(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 11)
-      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    if (arr.length != 11) throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
     return YfRidePart(
       by: dco_decode_yf_by(arr[0]),
       leave: dco_decode_i_64(arr[1]),
@@ -12034,8 +8928,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfRideStop dco_decode_yf_ride_stop(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 7) throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
     return YfRideStop(
       id: dco_decode_String(arr[0]),
       name: dco_decode_String(arr[1]),
@@ -12051,8 +8944,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfRideVehicle dco_decode_yf_ride_vehicle(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfRideVehicle(
       line: dco_decode_String(arr[0]),
       long: dco_decode_String(arr[1]),
@@ -12066,8 +8958,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfRuns dco_decode_yf_runs(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfRuns(
       vehicle: dco_decode_yf_ride_vehicle(arr[0]),
       sign: dco_decode_String(arr[1]),
@@ -12080,8 +8971,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfSay dco_decode_yf_say(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfSay(
       text: dco_decode_String(arr[0]),
       kind: dco_decode_yf_say_kind(arr[1]),
@@ -12099,8 +8989,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfSeenAt dco_decode_yf_seen_at(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfSeenAt(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -12114,8 +9003,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfSizeStep dco_decode_yf_size_step(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return YfSizeStep(
       need: dco_decode_list_yf_range(arr[0]),
       done: dco_decode_bool(arr[1]),
@@ -12127,8 +9015,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfSpan dco_decode_yf_span(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfSpan(
       from: dco_decode_i_64(arr[0]),
       to: dco_decode_i_64(arr[1]),
@@ -12141,8 +9028,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfStation dco_decode_yf_station(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 6)
-      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return YfStation(
       id: dco_decode_String(arr[0]),
       name: dco_decode_String(arr[1]),
@@ -12157,20 +9043,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfSteep dco_decode_yf_steep(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfSteep(
-      degrees: dco_decode_f_64(arr[0]),
-      down: dco_decode_f_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfSteep(degrees: dco_decode_f_64(arr[0]), down: dco_decode_f_64(arr[1]));
   }
 
   @protected
   YfStep dco_decode_yf_step(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 11)
-      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    if (arr.length != 11) throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
     return YfStep(
       act: dco_decode_yf_act(arr[0]),
       at: dco_decode_u_32(arr[1]),
@@ -12190,13 +9071,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfStopAt dco_decode_yf_stop_at(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return YfStopAt(
-      lon: dco_decode_f_64(arr[0]),
-      lat: dco_decode_f_64(arr[1]),
-      metres: dco_decode_f_64(arr[2]),
-    );
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfStopAt(lon: dco_decode_f_64(arr[0]), lat: dco_decode_f_64(arr[1]), metres: dco_decode_f_64(arr[2]));
   }
 
   @protected
@@ -12209,8 +9085,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfSunDay dco_decode_yf_sun_day(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 17)
-      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
+    if (arr.length != 17) throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
     return YfSunDay(
       rise: dco_decode_opt_box_autoadd_i_64(arr[0]),
       set_: dco_decode_opt_box_autoadd_i_64(arr[1]),
@@ -12242,8 +9117,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfTrackStep dco_decode_yf_track_step(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfTrackStep(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -12257,8 +9131,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfTrip dco_decode_yf_trip(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 13)
-      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    if (arr.length != 13) throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
     return YfTrip(
       stops: dco_decode_list_record_f_64_f_64(arr[0]),
       silent: dco_decode_list_bool(arr[1]),
@@ -12280,8 +9153,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfTurn dco_decode_yf_turn(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfTurn(
       index: dco_decode_u_32(arr[0]),
       step: dco_decode_yf_step(arr[1]),
@@ -12301,8 +9173,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfVehicle dco_decode_yf_vehicle(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 10)
-      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    if (arr.length != 10) throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
     return YfVehicle(
       kind: dco_decode_yf_vehicle_kind(arr[0]),
       height: dco_decode_f_64(arr[1]),
@@ -12327,8 +9198,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfVisit dco_decode_yf_visit(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfVisit(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
@@ -12341,8 +9211,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfWayAbout dco_decode_yf_way_about(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 24)
-      throw Exception('unexpected arr length: expect 24 but see ${arr.length}');
+    if (arr.length != 24) throw Exception('unexpected arr length: expect 24 but see ${arr.length}');
     return YfWayAbout(
       by: dco_decode_yf_by(arr[0]),
       wish: dco_decode_yf_wish(arr[1]),
@@ -12381,20 +9250,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfWeather dco_decode_yf_weather(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfWeather(
-      celsius: dco_decode_f_64(arr[0]),
-      wind: dco_decode_f_64(arr[1]),
-    );
+    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfWeather(celsius: dco_decode_f_64(arr[0]), wind: dco_decode_f_64(arr[1]));
   }
 
   @protected
   YfWhy dco_decode_yf_why(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfWhy(
       words: dco_decode_f_32(arr[0]),
       near: dco_decode_f_32(arr[1]),
@@ -12414,8 +9278,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfYours dco_decode_yf_yours(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return YfYours(
       id: dco_decode_i_64(arr[0]),
       name: dco_decode_String(arr[1]),
@@ -12429,8 +9292,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfZone dco_decode_yf_zone(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return YfZone(
       country: dco_decode_String(arr[0]),
       state: dco_decode_String(arr[1]),
@@ -12440,963 +9302,633 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfBuildings
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfBuildingsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfBuildingsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfCache
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  YfCache sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfCacheImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfCacheImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfFog
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  YfFog sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfFogImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfFogImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfGuide
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  YfGuide sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfGuideImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfGuideImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHeights
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  YfHeights sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHeightsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHeightsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHours
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  YfHours sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHoursImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHoursImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHowFar
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  YfHowFar sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHowFarImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHowFarImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfIndex
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  YfIndex sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfIndexImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfIndexImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfJob
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfJobImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfJobImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfLands
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  YfLands sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfLandsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfLandsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfLayer
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  YfLayer sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfLayerImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfLayerImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfModel
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  YfModel sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfModelImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfModelImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPacking
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  YfPacking sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPackingImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPackingImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPieces
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPiecesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPiecesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPlacesLoad
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPlacesLoadImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPlacesLoadImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPlanet
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  YfPlanet sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPlanetImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPlanetImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfReach
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  YfReach sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfReachImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfReachImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfRoads
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  YfRoads sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfRoadsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfRoadsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfShape
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfShapeImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfShapeImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfSkyline
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfSkylineImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfSkylineImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfStop
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  YfStop sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfStopImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfStopImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfSums
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  YfSums sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfSumsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfSumsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfTiles
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  YfTiles sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfTilesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfTilesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfTimes
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  YfTimes sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfTimesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfTimesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfWay
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  YfWay sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfWayImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfWayImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfWorldPlaces
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfWorldPlacesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfWorldPlacesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfFog
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  YfFog sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfFogImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfFogImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPieces
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPiecesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPiecesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfBuildings
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfBuildingsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfBuildingsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfCache
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  YfCache sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfCacheImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfCacheImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfFog
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  YfFog sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfFogImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfFogImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfGuide
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  YfGuide sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfGuideImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfGuideImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHeights
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  YfHeights sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHeightsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHeightsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHours
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  YfHours sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHoursImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHoursImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHowFar
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  YfHowFar sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHowFarImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHowFarImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfIndex
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  YfIndex sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfIndexImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfIndexImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfJob
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfJobImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfJobImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfLands
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  YfLands sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfLandsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfLandsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfLayer
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  YfLayer sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfLayerImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfLayerImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfModel
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  YfModel sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfModelImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfModelImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPacking
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  YfPacking sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPackingImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPackingImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPieces
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPiecesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPiecesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPlacesLoad
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPlacesLoadImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPlacesLoadImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPlanet
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  YfPlanet sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPlanetImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPlanetImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfReach
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  YfReach sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfReachImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfReachImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfRoads
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  YfRoads sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfRoadsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfRoadsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfShape
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfShapeImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfShapeImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfSkyline
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfSkylineImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfSkylineImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfStop
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  YfStop sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfStopImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfStopImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfSums
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  YfSums sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfSumsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfSumsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfTiles
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  YfTiles sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfTilesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfTilesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfTimes
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  YfTimes sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfTimesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfTimesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfWay
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  YfWay sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfWayImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfWayImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfWorldPlaces
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfWorldPlacesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfWorldPlacesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfBuildings
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfBuildingsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfBuildingsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfCache
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  YfCache sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfCacheImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfCacheImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfFog
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    SseDeserializer deserializer,
-  ) {
+  YfFog sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfFogImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfFogImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfGuide
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  YfGuide sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfGuideImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfGuideImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHeights
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  YfHeights sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHeightsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHeightsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHours
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  YfHours sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHoursImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHoursImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfHowFar
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  YfHowFar sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfHowFarImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfHowFarImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfIndex
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  YfIndex sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfIndexImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfIndexImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfJob
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    SseDeserializer deserializer,
-  ) {
+  YfJob sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfJobImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfJobImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfLands
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  YfLands sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfLandsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfLandsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfLayer
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  YfLayer sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfLayerImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfLayerImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfModel
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  YfModel sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfModelImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfModelImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPacking
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  YfPacking sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPackingImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPackingImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPieces
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPiecesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPiecesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPlacesLoad
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPlacesLoadImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPlacesLoadImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfPlanet
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  YfPlanet sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfPlanetImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfPlanetImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfReach
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  YfReach sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfReachImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfReachImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfRoads
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  YfRoads sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfRoadsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfRoadsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfShape
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfShapeImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfShapeImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfSkyline
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfSkylineImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfSkylineImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfStop
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    SseDeserializer deserializer,
-  ) {
+  YfStop sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfStopImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfStopImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfSums
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    SseDeserializer deserializer,
-  ) {
+  YfSums sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfSumsImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfSumsImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfTiles
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  YfTiles sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfTilesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfTilesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfTimes
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  YfTimes sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfTimesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfTimesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfWay
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    SseDeserializer deserializer,
-  ) {
+  YfWay sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfWayImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfWayImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
-  YfWorldPlaces
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return YfWorldPlacesImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
+    return YfWorldPlacesImpl.frbInternalSseDecode(sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
@@ -13413,25 +9945,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfJob
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-      deserializer,
-    ));
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(deserializer));
   }
 
   @protected
-  YfPieces
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-      deserializer,
-    ));
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(deserializer));
   }
 
   @protected
@@ -13446,19 +9972,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfShape
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-      deserializer,
-    ));
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(deserializer));
   }
 
   @protected
-  YfSkyline
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -13486,25 +10008,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (double, double) sse_decode_box_autoadd_record_f_64_f_64(
-    SseDeserializer deserializer,
-  ) {
+  (double, double) sse_decode_box_autoadd_record_f_64_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_record_f_64_f_64(deserializer));
   }
 
   @protected
-  (PlatformInt64, PlatformInt64) sse_decode_box_autoadd_record_i_64_i_64(
-    SseDeserializer deserializer,
-  ) {
+  (PlatformInt64, PlatformInt64) sse_decode_box_autoadd_record_i_64_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_record_i_64_i_64(deserializer));
   }
 
   @protected
-  (int, int) sse_decode_box_autoadd_record_u_8_u_8(
-    SseDeserializer deserializer,
-  ) {
+  (int, int) sse_decode_box_autoadd_record_u_8_u_8(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_record_u_8_u_8(deserializer));
   }
@@ -13570,9 +10086,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfGuideWays sse_decode_box_autoadd_yf_guide_ways(
-    SseDeserializer deserializer,
-  ) {
+  YfGuideWays sse_decode_box_autoadd_yf_guide_ways(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_yf_guide_ways(deserializer));
   }
@@ -13602,9 +10116,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfModelWish sse_decode_box_autoadd_yf_model_wish(
-    SseDeserializer deserializer,
-  ) {
+  YfModelWish sse_decode_box_autoadd_yf_model_wish(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_yf_model_wish(deserializer));
   }
@@ -13628,9 +10140,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfPrayerMethod sse_decode_box_autoadd_yf_prayer_method(
-    SseDeserializer deserializer,
-  ) {
+  YfPrayerMethod sse_decode_box_autoadd_yf_prayer_method(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_yf_prayer_method(deserializer));
   }
@@ -13654,9 +10164,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfRideVehicle sse_decode_box_autoadd_yf_ride_vehicle(
-    SseDeserializer deserializer,
-  ) {
+  YfRideVehicle sse_decode_box_autoadd_yf_ride_vehicle(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_yf_ride_vehicle(deserializer));
   }
@@ -13728,8 +10236,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfWay>
-  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  List<YfWay> sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -13737,11 +10244,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var len_ = sse_decode_i_32(deserializer);
     var ans_ = <YfWay>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(
-        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-          deserializer,
-        ),
-      );
+      ans_.add(sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(deserializer));
     }
     return ans_;
   }
@@ -13771,9 +10274,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<List<List<(double, double)>>> sse_decode_list_list_list_record_f_64_f_64(
-    SseDeserializer deserializer,
-  ) {
+  List<List<List<(double, double)>>> sse_decode_list_list_list_record_f_64_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13785,9 +10286,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<Float64List> sse_decode_list_list_prim_f_64_strict(
-    SseDeserializer deserializer,
-  ) {
+  List<Float64List> sse_decode_list_list_prim_f_64_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13799,9 +10298,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<List<(double, double)>> sse_decode_list_list_record_f_64_f_64(
-    SseDeserializer deserializer,
-  ) {
+  List<List<(double, double)>> sse_decode_list_list_record_f_64_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13813,9 +10310,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<List<YfTrackStep>> sse_decode_list_list_yf_track_step(
-    SseDeserializer deserializer,
-  ) {
+  List<List<YfTrackStep>> sse_decode_list_list_yf_track_step(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13827,9 +10322,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(
-    SseDeserializer deserializer,
-  ) {
+  List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13890,9 +10383,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<(double, double)> sse_decode_list_record_f_32_f_32(
-    SseDeserializer deserializer,
-  ) {
+  List<(double, double)> sse_decode_list_record_f_32_f_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13904,9 +10395,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<(double, double)> sse_decode_list_record_f_64_f_64(
-    SseDeserializer deserializer,
-  ) {
+  List<(double, double)> sse_decode_list_record_f_64_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13918,9 +10407,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<(double, int, double)> sse_decode_list_record_f_64_u_32_f_64(
-    SseDeserializer deserializer,
-  ) {
+  List<(double, int, double)> sse_decode_list_record_f_64_u_32_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13932,9 +10419,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<(String, String)> sse_decode_list_record_string_string(
-    SseDeserializer deserializer,
-  ) {
+  List<(String, String)> sse_decode_list_record_string_string(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -13982,9 +10467,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfChargeStop> sse_decode_list_yf_charge_stop(
-    SseDeserializer deserializer,
-  ) {
+  List<YfChargeStop> sse_decode_list_yf_charge_stop(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -14236,9 +10719,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfLineAbout> sse_decode_list_yf_line_about(
-    SseDeserializer deserializer,
-  ) {
+  List<YfLineAbout> sse_decode_list_yf_line_about(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -14406,9 +10887,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfRideVehicle> sse_decode_list_yf_ride_vehicle(
-    SseDeserializer deserializer,
-  ) {
+  List<YfRideVehicle> sse_decode_list_yf_ride_vehicle(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -14492,9 +10971,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<YfTrackStep> sse_decode_list_yf_track_step(
-    SseDeserializer deserializer,
-  ) {
+  List<YfTrackStep> sse_decode_list_yf_track_step(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -14529,8 +11006,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfJob?
-  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob? sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -14577,8 +11053,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfShape?
-  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape? sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -14642,9 +11117,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (double, double)? sse_decode_opt_box_autoadd_record_f_64_f_64(
-    SseDeserializer deserializer,
-  ) {
+  (double, double)? sse_decode_opt_box_autoadd_record_f_64_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -14655,9 +11128,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (PlatformInt64, PlatformInt64)? sse_decode_opt_box_autoadd_record_i_64_i_64(
-    SseDeserializer deserializer,
-  ) {
+  (PlatformInt64, PlatformInt64)? sse_decode_opt_box_autoadd_record_i_64_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -14668,9 +11139,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (int, int)? sse_decode_opt_box_autoadd_record_u_8_u_8(
-    SseDeserializer deserializer,
-  ) {
+  (int, int)? sse_decode_opt_box_autoadd_record_u_8_u_8(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -14824,9 +11293,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfRideVehicle? sse_decode_opt_box_autoadd_yf_ride_vehicle(
-    SseDeserializer deserializer,
-  ) {
+  YfRideVehicle? sse_decode_opt_box_autoadd_yf_ride_vehicle(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -14870,9 +11337,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  YfVehicle? sse_decode_opt_box_autoadd_yf_vehicle(
-    SseDeserializer deserializer,
-  ) {
+  YfVehicle? sse_decode_opt_box_autoadd_yf_vehicle(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -14929,9 +11394,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (double, int, double) sse_decode_record_f_64_u_32_f_64(
-    SseDeserializer deserializer,
-  ) {
+  (double, int, double) sse_decode_record_f_64_u_32_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_f_64(deserializer);
     var var_field1 = sse_decode_u_32(deserializer);
@@ -14940,9 +11403,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(
-    SseDeserializer deserializer,
-  ) {
+  (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_i_64(deserializer);
     var var_field1 = sse_decode_i_64(deserializer);
@@ -14950,8 +11411,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (PlatformInt64?, PlatformInt64?)
-  sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
+  (PlatformInt64?, PlatformInt64?) sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -14961,9 +11421,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (String, String) sse_decode_record_string_string(
-    SseDeserializer deserializer,
-  ) {
+  (String, String) sse_decode_record_string_string(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_String(deserializer);
     var var_field1 = sse_decode_String(deserializer);
@@ -15034,12 +11492,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_at = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_minutes = sse_decode_i_64(deserializer);
     var var_opens = sse_decode_opt_box_autoadd_i_64(deserializer);
-    return YfAdvice(
-      kind: var_kind,
-      at: var_at,
-      minutes: var_minutes,
-      opens: var_opens,
-    );
+    return YfAdvice(kind: var_kind, at: var_at, minutes: var_minutes, opens: var_opens);
   }
 
   @protected
@@ -15056,12 +11509,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_lon = sse_decode_f_64(deserializer);
     var var_lat = sse_decode_f_64(deserializer);
     var var_metres = sse_decode_f_64(deserializer);
-    return YfAlert(
-      kind: var_kind,
-      lon: var_lon,
-      lat: var_lat,
-      metres: var_metres,
-    );
+    return YfAlert(kind: var_kind, lon: var_lon, lat: var_lat, metres: var_metres);
   }
 
   @protected
@@ -15176,12 +11624,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_lon = sse_decode_f_64(deserializer);
     var var_lat = sse_decode_f_64(deserializer);
     var var_metres = sse_decode_f_64(deserializer);
-    return YfBeside(
-      name: var_name,
-      lon: var_lon,
-      lat: var_lat,
-      metres: var_metres,
-    );
+    return YfBeside(name: var_name, lon: var_lon, lat: var_lat, metres: var_metres);
   }
 
   @protected
@@ -15191,12 +11634,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_south = sse_decode_f_64(deserializer);
     var var_east = sse_decode_f_64(deserializer);
     var var_north = sse_decode_f_64(deserializer);
-    return YfBounds(
-      west: var_west,
-      south: var_south,
-      east: var_east,
-      north: var_north,
-    );
+    return YfBounds(west: var_west, south: var_south, east: var_east, north: var_north);
   }
 
   @protected
@@ -15244,19 +11682,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   YfCharged sse_decode_yf_charged(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_way =
-        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-          deserializer,
-        );
+    var var_way = sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+      deserializer,
+    );
     var var_stops = sse_decode_list_yf_charge_stop(deserializer);
     var var_arrive = sse_decode_f_64(deserializer);
     var var_seconds = sse_decode_f_64(deserializer);
-    return YfCharged(
-      way: var_way,
-      stops: var_stops,
-      arrive: var_arrive,
-      seconds: var_seconds,
-    );
+    return YfCharged(way: var_way, stops: var_stops, arrive: var_arrive, seconds: var_seconds);
   }
 
   @protected
@@ -15267,13 +11699,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_kw = sse_decode_f_64(deserializer);
     var var_plugs = sse_decode_list_String(deserializer);
     var var_price = sse_decode_opt_box_autoadd_f_64(deserializer);
-    return YfCharger(
-      lon: var_lon,
-      lat: var_lat,
-      kw: var_kw,
-      plugs: var_plugs,
-      price: var_price,
-    );
+    return YfCharger(lon: var_lon, lat: var_lat, kw: var_kw, plugs: var_plugs, price: var_price);
   }
 
   @protected
@@ -15300,12 +11726,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_what = sse_decode_String(deserializer);
     var var_text = sse_decode_String(deserializer);
     var var_number = sse_decode_f_64(deserializer);
-    return YfChip(
-      id: var_id,
-      what: var_what,
-      text: var_text,
-      number: var_number,
-    );
+    return YfChip(id: var_id, what: var_what, text: var_text, number: var_number);
   }
 
   @protected
@@ -15371,10 +11792,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   YfDrawn sse_decode_yf_drawn(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_way =
-        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-          deserializer,
-        );
+    var var_way = sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+      deserializer,
+    );
     var var_wanted = sse_decode_list_prim_f_64_strict(deserializer);
     var var_off = sse_decode_f_64(deserializer);
     return YfDrawn(way: var_way, wanted: var_wanted, off: var_off);
@@ -15403,13 +11823,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_color = sse_decode_String(deserializer);
     var var_isPlan = sse_decode_bool(deserializer);
     var var_parts = sse_decode_list_list_yf_track_step(deserializer);
-    return YfFileLine(
-      name: var_name,
-      text: var_text,
-      color: var_color,
-      isPlan: var_isPlan,
-      parts: var_parts,
-    );
+    return YfFileLine(name: var_name, text: var_text, color: var_color, isPlan: var_isPlan, parts: var_parts);
   }
 
   @protected
@@ -15419,12 +11833,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_units = sse_decode_f_64(deserializer);
     var var_money = sse_decode_f_64(deserializer);
     var var_full = sse_decode_bool(deserializer);
-    return YfFill(
-      km: var_km,
-      units: var_units,
-      money: var_money,
-      full: var_full,
-    );
+    return YfFill(km: var_km, units: var_units, money: var_money, full: var_full);
   }
 
   @protected
@@ -15434,12 +11843,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_open = sse_decode_bool(deserializer);
     var var_kinds = sse_decode_list_String(deserializer);
     var var_shape = sse_decode_opt_String(deserializer);
-    return YfFilter(
-      flags: var_flags,
-      open: var_open,
-      kinds: var_kinds,
-      shape: var_shape,
-    );
+    return YfFilter(flags: var_flags, open: var_open, kinds: var_kinds, shape: var_shape);
   }
 
   @protected
@@ -15451,14 +11855,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_off = sse_decode_f_64(deserializer);
     var var_speed = sse_decode_f_64(deserializer);
     var var_heading = sse_decode_f_64(deserializer);
-    return YfFix(
-      lon: var_lon,
-      lat: var_lat,
-      when: var_when,
-      off: var_off,
-      speed: var_speed,
-      heading: var_heading,
-    );
+    return YfFix(lon: var_lon, lat: var_lat, when: var_when, off: var_off, speed: var_speed, heading: var_heading);
   }
 
   @protected
@@ -15498,12 +11895,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_level = sse_decode_yf_level(deserializer);
     var var_country = sse_decode_String(deserializer);
     var var_alerts = sse_decode_bool(deserializer);
-    return YfGuideWays(
-      units: var_units,
-      level: var_level,
-      country: var_country,
-      alerts: var_alerts,
-    );
+    return YfGuideWays(units: var_units, level: var_level, country: var_country, alerts: var_alerts);
   }
 
   @protected
@@ -15548,13 +11940,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_more = sse_decode_list_prim_i_64_strict(deserializer);
     var var_why = sse_decode_yf_why(deserializer);
     var var_beside = sse_decode_opt_box_autoadd_yf_beside(deserializer);
-    return YfHit(
-      place: var_place,
-      metres: var_metres,
-      more: var_more,
-      why: var_why,
-      beside: var_beside,
-    );
+    return YfHit(place: var_place, metres: var_metres, more: var_more, why: var_why, beside: var_beside);
   }
 
   @protected
@@ -15579,12 +11965,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_title = sse_decode_String(deserializer);
     var var_icon = sse_decode_String(deserializer);
     var var_group = sse_decode_String(deserializer);
-    return YfKind(
-      id: var_id,
-      title: var_title,
-      icon: var_icon,
-      group: var_group,
-    );
+    return YfKind(id: var_id, title: var_title, icon: var_icon, group: var_group);
   }
 
   @protected
@@ -15618,12 +11999,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_lon = sse_decode_f_64(deserializer);
     var var_lat = sse_decode_f_64(deserializer);
     var var_known = sse_decode_f_64(deserializer);
-    return YfLandmark(
-      name: var_name,
-      lon: var_lon,
-      lat: var_lat,
-      known: var_known,
-    );
+    return YfLandmark(name: var_name, lon: var_lon, lat: var_lat, known: var_known);
   }
 
   @protected
@@ -15674,13 +12050,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_metres = sse_decode_f_64(deserializer);
     var var_seconds = sse_decode_f_64(deserializer);
     var var_silent = sse_decode_bool(deserializer);
-    return YfLeg(
-      from: var_from,
-      to: var_to,
-      metres: var_metres,
-      seconds: var_seconds,
-      silent: var_silent,
-    );
+    return YfLeg(from: var_from, to: var_to, metres: var_metres, seconds: var_seconds, silent: var_silent);
   }
 
   @protected
@@ -15698,13 +12068,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_sort = sse_decode_yf_light_sort(deserializer);
     var var_angles = sse_decode_yf_angles(deserializer);
     var var_magnitude = sse_decode_f_64(deserializer);
-    return YfLight(
-      name: var_name,
-      group: var_group,
-      sort: var_sort,
-      angles: var_angles,
-      magnitude: var_magnitude,
-    );
+    return YfLight(name: var_name, group: var_group, sort: var_sort, angles: var_angles, magnitude: var_magnitude);
   }
 
   @protected
@@ -15809,14 +12173,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_phase = sse_decode_yf_phase(deserializer);
     var var_km = sse_decode_f_64(deserializer);
     var var_litSide = sse_decode_f_64(deserializer);
-    return YfMoon(
-      angles: var_angles,
-      lit: var_lit,
-      age: var_age,
-      phase: var_phase,
-      km: var_km,
-      litSide: var_litSide,
-    );
+    return YfMoon(angles: var_angles, lit: var_lit, age: var_age, phase: var_phase, km: var_km, litSide: var_litSide);
   }
 
   @protected
@@ -15828,14 +12185,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_metres = sse_decode_f_64(deserializer);
     var var_by = sse_decode_yf_moved_by(deserializer);
     var var_sure = sse_decode_f_64(deserializer);
-    return YfMove(
-      from: var_from,
-      to: var_to,
-      line: var_line,
-      metres: var_metres,
-      by: var_by,
-      sure: var_sure,
-    );
+    return YfMove(from: var_from, to: var_to, line: var_line, metres: var_metres, by: var_by, sure: var_sure);
   }
 
   @protected
@@ -15941,12 +12291,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_until = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_note = sse_decode_String(deserializer);
     var var_holiday = sse_decode_yf_holiday(deserializer);
-    return YfOpenNow(
-      open: var_open,
-      until: var_until,
-      note: var_note,
-      holiday: var_holiday,
-    );
+    return YfOpenNow(open: var_open, until: var_until, note: var_note, holiday: var_holiday);
   }
 
   @protected
@@ -15967,14 +12312,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_lat = sse_decode_f_64(deserializer);
     var var_height = sse_decode_f_64(deserializer);
     var var_known = sse_decode_f_64(deserializer);
-    return YfPeak(
-      id: var_id,
-      name: var_name,
-      lon: var_lon,
-      lat: var_lat,
-      height: var_height,
-      known: var_known,
-    );
+    return YfPeak(id: var_id, name: var_name, lon: var_lon, lat: var_lat, height: var_height, known: var_known);
   }
 
   @protected
@@ -16300,13 +12638,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_colour = sse_decode_opt_box_autoadd_u_32(deserializer);
     var var_class_ = sse_decode_yf_class(deserializer);
     var var_agency = sse_decode_String(deserializer);
-    return YfRideVehicle(
-      line: var_line,
-      long: var_long,
-      colour: var_colour,
-      class_: var_class_,
-      agency: var_agency,
-    );
+    return YfRideVehicle(line: var_line, long: var_long, colour: var_colour, class_: var_class_, agency: var_agency);
   }
 
   @protected
@@ -16316,12 +12648,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_sign = sse_decode_String(deserializer);
     var var_first = sse_decode_i_64(deserializer);
     var var_last = sse_decode_i_64(deserializer);
-    return YfRuns(
-      vehicle: var_vehicle,
-      sign: var_sign,
-      first: var_first,
-      last: var_last,
-    );
+    return YfRuns(vehicle: var_vehicle, sign: var_sign, first: var_first, last: var_last);
   }
 
   @protected
@@ -16348,13 +12675,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_when = sse_decode_f_64(deserializer);
     var var_off = sse_decode_f_64(deserializer);
     var var_speed = sse_decode_f_64(deserializer);
-    return YfSeenAt(
-      lon: var_lon,
-      lat: var_lat,
-      when: var_when,
-      off: var_off,
-      speed: var_speed,
-    );
+    return YfSeenAt(lon: var_lon, lat: var_lat, when: var_when, off: var_off, speed: var_speed);
   }
 
   @protected
@@ -16504,13 +12825,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_height = sse_decode_opt_box_autoadd_f_64(deserializer);
     var var_when = sse_decode_i_64(deserializer);
     var var_heart = sse_decode_u_8(deserializer);
-    return YfTrackStep(
-      lon: var_lon,
-      lat: var_lat,
-      height: var_height,
-      when: var_when,
-      heart: var_heart,
-    );
+    return YfTrackStep(lon: var_lon, lat: var_lat, height: var_height, when: var_when, heart: var_heart);
   }
 
   @protected
@@ -16554,13 +12869,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_metres = sse_decode_f_64(deserializer);
     var var_seconds = sse_decode_f_64(deserializer);
     var var_text = sse_decode_String(deserializer);
-    return YfTurn(
-      index: var_index,
-      step: var_step,
-      metres: var_metres,
-      seconds: var_seconds,
-      text: var_text,
-    );
+    return YfTurn(index: var_index, step: var_step, metres: var_metres, seconds: var_seconds, text: var_text);
   }
 
   @protected
@@ -16692,13 +13001,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_known = sse_decode_f_32(deserializer);
     var var_you = sse_decode_f_32(deserializer);
     var var_now = sse_decode_f_32(deserializer);
-    return YfWhy(
-      words: var_words,
-      near: var_near,
-      known: var_known,
-      you: var_you,
-      now: var_now,
-    );
+    return YfWhy(words: var_words, near: var_near, known: var_known, you: var_you, now: var_now);
   }
 
   @protected
@@ -16716,13 +13019,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_lon = sse_decode_f_64(deserializer);
     var var_lat = sse_decode_f_64(deserializer);
     var var_weight = sse_decode_f_32(deserializer);
-    return YfYours(
-      id: var_id,
-      name: var_name,
-      lon: var_lon,
-      lat: var_lat,
-      weight: var_weight,
-    );
+    return YfYours(id: var_id, name: var_name, lon: var_lon, lat: var_lat, weight: var_weight);
   }
 
   @protected
@@ -16732,1052 +13029,727 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_state = sse_decode_String(deserializer);
     var var_zone = sse_decode_String(deserializer);
     var var_offset = sse_decode_i_32(deserializer);
-    return YfZone(
-      country: var_country,
-      state: var_state,
-      zone: var_zone,
-      offset: var_offset,
-    );
+    return YfZone(country: var_country, state: var_state, zone: var_zone, offset: var_offset);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     YfBuildings self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfBuildingsImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfBuildingsImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     YfCache self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfCacheImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfCacheImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfFogImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfFogImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     YfGuide self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfGuideImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfGuideImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     YfHeights self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHeightsImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfHeightsImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     YfHours self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHoursImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfHoursImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     YfHowFar self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHowFarImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfHowFarImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     YfIndex self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfIndexImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfIndexImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfJobImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfJobImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     YfLands self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfLandsImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfLandsImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     YfLayer self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfLayerImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfLayerImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     YfModel self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfModelImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfModelImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPackingImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfPackingImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPiecesImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfPiecesImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPlacesLoadImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfPlacesLoadImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     YfPlanet self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPlanetImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfPlanetImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     YfReach self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfReachImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfReachImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     YfRoads self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfRoadsImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfRoadsImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfShapeImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfShapeImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfSkylineImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfSkylineImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     YfStop self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfStopImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfStopImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     YfSums self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfSumsImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfSumsImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     YfTiles self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfTilesImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfTilesImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     YfTimes self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfTimesImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfTimesImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfWayImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfWayImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     YfWorldPlaces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfWorldPlacesImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
+    sse_encode_usize((self as YfWorldPlacesImpl).frbInternalSseEncode(move: true), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfFogImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfFogImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPiecesImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfPiecesImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     YfBuildings self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfBuildingsImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfBuildingsImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     YfCache self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfCacheImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfCacheImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfFogImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfFogImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     YfGuide self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfGuideImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfGuideImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     YfHeights self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHeightsImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfHeightsImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     YfHours self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHoursImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfHoursImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     YfHowFar self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHowFarImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfHowFarImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     YfIndex self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfIndexImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfIndexImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfJobImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfJobImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     YfLands self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfLandsImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfLandsImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     YfLayer self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfLayerImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfLayerImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     YfModel self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfModelImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfModelImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPackingImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfPackingImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPiecesImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfPiecesImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPlacesLoadImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfPlacesLoadImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     YfPlanet self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPlanetImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfPlanetImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     YfReach self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfReachImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfReachImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     YfRoads self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfRoadsImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfRoadsImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfShapeImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfShapeImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfSkylineImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfSkylineImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     YfStop self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfStopImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfStopImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     YfSums self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfSumsImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfSumsImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     YfTiles self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfTilesImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfTilesImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     YfTimes self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfTimesImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfTimesImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfWayImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfWayImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     YfWorldPlaces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfWorldPlacesImpl).frbInternalSseEncode(move: false),
-      serializer,
-    );
+    sse_encode_usize((self as YfWorldPlacesImpl).frbInternalSseEncode(move: false), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     YfBuildings self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfBuildingsImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfBuildingsImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     YfCache self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfCacheImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfCacheImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfFogImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfFogImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     YfGuide self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfGuideImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfGuideImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     YfHeights self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHeightsImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfHeightsImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     YfHours self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHoursImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfHoursImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     YfHowFar self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfHowFarImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfHowFarImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     YfIndex self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfIndexImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfIndexImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfJobImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfJobImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     YfLands self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfLandsImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfLandsImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     YfLayer self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfLayerImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfLayerImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     YfModel self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfModelImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfModelImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPackingImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfPackingImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPiecesImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfPiecesImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPlacesLoadImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfPlacesLoadImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     YfPlanet self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfPlanetImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfPlanetImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     YfReach self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfReachImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfReachImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     YfRoads self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfRoadsImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfRoadsImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfShapeImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfShapeImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfSkylineImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfSkylineImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     YfStop self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfStopImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfStopImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     YfSums self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfSumsImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfSumsImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     YfTiles self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfTilesImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfTilesImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     YfTimes self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfTimesImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfTimesImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfWayImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfWayImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     YfWorldPlaces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as YfWorldPlacesImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
+    sse_encode_usize((self as YfWorldPlacesImpl).frbInternalSseEncode(move: null), serializer);
   }
 
   @protected
@@ -17793,68 +13765,48 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-      self,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(self, serializer);
   }
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-      self,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(self, serializer);
   }
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
-      self,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(self, serializer);
   }
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-      self,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(self, serializer);
   }
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-      self,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(self, serializer);
   }
 
   @protected
@@ -17870,37 +13822,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_i_64(
-    PlatformInt64 self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_i_64(PlatformInt64 self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_record_f_64_f_64(
-    (double, double) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_record_f_64_f_64((double, double) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_record_f_64_f_64(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_record_i_64_i_64(
-    (PlatformInt64, PlatformInt64) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_record_i_64_i_64((PlatformInt64, PlatformInt64) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_record_i_64_i_64(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_record_u_8_u_8(
-    (int, int) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_record_u_8_u_8((int, int) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_record_u_8_u_8(self, serializer);
   }
@@ -17912,10 +13852,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_angles(
-    YfAngles self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_angles(YfAngles self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_angles(self, serializer);
   }
@@ -17927,19 +13864,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_beside(
-    YfBeside self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_beside(YfBeside self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_beside(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_bounds(
-    YfBounds self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_bounds(YfBounds self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_bounds(self, serializer);
   }
@@ -17951,19 +13882,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_charging(
-    YfCharging self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_charging(YfCharging self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_charging(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_filter(
-    YfFilter self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_filter(YfFilter self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_filter(self, serializer);
   }
@@ -17981,10 +13906,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_guide_ways(
-    YfGuideWays self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_guide_ways(YfGuideWays self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_guide_ways(self, serializer);
   }
@@ -18014,10 +13936,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_model_wish(
-    YfModelWish self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_model_wish(YfModelWish self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_model_wish(self, serializer);
   }
@@ -18041,19 +13960,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_prayer_method(
-    YfPrayerMethod self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_prayer_method(YfPrayerMethod self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_prayer_method(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_prices(
-    YfPrices self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_prices(YfPrices self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_prices(self, serializer);
   }
@@ -18065,19 +13978,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_ride_ask(
-    YfRideAsk self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_ride_ask(YfRideAsk self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_ride_ask(self, serializer);
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_ride_vehicle(
-    YfRideVehicle self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_ride_vehicle(YfRideVehicle self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_ride_vehicle(self, serializer);
   }
@@ -18107,10 +14014,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_vehicle(
-    YfVehicle self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_vehicle(YfVehicle self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_vehicle(self, serializer);
   }
@@ -18122,10 +14026,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_yf_weather(
-    YfWeather self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_box_autoadd_yf_weather(YfWeather self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_yf_weather(self, serializer);
   }
@@ -18155,18 +14056,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     List<YfWay> self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-        item,
-        serializer,
-      );
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(item, serializer);
     }
   }
 
@@ -18189,10 +14086,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_list_list_record_f_64_f_64(
-    List<List<List<(double, double)>>> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_list_list_record_f_64_f_64(List<List<List<(double, double)>>> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18201,10 +14095,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_list_prim_f_64_strict(
-    List<Float64List> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_list_prim_f_64_strict(List<Float64List> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18213,10 +14104,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_list_record_f_64_f_64(
-    List<List<(double, double)>> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_list_record_f_64_f_64(List<List<(double, double)>> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18225,10 +14113,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_list_yf_track_step(
-    List<List<YfTrackStep>> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_list_yf_track_step(List<List<YfTrackStep>> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18237,10 +14122,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_opt_box_autoadd_yf_on(
-    List<YfOn?> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_opt_box_autoadd_yf_on(List<YfOn?> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18249,84 +14131,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_prim_f_32_strict(
-    Float32List self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_f_32_strict(Float32List self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putFloat32List(self);
   }
 
   @protected
-  void sse_encode_list_prim_f_64_loose(
-    List<double> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_f_64_loose(List<double> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
-    serializer.buffer.putFloat64List(
-      self is Float64List ? self : Float64List.fromList(self),
-    );
+    serializer.buffer.putFloat64List(self is Float64List ? self : Float64List.fromList(self));
   }
 
   @protected
-  void sse_encode_list_prim_f_64_strict(
-    Float64List self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_f_64_strict(Float64List self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putFloat64List(self);
   }
 
   @protected
-  void sse_encode_list_prim_i_64_strict(
-    Int64List self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_i_64_strict(Int64List self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putInt64List(self);
   }
 
   @protected
-  void sse_encode_list_prim_u_32_strict(
-    Uint32List self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_u_32_strict(Uint32List self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint32List(self);
   }
 
   @protected
-  void sse_encode_list_prim_u_8_loose(
-    List<int> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
-    serializer.buffer.putUint8List(
-      self is Uint8List ? self : Uint8List.fromList(self),
-    );
+    serializer.buffer.putUint8List(self is Uint8List ? self : Uint8List.fromList(self));
   }
 
   @protected
-  void sse_encode_list_prim_u_8_strict(
-    Uint8List self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_prim_u_8_strict(Uint8List self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
   }
 
   @protected
-  void sse_encode_list_record_f_32_f_32(
-    List<(double, double)> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_record_f_32_f_32(List<(double, double)> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18335,10 +14189,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_record_f_64_f_64(
-    List<(double, double)> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_record_f_64_f_64(List<(double, double)> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18347,10 +14198,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_record_f_64_u_32_f_64(
-    List<(double, int, double)> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_record_f_64_u_32_f_64(List<(double, int, double)> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18359,10 +14207,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_record_string_string(
-    List<(String, String)> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_record_string_string(List<(String, String)> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18389,10 +14234,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_building(
-    List<YfBuilding> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_building(List<YfBuilding> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18401,10 +14243,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_charge_stop(
-    List<YfChargeStop> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_charge_stop(List<YfChargeStop> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18413,10 +14252,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_charger(
-    List<YfCharger> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_charger(List<YfCharger> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18443,10 +14279,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_day_hours(
-    List<YfDayHours> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_day_hours(List<YfDayHours> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18455,10 +14288,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_day_part(
-    List<YfDayPart> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_day_part(List<YfDayPart> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18467,10 +14297,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_file_line(
-    List<YfFileLine> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_file_line(List<YfFileLine> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18506,10 +14333,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_hardness(
-    List<YfHardness> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_hardness(List<YfHardness> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18518,10 +14342,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_height_at(
-    List<YfHeightAt> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_height_at(List<YfHeightAt> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18557,10 +14378,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_landmark(
-    List<YfLandmark> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_landmark(List<YfLandmark> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18578,10 +14396,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_learnt(
-    List<YfLearnt> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_learnt(List<YfLearnt> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18617,10 +14432,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_line_about(
-    List<YfLineAbout> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_line_about(List<YfLineAbout> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18665,10 +14477,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_peak_seen(
-    List<YfPeakSeen> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_peak_seen(List<YfPeakSeen> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18686,10 +14495,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_piece_at(
-    List<YfPieceAt> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_piece_at(List<YfPieceAt> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18698,10 +14504,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_piece_id(
-    List<YfPieceId> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_piece_id(List<YfPieceId> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18719,10 +14522,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_reached(
-    List<YfReached> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_reached(List<YfReached> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18740,10 +14540,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_ride_part(
-    List<YfRidePart> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_ride_part(List<YfRidePart> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18752,10 +14549,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_ride_stop(
-    List<YfRideStop> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_ride_stop(List<YfRideStop> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18764,10 +14558,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_ride_vehicle(
-    List<YfRideVehicle> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_ride_vehicle(List<YfRideVehicle> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18785,10 +14576,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_seen_at(
-    List<YfSeenAt> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_seen_at(List<YfSeenAt> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18806,10 +14594,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_station(
-    List<YfStation> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_station(List<YfStation> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18827,10 +14612,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_stop_at(
-    List<YfStopAt> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_stop_at(List<YfStopAt> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18839,10 +14621,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_yf_track_step(
-    List<YfTrackStep> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_list_yf_track_step(List<YfTrackStep> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -18870,8 +14649,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob? self,
     SseSerializer serializer,
   ) {
@@ -18887,8 +14665,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces? self,
     SseSerializer serializer,
   ) {
@@ -18904,8 +14681,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad? self,
     SseSerializer serializer,
   ) {
@@ -18921,8 +14697,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape? self,
     SseSerializer serializer,
   ) {
@@ -18938,8 +14713,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline? self,
     SseSerializer serializer,
   ) {
@@ -18975,10 +14749,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_i_64(
-    PlatformInt64? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_i_64(PlatformInt64? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -18988,10 +14759,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_record_f_64_f_64(
-    (double, double)? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_record_f_64_f_64((double, double)? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19001,10 +14769,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_record_i_64_i_64(
-    (PlatformInt64, PlatformInt64)? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_record_i_64_i_64((PlatformInt64, PlatformInt64)? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19014,10 +14779,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_record_u_8_u_8(
-    (int, int)? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_record_u_8_u_8((int, int)? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19037,10 +14799,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_beside(
-    YfBeside? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_beside(YfBeside? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19050,10 +14809,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_bounds(
-    YfBounds? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_bounds(YfBounds? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19073,10 +14829,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_glow(
-    YfGlow? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_glow(YfGlow? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19086,10 +14839,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_hit(
-    YfHit? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_hit(YfHit? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19099,10 +14849,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_kept(
-    YfKept? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_kept(YfKept? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19112,10 +14859,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_knock(
-    YfKnock? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_knock(YfKnock? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19125,10 +14869,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_link(
-    YfLink? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_link(YfLink? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19138,10 +14879,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_move(
-    YfMove? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_move(YfMove? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19161,10 +14899,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_place(
-    YfPlace? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_place(YfPlace? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19174,10 +14909,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_range(
-    YfRange? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_range(YfRange? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19187,10 +14919,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_ride_vehicle(
-    YfRideVehicle? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_ride_vehicle(YfRideVehicle? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19200,10 +14929,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_say(
-    YfSay? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_say(YfSay? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19213,10 +14939,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_steep(
-    YfSteep? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_steep(YfSteep? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19226,10 +14949,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_turn(
-    YfTurn? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_turn(YfTurn? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19239,10 +14959,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_vehicle(
-    YfVehicle? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_vehicle(YfVehicle? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19252,10 +14969,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_visit(
-    YfVisit? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_box_autoadd_yf_visit(YfVisit? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19265,10 +14979,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_opt_list_prim_u_8_strict(
-    Uint8List? self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_opt_list_prim_u_8_strict(Uint8List? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -19278,40 +14989,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_record_bool_bool(
-    (bool, bool) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_record_bool_bool((bool, bool) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bool(self.$1, serializer);
     sse_encode_bool(self.$2, serializer);
   }
 
   @protected
-  void sse_encode_record_f_32_f_32(
-    (double, double) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_record_f_32_f_32((double, double) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_32(self.$1, serializer);
     sse_encode_f_32(self.$2, serializer);
   }
 
   @protected
-  void sse_encode_record_f_64_f_64(
-    (double, double) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_record_f_64_f_64((double, double) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self.$1, serializer);
     sse_encode_f_64(self.$2, serializer);
   }
 
   @protected
-  void sse_encode_record_f_64_u_32_f_64(
-    (double, int, double) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_record_f_64_u_32_f_64((double, int, double) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self.$1, serializer);
     sse_encode_u_32(self.$2, serializer);
@@ -19319,10 +15018,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_record_i_64_i_64(
-    (PlatformInt64, PlatformInt64) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_record_i_64_i_64((PlatformInt64, PlatformInt64) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self.$1, serializer);
     sse_encode_i_64(self.$2, serializer);
@@ -19339,10 +15035,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_record_string_string(
-    (String, String) self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_record_string_string((String, String) self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.$1, serializer);
     sse_encode_String(self.$2, serializer);
@@ -19536,10 +15229,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_yf_charged(YfCharged self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-      self.way,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(self.way, serializer);
     sse_encode_list_yf_charge_stop(self.stops, serializer);
     sse_encode_f_64(self.arrive, serializer);
     sse_encode_f_64(self.seconds, serializer);
@@ -19623,10 +15313,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_yf_drawn(YfDrawn self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-      self.way,
-      serializer,
-    );
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(self.way, serializer);
     sse_encode_list_prim_f_64_strict(self.wanted, serializer);
     sse_encode_f_64(self.off, serializer);
   }
@@ -20130,10 +15817,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_yf_prayer_method(
-    YfPrayerMethod self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_yf_prayer_method(YfPrayerMethod self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self.fajr, serializer);
     sse_encode_f_64(self.isha, serializer);
@@ -20238,10 +15922,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_yf_ride_vehicle(
-    YfRideVehicle self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_yf_ride_vehicle(YfRideVehicle self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.line, serializer);
     sse_encode_String(self.long, serializer);
@@ -20436,10 +16117,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_yf_vehicle_kind(
-    YfVehicleKind self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_yf_vehicle_kind(YfVehicleKind self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
@@ -20534,100 +16212,61 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 @sealed
 class YfBuildingsImpl extends RustOpaque implements YfBuildings {
   // Not to be used by end users
-  YfBuildingsImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfBuildingsImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfBuildingsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfBuildings,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfBuildings,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfBuildingsPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfBuildings,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfBuildings,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfBuildingsPtr,
   );
 
   int count() => RustLib.instance.api.crateApiSkyYfBuildingsCount(that: this);
 
   /// How high buildings cover the sky in one direction, in degrees, for eyes `eye` metres above the ground.
-  double covered({
-    required double lon,
-    required double lat,
-    required double azimuth,
-    required double eye,
-  }) => RustLib.instance.api.crateApiSkyYfBuildingsCovered(
-    that: this,
-    lon: lon,
-    lat: lat,
-    azimuth: azimuth,
-    eye: eye,
-  );
+  double covered({required double lon, required double lat, required double azimuth, required double eye}) =>
+      RustLib.instance.api.crateApiSkyYfBuildingsCovered(that: this, lon: lon, lat: lat, azimuth: azimuth, eye: eye);
 
-  bool inShade({
-    required double lon,
-    required double lat,
-    required YfAngles sun,
-  }) => RustLib.instance.api.crateApiSkyYfBuildingsInShade(
-    that: this,
-    lon: lon,
-    lat: lat,
-    sun: sun,
-  );
+  bool inShade({required double lon, required double lat, required YfAngles sun}) =>
+      RustLib.instance.api.crateApiSkyYfBuildingsInShade(that: this, lon: lon, lat: lat, sun: sun);
 
   /// The shade as polygons that do not lie over each other: each an outer line, then its holes. 25 ms for 3,000 buildings.
   Future<List<List<List<(double, double)>>>> shade({required YfAngles sun}) =>
       RustLib.instance.api.crateApiSkyYfBuildingsShade(that: this, sun: sun);
 
   /// The same as GeoJSON for the map.
-  Future<String> shadeJson({required YfAngles sun}) => RustLib.instance.api
-      .crateApiSkyYfBuildingsShadeJson(that: this, sun: sun);
+  Future<String> shadeJson({required YfAngles sun}) =>
+      RustLib.instance.api.crateApiSkyYfBuildingsShadeJson(that: this, sun: sun);
 
   /// The share of a line that lies in the shade, 0 to 1.
-  Future<double> share({
-    required List<(double, double)> line,
-    required YfAngles sun,
-  }) => RustLib.instance.api.crateApiSkyYfBuildingsShare(
-    that: this,
-    line: line,
-    sun: sun,
-  );
+  Future<double> share({required List<(double, double)> line, required YfAngles sun}) =>
+      RustLib.instance.api.crateApiSkyYfBuildingsShare(that: this, line: line, sun: sun);
 }
 
 @sealed
 class YfCacheImpl extends RustOpaque implements YfCache {
   // Not to be used by end users
-  YfCacheImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfCacheImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfCacheImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfCache,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfCache,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfCachePtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfCache,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfCache,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfCachePtr,
   );
 
-  PlatformInt64 bytes() =>
-      RustLib.instance.api.crateApiTilesYfCacheBytes(that: this);
+  PlatformInt64 bytes() => RustLib.instance.api.crateApiTilesYfCacheBytes(that: this);
 
-  Future<void> clear() =>
-      RustLib.instance.api.crateApiTilesYfCacheClear(that: this);
+  Future<void> clear() => RustLib.instance.api.crateApiTilesYfCacheClear(that: this);
 
   Future<YfKept?> get_({required int z, required int x, required int y}) =>
-      RustLib.instance.api.crateApiTilesYfCacheGet(
-        that: this,
-        z: z,
-        x: x,
-        y: y,
-      );
+      RustLib.instance.api.crateApiTilesYfCacheGet(that: this, z: z, x: x, y: y);
 
   Future<void> put({
     required int z,
@@ -20635,64 +16274,39 @@ class YfCacheImpl extends RustOpaque implements YfCache {
     required int y,
     required List<int> bytes,
     required PlatformInt64 when,
-  }) => RustLib.instance.api.crateApiTilesYfCachePut(
-    that: this,
-    z: z,
-    x: x,
-    y: y,
-    bytes: bytes,
-    when: when,
-  );
+  }) => RustLib.instance.api.crateApiTilesYfCachePut(that: this, z: z, x: x, y: y, bytes: bytes, when: when);
 }
 
 @sealed
 class YfFogImpl extends RustOpaque implements YfFog {
   // Not to be used by end users
-  YfFogImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfFogImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfFogImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfFog,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfFog,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfFogPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfFog,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfFog,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfFogPtr,
   );
 
   /// Lifts the fog along a line, `wide` metres to each side.
-  Future<void> clear({
-    required List<(double, double)> line,
-    required double wide,
-  }) => RustLib.instance.api.crateApiVisitsYfFogClear(
-    that: this,
-    line: line,
-    wide: wide,
-  );
+  Future<void> clear({required List<(double, double)> line, required double wide}) =>
+      RustLib.instance.api.crateApiVisitsYfFogClear(that: this, line: line, wide: wide);
 
-  bool has({required double lon, required double lat}) => RustLib.instance.api
-      .crateApiVisitsYfFogHas(that: this, lon: lon, lat: lat);
+  bool has({required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiVisitsYfFogHas(that: this, lon: lon, lat: lat);
 
   /// Adds what another device knows.
-  Future<void> join({required YfFog other}) =>
-      RustLib.instance.api.crateApiVisitsYfFogJoin(that: this, other: other);
+  Future<void> join({required YfFog other}) => RustLib.instance.api.crateApiVisitsYfFogJoin(that: this, other: other);
 
-  Future<double> km2() =>
-      RustLib.instance.api.crateApiVisitsYfFogKm2(that: this);
+  Future<double> km2() => RustLib.instance.api.crateApiVisitsYfFogKm2(that: this);
 
   /// The clear parts in the picture, as rings for the map. The app draws the fog with these as holes.
-  Future<List<List<(double, double)>>> rings({
-    required YfBounds bounds,
-    required int zoom,
-  }) => RustLib.instance.api.crateApiVisitsYfFogRings(
-    that: this,
-    bounds: bounds,
-    zoom: zoom,
-  );
+  Future<List<List<(double, double)>>> rings({required YfBounds bounds, required int zoom}) =>
+      RustLib.instance.api.crateApiVisitsYfFogRings(that: this, bounds: bounds, zoom: zoom);
 
   /// The clear parts as a shape, such as for "cafes in streets that I do not know".
   Future<YfShape> shape({required YfBounds bounds}) =>
@@ -20700,130 +16314,81 @@ class YfFogImpl extends RustOpaque implements YfFog {
 
   /// How many metres of these streets are known, and of all.
   Future<YfKnown> streets({required List<List<(double, double)>> streets}) =>
-      RustLib.instance.api.crateApiVisitsYfFogStreets(
-        that: this,
-        streets: streets,
-      );
+      RustLib.instance.api.crateApiVisitsYfFogStreets(that: this, streets: streets);
 
-  Future<Uint8List> write() =>
-      RustLib.instance.api.crateApiVisitsYfFogWrite(that: this);
+  Future<Uint8List> write() => RustLib.instance.api.crateApiVisitsYfFogWrite(that: this);
 }
 
 @sealed
 class YfGuideImpl extends RustOpaque implements YfGuide {
   // Not to be used by end users
-  YfGuideImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfGuideImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfGuideImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfGuide,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfGuide,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfGuidePtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfGuide,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfGuide,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfGuidePtr,
   );
 
   /// A new position. `street` is what matching says of it, when somebody asked.
-  YfNow at({required YfFix fix, YfOn? street}) => RustLib.instance.api
-      .crateApiGuideYfGuideAt(that: this, fix: fix, street: street);
+  YfNow at({required YfFix fix, YfOn? street}) =>
+      RustLib.instance.api.crateApiGuideYfGuideAt(that: this, fix: fix, street: street);
 
   /// The corners where a landmark would help, as longitude, latitude, and so on.
-  Float64List corners() =>
-      RustLib.instance.api.crateApiGuideYfGuideCorners(that: this);
+  Float64List corners() => RustLib.instance.api.crateApiGuideYfGuideCorners(that: this);
 
   /// Named places within 90 m of the corners, for "left after the temple". The good ones are picked here.
-  Future<void> landmarks({required List<YfLandmark> near}) => RustLib
-      .instance
-      .api
-      .crateApiGuideYfGuideLandmarks(that: this, near: near);
+  Future<void> landmarks({required List<YfLandmark> near}) =>
+      RustLib.instance.api.crateApiGuideYfGuideLandmarks(that: this, near: near);
 
   /// A new way after a wrong turn.
-  void newWay({required YfWay way}) =>
-      RustLib.instance.api.crateApiGuideYfGuideNewWay(that: this, way: way);
+  void newWay({required YfWay way}) => RustLib.instance.api.crateApiGuideYfGuideNewWay(that: this, way: way);
 
-  void set_({required YfGuideWays ways}) =>
-      RustLib.instance.api.crateApiGuideYfGuideSet(that: this, ways: ways);
+  void set_({required YfGuideWays ways}) => RustLib.instance.api.crateApiGuideYfGuideSet(that: this, ways: ways);
 
   /// A small text to write down every few seconds.
   String state() => RustLib.instance.api.crateApiGuideYfGuideState(that: this);
 
   /// Time went on without a position. Call it each second then: in a tunnel the last speed carries on.
-  YfNow tick({required double when}) =>
-      RustLib.instance.api.crateApiGuideYfGuideTick(that: this, when: when);
+  YfNow tick({required double when}) => RustLib.instance.api.crateApiGuideYfGuideTick(that: this, when: when);
 
   /// Another language during the trip.
-  void words({required String words}) =>
-      RustLib.instance.api.crateApiGuideYfGuideWords(that: this, words: words);
+  void words({required String words}) => RustLib.instance.api.crateApiGuideYfGuideWords(that: this, words: words);
 }
 
 @sealed
 class YfHeightsImpl extends RustOpaque implements YfHeights {
   // Not to be used by end users
-  YfHeightsImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfHeightsImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfHeightsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfHeights,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfHeights,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfHeightsPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfHeights,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfHeights,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfHeightsPtr,
   );
 
-  Future<double?> at({required double lon, required double lat}) => RustLib
-      .instance
-      .api
-      .crateApiViewYfHeightsAt(that: this, lon: lon, lat: lat);
+  Future<double?> at({required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiViewYfHeightsAt(that: this, lon: lon, lat: lat);
 
   /// A piece of a city for a 3D printer. `pieces` are vector pieces of the map, each unpacked.
-  Future<YfModel> city({
-    required YfBounds bounds,
-    required List<YfPieceAt> pieces,
-    required YfModelWish wish,
-  }) => RustLib.instance.api.crateApiViewYfHeightsCity(
-    that: this,
-    bounds: bounds,
-    pieces: pieces,
-    wish: wish,
-  );
+  Future<YfModel> city({required YfBounds bounds, required List<YfPieceAt> pieces, required YfModelWish wish}) =>
+      RustLib.instance.api.crateApiViewYfHeightsCity(that: this, bounds: bounds, pieces: pieces, wish: wish);
 
   /// Contour lines of one piece of the map as a vector piece with the layer `contours`: `ele`, and `main` for each fifth.
-  Future<Uint8List?> contours({
-    required int z,
-    required int x,
-    required int y,
-    required double step,
-  }) => RustLib.instance.api.crateApiViewYfHeightsContours(
-    that: this,
-    z: z,
-    x: x,
-    y: y,
-    step: step,
-  );
+  Future<Uint8List?> contours({required int z, required int x, required int y, required double step}) =>
+      RustLib.instance.api.crateApiViewYfHeightsContours(that: this, z: z, x: x, y: y, step: step);
 
   /// A height picture that the app loaded, PNG or WebP with the height in its colours.
-  Future<void> give({
-    required int z,
-    required int x,
-    required int y,
-    required List<int> picture,
-  }) => RustLib.instance.api.crateApiViewYfHeightsGive(
-    that: this,
-    z: z,
-    x: x,
-    y: y,
-    picture: picture,
-  );
+  Future<void> give({required int z, required int x, required int y, required List<int> picture}) =>
+      RustLib.instance.api.crateApiViewYfHeightsGive(that: this, z: z, x: x, y: y, picture: picture);
 
   /// Which pieces to load and give before the heights along a line are known.
   Future<List<YfPieceId>> missing({required List<(double, double)> line}) =>
@@ -20844,14 +16409,8 @@ class YfHeightsImpl extends RustOpaque implements YfHeights {
   );
 
   /// At most `most` heights along a line, for the drawing of a climb.
-  Future<List<YfHeightAt>> profile({
-    required List<(double, double)> line,
-    required int most,
-  }) => RustLib.instance.api.crateApiViewYfHeightsProfile(
-    that: this,
-    line: line,
-    most: most,
-  );
+  Future<List<YfHeightAt>> profile({required List<(double, double)> line, required int most}) =>
+      RustLib.instance.api.crateApiViewYfHeightsProfile(that: this, line: line, most: most);
 
   /// What of the land the eyes can see from here. Null when no height is known here or it was stopped.
   Future<YfSkyline?> skyline({
@@ -20860,28 +16419,15 @@ class YfHeightsImpl extends RustOpaque implements YfHeights {
     required double eye,
     required double far,
     required YfStop stop,
-  }) => RustLib.instance.api.crateApiViewYfHeightsSkyline(
-    that: this,
-    lon: lon,
-    lat: lat,
-    eye: eye,
-    far: far,
-    stop: stop,
-  );
+  }) =>
+      RustLib.instance.api.crateApiViewYfHeightsSkyline(that: this, lon: lon, lat: lat, eye: eye, far: far, stop: stop);
 
   /// A PNG that colours ground steeper than 20 degrees.
   Future<Uint8List?> slopes({required int z, required int x, required int y}) =>
-      RustLib.instance.api.crateApiViewYfHeightsSlopes(
-        that: this,
-        z: z,
-        x: x,
-        y: y,
-      );
+      RustLib.instance.api.crateApiViewYfHeightsSlopes(that: this, z: z, x: x, y: y);
 
-  Future<YfSteep?> steep({required double lon, required double lat}) => RustLib
-      .instance
-      .api
-      .crateApiViewYfHeightsSteep(that: this, lon: lon, lat: lat);
+  Future<YfSteep?> steep({required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiViewYfHeightsSteep(that: this, lon: lon, lat: lat);
 
   int zoom() => RustLib.instance.api.crateApiViewYfHeightsZoom(that: this);
 }
@@ -20889,62 +16435,43 @@ class YfHeightsImpl extends RustOpaque implements YfHeights {
 @sealed
 class YfHoursImpl extends RustOpaque implements YfHours {
   // Not to be used by end users
-  YfHoursImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfHoursImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfHoursImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfHours,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfHours,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfHoursPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfHours,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfHours,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfHoursPtr,
   );
 
   /// What to say to somebody who leaves at `leave` and is there at `arrive`.
-  YfAdvice advice({
-    required PlatformInt64 leave,
-    required PlatformInt64 arrive,
-  }) => RustLib.instance.api.crateApiHoursYfHoursAdvice(
-    that: this,
-    leave: leave,
-    arrive: arrive,
-  );
+  YfAdvice advice({required PlatformInt64 leave, required PlatformInt64 arrive}) =>
+      RustLib.instance.api.crateApiHoursYfHoursAdvice(that: this, leave: leave, arrive: arrive);
 
   /// The hours of `many` days from `from` on, days since 1970 by the clock of the place.
   List<YfDayHours> days({required PlatformInt64 from, required int many}) =>
-      RustLib.instance.api.crateApiHoursYfHoursDays(
-        that: this,
-        from: from,
-        many: many,
-      );
+      RustLib.instance.api.crateApiHoursYfHoursDays(that: this, from: from, many: many);
 
   /// How it is at a moment, Unix seconds.
-  YfOpenNow now({required PlatformInt64 when}) =>
-      RustLib.instance.api.crateApiHoursYfHoursNow(that: this, when: when);
+  YfOpenNow now({required PlatformInt64 when}) => RustLib.instance.api.crateApiHoursYfHoursNow(that: this, when: when);
 }
 
 @sealed
 class YfHowFarImpl extends RustOpaque implements YfHowFar {
   // Not to be used by end users
-  YfHowFarImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfHowFarImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfHowFarImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfHowFar,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfHowFar,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfHowFarPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfHowFar,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfHowFar,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfHowFarPtr,
   );
 
   /// 0 to 1.
@@ -20954,46 +16481,31 @@ class YfHowFarImpl extends RustOpaque implements YfHowFar {
 @sealed
 class YfIndexImpl extends RustOpaque implements YfIndex {
   // Not to be used by end users
-  YfIndexImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfIndexImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfIndexImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfIndex,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfIndex,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfIndexPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfIndex,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfIndex,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfIndexPtr,
   );
 
   /// Where a point is, in words.
-  Future<YfAddress> at({required double lon, required double lat}) => RustLib
-      .instance
-      .api
-      .crateApiSearchYfIndexAt(that: this, lon: lon, lat: lat);
+  Future<YfAddress> at({required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiSearchYfIndexAt(that: this, lon: lon, lat: lat);
 
-  PlatformInt64 count() =>
-      RustLib.instance.api.crateApiSearchYfIndexCount(that: this);
+  PlatformInt64 count() => RustLib.instance.api.crateApiSearchYfIndexCount(that: this);
 
   /// How many places of these kinds lie inside a shape.
-  Future<PlatformInt64> countInside({
-    required YfFilter only,
-    required YfStop stop,
-  }) => RustLib.instance.api.crateApiSearchYfIndexCountInside(
-    that: this,
-    only: only,
-    stop: stop,
-  );
+  Future<PlatformInt64> countInside({required YfFilter only, required YfStop stop}) =>
+      RustLib.instance.api.crateApiSearchYfIndexCountInside(that: this, only: only, stop: stop);
 
   /// Finds what the words mean. A new letter should stop the search before.
-  Future<YfAnswer> find({required YfAsk ask, required YfStop stop}) => RustLib
-      .instance
-      .api
-      .crateApiSearchYfIndexFind(that: this, ask: ask, stop: stop);
+  Future<YfAnswer> find({required YfAsk ask, required YfStop stop}) =>
+      RustLib.instance.api.crateApiSearchYfIndexFind(that: this, ask: ask, stop: stop);
 
   /// The nearest places of some kinds, for the emergency row, Around me, reminders and the 15 minute check.
   Future<List<YfNear>> near({
@@ -21014,85 +16526,56 @@ class YfIndexImpl extends RustOpaque implements YfIndex {
   );
 
   /// A place by its number, near where it was.
-  Future<YfPlace?> place({
-    required PlatformInt64 id,
-    required double lon,
-    required double lat,
-  }) => RustLib.instance.api.crateApiSearchYfIndexPlace(
-    that: this,
-    id: id,
-    lon: lon,
-    lat: lat,
-  );
+  Future<YfPlace?> place({required PlatformInt64 id, required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiSearchYfIndexPlace(that: this, id: id, lon: lon, lat: lat);
 }
 
 @sealed
 class YfJobImpl extends RustOpaque implements YfJob {
   // Not to be used by end users
-  YfJobImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfJobImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfJobImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfJob,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfJob,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfJobPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfJob,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfJob,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfJobPtr,
   );
 
   /// When nothing is left: the file gets its name.
-  Future<void> finish() =>
-      RustLib.instance.api.crateApiAreaYfJobFinish(that: this);
+  Future<void> finish() => RustLib.instance.api.crateApiAreaYfJobFinish(that: this);
 
   /// The bytes of one whole range. `broken`: they were damaged on the way, load them again.
-  Future<YfProgress> give({
-    required PlatformInt64 from,
-    required List<int> bytes,
-  }) => RustLib.instance.api.crateApiAreaYfJobGive(
-    that: this,
-    from: from,
-    bytes: bytes,
-  );
+  Future<YfProgress> give({required PlatformInt64 from, required List<int> bytes}) =>
+      RustLib.instance.api.crateApiAreaYfJobGive(that: this, from: from, bytes: bytes);
 
   /// The ranges that are still to be loaded, each at most 4 MB. They may come in any order and side by side.
-  Future<List<YfRange>> left() =>
-      RustLib.instance.api.crateApiAreaYfJobLeft(that: this);
+  Future<List<YfRange>> left() => RustLib.instance.api.crateApiAreaYfJobLeft(that: this);
 
-  YfProgress progress() =>
-      RustLib.instance.api.crateApiAreaYfJobProgress(that: this);
+  YfProgress progress() => RustLib.instance.api.crateApiAreaYfJobProgress(that: this);
 }
 
 @sealed
 class YfLandsImpl extends RustOpaque implements YfLands {
   // Not to be used by end users
-  YfLandsImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfLandsImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfLandsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfLands,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfLands,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfLandsPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfLands,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfLands,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfLandsPtr,
   );
 
   /// By their name in a language. With a country its states, else all countries.
   Future<List<YfLand>> list({required String language, String? country}) =>
-      RustLib.instance.api.crateApiAreaYfLandsList(
-        that: this,
-        language: language,
-        country: country,
-      );
+      RustLib.instance.api.crateApiAreaYfLandsList(that: this, language: language, country: country);
 
   /// To save it, to draw it and to search in it.
   Future<YfShape?> shape({required String code}) =>
@@ -21102,31 +16585,24 @@ class YfLandsImpl extends RustOpaque implements YfLands {
 @sealed
 class YfLayerImpl extends RustOpaque implements YfLayer {
   // Not to be used by end users
-  YfLayerImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfLayerImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfLayerImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfLayer,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfLayer,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfLayerPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfLayer,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfLayer,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfLayerPtr,
   );
 
   /// Everything as GeoJSON for the map. Lines may be `off` metres from the real one, 0 keeps every point.
-  Future<String> forMap({required double off}) =>
-      RustLib.instance.api.crateApiFilesYfLayerForMap(that: this, off: off);
+  Future<String> forMap({required double off}) => RustLib.instance.api.crateApiFilesYfLayerForMap(that: this, off: off);
 
-  Future<List<YfLineAbout>> lines() =>
-      RustLib.instance.api.crateApiFilesYfLayerLines(that: this);
+  Future<List<YfLineAbout>> lines() => RustLib.instance.api.crateApiFilesYfLayerLines(that: this);
 
-  Future<List<YfMark>> marks() =>
-      RustLib.instance.api.crateApiFilesYfLayerMarks(that: this);
+  Future<List<YfMark>> marks() => RustLib.instance.api.crateApiFilesYfLayerMarks(that: this);
 
   String name() => RustLib.instance.api.crateApiFilesYfLayerName(that: this);
 
@@ -21141,27 +16617,21 @@ class YfLayerImpl extends RustOpaque implements YfLayer {
 @sealed
 class YfModelImpl extends RustOpaque implements YfModel {
   // Not to be used by end users
-  YfModelImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfModelImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfModelImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfModel,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfModel,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfModelPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfModel,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfModel,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfModelPtr,
   );
 
-  PlatformInt64 sides() =>
-      RustLib.instance.api.crateApiViewYfModelSides(that: this);
+  PlatformInt64 sides() => RustLib.instance.api.crateApiViewYfModelSides(that: this);
 
-  Future<Uint8List> stl() =>
-      RustLib.instance.api.crateApiViewYfModelStl(that: this);
+  Future<Uint8List> stl() => RustLib.instance.api.crateApiViewYfModelStl(that: this);
 
   Future<Uint8List> threeMf({required String name}) =>
       RustLib.instance.api.crateApiViewYfModelThreeMf(that: this, name: name);
@@ -21170,20 +16640,16 @@ class YfModelImpl extends RustOpaque implements YfModel {
 @sealed
 class YfPackingImpl extends RustOpaque implements YfPacking {
   // Not to be used by end users
-  YfPackingImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfPackingImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfPackingImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfPacking,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPacking,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPackingPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfPacking,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfPacking,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfPackingPtr,
   );
 
   /// Writes the file and tells its size.
@@ -21192,158 +16658,112 @@ class YfPackingImpl extends RustOpaque implements YfPacking {
 
   /// Takes the bytes of one whole range, in any order.
   Future<void> give({required PlatformInt64 from, required List<int> bytes}) =>
-      RustLib.instance.api.crateApiRouteYfPackingGive(
-        that: this,
-        from: from,
-        bytes: bytes,
-      );
+      RustLib.instance.api.crateApiRouteYfPackingGive(that: this, from: from, bytes: bytes);
 
   /// The ranges that are still missing.
-  Future<List<YfRange>> wants() =>
-      RustLib.instance.api.crateApiRouteYfPackingWants(that: this);
+  Future<List<YfRange>> wants() => RustLib.instance.api.crateApiRouteYfPackingWants(that: this);
 }
 
 @sealed
 class YfPiecesImpl extends RustOpaque implements YfPieces {
   // Not to be used by end users
-  YfPiecesImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfPiecesImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfPiecesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfPieces,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPieces,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPiecesPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfPieces,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfPieces,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfPiecesPtr,
   );
 
   /// Where the words of the maker are, for `YfJob::begin`.
-  YfRange aboutAt() =>
-      RustLib.instance.api.crateApiAreaYfPiecesAboutAt(that: this);
+  YfRange aboutAt() => RustLib.instance.api.crateApiAreaYfPiecesAboutAt(that: this);
 
-  PlatformInt64 bytes() =>
-      RustLib.instance.api.crateApiAreaYfPiecesBytes(that: this);
+  PlatformInt64 bytes() => RustLib.instance.api.crateApiAreaYfPiecesBytes(that: this);
 
-  PlatformInt64 count() =>
-      RustLib.instance.api.crateApiAreaYfPiecesCount(that: this);
+  PlatformInt64 count() => RustLib.instance.api.crateApiAreaYfPiecesCount(that: this);
 
   /// Marks what the region of last month has already.
   Future<void> markSame({required String oldMap, required YfSums sums}) =>
-      RustLib.instance.api.crateApiAreaYfPiecesMarkSame(
-        that: this,
-        oldMap: oldMap,
-        sums: sums,
-      );
+      RustLib.instance.api.crateApiAreaYfPiecesMarkSame(that: this, oldMap: oldMap, sums: sums);
 
   /// For an update, after `mark_same`: what is still to be loaded.
-  Future<PlatformInt64> toLoad() =>
-      RustLib.instance.api.crateApiAreaYfPiecesToLoad(that: this);
+  Future<PlatformInt64> toLoad() => RustLib.instance.api.crateApiAreaYfPiecesToLoad(that: this);
 }
 
 @sealed
 class YfPlacesLoadImpl extends RustOpaque implements YfPlacesLoad {
   // Not to be used by end users
-  YfPlacesLoadImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfPlacesLoadImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfPlacesLoadImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfPlacesLoad,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlacesLoad,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlacesLoadPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfPlacesLoad,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfPlacesLoad,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfPlacesLoadPtr,
   );
 
-  PlatformInt64 bytes() =>
-      RustLib.instance.api.crateApiPackYfPlacesLoadBytes(that: this);
+  PlatformInt64 bytes() => RustLib.instance.api.crateApiPackYfPlacesLoadBytes(that: this);
 
-  PlatformInt64 done() =>
-      RustLib.instance.api.crateApiPackYfPlacesLoadDone(that: this);
+  PlatformInt64 done() => RustLib.instance.api.crateApiPackYfPlacesLoadDone(that: this);
 
   /// Takes one of the ranges, whole.
   Future<void> give({required PlatformInt64 from, required List<int> bytes}) =>
-      RustLib.instance.api.crateApiPackYfPlacesLoadGive(
-        that: this,
-        from: from,
-        bytes: bytes,
-      );
+      RustLib.instance.api.crateApiPackYfPlacesLoadGive(that: this, from: from, bytes: bytes);
 
   /// What is still missing, as places in the whole file `places` (all its parts one after the other).
-  Future<List<YfRange>> left() =>
-      RustLib.instance.api.crateApiPackYfPlacesLoadLeft(that: this);
+  Future<List<YfRange>> left() => RustLib.instance.api.crateApiPackYfPlacesLoadLeft(that: this);
 }
 
 @sealed
 class YfPlanetImpl extends RustOpaque implements YfPlanet {
   // Not to be used by end users
-  YfPlanetImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfPlanetImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfPlanetImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfPlanet,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlanet,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlanetPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfPlanet,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfPlanet,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfPlanetPtr,
   );
 
   /// The bytes that begin at `from`.
   Future<void> give({required PlatformInt64 from, required List<int> bytes}) =>
-      RustLib.instance.api.crateApiTilesYfPlanetGive(
-        that: this,
-        from: from,
-        bytes: bytes,
-      );
+      RustLib.instance.api.crateApiTilesYfPlanetGive(that: this, from: from, bytes: bytes);
 
   /// Where one piece is, for the map that is seen online.
   Future<YfPieceStep> piece({required int z, required int x, required int y}) =>
-      RustLib.instance.api.crateApiTilesYfPlanetPiece(
-        that: this,
-        z: z,
-        x: x,
-        y: y,
-      );
+      RustLib.instance.api.crateApiTilesYfPlanetPiece(that: this, z: z, x: x, y: y);
 
-  Future<Uint8List> save({required String id}) =>
-      RustLib.instance.api.crateApiTilesYfPlanetSave(that: this, id: id);
+  Future<Uint8List> save({required String id}) => RustLib.instance.api.crateApiTilesYfPlanetSave(that: this, id: id);
 
   /// Unpacks a piece that was loaded.
-  Future<Uint8List> unpack({required List<int> bytes}) => RustLib.instance.api
-      .crateApiTilesYfPlanetUnpack(that: this, bytes: bytes);
+  Future<Uint8List> unpack({required List<int> bytes}) =>
+      RustLib.instance.api.crateApiTilesYfPlanetUnpack(that: this, bytes: bytes);
 }
 
 @sealed
 class YfReachImpl extends RustOpaque implements YfReach {
   // Not to be used by end users
-  YfReachImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfReachImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfReachImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfReach,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfReach,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfReachPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfReach,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfReach,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfReachPtr,
   );
 
   /// What it takes to some places, given as longitude, latitude, and so on. Less than 0 where it is not reached.
@@ -21352,37 +16772,27 @@ class YfReachImpl extends RustOpaque implements YfReach {
 
   /// The edge of what is reached within a limit, as closed lines: outer ones and holes. 100 steps are fine for a screen.
   Future<List<Float64List>> edge({required double limit, required int steps}) =>
-      RustLib.instance.api.crateApiRouteYfReachEdge(
-        that: this,
-        limit: limit,
-        steps: steps,
-      );
+      RustLib.instance.api.crateApiRouteYfReachEdge(that: this, limit: limit, steps: steps);
 
   /// Metres of all streets that are reached.
-  double metres() =>
-      RustLib.instance.api.crateApiRouteYfReachMetres(that: this);
+  double metres() => RustLib.instance.api.crateApiRouteYfReachMetres(that: this);
 
-  Future<List<YfReached>> streets() =>
-      RustLib.instance.api.crateApiRouteYfReachStreets(that: this);
+  Future<List<YfReached>> streets() => RustLib.instance.api.crateApiRouteYfReachStreets(that: this);
 }
 
 @sealed
 class YfRoadsImpl extends RustOpaque implements YfRoads {
   // Not to be used by end users
-  YfRoadsImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfRoadsImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfRoadsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfRoads,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfRoads,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfRoadsPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfRoads,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfRoads,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfRoadsPtr,
   );
 
   /// A new way after a wrong turn. `gone` is how many metres of the old way are done, from `YfNow`.
@@ -21436,15 +16846,12 @@ class YfRoadsImpl extends RustOpaque implements YfRoads {
   );
 
   /// Lets go of streets that were read, when the system says that memory is short.
-  Future<void> forget() =>
-      RustLib.instance.api.crateApiRouteYfRoadsForget(that: this);
+  Future<void> forget() => RustLib.instance.api.crateApiRouteYfRoadsForget(that: this);
 
   /// The streets that a track was on. Without `by` it is guessed from the speeds. For guidance the last 12 positions are
   /// enough, and the last answer goes to `YfGuide.at`.
-  Future<YfMatched> matched({required List<YfFix> track, YfBy? by}) => RustLib
-      .instance
-      .api
-      .crateApiRouteYfRoadsMatched(that: this, track: track, by: by);
+  Future<YfMatched> matched({required List<YfFix> track, YfBy? by}) =>
+      RustLib.instance.api.crateApiRouteYfRoadsMatched(that: this, track: track, by: by);
 
   /// The best order of up to 25 stops, as their old numbers. The first one stays, and so do those that are `fixed`. With
   /// `back` it is a round that ends at the first one.
@@ -21518,93 +16925,52 @@ class YfRoadsImpl extends RustOpaque implements YfRoads {
   );
 
   /// A way as close as the streets allow to a line that was drawn.
-  Future<YfWay> shaped({
-    required List<double> line,
-    required YfBy by,
-    required YfStop stop,
-  }) => RustLib.instance.api.crateApiRouteYfRoadsShaped(
-    that: this,
-    line: line,
-    by: by,
-    stop: stop,
-  );
+  Future<YfWay> shaped({required List<double> line, required YfBy by, required YfStop stop}) =>
+      RustLib.instance.api.crateApiRouteYfRoadsShaped(that: this, line: line, by: by, stop: stop);
 
   /// The longest straight line that can be walked from about here.
-  Future<YfWay> straight({
-    required (double, double) from,
-    required double most,
-    required YfStop stop,
-  }) => RustLib.instance.api.crateApiRouteYfRoadsStraight(
-    that: this,
-    from: from,
-    most: most,
-    stop: stop,
-  );
+  Future<YfWay> straight({required (double, double) from, required double most, required YfStop stop}) =>
+      RustLib.instance.api.crateApiRouteYfRoadsStraight(that: this, from: from, most: most, stop: stop);
 
   /// The seconds from each place to each other one, row after row.
-  Future<Float64List> table({
-    required List<(double, double)> stops,
-    required YfBy by,
-    required YfStop stop,
-  }) => RustLib.instance.api.crateApiRouteYfRoadsTable(
-    that: this,
-    stops: stops,
-    by: by,
-    stop: stop,
-  );
+  Future<Float64List> table({required List<(double, double)> stops, required YfBy by, required YfStop stop}) =>
+      RustLib.instance.api.crateApiRouteYfRoadsTable(that: this, stops: stops, by: by, stop: stop);
 
   /// Takes names, schools, and the streets of regions without a route file from saved `map.pmtiles` files. Call it after
   /// `open`, and again when the regions or the language (two letters) change. Without files the map is not used any more.
-  Future<void> useMap({
-    required List<String> files,
-    required String language,
-  }) => RustLib.instance.api.crateApiRouteYfRoadsUseMap(
-    that: this,
-    files: files,
-    language: language,
-  );
+  Future<void> useMap({required List<String> files, required String language}) =>
+      RustLib.instance.api.crateApiRouteYfRoadsUseMap(that: this, files: files, language: language);
 
   /// Up to three ways, the best first, only when they really differ.
   Future<List<YfWay>> ways({required YfTrip trip, required YfStop stop}) =>
-      RustLib.instance.api.crateApiRouteYfRoadsWays(
-        that: this,
-        trip: trip,
-        stop: stop,
-      );
+      RustLib.instance.api.crateApiRouteYfRoadsWays(that: this, trip: trip, stop: stop);
 }
 
 @sealed
 class YfShapeImpl extends RustOpaque implements YfShape {
   // Not to be used by end users
-  YfShapeImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfShapeImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfShapeImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfShape,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfShape,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfShapePtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfShape,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfShape,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfShapePtr,
   );
 
   /// Null when it is empty.
-  YfBounds? bounds() =>
-      RustLib.instance.api.crateApiAreaYfShapeBounds(that: this);
+  YfBounds? bounds() => RustLib.instance.api.crateApiAreaYfShapeBounds(that: this);
 
-  bool has({required double lon, required double lat}) => RustLib.instance.api
-      .crateApiAreaYfShapeHas(that: this, lon: lon, lat: lat);
+  bool has({required double lon, required double lat}) =>
+      RustLib.instance.api.crateApiAreaYfShapeHas(that: this, lon: lon, lat: lat);
 
-  Future<double> km2() =>
-      RustLib.instance.api.crateApiAreaYfShapeKm2(that: this);
+  Future<double> km2() => RustLib.instance.api.crateApiAreaYfShapeKm2(that: this);
 
   /// Closed lines around it, to draw it and for the route files.
-  List<List<(double, double)>> rings() =>
-      RustLib.instance.api.crateApiAreaYfShapeRings(that: this);
+  List<List<(double, double)>> rings() => RustLib.instance.api.crateApiAreaYfShapeRings(that: this);
 
   /// To keep it in `region.json`, and for `YfFilter::shape`.
   String toJson() => RustLib.instance.api.crateApiAreaYfShapeToJson(that: this);
@@ -21613,29 +16979,24 @@ class YfShapeImpl extends RustOpaque implements YfShape {
 @sealed
 class YfSkylineImpl extends RustOpaque implements YfSkyline {
   // Not to be used by end users
-  YfSkylineImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfSkylineImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfSkylineImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfSkyline,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfSkyline,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfSkylinePtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfSkyline,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfSkyline,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfSkylinePtr,
   );
 
   /// How high the land covers the sky in one direction, in degrees.
-  double covered({required double azimuth}) => RustLib.instance.api
-      .crateApiViewYfSkylineCovered(that: this, azimuth: azimuth);
+  double covered({required double azimuth}) =>
+      RustLib.instance.api.crateApiViewYfSkylineCovered(that: this, azimuth: azimuth);
 
   /// Degrees above the horizon and metres to that edge, from north over east, all the same step apart.
-  List<(double, double)> edge() =>
-      RustLib.instance.api.crateApiViewYfSkylineEdge(that: this);
+  List<(double, double)> edge() => RustLib.instance.api.crateApiViewYfSkylineEdge(that: this);
 
   /// How high the eyes are above the sea.
   double eye() => RustLib.instance.api.crateApiViewYfSkylineEye(that: this);
@@ -21644,20 +17005,16 @@ class YfSkylineImpl extends RustOpaque implements YfSkyline {
 @sealed
 class YfStopImpl extends RustOpaque implements YfStop {
   // Not to be used by end users
-  YfStopImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfStopImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfStopImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfStop,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfStop,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfStopPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfStop,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfStop,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfStopPtr,
   );
 
   void stop() => RustLib.instance.api.crateApiStopYfStopStop(that: this);
@@ -21668,32 +17025,20 @@ class YfStopImpl extends RustOpaque implements YfStop {
 @sealed
 class YfSumsImpl extends RustOpaque implements YfSums {
   // Not to be used by end users
-  YfSumsImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfSumsImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfSumsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfSums,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfSums,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfSumsPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfSums,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfSums,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfSumsPtr,
   );
 
-  Future<void> give({
-    required int part_,
-    required PlatformInt64 from,
-    required List<int> bytes,
-  }) => RustLib.instance.api.crateApiAreaYfSumsGive(
-    that: this,
-    part_: part_,
-    from: from,
-    bytes: bytes,
-  );
+  Future<void> give({required int part_, required PlatformInt64 from, required List<int> bytes}) =>
+      RustLib.instance.api.crateApiAreaYfSumsGive(that: this, part_: part_, from: from, bytes: bytes);
 
   /// The ranges of list `part` that are needed for these pieces. Empty when all is known. The list `part` is about the
   /// bytes from `from` to `to` of the planet file.
@@ -21702,103 +17047,63 @@ class YfSumsImpl extends RustOpaque implements YfSums {
     required PlatformInt64 from,
     required PlatformInt64 to,
     required YfPieces pieces,
-  }) => RustLib.instance.api.crateApiAreaYfSumsNeed(
-    that: this,
-    part_: part_,
-    from: from,
-    to: to,
-    pieces: pieces,
-  );
+  }) => RustLib.instance.api.crateApiAreaYfSumsNeed(that: this, part_: part_, from: from, to: to, pieces: pieces);
 }
 
 @sealed
 class YfTilesImpl extends RustOpaque implements YfTiles {
   // Not to be used by end users
-  YfTilesImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfTilesImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfTilesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfTiles,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfTiles,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfTilesPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfTiles,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfTiles,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfTilesPtr,
   );
 
   /// The bytes of a piece, not packed. Null where no region has it.
   Future<Uint8List?> get_({required int z, required int x, required int y}) =>
-      RustLib.instance.api.crateApiTilesYfTilesGet(
-        that: this,
-        z: z,
-        x: x,
-        y: y,
-      );
+      RustLib.instance.api.crateApiTilesYfTilesGet(that: this, z: z, x: x, y: y);
 
   /// When the newest data was made, Unix seconds.
-  PlatformInt64? made() =>
-      RustLib.instance.api.crateApiTilesYfTilesMade(that: this);
+  PlatformInt64? made() => RustLib.instance.api.crateApiTilesYfTilesMade(that: this);
 
-  List<String> missing() =>
-      RustLib.instance.api.crateApiTilesYfTilesMissing(that: this);
+  List<String> missing() => RustLib.instance.api.crateApiTilesYfTilesMissing(that: this);
 
   /// The lowest and highest zoom, null without files.
-  (int, int)? zoom() =>
-      RustLib.instance.api.crateApiTilesYfTilesZoom(that: this);
+  (int, int)? zoom() => RustLib.instance.api.crateApiTilesYfTilesZoom(that: this);
 }
 
 @sealed
 class YfTimesImpl extends RustOpaque implements YfTimes {
   // Not to be used by end users
-  YfTimesImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfTimesImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfTimesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfTimes,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfTimes,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfTimesPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfTimes,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfTimes,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfTimesPtr,
   );
 
   /// Stations and stops around a place, the nearest first.
-  Future<List<YfStation>> around({
-    required (double, double) at,
-    required double metres,
-  }) => RustLib.instance.api.crateApiTransitYfTimesAround(
-    that: this,
-    at: at,
-    metres: metres,
-  );
+  Future<List<YfStation>> around({required (double, double) at, required double metres}) =>
+      RustLib.instance.api.crateApiTransitYfTimesAround(that: this, at: at, metres: metres);
 
   /// What leaves a stop or a station after a moment.
-  Future<List<YfLeave>> board({
-    required String stop,
-    required PlatformInt64 when,
-  }) => RustLib.instance.api.crateApiTransitYfTimesBoard(
-    that: this,
-    stop: stop,
-    when: when,
-  );
+  Future<List<YfLeave>> board({required String stop, required PlatformInt64 when}) =>
+      RustLib.instance.api.crateApiTransitYfTimesBoard(that: this, stop: stop, when: when);
 
   /// The first and the last one of the day for each line and direction.
-  Future<List<YfRuns>> firstLast({
-    required String stop,
-    required PlatformInt64 when,
-  }) => RustLib.instance.api.crateApiTransitYfTimesFirstLast(
-    that: this,
-    stop: stop,
-    when: when,
-  );
+  Future<List<YfRuns>> firstLast({required String stop, required PlatformInt64 when}) =>
+      RustLib.instance.api.crateApiTransitYfTimesFirstLast(that: this, stop: stop, when: when);
 
   /// Several best answers, the best one first. The walks are guessed from the straight line: only for a region without
   /// saved streets.
@@ -21806,106 +17111,76 @@ class YfTimesImpl extends RustOpaque implements YfTimes {
       RustLib.instance.api.crateApiTransitYfTimesPlan(that: this, ask: ask);
 
   /// The same with real ways to and from the stops.
-  Future<List<YfRide>> planOn({
-    required YfRideAsk ask,
-    required YfRoads roads,
-    required YfStop stop,
-  }) => RustLib.instance.api.crateApiTransitYfTimesPlanOn(
-    that: this,
-    ask: ask,
-    roads: roads,
-    stop: stop,
-  );
+  Future<List<YfRide>> planOn({required YfRideAsk ask, required YfRoads roads, required YfStop stop}) =>
+      RustLib.instance.api.crateApiTransitYfTimesPlanOn(that: this, ask: ask, roads: roads, stop: stop);
 
   /// The first moment that the timetables know, and the one at which the first of them ends.
-  (PlatformInt64, PlatformInt64)? valid() =>
-      RustLib.instance.api.crateApiTransitYfTimesValid(that: this);
+  (PlatformInt64, PlatformInt64)? valid() => RustLib.instance.api.crateApiTransitYfTimesValid(that: this);
 }
 
 @sealed
 class YfWayImpl extends RustOpaque implements YfWay {
   // Not to be used by end users
-  YfWayImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfWayImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfWayImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfWay,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfWay,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfWayPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfWay,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfWay,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfWayPtr,
   );
 
-  YfWayAbout about() =>
-      RustLib.instance.api.crateApiRouteYfWayAbout(that: this);
+  YfWayAbout about() => RustLib.instance.api.crateApiRouteYfWayAbout(that: this);
 
-  List<YfHardness> hardness() =>
-      RustLib.instance.api.crateApiRouteYfWayHardness(that: this);
+  List<YfHardness> hardness() => RustLib.instance.api.crateApiRouteYfWayHardness(that: this);
 
   /// Metres above the sea at each point of the line. Empty when no height is known.
-  Float32List heights() =>
-      RustLib.instance.api.crateApiRouteYfWayHeights(that: this);
+  Float32List heights() => RustLib.instance.api.crateApiRouteYfWayHeights(that: this);
 
   List<YfLeg> legs() => RustLib.instance.api.crateApiRouteYfWayLegs(that: this);
 
   Float64List line() => RustLib.instance.api.crateApiRouteYfWayLine(that: this);
 
-  List<YfPiece> pieces() =>
-      RustLib.instance.api.crateApiRouteYfWayPieces(that: this);
+  List<YfPiece> pieces() => RustLib.instance.api.crateApiRouteYfWayPieces(that: this);
 
   /// Fuel or charge, toll and parking.
   YfCost price({required YfVehicle vehicle, required YfPrices prices}) =>
-      RustLib.instance.api.crateApiRouteYfWayPrice(
-        that: this,
-        vehicle: vehicle,
-        prices: prices,
-      );
+      RustLib.instance.api.crateApiRouteYfWayPrice(that: this, vehicle: vehicle, prices: prices);
 
   /// The climb as a picture: height in metres at so many even steps along the way.
-  Float64List profile({required int steps}) =>
-      RustLib.instance.api.crateApiRouteYfWayProfile(that: this, steps: steps);
+  Float64List profile({required int steps}) => RustLib.instance.api.crateApiRouteYfWayProfile(that: this, steps: steps);
 
   /// The way as bytes, to keep it, or to send it to another device.
-  Future<Uint8List> save() =>
-      RustLib.instance.api.crateApiRouteYfWaySave(that: this);
+  Future<Uint8List> save() => RustLib.instance.api.crateApiRouteYfWaySave(that: this);
 
   /// Seconds from the start to each point of the line, for rain on the way and the like.
-  Float64List secondsAlong() =>
-      RustLib.instance.api.crateApiRouteYfWaySecondsAlong(that: this);
+  Float64List secondsAlong() => RustLib.instance.api.crateApiRouteYfWaySecondsAlong(that: this);
 
-  List<YfStep> steps() =>
-      RustLib.instance.api.crateApiRouteYfWaySteps(that: this);
+  List<YfStep> steps() => RustLib.instance.api.crateApiRouteYfWaySteps(that: this);
 }
 
 @sealed
 class YfWorldPlacesImpl extends RustOpaque implements YfWorldPlaces {
   // Not to be used by end users
-  YfWorldPlacesImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
+  YfWorldPlacesImpl.frbInternalDcoDecode(List<dynamic> wire) : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   YfWorldPlacesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
     : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_YfWorldPlaces,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfWorldPlaces,
-    rustArcDecrementStrongCountPtr:
-        RustLib.instance.api.rust_arc_decrement_strong_count_YfWorldPlacesPtr,
+    rustArcIncrementStrongCount: RustLib.instance.api.rust_arc_increment_strong_count_YfWorldPlaces,
+    rustArcDecrementStrongCount: RustLib.instance.api.rust_arc_decrement_strong_count_YfWorldPlaces,
+    rustArcDecrementStrongCountPtr: RustLib.instance.api.rust_arc_decrement_strong_count_YfWorldPlacesPtr,
   );
 
   /// Bytes of the places inside a shape, to show beside the size of the map.
-  Future<PlatformInt64> bytes({required YfShape shape}) => RustLib.instance.api
-      .crateApiPackYfWorldPlacesBytes(that: this, shape: shape);
+  Future<PlatformInt64> bytes({required YfShape shape}) =>
+      RustLib.instance.api.crateApiPackYfWorldPlacesBytes(that: this, shape: shape);
 
   /// When they were made, Unix seconds.
-  PlatformInt64 made() =>
-      RustLib.instance.api.crateApiPackYfWorldPlacesMade(that: this);
+  PlatformInt64 made() => RustLib.instance.api.crateApiPackYfWorldPlacesMade(that: this);
 }

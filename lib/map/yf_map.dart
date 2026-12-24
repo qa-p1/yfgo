@@ -1,0 +1,225 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:maplibre/maplibre.dart' as ml;
+import 'package:yf_kit/yf_kit.dart';
+
+import '../core/location.dart';
+import '../core/log.dart';
+import '../core/settings.dart';
+import '../core/sheet/covered.dart';
+import '../core/words/words.dart';
+import 'hands.dart';
+import 'looks/look.dart';
+import 'me.dart';
+import 'signs.dart';
+import 'style.dart';
+import 'tiles.dart';
+
+const lookSetting = Setting('map.look', 'Calm');
+
+/// Night comes by itself when the app is dark.
+const nightByItself = Setting('map.night', true);
+const threeSetting = Setting('map.three', true);
+const namesSetting = Setting('map.names', 'mine');
+const wordsSetting = Setting('map.words', 1.0);
+const hideSetting = Setting<List<String>>('map.hide', []);
+const cycleSetting = Setting('map.cycle', false);
+const housesSetting = Setting('map.houses', false);
+const bordersSetting = Setting('map.borders', true);
+const terrainSetting = Setting('map.terrain', false);
+const eyesSetting = Setting('map.eyes', false);
+const _view = Setting<List<Object?>>('map.view', []);
+
+/// The person's own look, from "Your own look": its colours by name, empty when there is none.
+const ownLook = Setting<Map<String, Object?>>('map.own', {});
+
+/// The map of the app. There is one, under all pages.
+final mapProvider = Provider<MapHands>((ref) {
+  final h = MapHands();
+  final v = Settings.early(_view);
+  if (v.length == 3) {
+    h.cam.value = Cam(((v[0]! as num).toDouble(), (v[1]! as num).toDouble()), (v[2]! as num).toDouble());
+  }
+  ref.onDispose(h.dispose);
+  return h;
+});
+
+/// The look a style is made from now.
+Look lookNow(WidgetRef ref, bool dark) {
+  final name = ref.watch(setting(lookSetting));
+  if (dark && ref.watch(setting(nightByItself)) && const {'Calm', 'Bright', 'Paper', 'Metro'}.contains(name))
+    return Look.night;
+  if (name == 'Own') {
+    final o = ref.watch(setting(ownLook));
+    if (o.isNotEmpty) return Look.fromJson(o);
+  }
+  return Look.of(name);
+}
+
+/// Shows the map and gives it to [MapHands]. It pads itself with what pages cover.
+class YfMap extends ConsumerStatefulWidget {
+  const YfMap({super.key, this.hands, this.look, this.still = false, this.gestures = true});
+
+  /// Another map than the one of the app: for comparing, tabs and pictures.
+  final MapHands? hands;
+  final Look? look;
+
+  /// No own sign for you, and no gestures that turn it.
+  final bool still;
+  final bool gestures;
+
+  @override
+  ConsumerState<YfMap> createState() => _YfMapState();
+}
+
+class _YfMapState extends ConsumerState<YfMap> {
+  late final MapHands hands = widget.hands ?? ref.read(mapProvider);
+  Timer? _keep;
+  String? _made;
+  StyleWish? _wish;
+
+  static const start = Cam((77.21795, 28.63165), 3);
+
+  @override
+  void initState() {
+    super.initState();
+    MapTiles.install();
+    if (hands.cam.value == null) {
+      final at = ref.read(meProvider).at;
+      hands.cam.value = at == null ? start : Cam(at, 15.2);
+    }
+  }
+
+  @override
+  void dispose() {
+    _keep?.cancel();
+    final m = hands.engine;
+    if (m != null) hands.detach(m);
+    super.dispose();
+  }
+
+  void _moved(ml.CameraPosition c) {
+    hands.cam.value = Cam((c.center.lon, c.center.lat), c.zoom, bearing: c.bearing, pitch: c.pitch);
+    if (widget.hands != null) return;
+    _keep?.cancel();
+    _keep = Timer(const Duration(seconds: 1), () {
+      ref.read(settingsProvider.notifier).put(_view, [c.center.lon, c.center.lat, c.zoom]);
+    });
+  }
+
+  Future<void> _tap(ml.Geographic at, Offset on, {bool long = false}) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final p = (at.lon, at.lat);
+    hands.tapped(MapTap(p, on, long: long, what: long ? const [] : await hands.thingsAt(on)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.yf;
+    final names = ref.watch(setting(namesSetting));
+    final wish = StyleWish(
+      look: widget.look ?? lookNow(ref, p.isDark),
+      accent: hex(p.accent),
+      words: ref.watch(setting(wordsSetting)) * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.6),
+      names: Names.values.firstWhere((n) => n.name == names, orElse: () => Names.mine),
+      language: Words.language,
+      three: ref.watch(setting(threeSetting)),
+      cycle: ref.watch(setting(cycleSetting)),
+      houses: ref.watch(setting(housesSetting)),
+      borders: ref.watch(setting(bordersSetting)),
+      terrain: ref.watch(setting(terrainSetting)),
+      hide: ref.watch(setting(hideSetting)),
+      colourBlind: ref.watch(setting(eyesSetting)),
+    );
+    ref.watch(piecesProvider);
+    Signs.accent = p.accent;
+    Signs.onAccent = p.onAccent;
+    // A new style is made only when a wish changed. What pages draw goes straight to the map.
+    if (_wish != wish || _made == null) {
+      _wish = wish;
+      _made = mapStyle(wish, drawn: hands.drawn, sources: hands.sources, layers: hands.layers);
+    }
+    hands.still = MediaQuery.disableAnimationsOf(context);
+    final c = hands.cam.value!;
+    return Semantics(
+      label: w('Map'),
+      child: ValueListenableBuilder(
+        valueListenable: widget.hands == null ? Covered.now : hands.covered,
+        builder: (context, cover, _) => ml.MapLibreMap(
+          options: ml.MapOptions(
+            style: ml.MapStyle.json(_made!),
+            initCamera: ml.CameraUpdate.position(
+              center: ml.Geographic(lon: c.at.$1, lat: c.at.$2),
+              zoom: c.zoom,
+              bearing: c.bearing,
+              pitch: c.pitch,
+            ),
+            maxZoom: 21,
+            maxPitch: const ml.PitchLimit.fixed(68),
+            padding: cover,
+            loadColor: _colour(wish.look.land),
+            gestures: widget.gestures ? const ml.MapGestures() : const ml.MapGestures.none(),
+            fallbackFonts: mapFonts,
+          ),
+          onMapCreated: hands.attach,
+          onStyleLoaded: (s) {
+            hands.styleIs(s);
+          },
+          resolveStyleImage: Signs.resolve,
+          onCameraMoveStart: (e) {
+            hands.byHand.value = e.reason == ml.CameraChangeReason.gesture;
+            if (hands.byHand.value && hands.follow.value != Follow.off) hands.follow.value = Follow.off;
+          },
+          onCameraMove: (e) => _moved(e.camera),
+          onCameraMoveEnd: (e) {
+            _moved(e.camera);
+            hands.byHand.value = false;
+          },
+          onClick: (e) => _tap(e.point, e.screenPoint),
+          onLongClick: (e) => _tap(e.point, e.screenPoint, long: true),
+          onSecondaryClick: (e) => _tap(e.point, e.screenPoint, long: true),
+          onError: (e) => Log.say('map', e.kind.name),
+          children: [if (!widget.still) MeOnMap(hands: hands)],
+        ),
+      ),
+    );
+  }
+
+  static Color _colour(String hex) => Color(0xFF000000 | int.parse(hex.substring(1, 7), radix: 16));
+}
+
+/// Our letters on the map, and Noto for scripts that Bricolage does not have.
+const mapFonts = [
+  ml.FontFace.asset(
+    'packages/yf_kit/fonts/BricolageGrotesque.ttf',
+    unicodeRange: ['U+0000-024F', 'U+1E00-1EFF', 'U+2000-206F', 'U+20A0-20CF'],
+  ),
+  ml.FontFace.asset(
+    'assets/fonts/NotoSansDevanagari-Regular.ttf',
+    unicodeRange: ['U+0900-097F', 'U+A8E0-A8FF', 'U+1CD0-1CFF'],
+  ),
+  ml.FontFace.asset('assets/fonts/NotoSansBengali-Regular.ttf', unicodeRange: ['U+0980-09FF']),
+  ml.FontFace.asset('assets/fonts/NotoSansGurmukhi-Regular.ttf', unicodeRange: ['U+0A00-0A7F']),
+  ml.FontFace.asset('assets/fonts/NotoSansGujarati-Regular.ttf', unicodeRange: ['U+0A80-0AFF']),
+  ml.FontFace.asset('assets/fonts/NotoSansOriya-Regular.ttf', unicodeRange: ['U+0B00-0B7F']),
+  ml.FontFace.asset('assets/fonts/NotoSansTamil-Regular.ttf', unicodeRange: ['U+0B80-0BFF']),
+  ml.FontFace.asset('assets/fonts/NotoSansTelugu-Regular.ttf', unicodeRange: ['U+0C00-0C7F']),
+  ml.FontFace.asset('assets/fonts/NotoSansKannada-Regular.ttf', unicodeRange: ['U+0C80-0CFF']),
+  ml.FontFace.asset('assets/fonts/NotoSansMalayalam-Regular.ttf', unicodeRange: ['U+0D00-0D7F']),
+  ml.FontFace.asset('assets/fonts/NotoSansSinhala-Regular.ttf', unicodeRange: ['U+0D80-0DFF']),
+  ml.FontFace.asset('assets/fonts/NotoSansThai-Regular.ttf', unicodeRange: ['U+0E00-0E7F']),
+  ml.FontFace.asset('assets/fonts/NotoSansLao-Regular.ttf', unicodeRange: ['U+0E80-0EFF']),
+  ml.FontFace.asset('assets/fonts/NotoSansMyanmar-Regular.ttf', unicodeRange: ['U+1000-109F']),
+  ml.FontFace.asset('assets/fonts/NotoSansGeorgian-Regular.ttf', unicodeRange: ['U+10A0-10FF']),
+  ml.FontFace.asset('assets/fonts/NotoSansEthiopic-Regular.ttf', unicodeRange: ['U+1200-139F']),
+  ml.FontFace.asset('assets/fonts/NotoSansKhmer-Regular.ttf', unicodeRange: ['U+1780-17FF']),
+  ml.FontFace.asset('assets/fonts/NotoSansArmenian-Regular.ttf', unicodeRange: ['U+0530-058F']),
+  ml.FontFace.asset('assets/fonts/NotoSansHebrew-Regular.ttf', unicodeRange: ['U+0590-05FF']),
+  ml.FontFace.asset(
+    'assets/fonts/NotoSansArabic-Regular.ttf',
+    unicodeRange: ['U+0600-06FF', 'U+0750-077F', 'U+08A0-08FF', 'U+FB50-FDFF', 'U+FE70-FEFF'],
+  ),
+  ml.FontFace.asset('assets/fonts/NotoSans-Regular.ttf', unicodeRange: ['U+0250-052F', 'U+1F00-1FFF']),
+];

@@ -1,0 +1,317 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../clock.dart';
+import '../errors.dart';
+import '../folder.dart';
+import '../log.dart';
+import '../settings.dart';
+import '../words/words.dart';
+import 'sources.dart';
+
+/// Why something is asked. The person sees it in "Who it talked to".
+enum Why {
+  map('The map'),
+  offline('A map to keep'),
+  search('Your search'),
+  picture('Pictures of a place'),
+  story('The story of a place'),
+  review('Reviews'),
+  weather('Weather and air'),
+  transit('Metro and bus times'),
+  warning('Warnings'),
+  layer('A layer you switched on'),
+  traffic('Traffic, with your key'),
+  money('Exchange rates'),
+  fix('Your change to the map'),
+  together('Your devices and friends'),
+  link('A link you opened'),
+  sky('Sky and planes');
+
+  const Why(this.english);
+  final String english;
+  String get say => w(english);
+}
+
+/// A part of a file, both ends included, as HTTP has it.
+class Range {
+  const Range(this.from, this.to);
+  final int from, to;
+  int get length => to - from + 1;
+}
+
+class Answer {
+  const Answer(this.status, this.bytes, {this.type = '', this.kept = false, this.from, this.headers = const {}});
+  final int status;
+  final Uint8List bytes;
+  final String type;
+
+  /// It came from the device, not from the net.
+  final bool kept;
+
+  /// When it was loaded, Unix seconds.
+  final int? from;
+  final Map<String, String> headers;
+  String get text => utf8.decode(bytes, allowMalformed: true);
+  Object? get json => jsonDecode(text);
+}
+
+/// One line of "Who it talked to".
+class Asked {
+  Asked(this.host, this.why);
+  final String host;
+  final Why why;
+  int times = 0;
+  int kept = 0;
+  int bytes = 0;
+  int last = 0;
+}
+
+final clientProvider = Provider<YfClient>((ref) {
+  final c = YfClient(offline: () => ref.read(settingsProvider.notifier).get(onlyOffline));
+  ref.listen(settingsProvider.select((s) => Settings.read(s, onlyOffline)), (_, on) => on ? c.hangUp() : null);
+  ref.onDispose(c.close);
+  return c;
+});
+
+/// The only way to the network.
+class YfClient {
+  YfClient({required this.offline, HttpClient Function()? make, Directory? folder, this.version = '1.0.0'})
+    : _make = make ?? HttpClient.new,
+      _folder = folder;
+
+  final bool Function() offline;
+  final HttpClient Function() _make;
+  final Directory? _folder;
+  final String version;
+  HttpClient? _http;
+
+  /// Newest first. A listener hears every request.
+  final ValueNotifier<List<Asked>> asked = ValueNotifier([]);
+  int _day = 0;
+  final Map<String, int> _next = {};
+  final Map<String, int> _open = {};
+  final Map<String, List<Completer<void>>> _waiting = {};
+  final Map<String, Future<Answer>> _same = {};
+  final Set<HttpClientRequest> _running = {};
+
+  String get agent => 'yfgo/$version (+https://github.com/qa-p1/yfgo)';
+
+  /// Asks for an address. [keep] is how long the answer may be used again without asking. When there is no connection an
+  /// old answer is given, with its date.
+  Future<Answer> get(
+    Uri uri, {
+    required Why why,
+    Range? range,
+    Duration? keep,
+    Map<String, String> headers = const {},
+    Duration limit = const Duration(seconds: 25),
+    Future<void>? cancelled,
+  }) {
+    if (keep == null) return _ask('GET', uri, why, range, headers, null, limit, cancelled);
+    final name = '$uri|${range?.from}-${range?.to}';
+    return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() => _same.remove(name));
+  }
+
+  /// Sends something. Never kept, never sent twice.
+  Future<Answer> send(
+    String how,
+    Uri uri, {
+    required Why why,
+    List<int>? body,
+    Map<String, String> headers = const {},
+    Duration limit = const Duration(seconds: 30),
+  }) => _ask(how, uri, why, null, headers, body, limit, null);
+
+  Future<Answer> _kept(
+    String name,
+    Uri uri,
+    Why why,
+    Range? range,
+    Duration keep,
+    Map<String, String> headers,
+    Duration limit,
+  ) async {
+    final f = File('${(_folder ?? Folder.folder('kept')).path}/${_hash(name)}');
+    Answer? old;
+    try {
+      if (await f.exists()) {
+        final b = await f.readAsBytes();
+        final end = b.indexOf(10);
+        final h = jsonDecode(utf8.decode(b.sublist(0, end))) as Map;
+        if (h['name'] == name) {
+          old = Answer(
+            200,
+            Uint8List.sublistView(b, end + 1),
+            type: h['type'] as String,
+            kept: true,
+            from: h['when'] as int,
+          );
+        }
+      }
+    } on Object {
+      old = null; // a damaged one is asked again
+    }
+    if (old != null && Clock.unix - old.from! < keep.inSeconds) {
+      _note(uri.host, why, 0, true);
+      return old;
+    }
+    final Answer a;
+    try {
+      a = await _ask('GET', uri, why, range, headers, null, limit, null);
+    } on Object {
+      if (old != null) return old;
+      rethrow;
+    }
+    if (a.status == 200 || a.status == 206) {
+      final head = utf8.encode('${jsonEncode({'name': name, 'type': a.type, 'when': Clock.unix})}\n');
+      unawaited(Folder.write(f, [...head, ...a.bytes]).catchError((Object e) => Log.warn('net', e)));
+      return a;
+    }
+    return old != null && a.status >= 500 ? old : a;
+  }
+
+  Future<Answer> _ask(
+    String how,
+    Uri uri,
+    Why why,
+    Range? range,
+    Map<String, String> headers,
+    List<int>? body,
+    Duration limit,
+    Future<void>? cancelled,
+  ) async {
+    if (offline()) throw OnlyOffline();
+    if (uri.scheme != 'https' && !_local(uri.host)) throw AppFailure('net', w('This address is not safe to ask.'));
+    final host = uri.host;
+    await _turn(host);
+    HttpClientRequest? request;
+    try {
+      if (offline()) throw OnlyOffline();
+      final http = _http ??= _make()
+        ..connectionTimeout = const Duration(seconds: 12)
+        ..userAgent = agent
+        ..autoUncompress = true
+        ..maxConnectionsPerHost = 8;
+      Future<Answer> run() async {
+        final r = request = await http.openUrl(how, uri);
+        _running.add(r);
+        headers.forEach(r.headers.set);
+        if (range != null) r.headers.set('range', 'bytes=${range.from}-${range.to}');
+        if (body != null) {
+          r.contentLength = body.length;
+          r.add(body);
+        }
+        final a = await r.close();
+        final b = BytesBuilder(copy: false);
+        await for (final part in a) {
+          b.add(part);
+        }
+        final bytes = b.takeBytes();
+        _note(host, why, bytes.length, false);
+        if (a.statusCode == 429 || a.statusCode == 503) {
+          // It asks us to be slower.
+          final wait = int.tryParse(a.headers.value('retry-after') ?? '') ?? 10;
+          _next[host] = _now + wait.clamp(1, 120) * 1000;
+        }
+        return Answer(
+          a.statusCode,
+          bytes,
+          type: a.headers.contentType?.mimeType ?? '',
+          from: Clock.unix,
+          headers: {
+            for (final h in const ['etag', 'last-modified', 'location', 'content-range']) h: ?a.headers.value(h),
+          },
+        );
+      }
+
+      final gone = cancelled?.then<Answer>((_) {
+        request?.abort();
+        throw AppFailure('stopped', w('Stopped.'));
+      });
+      final all = gone == null ? run() : Future.any([run(), gone]);
+      return await all.timeout(
+        limit,
+        onTimeout: () {
+          request?.abort();
+          throw TimeoutException('slow');
+        },
+      );
+    } on AppFailure {
+      rethrow;
+    } on Object catch (e) {
+      Log.warn('net', '$host ${e.runtimeType}');
+      throw AppFailure.of(e);
+    } finally {
+      _running.remove(request);
+      _done(host);
+    }
+  }
+
+  static bool _local(String host) => host == 'localhost' || host == '127.0.0.1' || host == '::1';
+  static int get _now => DateTime.now().millisecondsSinceEpoch;
+
+  /// Waits until this host may be asked again.
+  Future<void> _turn(String host) async {
+    final s = Sources.of(host);
+    while ((_open[host] ?? 0) >= s.atOnce) {
+      final c = Completer<void>();
+      (_waiting[host] ??= []).add(c);
+      await c.future;
+    }
+    _open[host] = (_open[host] ?? 0) + 1;
+    final at = _next[host] ?? 0, now = _now;
+    final start = at > now ? at : now;
+    _next[host] = start + s.gap.inMilliseconds;
+    if (start > now) await Future<void>.delayed(Duration(milliseconds: start - now));
+  }
+
+  void _done(String host) {
+    _open[host] = (_open[host] ?? 1) - 1;
+    final l = _waiting[host];
+    if (l != null && l.isNotEmpty) l.removeAt(0).complete();
+  }
+
+  void _note(String host, Why why, int bytes, bool kept) {
+    final day = Clock.unix ~/ 86400;
+    final l = day == _day ? [...asked.value] : <Asked>[];
+    _day = day;
+    final i = l.indexWhere((a) => a.host == host && a.why == why);
+    final a = i < 0 ? Asked(host, why) : l.removeAt(i);
+    kept ? a.kept++ : a.times++;
+    a
+      ..bytes += bytes
+      ..last = Clock.unix;
+    asked.value = [a, ...l];
+  }
+
+  /// Ends everything that is open, at once. Used when "Only offline" is switched on.
+  void hangUp() {
+    for (final r in [..._running]) {
+      r.abort();
+    }
+    _http?.close(force: true);
+    _http = null;
+  }
+
+  void close() => hangUp();
+
+  /// FNV over the name, twice with different starts: 128 bits are enough for file names.
+  static String _hash(String s) {
+    var a = BigInt.parse('cbf29ce484222325', radix: 16), b = BigInt.parse('84222325cbf29ce4', radix: 16);
+    final p = BigInt.from(0x100000001b3), m = (BigInt.one << 64) - BigInt.one;
+    for (final c in utf8.encode(s)) {
+      a = ((a ^ BigInt.from(c)) * p) & m;
+      b = ((b + BigInt.from(c + 1)) * p) & m;
+    }
+    return a.toRadixString(16).padLeft(16, '0') + b.toRadixString(16).padLeft(16, '0');
+  }
+}
+
+/// A place as coarse as weather needs it: about 10 km. What leaves the device is this, never more.
+(double, double) rounded(double lon, double lat) => ((lon * 10).roundToDouble() / 10, (lat * 10).roundToDouble() / 10);

@@ -35,586 +35,335 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     required super.portManager,
   });
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfBuildingsPtr => wire
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfBuildingsPtr => wire
       ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfCachePtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfCachePtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfFogPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfFogPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfGuidePtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfGuidePtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfHeightsPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHeightsPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfHoursPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHoursPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfHowFarPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHowFarPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfIndexPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfIndexPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfJobPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfJobPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfLandsPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfLandsPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfLayerPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfLayerPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfModelPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfModelPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfPackingPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPackingPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfPiecesPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPiecesPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfPlacesLoadPtr => wire
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPlacesLoadPtr => wire
       ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfPlanetPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPlanetPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfReachPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfReachPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfRoadsPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfRoadsPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfShapePtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfShapePtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfSkylinePtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfSkylinePtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfStopPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfStopPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfSumsPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfSumsPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfTilesPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfTilesPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfTimesPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimesPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfTimesPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimesPtr;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWayPtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr;
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWayPtr =>
+      wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr;
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_YfWorldPlacesPtr => wire
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWorldPlacesPtr => wire
       ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr;
 
   @protected
-  YfBuildings
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     dynamic raw,
   );
 
   @protected
-  YfCache
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-    dynamic raw,
-  );
+  YfCache dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(dynamic raw);
 
   @protected
-  YfFog
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  );
+  YfFog dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw);
 
   @protected
-  YfGuide
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-    dynamic raw,
-  );
+  YfGuide dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(dynamic raw);
 
   @protected
-  YfHeights
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-    dynamic raw,
-  );
+  YfHeights dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(dynamic raw);
 
   @protected
-  YfHours
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-    dynamic raw,
-  );
+  YfHours dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(dynamic raw);
 
   @protected
-  YfHowFar
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-    dynamic raw,
-  );
+  YfHowFar dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(dynamic raw);
 
   @protected
-  YfIndex
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-    dynamic raw,
-  );
+  YfIndex dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(dynamic raw);
 
   @protected
-  YfJob
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    dynamic raw,
-  );
+  YfJob dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(dynamic raw);
 
   @protected
-  YfLands
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-    dynamic raw,
-  );
+  YfLands dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(dynamic raw);
 
   @protected
-  YfLayer
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-    dynamic raw,
-  );
+  YfLayer dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(dynamic raw);
 
   @protected
-  YfModel
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-    dynamic raw,
-  );
+  YfModel dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(dynamic raw);
 
   @protected
-  YfPacking
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-    dynamic raw,
-  );
+  YfPacking dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw);
 
   @protected
-  YfPieces
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  );
+  YfPieces dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
 
   @protected
-  YfPlacesLoad
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     dynamic raw,
   );
 
   @protected
-  YfPlanet
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-    dynamic raw,
-  );
+  YfPlanet dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(dynamic raw);
 
   @protected
-  YfReach
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-    dynamic raw,
-  );
+  YfReach dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(dynamic raw);
 
   @protected
-  YfRoads
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-    dynamic raw,
-  );
+  YfRoads dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(dynamic raw);
 
   @protected
-  YfShape
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-    dynamic raw,
-  );
+  YfShape dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(dynamic raw);
 
   @protected
-  YfSkyline
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-    dynamic raw,
-  );
+  YfSkyline dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(dynamic raw);
 
   @protected
-  YfStop
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    dynamic raw,
-  );
+  YfStop dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(dynamic raw);
 
   @protected
-  YfSums
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    dynamic raw,
-  );
+  YfSums dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(dynamic raw);
 
   @protected
-  YfTiles
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-    dynamic raw,
-  );
+  YfTiles dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(dynamic raw);
 
   @protected
-  YfTimes
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-    dynamic raw,
-  );
+  YfTimes dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(dynamic raw);
 
   @protected
-  YfWay
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    dynamic raw,
-  );
+  YfWay dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(dynamic raw);
 
   @protected
-  YfWorldPlaces
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     dynamic raw,
   );
 
   @protected
-  YfFog
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  );
+  YfFog dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw);
 
   @protected
-  YfPieces
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  );
+  YfPieces dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
 
   @protected
-  YfBuildings
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     dynamic raw,
   );
 
   @protected
-  YfCache
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-    dynamic raw,
-  );
+  YfCache dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(dynamic raw);
 
   @protected
-  YfFog
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  );
+  YfFog dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw);
 
   @protected
-  YfGuide
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-    dynamic raw,
-  );
+  YfGuide dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(dynamic raw);
 
   @protected
-  YfHeights
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-    dynamic raw,
-  );
+  YfHeights dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(dynamic raw);
 
   @protected
-  YfHours
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-    dynamic raw,
-  );
+  YfHours dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(dynamic raw);
 
   @protected
-  YfHowFar
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-    dynamic raw,
-  );
+  YfHowFar dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(dynamic raw);
 
   @protected
-  YfIndex
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-    dynamic raw,
-  );
+  YfIndex dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(dynamic raw);
 
   @protected
-  YfJob
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    dynamic raw,
-  );
+  YfJob dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(dynamic raw);
 
   @protected
-  YfLands
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-    dynamic raw,
-  );
+  YfLands dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(dynamic raw);
 
   @protected
-  YfLayer
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-    dynamic raw,
-  );
+  YfLayer dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(dynamic raw);
 
   @protected
-  YfModel
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-    dynamic raw,
-  );
+  YfModel dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(dynamic raw);
 
   @protected
-  YfPacking
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-    dynamic raw,
-  );
+  YfPacking dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw);
 
   @protected
-  YfPieces
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  );
+  YfPieces dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
 
   @protected
-  YfPlacesLoad
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     dynamic raw,
   );
 
   @protected
-  YfPlanet
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-    dynamic raw,
-  );
+  YfPlanet dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(dynamic raw);
 
   @protected
-  YfReach
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-    dynamic raw,
-  );
+  YfReach dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(dynamic raw);
 
   @protected
-  YfRoads
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-    dynamic raw,
-  );
+  YfRoads dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(dynamic raw);
 
   @protected
-  YfShape
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-    dynamic raw,
-  );
+  YfShape dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(dynamic raw);
 
   @protected
-  YfSkyline
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-    dynamic raw,
-  );
+  YfSkyline dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(dynamic raw);
 
   @protected
-  YfStop
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    dynamic raw,
-  );
+  YfStop dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(dynamic raw);
 
   @protected
-  YfSums
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    dynamic raw,
-  );
+  YfSums dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(dynamic raw);
 
   @protected
-  YfTiles
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-    dynamic raw,
-  );
+  YfTiles dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(dynamic raw);
 
   @protected
-  YfTimes
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-    dynamic raw,
-  );
+  YfTimes dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(dynamic raw);
 
   @protected
-  YfWay
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    dynamic raw,
-  );
+  YfWay dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(dynamic raw);
 
   @protected
-  YfWorldPlaces
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     dynamic raw,
   );
 
   @protected
-  YfBuildings
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
-    dynamic raw,
-  );
+  YfBuildings dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(dynamic raw);
 
   @protected
-  YfCache
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-    dynamic raw,
-  );
+  YfCache dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(dynamic raw);
 
   @protected
-  YfFog
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    dynamic raw,
-  );
+  YfFog dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(dynamic raw);
 
   @protected
-  YfGuide
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-    dynamic raw,
-  );
+  YfGuide dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(dynamic raw);
 
   @protected
-  YfHeights
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
-    dynamic raw,
-  );
+  YfHeights dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(dynamic raw);
 
   @protected
-  YfHours
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-    dynamic raw,
-  );
+  YfHours dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(dynamic raw);
 
   @protected
-  YfHowFar
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-    dynamic raw,
-  );
+  YfHowFar dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(dynamic raw);
 
   @protected
-  YfIndex
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-    dynamic raw,
-  );
+  YfIndex dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(dynamic raw);
 
   @protected
-  YfJob
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    dynamic raw,
-  );
+  YfJob dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(dynamic raw);
 
   @protected
-  YfLands
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-    dynamic raw,
-  );
+  YfLands dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(dynamic raw);
 
   @protected
-  YfLayer
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-    dynamic raw,
-  );
+  YfLayer dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(dynamic raw);
 
   @protected
-  YfModel
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-    dynamic raw,
-  );
+  YfModel dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(dynamic raw);
 
   @protected
-  YfPacking
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
-    dynamic raw,
-  );
+  YfPacking dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw);
 
   @protected
-  YfPieces
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-    dynamic raw,
-  );
+  YfPieces dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
 
   @protected
-  YfPlacesLoad
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
-    dynamic raw,
-  );
+  YfPlacesLoad dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(dynamic raw);
 
   @protected
-  YfPlanet
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-    dynamic raw,
-  );
+  YfPlanet dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(dynamic raw);
 
   @protected
-  YfReach
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-    dynamic raw,
-  );
+  YfReach dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(dynamic raw);
 
   @protected
-  YfRoads
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-    dynamic raw,
-  );
+  YfRoads dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(dynamic raw);
 
   @protected
-  YfShape
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-    dynamic raw,
-  );
+  YfShape dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(dynamic raw);
 
   @protected
-  YfSkyline
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
-    dynamic raw,
-  );
+  YfSkyline dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(dynamic raw);
 
   @protected
-  YfStop
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    dynamic raw,
-  );
+  YfStop dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(dynamic raw);
 
   @protected
-  YfSums
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    dynamic raw,
-  );
+  YfSums dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(dynamic raw);
 
   @protected
-  YfTiles
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-    dynamic raw,
-  );
+  YfTiles dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(dynamic raw);
 
   @protected
-  YfTimes
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-    dynamic raw,
-  );
+  YfTimes dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(dynamic raw);
 
   @protected
-  YfWay
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    dynamic raw,
-  );
+  YfWay dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(dynamic raw);
 
   @protected
-  YfWorldPlaces
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
-    dynamic raw,
-  );
+  YfWorldPlaces dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(dynamic raw);
 
   @protected
   String dco_decode_String(dynamic raw);
@@ -623,14 +372,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
-  YfJob
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     dynamic raw,
   );
 
   @protected
-  YfPieces
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     dynamic raw,
   );
 
@@ -641,14 +388,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  YfShape
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     dynamic raw,
   );
 
   @protected
-  YfSkyline
-  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     dynamic raw,
   );
 
@@ -665,9 +410,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (double, double) dco_decode_box_autoadd_record_f_64_f_64(dynamic raw);
 
   @protected
-  (PlatformInt64, PlatformInt64) dco_decode_box_autoadd_record_i_64_i_64(
-    dynamic raw,
-  );
+  (PlatformInt64, PlatformInt64) dco_decode_box_autoadd_record_i_64_i_64(dynamic raw);
 
   @protected
   (int, int) dco_decode_box_autoadd_record_u_8_u_8(dynamic raw);
@@ -778,8 +521,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
-  List<YfWay>
-  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  List<YfWay> dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     dynamic raw,
   );
 
@@ -790,17 +532,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<bool> dco_decode_list_bool(dynamic raw);
 
   @protected
-  List<List<List<(double, double)>>> dco_decode_list_list_list_record_f_64_f_64(
-    dynamic raw,
-  );
+  List<List<List<(double, double)>>> dco_decode_list_list_list_record_f_64_f_64(dynamic raw);
 
   @protected
   List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw);
 
   @protected
-  List<List<(double, double)>> dco_decode_list_list_record_f_64_f_64(
-    dynamic raw,
-  );
+  List<List<(double, double)>> dco_decode_list_list_record_f_64_f_64(dynamic raw);
 
   @protected
   List<List<YfTrackStep>> dco_decode_list_list_yf_track_step(dynamic raw);
@@ -836,9 +574,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<(double, double)> dco_decode_list_record_f_64_f_64(dynamic raw);
 
   @protected
-  List<(double, int, double)> dco_decode_list_record_f_64_u_32_f_64(
-    dynamic raw,
-  );
+  List<(double, int, double)> dco_decode_list_record_f_64_u_32_f_64(dynamic raw);
 
   @protected
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
@@ -988,8 +724,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
-  YfJob?
-  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob? dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     dynamic raw,
   );
 
@@ -1006,8 +741,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  YfShape?
-  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape? dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     dynamic raw,
   );
 
@@ -1030,9 +764,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (double, double)? dco_decode_opt_box_autoadd_record_f_64_f_64(dynamic raw);
 
   @protected
-  (PlatformInt64, PlatformInt64)? dco_decode_opt_box_autoadd_record_i_64_i_64(
-    dynamic raw,
-  );
+  (PlatformInt64, PlatformInt64)? dco_decode_opt_box_autoadd_record_i_64_i_64(dynamic raw);
 
   @protected
   (int, int)? dco_decode_opt_box_autoadd_record_u_8_u_8(dynamic raw);
@@ -1113,8 +845,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (PlatformInt64, PlatformInt64) dco_decode_record_i_64_i_64(dynamic raw);
 
   @protected
-  (PlatformInt64?, PlatformInt64?)
-  dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw);
+  (PlatformInt64?, PlatformInt64?) dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
   (String, String) dco_decode_record_string_string(dynamic raw);
@@ -1489,482 +1220,392 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfZone dco_decode_yf_zone(dynamic raw);
 
   @protected
-  YfBuildings
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfCache
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  YfCache sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfFog
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  YfFog sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfGuide
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  YfGuide sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHeights
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  YfHeights sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHours
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  YfHours sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHowFar
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  YfHowFar sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfIndex
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  YfIndex sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfJob
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfLands
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  YfLands sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfLayer
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  YfLayer sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfModel
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  YfModel sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPacking
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  YfPacking sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPieces
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPlacesLoad
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPlanet
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  YfPlanet sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfReach
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  YfReach sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfRoads
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  YfRoads sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfShape
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfSkyline
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfStop
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  YfStop sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfSums
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  YfSums sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfTiles
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  YfTiles sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfTimes
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  YfTimes sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfWay
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  YfWay sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfWorldPlaces
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfFog
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  YfFog sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPieces
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfBuildings
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfCache
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  YfCache sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfFog
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  YfFog sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfGuide
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  YfGuide sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHeights
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  YfHeights sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHours
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  YfHours sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHowFar
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  YfHowFar sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfIndex
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  YfIndex sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfJob
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfLands
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  YfLands sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfLayer
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  YfLayer sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfModel
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  YfModel sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPacking
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  YfPacking sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPieces
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPlacesLoad
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPlanet
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  YfPlanet sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfReach
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  YfReach sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfRoads
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  YfRoads sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfShape
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfSkyline
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfStop
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  YfStop sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfSums
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  YfSums sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfTiles
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  YfTiles sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfTimes
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  YfTimes sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfWay
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  YfWay sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfWorldPlaces
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfBuildings
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  YfBuildings sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfCache
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  YfCache sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfFog
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-    SseDeserializer deserializer,
-  );
+  YfFog sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(SseDeserializer deserializer);
 
   @protected
-  YfGuide
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  YfGuide sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHeights
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  YfHeights sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHours
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  YfHours sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfHowFar
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  YfHowFar sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfIndex
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  YfIndex sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfJob
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-    SseDeserializer deserializer,
-  );
+  YfJob sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(SseDeserializer deserializer);
 
   @protected
-  YfLands
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  YfLands sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfLayer
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  YfLayer sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfModel
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  YfModel sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPacking
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  YfPacking sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPieces
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPlacesLoad
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  YfPlacesLoad sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPlanet
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  YfPlanet sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfReach
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  YfReach sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfRoads
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  YfRoads sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfShape
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfSkyline
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfStop
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-    SseDeserializer deserializer,
-  );
+  YfStop sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(SseDeserializer deserializer);
 
   @protected
-  YfSums
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-    SseDeserializer deserializer,
-  );
+  YfSums sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(SseDeserializer deserializer);
 
   @protected
-  YfTiles
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  YfTiles sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfTimes
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  YfTimes sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfWay
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-    SseDeserializer deserializer,
-  );
+  YfWay sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(SseDeserializer deserializer);
 
   @protected
-  YfWorldPlaces
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  YfWorldPlaces sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     SseDeserializer deserializer,
   );
 
@@ -1975,14 +1616,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
-  YfJob
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfPieces
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  YfPieces sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
 
@@ -1993,14 +1632,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  YfShape
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   );
 
   @protected
-  YfSkyline
-  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  YfSkyline sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     SseDeserializer deserializer,
   );
 
@@ -2014,19 +1651,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
-  (double, double) sse_decode_box_autoadd_record_f_64_f_64(
-    SseDeserializer deserializer,
-  );
+  (double, double) sse_decode_box_autoadd_record_f_64_f_64(SseDeserializer deserializer);
 
   @protected
-  (PlatformInt64, PlatformInt64) sse_decode_box_autoadd_record_i_64_i_64(
-    SseDeserializer deserializer,
-  );
+  (PlatformInt64, PlatformInt64) sse_decode_box_autoadd_record_i_64_i_64(SseDeserializer deserializer);
 
   @protected
-  (int, int) sse_decode_box_autoadd_record_u_8_u_8(
-    SseDeserializer deserializer,
-  );
+  (int, int) sse_decode_box_autoadd_record_u_8_u_8(SseDeserializer deserializer);
 
   @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
@@ -2059,9 +1690,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfGlow sse_decode_box_autoadd_yf_glow(SseDeserializer deserializer);
 
   @protected
-  YfGuideWays sse_decode_box_autoadd_yf_guide_ways(
-    SseDeserializer deserializer,
-  );
+  YfGuideWays sse_decode_box_autoadd_yf_guide_ways(SseDeserializer deserializer);
 
   @protected
   YfHit sse_decode_box_autoadd_yf_hit(SseDeserializer deserializer);
@@ -2076,9 +1705,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfLink sse_decode_box_autoadd_yf_link(SseDeserializer deserializer);
 
   @protected
-  YfModelWish sse_decode_box_autoadd_yf_model_wish(
-    SseDeserializer deserializer,
-  );
+  YfModelWish sse_decode_box_autoadd_yf_model_wish(SseDeserializer deserializer);
 
   @protected
   YfMove sse_decode_box_autoadd_yf_move(SseDeserializer deserializer);
@@ -2090,9 +1717,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfPlace sse_decode_box_autoadd_yf_place(SseDeserializer deserializer);
 
   @protected
-  YfPrayerMethod sse_decode_box_autoadd_yf_prayer_method(
-    SseDeserializer deserializer,
-  );
+  YfPrayerMethod sse_decode_box_autoadd_yf_prayer_method(SseDeserializer deserializer);
 
   @protected
   YfPrices sse_decode_box_autoadd_yf_prices(SseDeserializer deserializer);
@@ -2104,9 +1729,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfRideAsk sse_decode_box_autoadd_yf_ride_ask(SseDeserializer deserializer);
 
   @protected
-  YfRideVehicle sse_decode_box_autoadd_yf_ride_vehicle(
-    SseDeserializer deserializer,
-  );
+  YfRideVehicle sse_decode_box_autoadd_yf_ride_vehicle(SseDeserializer deserializer);
 
   @protected
   YfSay sse_decode_box_autoadd_yf_say(SseDeserializer deserializer);
@@ -2142,8 +1765,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
   @protected
-  List<YfWay>
-  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  List<YfWay> sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     SseDeserializer deserializer,
   );
 
@@ -2154,29 +1776,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<bool> sse_decode_list_bool(SseDeserializer deserializer);
 
   @protected
-  List<List<List<(double, double)>>> sse_decode_list_list_list_record_f_64_f_64(
-    SseDeserializer deserializer,
-  );
+  List<List<List<(double, double)>>> sse_decode_list_list_list_record_f_64_f_64(SseDeserializer deserializer);
 
   @protected
-  List<Float64List> sse_decode_list_list_prim_f_64_strict(
-    SseDeserializer deserializer,
-  );
+  List<Float64List> sse_decode_list_list_prim_f_64_strict(SseDeserializer deserializer);
 
   @protected
-  List<List<(double, double)>> sse_decode_list_list_record_f_64_f_64(
-    SseDeserializer deserializer,
-  );
+  List<List<(double, double)>> sse_decode_list_list_record_f_64_f_64(SseDeserializer deserializer);
 
   @protected
-  List<List<YfTrackStep>> sse_decode_list_list_yf_track_step(
-    SseDeserializer deserializer,
-  );
+  List<List<YfTrackStep>> sse_decode_list_list_yf_track_step(SseDeserializer deserializer);
 
   @protected
-  List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(
-    SseDeserializer deserializer,
-  );
+  List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(SseDeserializer deserializer);
 
   @protected
   Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
@@ -2200,24 +1812,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
-  List<(double, double)> sse_decode_list_record_f_32_f_32(
-    SseDeserializer deserializer,
-  );
+  List<(double, double)> sse_decode_list_record_f_32_f_32(SseDeserializer deserializer);
 
   @protected
-  List<(double, double)> sse_decode_list_record_f_64_f_64(
-    SseDeserializer deserializer,
-  );
+  List<(double, double)> sse_decode_list_record_f_64_f_64(SseDeserializer deserializer);
 
   @protected
-  List<(double, int, double)> sse_decode_list_record_f_64_u_32_f_64(
-    SseDeserializer deserializer,
-  );
+  List<(double, int, double)> sse_decode_list_record_f_64_u_32_f_64(SseDeserializer deserializer);
 
   @protected
-  List<(String, String)> sse_decode_list_record_string_string(
-    SseDeserializer deserializer,
-  );
+  List<(String, String)> sse_decode_list_record_string_string(SseDeserializer deserializer);
 
   @protected
   List<YfAlert> sse_decode_list_yf_alert(SseDeserializer deserializer);
@@ -2229,9 +1833,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfBuilding> sse_decode_list_yf_building(SseDeserializer deserializer);
 
   @protected
-  List<YfChargeStop> sse_decode_list_yf_charge_stop(
-    SseDeserializer deserializer,
-  );
+  List<YfChargeStop> sse_decode_list_yf_charge_stop(SseDeserializer deserializer);
 
   @protected
   List<YfCharger> sse_decode_list_yf_charger(SseDeserializer deserializer);
@@ -2336,9 +1938,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfRideStop> sse_decode_list_yf_ride_stop(SseDeserializer deserializer);
 
   @protected
-  List<YfRideVehicle> sse_decode_list_yf_ride_vehicle(
-    SseDeserializer deserializer,
-  );
+  List<YfRideVehicle> sse_decode_list_yf_ride_vehicle(SseDeserializer deserializer);
 
   @protected
   List<YfRuns> sse_decode_list_yf_runs(SseDeserializer deserializer);
@@ -2368,8 +1968,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
-  YfJob?
-  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  YfJob? sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     SseDeserializer deserializer,
   );
 
@@ -2386,8 +1985,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  YfShape?
-  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  YfShape? sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     SseDeserializer deserializer,
   );
 
@@ -2407,19 +2005,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
-  (double, double)? sse_decode_opt_box_autoadd_record_f_64_f_64(
-    SseDeserializer deserializer,
-  );
+  (double, double)? sse_decode_opt_box_autoadd_record_f_64_f_64(SseDeserializer deserializer);
 
   @protected
-  (PlatformInt64, PlatformInt64)? sse_decode_opt_box_autoadd_record_i_64_i_64(
-    SseDeserializer deserializer,
-  );
+  (PlatformInt64, PlatformInt64)? sse_decode_opt_box_autoadd_record_i_64_i_64(SseDeserializer deserializer);
 
   @protected
-  (int, int)? sse_decode_opt_box_autoadd_record_u_8_u_8(
-    SseDeserializer deserializer,
-  );
+  (int, int)? sse_decode_opt_box_autoadd_record_u_8_u_8(SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
@@ -2461,9 +2053,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfRange? sse_decode_opt_box_autoadd_yf_range(SseDeserializer deserializer);
 
   @protected
-  YfRideVehicle? sse_decode_opt_box_autoadd_yf_ride_vehicle(
-    SseDeserializer deserializer,
-  );
+  YfRideVehicle? sse_decode_opt_box_autoadd_yf_ride_vehicle(SseDeserializer deserializer);
 
   @protected
   YfSay? sse_decode_opt_box_autoadd_yf_say(SseDeserializer deserializer);
@@ -2475,9 +2065,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfTurn? sse_decode_opt_box_autoadd_yf_turn(SseDeserializer deserializer);
 
   @protected
-  YfVehicle? sse_decode_opt_box_autoadd_yf_vehicle(
-    SseDeserializer deserializer,
-  );
+  YfVehicle? sse_decode_opt_box_autoadd_yf_vehicle(SseDeserializer deserializer);
 
   @protected
   YfVisit? sse_decode_opt_box_autoadd_yf_visit(SseDeserializer deserializer);
@@ -2495,25 +2083,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (double, double) sse_decode_record_f_64_f_64(SseDeserializer deserializer);
 
   @protected
-  (double, int, double) sse_decode_record_f_64_u_32_f_64(
+  (double, int, double) sse_decode_record_f_64_u_32_f_64(SseDeserializer deserializer);
+
+  @protected
+  (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(SseDeserializer deserializer);
+
+  @protected
+  (PlatformInt64?, PlatformInt64?) sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
     SseDeserializer deserializer,
   );
 
   @protected
-  (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  (PlatformInt64?, PlatformInt64?)
-  sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  (String, String) sse_decode_record_string_string(
-    SseDeserializer deserializer,
-  );
+  (String, String) sse_decode_record_string_string(SseDeserializer deserializer);
 
   @protected
   (int, int) sse_decode_record_u_8_u_8(SseDeserializer deserializer);
@@ -2885,561 +2466,481 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfZone sse_decode_yf_zone(SseDeserializer deserializer);
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     YfBuildings self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     YfCache self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     YfGuide self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     YfHeights self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     YfHours self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     YfHowFar self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     YfIndex self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     YfLands self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     YfLayer self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     YfModel self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     YfPlanet self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     YfReach self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     YfRoads self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     YfStop self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     YfSums self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     YfTiles self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     YfTimes self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     YfWorldPlaces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     YfBuildings self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     YfCache self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     YfGuide self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     YfHeights self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     YfHours self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     YfHowFar self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     YfIndex self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     YfLands self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     YfLayer self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     YfModel self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     YfPlanet self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     YfReach self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     YfRoads self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     YfStop self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     YfSums self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     YfTiles self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     YfTimes self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     YfWorldPlaces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     YfBuildings self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     YfCache self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     YfFog self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     YfGuide self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     YfHeights self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     YfHours self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     YfHowFar self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     YfIndex self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     YfLands self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     YfLayer self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     YfModel self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     YfPlanet self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     YfReach self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     YfRoads self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     YfStop self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     YfSums self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     YfTiles self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     YfTimes self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     YfWay self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     YfWorldPlaces self,
     SseSerializer serializer,
   );
@@ -3451,36 +2952,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline self,
     SseSerializer serializer,
   );
@@ -3492,67 +2988,40 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_i_64(
-    PlatformInt64 self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_i_64(PlatformInt64 self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_record_f_64_f_64(
-    (double, double) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_record_f_64_f_64((double, double) self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_record_i_64_i_64(
-    (PlatformInt64, PlatformInt64) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_record_i_64_i_64((PlatformInt64, PlatformInt64) self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_record_u_8_u_8(
-    (int, int) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_record_u_8_u_8((int, int) self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_angles(
-    YfAngles self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_angles(YfAngles self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_ask(YfAsk self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_beside(
-    YfBeside self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_beside(YfBeside self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_bounds(
-    YfBounds self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_bounds(YfBounds self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_by(YfBy self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_charging(
-    YfCharging self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_charging(YfCharging self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_filter(
-    YfFilter self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_filter(YfFilter self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_fix(YfFix self, SseSerializer serializer);
@@ -3561,10 +3030,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_glow(YfGlow self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_guide_ways(
-    YfGuideWays self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_guide_ways(YfGuideWays self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_hit(YfHit self, SseSerializer serializer);
@@ -3579,10 +3045,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_link(YfLink self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_model_wish(
-    YfModelWish self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_model_wish(YfModelWish self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_move(YfMove self, SseSerializer serializer);
@@ -3594,31 +3057,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_place(YfPlace self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_prayer_method(
-    YfPrayerMethod self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_prayer_method(YfPrayerMethod self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_prices(
-    YfPrices self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_prices(YfPrices self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_range(YfRange self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_ride_ask(
-    YfRideAsk self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_ride_ask(YfRideAsk self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_ride_vehicle(
-    YfRideVehicle self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_ride_vehicle(YfRideVehicle self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_say(YfSay self, SseSerializer serializer);
@@ -3633,19 +3084,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_turn(YfTurn self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_vehicle(
-    YfVehicle self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_vehicle(YfVehicle self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_visit(YfVisit self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_yf_weather(
-    YfWeather self,
-    SseSerializer serializer,
-  );
+  void sse_encode_box_autoadd_yf_weather(YfWeather self, SseSerializer serializer);
 
   @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
@@ -3660,8 +3105,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
 
   @protected
-  void
-  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     List<YfWay> self,
     SseSerializer serializer,
   );
@@ -3673,97 +3117,52 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_list_list_record_f_64_f_64(
-    List<List<List<(double, double)>>> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_list_list_record_f_64_f_64(List<List<List<(double, double)>>> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_list_prim_f_64_strict(
-    List<Float64List> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_list_prim_f_64_strict(List<Float64List> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_list_record_f_64_f_64(
-    List<List<(double, double)>> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_list_record_f_64_f_64(List<List<(double, double)>> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_list_yf_track_step(
-    List<List<YfTrackStep>> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_list_yf_track_step(List<List<YfTrackStep>> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_opt_box_autoadd_yf_on(
-    List<YfOn?> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_opt_box_autoadd_yf_on(List<YfOn?> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_f_32_strict(
-    Float32List self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_prim_f_32_strict(Float32List self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_f_64_loose(
-    List<double> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_prim_f_64_loose(List<double> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_f_64_strict(
-    Float64List self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_prim_f_64_strict(Float64List self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_i_64_strict(
-    Int64List self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_prim_i_64_strict(Int64List self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_u_32_strict(
-    Uint32List self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_prim_u_32_strict(Uint32List self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_u_8_strict(
-    Uint8List self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_prim_u_8_strict(Uint8List self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_record_f_32_f_32(
-    List<(double, double)> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_record_f_32_f_32(List<(double, double)> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_record_f_64_f_64(
-    List<(double, double)> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_record_f_64_f_64(List<(double, double)> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_record_f_64_u_32_f_64(
-    List<(double, int, double)> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_record_f_64_u_32_f_64(List<(double, int, double)> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_record_string_string(
-    List<(String, String)> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_record_string_string(List<(String, String)> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_alert(List<YfAlert> self, SseSerializer serializer);
@@ -3772,22 +3171,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_arrow(List<YfArrow> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_building(
-    List<YfBuilding> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_building(List<YfBuilding> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_charge_stop(
-    List<YfChargeStop> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_charge_stop(List<YfChargeStop> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_charger(
-    List<YfCharger> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_charger(List<YfCharger> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_chip(List<YfChip> self, SseSerializer serializer);
@@ -3796,22 +3186,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_class(List<YfClass> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_day_hours(
-    List<YfDayHours> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_day_hours(List<YfDayHours> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_day_part(
-    List<YfDayPart> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_day_part(List<YfDayPart> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_file_line(
-    List<YfFileLine> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_file_line(List<YfFileLine> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_fill(List<YfFill> self, SseSerializer serializer);
@@ -3823,16 +3204,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_flag(List<YfFlag> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_hardness(
-    List<YfHardness> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_hardness(List<YfHardness> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_height_at(
-    List<YfHeightAt> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_height_at(List<YfHeightAt> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_hit(List<YfHit> self, SseSerializer serializer);
@@ -3844,10 +3219,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_land(List<YfLand> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_landmark(
-    List<YfLandmark> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_landmark(List<YfLandmark> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_lane(List<YfLane> self, SseSerializer serializer);
@@ -3865,10 +3237,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_light(List<YfLight> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_line_about(
-    List<YfLineAbout> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_line_about(List<YfLineAbout> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_mark(List<YfMark> self, SseSerializer serializer);
@@ -3883,88 +3252,55 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_peak(List<YfPeak> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_peak_seen(
-    List<YfPeakSeen> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_peak_seen(List<YfPeakSeen> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_piece(List<YfPiece> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_piece_at(
-    List<YfPieceAt> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_piece_at(List<YfPieceAt> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_piece_id(
-    List<YfPieceId> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_piece_id(List<YfPieceId> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_range(List<YfRange> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_reached(
-    List<YfReached> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_reached(List<YfReached> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_ride(List<YfRide> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_ride_part(
-    List<YfRidePart> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_ride_part(List<YfRidePart> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_ride_stop(
-    List<YfRideStop> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_ride_stop(List<YfRideStop> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_ride_vehicle(
-    List<YfRideVehicle> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_ride_vehicle(List<YfRideVehicle> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_runs(List<YfRuns> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_seen_at(
-    List<YfSeenAt> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_seen_at(List<YfSeenAt> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_span(List<YfSpan> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_station(
-    List<YfStation> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_station(List<YfStation> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_step(List<YfStep> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_stop_at(
-    List<YfStopAt> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_stop_at(List<YfStopAt> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_yf_track_step(
-    List<YfTrackStep> self,
-    SseSerializer serializer,
-  );
+  void sse_encode_list_yf_track_step(List<YfTrackStep> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_yours(List<YfYours> self, SseSerializer serializer);
@@ -3973,36 +3309,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     YfJob? self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces? self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     YfPlacesLoad? self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     YfShape? self,
     SseSerializer serializer,
   );
 
   @protected
-  void
-  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     YfSkyline? self,
     SseSerializer serializer,
   );
@@ -4014,160 +3345,91 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_i_64(
-    PlatformInt64? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_i_64(PlatformInt64? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_record_f_64_f_64(
-    (double, double)? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_record_f_64_f_64((double, double)? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_record_i_64_i_64(
-    (PlatformInt64, PlatformInt64)? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_record_i_64_i_64((PlatformInt64, PlatformInt64)? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_record_u_8_u_8(
-    (int, int)? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_record_u_8_u_8((int, int)? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_beside(
-    YfBeside? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_beside(YfBeside? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_bounds(
-    YfBounds? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_bounds(YfBounds? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_yf_by(YfBy? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_glow(
-    YfGlow? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_glow(YfGlow? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_yf_hit(YfHit? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_kept(
-    YfKept? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_kept(YfKept? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_knock(
-    YfKnock? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_knock(YfKnock? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_link(
-    YfLink? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_link(YfLink? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_move(
-    YfMove? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_move(YfMove? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_yf_on(YfOn? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_place(
-    YfPlace? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_place(YfPlace? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_range(
-    YfRange? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_range(YfRange? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_ride_vehicle(
-    YfRideVehicle? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_ride_vehicle(YfRideVehicle? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_yf_say(YfSay? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_steep(
-    YfSteep? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_steep(YfSteep? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_turn(
-    YfTurn? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_turn(YfTurn? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_vehicle(
-    YfVehicle? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_vehicle(YfVehicle? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_yf_visit(
-    YfVisit? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_box_autoadd_yf_visit(YfVisit? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_list_prim_u_8_strict(
-    Uint8List? self,
-    SseSerializer serializer,
-  );
+  void sse_encode_opt_list_prim_u_8_strict(Uint8List? self, SseSerializer serializer);
 
   @protected
   void sse_encode_record_bool_bool((bool, bool) self, SseSerializer serializer);
 
   @protected
-  void sse_encode_record_f_32_f_32(
-    (double, double) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_record_f_32_f_32((double, double) self, SseSerializer serializer);
 
   @protected
-  void sse_encode_record_f_64_f_64(
-    (double, double) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_record_f_64_f_64((double, double) self, SseSerializer serializer);
 
   @protected
-  void sse_encode_record_f_64_u_32_f_64(
-    (double, int, double) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_record_f_64_u_32_f_64((double, int, double) self, SseSerializer serializer);
 
   @protected
-  void sse_encode_record_i_64_i_64(
-    (PlatformInt64, PlatformInt64) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_record_i_64_i_64((PlatformInt64, PlatformInt64) self, SseSerializer serializer);
 
   @protected
   void sse_encode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
@@ -4176,10 +3438,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_record_string_string(
-    (String, String) self,
-    SseSerializer serializer,
-  );
+  void sse_encode_record_string_string((String, String) self, SseSerializer serializer);
 
   @protected
   void sse_encode_record_u_8_u_8((int, int) self, SseSerializer serializer);
@@ -4437,10 +3696,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_yf_place(YfPlace self, SseSerializer serializer);
 
   @protected
-  void sse_encode_yf_prayer_method(
-    YfPrayerMethod self,
-    SseSerializer serializer,
-  );
+  void sse_encode_yf_prayer_method(YfPrayerMethod self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_prayers(YfPrayers self, SseSerializer serializer);
@@ -4557,19 +3813,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 // Section: wire_class
 
 class RustLibWire implements BaseWire {
-  factory RustLibWire.fromExternalLibrary(ExternalLibrary lib) =>
-      RustLibWire(lib.ffiDynamicLibrary);
+  factory RustLibWire.fromExternalLibrary(ExternalLibrary lib) => RustLibWire(lib.ffiDynamicLibrary);
 
   /// Holds the symbol lookup function.
-  final ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName)
-  _lookup;
+  final ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName) _lookup;
 
   /// The symbols are looked up in [dynamicLibrary].
-  RustLibWire(ffi.DynamicLibrary dynamicLibrary)
-    : _lookup = dynamicLibrary.lookup;
+  RustLibWire(ffi.DynamicLibrary dynamicLibrary) : _lookup = dynamicLibrary.lookup;
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
@@ -4585,8 +3837,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
@@ -4602,13 +3853,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr =
@@ -4619,13 +3867,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr =
@@ -4636,13 +3881,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr =
@@ -4653,13 +3895,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr =
@@ -4670,13 +3909,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr =
@@ -4687,13 +3923,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr =
@@ -4704,8 +3937,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
@@ -4721,8 +3953,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
@@ -4738,13 +3969,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr =
@@ -4755,13 +3983,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr =
@@ -4772,13 +3997,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr =
@@ -4789,13 +4011,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr =
@@ -4806,13 +4025,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr =
@@ -4823,13 +4039,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr =
@@ -4840,13 +4053,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr =
@@ -4857,13 +4067,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr =
@@ -4874,13 +4081,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr =
@@ -4891,13 +4095,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr =
@@ -4908,13 +4109,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr =
@@ -4925,13 +4123,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr =
@@ -4942,13 +4137,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr =
@@ -4959,13 +4151,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr =
@@ -4976,8 +4165,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
@@ -4993,8 +4181,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
@@ -5010,13 +4197,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr =
@@ -5027,13 +4211,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr =
@@ -5044,8 +4225,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
@@ -5061,8 +4241,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
@@ -5078,13 +4257,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr =
@@ -5095,13 +4271,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr =
@@ -5112,13 +4285,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr =
@@ -5129,13 +4299,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr =
@@ -5146,13 +4313,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr =
@@ -5163,13 +4327,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr =
@@ -5180,13 +4341,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr =
@@ -5197,13 +4355,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr =
@@ -5214,8 +4369,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
@@ -5231,8 +4385,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
@@ -5248,13 +4401,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr =
@@ -5265,13 +4415,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr =
@@ -5282,13 +4429,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr =
@@ -5299,13 +4443,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr =
@@ -5316,13 +4457,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr =
@@ -5333,13 +4471,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr =
@@ -5350,13 +4485,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimesPtr =
@@ -5367,13 +4499,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimes(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimesPtr =
@@ -5384,13 +4513,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTimesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-      ptr,
-    );
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(ptr);
   }
 
   late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr =
@@ -5401,13 +4527,10 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
     ffi.Pointer<ffi.Void> ptr,
   ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
-      ptr,
-    );
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(ptr);
   }
 
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr =
@@ -5418,8 +4541,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
@@ -5435,8 +4557,7 @@ class RustLibWire implements BaseWire {
       _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
     ffi.Pointer<ffi.Void> ptr,
   ) {
     return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(

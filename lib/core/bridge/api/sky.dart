@@ -11,42 +11,27 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`, `from`, `from`
 
 /// Where the sun is seen from a place at a moment.
-YfAngles yfSun({
-  required double lon,
-  required double lat,
-  required PlatformInt64 when,
-}) => RustLib.instance.api.crateApiSkyYfSun(lon: lon, lat: lat, when: when);
+YfAngles yfSun({required double lon, required double lat, required PlatformInt64 when}) =>
+    RustLib.instance.api.crateApiSkyYfSun(lon: lon, lat: lat, when: when);
 
 /// `date`: days since 1970 by the clock of the place, see `yf_date_at`.
-YfSunDay yfSunDay({
-  required double lon,
-  required double lat,
-  required PlatformInt64 date,
-}) => RustLib.instance.api.crateApiSkyYfSunDay(lon: lon, lat: lat, date: date);
+YfSunDay yfSunDay({required double lon, required double lat, required PlatformInt64 date}) =>
+    RustLib.instance.api.crateApiSkyYfSunDay(lon: lon, lat: lat, date: date);
 
-YfMoon yfMoon({
-  required double lon,
-  required double lat,
-  required PlatformInt64 when,
-}) => RustLib.instance.api.crateApiSkyYfMoon(lon: lon, lat: lat, when: when);
+YfMoon yfMoon({required double lon, required double lat, required PlatformInt64 when}) =>
+    RustLib.instance.api.crateApiSkyYfMoon(lon: lon, lat: lat, when: when);
 
 /// Rise and set of the moon on one day. On some days it does only one of them.
-(PlatformInt64?, PlatformInt64?) yfMoonDay({
-  required double lon,
-  required double lat,
-  required PlatformInt64 date,
-}) => RustLib.instance.api.crateApiSkyYfMoonDay(lon: lon, lat: lat, date: date);
+(PlatformInt64?, PlatformInt64?) yfMoonDay({required double lon, required double lat, required PlatformInt64 date}) =>
+    RustLib.instance.api.crateApiSkyYfMoonDay(lon: lon, lat: lat, date: date);
 
 /// The next new (0), first half (1), full (2) or last half (3) moon.
 PlatformInt64 yfNextMoon({required PlatformInt64 when, required int quarter}) =>
     RustLib.instance.api.crateApiSkyYfNextMoon(when: when, quarter: quarter);
 
 /// What eyes can see in the sky at a moment, the brightest first.
-List<YfLight> yfTonight({
-  required double lon,
-  required double lat,
-  required PlatformInt64 when,
-}) => RustLib.instance.api.crateApiSkyYfTonight(lon: lon, lat: lat, when: when);
+List<YfLight> yfTonight({required double lon, required double lat, required PlatformInt64 when}) =>
+    RustLib.instance.api.crateApiSkyYfTonight(lon: lon, lat: lat, when: when);
 
 YfPrayerMethod yfPrayerMethod({required double lon, required double lat}) =>
     RustLib.instance.api.crateApiSkyYfPrayerMethod(lon: lon, lat: lat);
@@ -56,12 +41,7 @@ YfPrayers yfPrayers({
   required double lat,
   required PlatformInt64 date,
   required YfPrayerMethod method,
-}) => RustLib.instance.api.crateApiSkyYfPrayers(
-  lon: lon,
-  lat: lat,
-  date: date,
-  method: method,
-);
+}) => RustLib.instance.api.crateApiSkyYfPrayers(lon: lon, lat: lat, date: date, method: method);
 
 /// The direction to pray, degrees from north over east.
 double yfQibla({required double lon, required double lat}) =>
@@ -73,44 +53,25 @@ List<(double, double)> yfLineTo({
   required double lat,
   required double azimuth,
   required double metres,
-}) => RustLib.instance.api.crateApiSkyYfLineTo(
-  lon: lon,
-  lat: lat,
-  azimuth: azimuth,
-  metres: metres,
-);
+}) => RustLib.instance.api.crateApiSkyYfLineTo(lon: lon, lat: lat, azimuth: azimuth, metres: metres);
 
 /// The shade as one shape, to search inside it.
-Future<YfShape> yfShadeShape({
-  required YfBuildings buildings,
-  required YfAngles sun,
-}) => RustLib.instance.api.crateApiSkyYfShadeShape(
-  buildings: buildings,
-  sun: sun,
-);
+Future<YfShape> yfShadeShape({required YfBuildings buildings, required YfAngles sun}) =>
+    RustLib.instance.api.crateApiSkyYfShadeShape(buildings: buildings, sun: sun);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfBuildings>>
 abstract class YfBuildings implements RustOpaqueInterface {
   int count();
 
   /// How high buildings cover the sky in one direction, in degrees, for eyes `eye` metres above the ground.
-  double covered({
-    required double lon,
-    required double lat,
-    required double azimuth,
-    required double eye,
-  });
+  double covered({required double lon, required double lat, required double azimuth, required double eye});
 
   /// From the pieces of the map (each unpacked, as `YfTiles.get` gives them, with its z, x and y). Heights as the map has
   /// them, and 3.2 m for a building that has none.
   static Future<YfBuildings> fromPieces({required List<YfPieceAt> pieces}) =>
       RustLib.instance.api.crateApiSkyYfBuildingsFromPieces(pieces: pieces);
 
-  bool inShade({
-    required double lon,
-    required double lat,
-    required YfAngles sun,
-  });
+  bool inShade({required double lon, required double lat, required YfAngles sun});
 
   // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
   static Future<YfBuildings> newInstance({required List<YfBuilding> list}) =>
@@ -123,10 +84,7 @@ abstract class YfBuildings implements RustOpaqueInterface {
   Future<String> shadeJson({required YfAngles sun});
 
   /// The share of a line that lies in the shade, 0 to 1.
-  Future<double> share({
-    required List<(double, double)> line,
-    required YfAngles sun,
-  });
+  Future<double> share({required List<(double, double)> line, required YfAngles sun});
 }
 
 /// In degrees: from north over east, and from the horizon up.
@@ -142,10 +100,7 @@ class YfAngles {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfAngles &&
-          runtimeType == other.runtimeType &&
-          azimuth == other.azimuth &&
-          height == other.height;
+      other is YfAngles && runtimeType == other.runtimeType && azimuth == other.azimuth && height == other.height;
 }
 
 class YfBuilding {
@@ -153,11 +108,7 @@ class YfBuilding {
   final double base;
   final double height;
 
-  const YfBuilding({
-    required this.ring,
-    required this.base,
-    required this.height,
-  });
+  const YfBuilding({required this.ring, required this.base, required this.height});
 
   @override
   int get hashCode => ring.hashCode ^ base.hashCode ^ height.hashCode;
@@ -184,10 +135,7 @@ class YfGlow {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfGlow &&
-          runtimeType == other.runtimeType &&
-          from == other.from &&
-          to == other.to;
+      other is YfGlow && runtimeType == other.runtimeType && from == other.from && to == other.to;
 }
 
 class YfLight {
@@ -210,12 +158,7 @@ class YfLight {
   });
 
   @override
-  int get hashCode =>
-      name.hashCode ^
-      group.hashCode ^
-      sort.hashCode ^
-      angles.hashCode ^
-      magnitude.hashCode;
+  int get hashCode => name.hashCode ^ group.hashCode ^ sort.hashCode ^ angles.hashCode ^ magnitude.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -255,13 +198,7 @@ class YfMoon {
   });
 
   @override
-  int get hashCode =>
-      angles.hashCode ^
-      lit.hashCode ^
-      age.hashCode ^
-      phase.hashCode ^
-      km.hashCode ^
-      litSide.hashCode;
+  int get hashCode => angles.hashCode ^ lit.hashCode ^ age.hashCode ^ phase.hashCode ^ km.hashCode ^ litSide.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -284,12 +221,7 @@ class YfPieceAt {
   final int y;
   final Uint8List bytes;
 
-  const YfPieceAt({
-    required this.z,
-    required this.x,
-    required this.y,
-    required this.bytes,
-  });
+  const YfPieceAt({required this.z, required this.x, required this.y, required this.bytes});
 
   @override
   int get hashCode => z.hashCode ^ x.hashCode ^ y.hashCode ^ bytes.hashCode;
@@ -322,12 +254,7 @@ class YfPrayerMethod {
   });
 
   @override
-  int get hashCode =>
-      fajr.hashCode ^
-      isha.hashCode ^
-      ishaMinutes.hashCode ^
-      maghrib.hashCode ^
-      lateAsr.hashCode;
+  int get hashCode => fajr.hashCode ^ isha.hashCode ^ ishaMinutes.hashCode ^ maghrib.hashCode ^ lateAsr.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -349,23 +276,11 @@ class YfPrayers {
   final PlatformInt64? maghrib;
   final PlatformInt64? isha;
 
-  const YfPrayers({
-    this.fajr,
-    this.sunrise,
-    this.dhuhr,
-    this.asr,
-    this.maghrib,
-    this.isha,
-  });
+  const YfPrayers({this.fajr, this.sunrise, this.dhuhr, this.asr, this.maghrib, this.isha});
 
   @override
   int get hashCode =>
-      fajr.hashCode ^
-      sunrise.hashCode ^
-      dhuhr.hashCode ^
-      asr.hashCode ^
-      maghrib.hashCode ^
-      isha.hashCode;
+      fajr.hashCode ^ sunrise.hashCode ^ dhuhr.hashCode ^ asr.hashCode ^ maghrib.hashCode ^ isha.hashCode;
 
   @override
   bool operator ==(Object other) =>

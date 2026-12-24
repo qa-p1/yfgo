@@ -39,6 +39,8 @@ dependencies:
   sherpa_onnx: 2.0.4
   rust_lib_yfgo:
     path: rust_builder
+  path_provider: ^2.1.7
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -49,3 +51,15 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/kinds.json
+    - assets/sources.json
+    - assets/borders.zst
+    - assets/icon/icon.svg
+    - assets/icon/icon.png
+    - assets/icon/option-b.png
+    - assets/icon/option-c.png
+    - assets/talk/
+    - assets/words/
+    - assets/fonts/
+    - assets/world-small/

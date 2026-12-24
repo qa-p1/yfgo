@@ -35,8 +35,7 @@ Future<PlatformInt64> yfMakeIndex({
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfHowFar>>
 abstract class YfHowFar implements RustOpaqueInterface {
-  static Future<YfHowFar> default_() =>
-      RustLib.instance.api.crateApiPackYfHowFarDefault();
+  static Future<YfHowFar> default_() => RustLib.instance.api.crateApiPackYfHowFarDefault();
 
   factory YfHowFar() => RustLib.instance.api.crateApiPackYfHowFarNew();
 
@@ -46,15 +45,8 @@ abstract class YfHowFar implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfPlacesLoad>>
 abstract class YfPlacesLoad implements RustOpaqueInterface {
-  static Future<YfPlacesLoad> begin({
-    required String folder,
-    required YfWorldPlaces world,
-    required YfShape shape,
-  }) => RustLib.instance.api.crateApiPackYfPlacesLoadBegin(
-    folder: folder,
-    world: world,
-    shape: shape,
-  );
+  static Future<YfPlacesLoad> begin({required String folder, required YfWorldPlaces world, required YfShape shape}) =>
+      RustLib.instance.api.crateApiPackYfPlacesLoadBegin(folder: folder, world: world, shape: shape);
 
   PlatformInt64 bytes();
 

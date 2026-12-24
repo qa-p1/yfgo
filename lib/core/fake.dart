@@ -1,0 +1,22 @@
+import 'dart:io';
+
+import 'folder.dart';
+
+/// `YFGO_FAKE=1` runs the whole app on the test region and on recorded answers, without the internet. Only for the computer of
+/// a developer and for tests.
+abstract final class Fake {
+  static final bool on = Platform.environment['YFGO_FAKE'] == '1';
+
+  /// Where the test region and the answers are.
+  static String get from => Platform.environment['YFGO_FAKE_FROM'] ?? 'test';
+
+  /// Puts the test region among the saved ones when there is none.
+  static Future<void> open() async {
+    if (!on) return;
+    final to = Folder.folder('regions/delhi');
+    for (final f in Directory('$from/region/delhi').listSync().whereType<File>()) {
+      final copy = File('${to.path}/${f.uri.pathSegments.last}');
+      if (!await copy.exists() || await copy.length() != await f.length()) await f.copy(copy.path);
+    }
+  }
+}

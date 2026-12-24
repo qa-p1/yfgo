@@ -15,29 +15,14 @@ import 'tiles.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`, `fmt`, `from`
 
 /// What the map of a shape weighs. Some milliseconds once the directories around are known.
-Future<YfSizeStep> yfMapSize({
-  required YfPlanet planet,
-  required YfShape shape,
-  required int deepest,
-}) => RustLib.instance.api.crateApiAreaYfMapSize(
-  planet: planet,
-  shape: shape,
-  deepest: deepest,
-);
+Future<YfSizeStep> yfMapSize({required YfPlanet planet, required YfShape shape, required int deepest}) =>
+    RustLib.instance.api.crateApiAreaYfMapSize(planet: planet, shape: shape, deepest: deepest);
 
-Future<YfPiecesStep> yfPieces({
-  required YfPlanet planet,
-  required YfShape shape,
-  required int deepest,
-}) => RustLib.instance.api.crateApiAreaYfPieces(
-  planet: planet,
-  shape: shape,
-  deepest: deepest,
-);
+Future<YfPiecesStep> yfPieces({required YfPlanet planet, required YfShape shape, required int deepest}) =>
+    RustLib.instance.api.crateApiAreaYfPieces(planet: planet, shape: shape, deepest: deepest);
 
 /// Throws away what a job has loaded so far.
-Future<void> yfDropJob({required String to}) =>
-    RustLib.instance.api.crateApiAreaYfDropJob(to: to);
+Future<void> yfDropJob({required String to}) => RustLib.instance.api.crateApiAreaYfDropJob(to: to);
 
 /// Reads every piece of a map file once. For a region that came from somebody else.
 Future<void> yfCheckMap({required String file, required YfStop stop}) =>
@@ -75,10 +60,7 @@ abstract class YfJob implements RustOpaqueInterface {
   Future<void> finish();
 
   /// The bytes of one whole range. `broken`: they were damaged on the way, load them again.
-  Future<YfProgress> give({
-    required PlatformInt64 from,
-    required List<int> bytes,
-  });
+  Future<YfProgress> give({required PlatformInt64 from, required List<int> bytes});
 
   /// Goes on with what was begun. Null when there is nothing, or it was from another planet file: then `begin`.
   static Future<YfJob?> goOn({required String to, required String id}) =>
@@ -95,8 +77,7 @@ abstract class YfLands implements RustOpaqueInterface {
   /// By their name in a language. With a country its states, else all countries.
   Future<List<YfLand>> list({required String language, String? country});
 
-  static Future<YfLands> read({required List<int> bytes}) =>
-      RustLib.instance.api.crateApiAreaYfLandsRead(bytes: bytes);
+  static Future<YfLands> read({required List<int> bytes}) => RustLib.instance.api.crateApiAreaYfLandsRead(bytes: bytes);
 
   /// To save it, to draw it and to search in it.
   Future<YfShape?> shape({required String code});
@@ -121,19 +102,11 @@ abstract class YfPieces implements RustOpaqueInterface {
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfShape>>
 abstract class YfShape implements RustOpaqueInterface {
   /// All of them together, each as `to_json` gives it.
-  static YfShape all({required List<String> shapes}) =>
-      RustLib.instance.api.crateApiAreaYfShapeAll(shapes: shapes);
+  static YfShape all({required List<String> shapes}) => RustLib.instance.api.crateApiAreaYfShapeAll(shapes: shapes);
 
   /// So many metres to both sides of a way, more at each stop.
-  static YfShape band({
-    required List<(double, double)> line,
-    required double metres,
-    required List<YfStopAt> stops,
-  }) => RustLib.instance.api.crateApiAreaYfShapeBand(
-    line: line,
-    metres: metres,
-    stops: stops,
-  );
+  static YfShape band({required List<(double, double)> line, required double metres, required List<YfStopAt> stops}) =>
+      RustLib.instance.api.crateApiAreaYfShapeBand(line: line, metres: metres, stops: stops);
 
   /// Borders of a country or state: outer lines and holes, in any order.
   static YfShape borders({required List<List<(double, double)>> rings}) =>
@@ -142,18 +115,10 @@ abstract class YfShape implements RustOpaqueInterface {
   /// Null when it is empty.
   YfBounds? bounds();
 
-  static YfShape circle({
-    required double lon,
-    required double lat,
-    required double metres,
-  }) => RustLib.instance.api.crateApiAreaYfShapeCircle(
-    lon: lon,
-    lat: lat,
-    metres: metres,
-  );
+  static YfShape circle({required double lon, required double lat, required double metres}) =>
+      RustLib.instance.api.crateApiAreaYfShapeCircle(lon: lon, lat: lat, metres: metres);
 
-  static YfShape fromJson({required String text}) =>
-      RustLib.instance.api.crateApiAreaYfShapeFromJson(text: text);
+  static YfShape fromJson({required String text}) => RustLib.instance.api.crateApiAreaYfShapeFromJson(text: text);
 
   bool has({required double lon, required double lat});
 
@@ -166,34 +131,21 @@ abstract class YfShape implements RustOpaqueInterface {
   /// Closed lines around it, to draw it and for the route files.
   List<List<(double, double)>> rings();
 
-  static YfShape square({required YfBounds bounds}) =>
-      RustLib.instance.api.crateApiAreaYfShapeSquare(bounds: bounds);
+  static YfShape square({required YfBounds bounds}) => RustLib.instance.api.crateApiAreaYfShapeSquare(bounds: bounds);
 
   /// To keep it in `region.json`, and for `YfFilter::shape`.
   String toJson();
 
   /// Along a trip: the band with less detail, and everything around the stops.
-  static YfShape trip({
-    required List<(double, double)> line,
-    required double metres,
-    required List<YfStopAt> stops,
-  }) => RustLib.instance.api.crateApiAreaYfShapeTrip(
-    line: line,
-    metres: metres,
-    stops: stops,
-  );
+  static YfShape trip({required List<(double, double)> line, required double metres, required List<YfStopAt> stops}) =>
+      RustLib.instance.api.crateApiAreaYfShapeTrip(line: line, metres: metres, stops: stops);
 }
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfSums>>
 abstract class YfSums implements RustOpaqueInterface {
-  static Future<YfSums> default_() =>
-      RustLib.instance.api.crateApiAreaYfSumsDefault();
+  static Future<YfSums> default_() => RustLib.instance.api.crateApiAreaYfSumsDefault();
 
-  Future<void> give({
-    required int part_,
-    required PlatformInt64 from,
-    required List<int> bytes,
-  });
+  Future<void> give({required int part_, required PlatformInt64 from, required List<int> bytes});
 
   /// The ranges of list `part` that are needed for these pieces. Empty when all is known. The list `part` is about the
   /// bytes from `from` to `to` of the planet file.
@@ -243,10 +195,7 @@ class YfPiecesStep {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfPiecesStep &&
-          runtimeType == other.runtimeType &&
-          need == other.need &&
-          pieces == other.pieces;
+      other is YfPiecesStep && runtimeType == other.runtimeType && need == other.need && pieces == other.pieces;
 }
 
 class YfProgress {
@@ -261,10 +210,7 @@ class YfProgress {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfProgress &&
-          runtimeType == other.runtimeType &&
-          done == other.done &&
-          all == other.all;
+      other is YfProgress && runtimeType == other.runtimeType && done == other.done && all == other.all;
 }
 
 class YfSizeStep {
@@ -272,11 +218,7 @@ class YfSizeStep {
   final bool done;
   final PlatformInt64 bytes;
 
-  const YfSizeStep({
-    required this.need,
-    required this.done,
-    required this.bytes,
-  });
+  const YfSizeStep({required this.need, required this.done, required this.bytes});
 
   @override
   int get hashCode => need.hashCode ^ done.hashCode ^ bytes.hashCode;

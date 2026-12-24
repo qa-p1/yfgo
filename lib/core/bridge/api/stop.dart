@@ -12,8 +12,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfStop>>
 abstract class YfStop implements RustOpaqueInterface {
-  static Future<YfStop> default_() =>
-      RustLib.instance.api.crateApiStopYfStopDefault();
+  static Future<YfStop> default_() => RustLib.instance.api.crateApiStopYfStopDefault();
 
   factory YfStop() => RustLib.instance.api.crateApiStopYfStopNew();
 
@@ -36,10 +35,7 @@ class YfError implements FrbException {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfError &&
-          runtimeType == other.runtimeType &&
-          code == other.code &&
-          text == other.text;
+      other is YfError && runtimeType == other.runtimeType && code == other.code && text == other.text;
 }
 
 /// Bytes `from` to `to` (not included) of a file somewhere.
@@ -55,8 +51,5 @@ class YfRange {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfRange &&
-          runtimeType == other.runtimeType &&
-          from == other.from &&
-          to == other.to;
+      other is YfRange && runtimeType == other.runtimeType && from == other.from && to == other.to;
 }

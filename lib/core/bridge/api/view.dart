@@ -16,20 +16,17 @@ import 'stop.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `at`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`
 
 /// Climb and descent of a profile, without the small noise of the heights.
-YfClimb yfClimb({required List<YfHeightAt> profile}) =>
-    RustLib.instance.api.crateApiViewYfClimb(profile: profile);
+YfClimb yfClimb({required List<YfHeightAt> profile}) => RustLib.instance.api.crateApiViewYfClimb(profile: profile);
 
 /// Metres to the horizon of the sea for eyes at this height.
-double yfHorizon({required double eye}) =>
-    RustLib.instance.api.crateApiViewYfHorizon(eye: eye);
+double yfHorizon({required double eye}) => RustLib.instance.api.crateApiViewYfHorizon(eye: eye);
 
 /// The point on the other side of the earth.
 (double, double) yfAntipode({required double lon, required double lat}) =>
     RustLib.instance.api.crateApiViewYfAntipode(lon: lon, lat: lat);
 
 /// Square metres inside a line.
-double yfArea({required List<(double, double)> ring}) =>
-    RustLib.instance.api.crateApiViewYfArea(ring: ring);
+double yfArea({required List<(double, double)> ring}) => RustLib.instance.api.crateApiViewYfArea(ring: ring);
 
 /// The middle of a country or another shape, to hold it by.
 (double, double)? yfMiddle({required List<List<(double, double)>> rings}) =>
@@ -41,54 +38,30 @@ List<List<(double, double)>> yfMoved({
   required double lon,
   required double lat,
   required double turn,
-}) => RustLib.instance.api.crateApiViewYfMoved(
-  rings: rings,
-  lon: lon,
-  lat: lat,
-  turn: turn,
-);
+}) => RustLib.instance.api.crateApiViewYfMoved(rings: rings, lon: lon, lat: lat, turn: turn);
 
 /// A line with fewer points, nowhere more than `off` metres beside the old one.
-Future<List<(double, double)>> yfSimplify({
-  required List<(double, double)> line,
-  required double off,
-}) => RustLib.instance.api.crateApiViewYfSimplify(line: line, off: off);
+Future<List<(double, double)>> yfSimplify({required List<(double, double)> line, required double off}) =>
+    RustLib.instance.api.crateApiViewYfSimplify(line: line, off: off);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfHeights>>
 abstract class YfHeights implements RustOpaqueInterface {
   Future<double?> at({required double lon, required double lat});
 
   /// A piece of a city for a 3D printer. `pieces` are vector pieces of the map, each unpacked.
-  Future<YfModel> city({
-    required YfBounds bounds,
-    required List<YfPieceAt> pieces,
-    required YfModelWish wish,
-  });
+  Future<YfModel> city({required YfBounds bounds, required List<YfPieceAt> pieces, required YfModelWish wish});
 
   /// Contour lines of one piece of the map as a vector piece with the layer `contours`: `ele`, and `main` for each fifth.
-  Future<Uint8List?> contours({
-    required int z,
-    required int x,
-    required int y,
-    required double step,
-  });
+  Future<Uint8List?> contours({required int z, required int x, required int y, required double step});
 
   /// A height picture that the app loaded, PNG or WebP with the height in its colours.
-  Future<void> give({
-    required int z,
-    required int x,
-    required int y,
-    required List<int> picture,
-  });
+  Future<void> give({required int z, required int x, required int y, required List<int> picture});
 
   /// Which pieces to load and give before the heights along a line are known.
   Future<List<YfPieceId>> missing({required List<(double, double)> line});
 
   /// `files`: PMTiles with height pictures, none is fine. `zoom`: the deepest that is worth its bytes, 12 for most.
-  static Future<YfHeights> open({
-    required List<String> files,
-    required int zoom,
-  }) =>
+  static Future<YfHeights> open({required List<String> files, required int zoom}) =>
       RustLib.instance.api.crateApiViewYfHeightsOpen(files: files, zoom: zoom);
 
   /// The peaks that can be seen, the ones to name first. `apart`: degrees between two names.
@@ -100,10 +73,7 @@ abstract class YfHeights implements RustOpaqueInterface {
   });
 
   /// At most `most` heights along a line, for the drawing of a climb.
-  Future<List<YfHeightAt>> profile({
-    required List<(double, double)> line,
-    required int most,
-  });
+  Future<List<YfHeightAt>> profile({required List<(double, double)> line, required int most});
 
   /// What of the land the eyes can see from here. Null when no height is known here or it was stopped.
   Future<YfSkyline?> skyline({
@@ -129,11 +99,7 @@ abstract class YfModel implements RustOpaqueInterface {
     required YfBounds bounds,
     required List<YfBuilding> buildings,
     required YfModelWish wish,
-  }) => RustLib.instance.api.crateApiViewYfModelFlat(
-    bounds: bounds,
-    buildings: buildings,
-    wish: wish,
-  );
+  }) => RustLib.instance.api.crateApiViewYfModelFlat(bounds: bounds, buildings: buildings, wish: wish);
 
   PlatformInt64 sides();
 
@@ -166,10 +132,7 @@ class YfClimb {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfClimb &&
-          runtimeType == other.runtimeType &&
-          up == other.up &&
-          down == other.down;
+      other is YfClimb && runtimeType == other.runtimeType && up == other.up && down == other.down;
 }
 
 /// Metres along a line, and the height there.
@@ -185,10 +148,7 @@ class YfHeightAt {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfHeightAt &&
-          runtimeType == other.runtimeType &&
-          along == other.along &&
-          height == other.height;
+      other is YfHeightAt && runtimeType == other.runtimeType && along == other.along && height == other.height;
 }
 
 class YfModelWish {
@@ -201,11 +161,7 @@ class YfModelWish {
   /// 1 for real heights.
   final double higher;
 
-  const YfModelWish({
-    required this.side,
-    required this.plate,
-    required this.higher,
-  });
+  const YfModelWish({required this.side, required this.plate, required this.higher});
 
   @override
   int get hashCode => side.hashCode ^ plate.hashCode ^ higher.hashCode;
@@ -242,13 +198,7 @@ class YfPeak {
   });
 
   @override
-  int get hashCode =>
-      id.hashCode ^
-      name.hashCode ^
-      lon.hashCode ^
-      lat.hashCode ^
-      height.hashCode ^
-      known.hashCode;
+  int get hashCode => id.hashCode ^ name.hashCode ^ lon.hashCode ^ lat.hashCode ^ height.hashCode ^ known.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -268,11 +218,7 @@ class YfPeakSeen {
   final YfAngles angles;
   final double metres;
 
-  const YfPeakSeen({
-    required this.peak,
-    required this.angles,
-    required this.metres,
-  });
+  const YfPeakSeen({required this.peak, required this.angles, required this.metres});
 
   @override
   int get hashCode => peak.hashCode ^ angles.hashCode ^ metres.hashCode;
@@ -301,11 +247,7 @@ class YfPieceId {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfPieceId &&
-          runtimeType == other.runtimeType &&
-          z == other.z &&
-          x == other.x &&
-          y == other.y;
+      other is YfPieceId && runtimeType == other.runtimeType && z == other.z && x == other.x && y == other.y;
 }
 
 class YfSteep {
@@ -323,8 +265,5 @@ class YfSteep {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfSteep &&
-          runtimeType == other.runtimeType &&
-          degrees == other.degrees &&
-          down == other.down;
+      other is YfSteep && runtimeType == other.runtimeType && degrees == other.degrees && down == other.down;
 }

@@ -17,7 +17,7 @@ pub fn view(at: Point, km: f64) -> Bounds {
     Bounds::around(at, km * 1000.0)
 }
 
-fn world() -> Vec<Place> {
+pub fn world() -> Vec<Place> {
     // Name, where, kind, lon, lat, how known: what the small world of the app says.
     [
         ("Delhi", "New York, USA", "town", -74.92, 42.28, 0.3),

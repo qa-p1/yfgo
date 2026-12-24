@@ -13,12 +13,10 @@ import 'stop.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`, `fmt`, `from`
 
 /// A name that is safe for a file on every system, without folders and without its end.
-String yfFileName({required String name}) =>
-    RustLib.instance.api.crateApiFilesYfFileName(name: name);
+String yfFileName({required String name}) => RustLib.instance.api.crateApiFilesYfFileName(name: name);
 
 /// The end of a file name for a form: `gpx`.
-String yfFileEnd({required YfFileForm form}) =>
-    RustLib.instance.api.crateApiFilesYfFileEnd(form: form);
+String yfFileEnd({required YfFileForm form}) => RustLib.instance.api.crateApiFilesYfFileEnd(form: form);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfLayer>>
 abstract class YfLayer implements RustOpaqueInterface {
@@ -28,15 +26,8 @@ abstract class YfLayer implements RustOpaqueInterface {
   Future<List<YfLineAbout>> lines();
 
   /// From what the app has, to write it.
-  static Future<YfLayer> make({
-    required String name,
-    required List<YfMark> marks,
-    required List<YfFileLine> lines,
-  }) => RustLib.instance.api.crateApiFilesYfLayerMake(
-    name: name,
-    marks: marks,
-    lines: lines,
-  );
+  static Future<YfLayer> make({required String name, required List<YfMark> marks, required List<YfFileLine> lines}) =>
+      RustLib.instance.api.crateApiFilesYfLayerMake(name: name, marks: marks, lines: lines);
 
   Future<List<YfMark>> marks();
 
@@ -46,10 +37,8 @@ abstract class YfLayer implements RustOpaqueInterface {
   static Future<YfLayer> open({required String path, required String name}) =>
       RustLib.instance.api.crateApiFilesYfLayerOpen(path: path, name: name);
 
-  static Future<YfLayer> read({
-    required List<int> data,
-    required String name,
-  }) => RustLib.instance.api.crateApiFilesYfLayerRead(data: data, name: name);
+  static Future<YfLayer> read({required List<int> data, required String name}) =>
+      RustLib.instance.api.crateApiFilesYfLayerRead(data: data, name: name);
 
   /// The points of one line, part by part.
   Future<List<List<YfTrackStep>>> steps({required int line});
@@ -77,12 +66,7 @@ class YfFileLine {
   });
 
   @override
-  int get hashCode =>
-      name.hashCode ^
-      text.hashCode ^
-      color.hashCode ^
-      isPlan.hashCode ^
-      parts.hashCode;
+  int get hashCode => name.hashCode ^ text.hashCode ^ color.hashCode ^ isPlan.hashCode ^ parts.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -194,8 +178,7 @@ class YfMark {
     required this.link,
   });
 
-  static Future<YfMark> default_() =>
-      RustLib.instance.api.crateApiFilesYfMarkDefault();
+  static Future<YfMark> default_() => RustLib.instance.api.crateApiFilesYfMarkDefault();
 
   @override
   int get hashCode =>
@@ -237,21 +220,10 @@ class YfTrackStep {
   /// Beats in a minute, 0 when it is not known.
   final int heart;
 
-  const YfTrackStep({
-    required this.lon,
-    required this.lat,
-    this.height,
-    required this.when,
-    required this.heart,
-  });
+  const YfTrackStep({required this.lon, required this.lat, this.height, required this.when, required this.heart});
 
   @override
-  int get hashCode =>
-      lon.hashCode ^
-      lat.hashCode ^
-      height.hashCode ^
-      when.hashCode ^
-      heart.hashCode;
+  int get hashCode => lon.hashCode ^ lat.hashCode ^ height.hashCode ^ when.hashCode ^ heart.hashCode;
 
   @override
   bool operator ==(Object other) =>

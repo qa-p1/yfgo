@@ -14,35 +14,19 @@ import 'stop.dart';
 
 /// Makes the `times.yft` of a region from published timetables (GTFS files on this device). With `shapes`, closed lines of
 /// longitude and latitude, only lines that stop inside are kept. Tells which files could not be read, by their number.
-Future<Uint32List> makeTimes({
-  required List<String> files,
-  required List<Float64List> shapes,
-  required String to,
-}) => RustLib.instance.api.crateApiTransitMakeTimes(
-  files: files,
-  shapes: shapes,
-  to: to,
-);
+Future<Uint32List> makeTimes({required List<String> files, required List<Float64List> shapes, required String to}) =>
+    RustLib.instance.api.crateApiTransitMakeTimes(files: files, shapes: shapes, to: to);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfTimes>>
 abstract class YfTimes implements RustOpaqueInterface {
   /// Stations and stops around a place, the nearest first.
-  Future<List<YfStation>> around({
-    required (double, double) at,
-    required double metres,
-  });
+  Future<List<YfStation>> around({required (double, double) at, required double metres});
 
   /// What leaves a stop or a station after a moment.
-  Future<List<YfLeave>> board({
-    required String stop,
-    required PlatformInt64 when,
-  });
+  Future<List<YfLeave>> board({required String stop, required PlatformInt64 when});
 
   /// The first and the last one of the day for each line and direction.
-  Future<List<YfRuns>> firstLast({
-    required String stop,
-    required PlatformInt64 when,
-  });
+  Future<List<YfRuns>> firstLast({required String stop, required PlatformInt64 when});
 
   /// Opens `times.yft` files.
   static Future<YfTimes> open({required List<String> files}) =>
@@ -53,11 +37,7 @@ abstract class YfTimes implements RustOpaqueInterface {
   Future<List<YfRide>> plan({required YfRideAsk ask});
 
   /// The same with real ways to and from the stops.
-  Future<List<YfRide>> planOn({
-    required YfRideAsk ask,
-    required YfRoads roads,
-    required YfStop stop,
-  });
+  Future<List<YfRide>> planOn({required YfRideAsk ask, required YfRoads roads, required YfStop stop});
 
   /// The first moment that the timetables know, and the one at which the first of them ends.
   (PlatformInt64, PlatformInt64)? valid();
@@ -310,13 +290,7 @@ class YfRideStop {
 
   @override
   int get hashCode =>
-      id.hashCode ^
-      name.hashCode ^
-      platform.hashCode ^
-      lon.hashCode ^
-      lat.hashCode ^
-      come.hashCode ^
-      go.hashCode;
+      id.hashCode ^ name.hashCode ^ platform.hashCode ^ lon.hashCode ^ lat.hashCode ^ come.hashCode ^ go.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -351,12 +325,7 @@ class YfRideVehicle {
   });
 
   @override
-  int get hashCode =>
-      line.hashCode ^
-      long.hashCode ^
-      colour.hashCode ^
-      class_.hashCode ^
-      agency.hashCode;
+  int get hashCode => line.hashCode ^ long.hashCode ^ colour.hashCode ^ class_.hashCode ^ agency.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -377,16 +346,10 @@ class YfRuns {
   final PlatformInt64 first;
   final PlatformInt64 last;
 
-  const YfRuns({
-    required this.vehicle,
-    required this.sign,
-    required this.first,
-    required this.last,
-  });
+  const YfRuns({required this.vehicle, required this.sign, required this.first, required this.last});
 
   @override
-  int get hashCode =>
-      vehicle.hashCode ^ sign.hashCode ^ first.hashCode ^ last.hashCode;
+  int get hashCode => vehicle.hashCode ^ sign.hashCode ^ first.hashCode ^ last.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -417,13 +380,7 @@ class YfStation {
   });
 
   @override
-  int get hashCode =>
-      id.hashCode ^
-      name.hashCode ^
-      lon.hashCode ^
-      lat.hashCode ^
-      metres.hashCode ^
-      vehicles.hashCode;
+  int get hashCode => id.hashCode ^ name.hashCode ^ lon.hashCode ^ lat.hashCode ^ metres.hashCode ^ vehicles.hashCode;
 
   @override
   bool operator ==(Object other) =>

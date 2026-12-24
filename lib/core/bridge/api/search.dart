@@ -13,15 +13,13 @@ import 'stop.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
 
 /// All kinds of places with their words in a language.
-List<YfKind> yfKinds({required String language}) =>
-    RustLib.instance.api.crateApiSearchYfKinds(language: language);
+List<YfKind> yfKinds({required String language}) => RustLib.instance.api.crateApiSearchYfKinds(language: language);
 
 /// All filters: `vegetarian`, `halal`, `wheelchair` and so on.
 List<YfFlag> yfFlags() => RustLib.instance.api.crateApiSearchYfFlags();
 
 /// Reads every place once, for an index from somebody else.
-Future<void> yfCheckIndex({required String file}) =>
-    RustLib.instance.api.crateApiSearchYfCheckIndex(file: file);
+Future<void> yfCheckIndex({required String file}) => RustLib.instance.api.crateApiSearchYfCheckIndex(file: file);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfIndex>>
 abstract class YfIndex implements RustOpaqueInterface {
@@ -31,10 +29,7 @@ abstract class YfIndex implements RustOpaqueInterface {
   PlatformInt64 count();
 
   /// How many places of these kinds lie inside a shape.
-  Future<PlatformInt64> countInside({
-    required YfFilter only,
-    required YfStop stop,
-  });
+  Future<PlatformInt64> countInside({required YfFilter only, required YfStop stop});
 
   /// Finds what the words mean. A new letter should stop the search before.
   Future<YfAnswer> find({required YfAsk ask, required YfStop stop});
@@ -54,11 +49,7 @@ abstract class YfIndex implements RustOpaqueInterface {
       RustLib.instance.api.crateApiSearchYfIndexOpen(files: files);
 
   /// A place by its number, near where it was.
-  Future<YfPlace?> place({
-    required PlatformInt64 id,
-    required double lon,
-    required double lat,
-  });
+  Future<YfPlace?> place({required PlatformInt64 id, required double lon, required double lat});
 }
 
 class YfAddress {
@@ -84,12 +75,7 @@ class YfAddress {
 
   @override
   int get hashCode =>
-      house.hashCode ^
-      street.hashCode ^
-      area.hashCode ^
-      city.hashCode ^
-      country.hashCode ^
-      line.hashCode;
+      house.hashCode ^ street.hashCode ^ area.hashCode ^ city.hashCode ^ country.hashCode ^ line.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -265,16 +251,10 @@ class YfBeside {
   final double lat;
   final double metres;
 
-  const YfBeside({
-    required this.name,
-    required this.lon,
-    required this.lat,
-    required this.metres,
-  });
+  const YfBeside({required this.name, required this.lon, required this.lat, required this.metres});
 
   @override
-  int get hashCode =>
-      name.hashCode ^ lon.hashCode ^ lat.hashCode ^ metres.hashCode;
+  int get hashCode => name.hashCode ^ lon.hashCode ^ lat.hashCode ^ metres.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -294,16 +274,10 @@ class YfBounds {
   final double east;
   final double north;
 
-  const YfBounds({
-    required this.west,
-    required this.south,
-    required this.east,
-    required this.north,
-  });
+  const YfBounds({required this.west, required this.south, required this.east, required this.north});
 
   @override
-  int get hashCode =>
-      west.hashCode ^ south.hashCode ^ east.hashCode ^ north.hashCode;
+  int get hashCode => west.hashCode ^ south.hashCode ^ east.hashCode ^ north.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -330,16 +304,10 @@ class YfChip {
   /// `within`: minutes or metres. `size`: square metres. `open` with `at`: Unix seconds.
   final double number;
 
-  const YfChip({
-    required this.id,
-    required this.what,
-    required this.text,
-    required this.number,
-  });
+  const YfChip({required this.id, required this.what, required this.text, required this.number});
 
   @override
-  int get hashCode =>
-      id.hashCode ^ what.hashCode ^ text.hashCode ^ number.hashCode;
+  int get hashCode => id.hashCode ^ what.hashCode ^ text.hashCode ^ number.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -365,19 +333,12 @@ class YfFilter {
   /// Only inside this, as `YfShape::to_json` gives it.
   final String? shape;
 
-  const YfFilter({
-    required this.flags,
-    required this.open,
-    required this.kinds,
-    this.shape,
-  });
+  const YfFilter({required this.flags, required this.open, required this.kinds, this.shape});
 
-  static Future<YfFilter> default_() =>
-      RustLib.instance.api.crateApiSearchYfFilterDefault();
+  static Future<YfFilter> default_() => RustLib.instance.api.crateApiSearchYfFilterDefault();
 
   @override
-  int get hashCode =>
-      flags.hashCode ^ open.hashCode ^ kinds.hashCode ^ shape.hashCode;
+  int get hashCode => flags.hashCode ^ open.hashCode ^ kinds.hashCode ^ shape.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -402,10 +363,7 @@ class YfFlag {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfFlag &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          icon == other.icon;
+      other is YfFlag && runtimeType == other.runtimeType && id == other.id && icon == other.icon;
 }
 
 class YfHit {
@@ -421,21 +379,10 @@ class YfHit {
   /// "Cafes near a metro": the metro, and how far it is.
   final YfBeside? beside;
 
-  const YfHit({
-    required this.place,
-    required this.metres,
-    required this.more,
-    required this.why,
-    this.beside,
-  });
+  const YfHit({required this.place, required this.metres, required this.more, required this.why, this.beside});
 
   @override
-  int get hashCode =>
-      place.hashCode ^
-      metres.hashCode ^
-      more.hashCode ^
-      why.hashCode ^
-      beside.hashCode;
+  int get hashCode => place.hashCode ^ metres.hashCode ^ more.hashCode ^ why.hashCode ^ beside.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -455,16 +402,10 @@ class YfKind {
   final String icon;
   final String group;
 
-  const YfKind({
-    required this.id,
-    required this.title,
-    required this.icon,
-    required this.group,
-  });
+  const YfKind({required this.id, required this.title, required this.icon, required this.group});
 
   @override
-  int get hashCode =>
-      id.hashCode ^ title.hashCode ^ icon.hashCode ^ group.hashCode;
+  int get hashCode => id.hashCode ^ title.hashCode ^ icon.hashCode ^ group.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -489,10 +430,7 @@ class YfNear {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfNear &&
-          runtimeType == other.runtimeType &&
-          place == other.place &&
-          metres == other.metres;
+      other is YfNear && runtimeType == other.runtimeType && place == other.place && metres == other.metres;
 }
 
 class YfPlace {
@@ -627,21 +565,10 @@ class YfWhy {
   final double you;
   final double now;
 
-  const YfWhy({
-    required this.words,
-    required this.near,
-    required this.known,
-    required this.you,
-    required this.now,
-  });
+  const YfWhy({required this.words, required this.near, required this.known, required this.you, required this.now});
 
   @override
-  int get hashCode =>
-      words.hashCode ^
-      near.hashCode ^
-      known.hashCode ^
-      you.hashCode ^
-      now.hashCode;
+  int get hashCode => words.hashCode ^ near.hashCode ^ known.hashCode ^ you.hashCode ^ now.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -668,21 +595,10 @@ class YfYours {
   /// 0 to 1, more for newer and more often.
   final double weight;
 
-  const YfYours({
-    required this.id,
-    required this.name,
-    required this.lon,
-    required this.lat,
-    required this.weight,
-  });
+  const YfYours({required this.id, required this.name, required this.lon, required this.lat, required this.weight});
 
   @override
-  int get hashCode =>
-      id.hashCode ^
-      name.hashCode ^
-      lon.hashCode ^
-      lat.hashCode ^
-      weight.hashCode;
+  int get hashCode => id.hashCode ^ name.hashCode ^ lon.hashCode ^ lat.hashCode ^ weight.hashCode;
 
   @override
   bool operator ==(Object other) =>

@@ -20,13 +20,9 @@ Future<List<YfDayPart>> yfDay({required List<YfSeenAt> fixes}) =>
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfFog>>
 abstract class YfFog implements RustOpaqueInterface {
   /// Lifts the fog along a line, `wide` metres to each side.
-  Future<void> clear({
-    required List<(double, double)> line,
-    required double wide,
-  });
+  Future<void> clear({required List<(double, double)> line, required double wide});
 
-  static Future<YfFog> default_() =>
-      RustLib.instance.api.crateApiVisitsYfFogDefault();
+  static Future<YfFog> default_() => RustLib.instance.api.crateApiVisitsYfFogDefault();
 
   bool has({required double lon, required double lat});
 
@@ -37,14 +33,10 @@ abstract class YfFog implements RustOpaqueInterface {
 
   factory YfFog() => RustLib.instance.api.crateApiVisitsYfFogNew();
 
-  static Future<YfFog> read({required List<int> bytes}) =>
-      RustLib.instance.api.crateApiVisitsYfFogRead(bytes: bytes);
+  static Future<YfFog> read({required List<int> bytes}) => RustLib.instance.api.crateApiVisitsYfFogRead(bytes: bytes);
 
   /// The clear parts in the picture, as rings for the map. The app draws the fog with these as holes.
-  Future<List<List<(double, double)>>> rings({
-    required YfBounds bounds,
-    required int zoom,
-  });
+  Future<List<List<(double, double)>>> rings({required YfBounds bounds, required int zoom});
 
   /// The clear parts as a shape, such as for "cafes in streets that I do not know".
   Future<YfShape> shape({required YfBounds bounds});
@@ -68,10 +60,7 @@ class YfDayPart {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfDayPart &&
-          runtimeType == other.runtimeType &&
-          visit == other.visit &&
-          trip == other.trip;
+      other is YfDayPart && runtimeType == other.runtimeType && visit == other.visit && trip == other.trip;
 }
 
 class YfKnown {
@@ -86,10 +75,7 @@ class YfKnown {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfKnown &&
-          runtimeType == other.runtimeType &&
-          known == other.known &&
-          all == other.all;
+      other is YfKnown && runtimeType == other.runtimeType && known == other.known && all == other.all;
 }
 
 class YfMove {
@@ -112,13 +98,7 @@ class YfMove {
   });
 
   @override
-  int get hashCode =>
-      from.hashCode ^
-      to.hashCode ^
-      line.hashCode ^
-      metres.hashCode ^
-      by.hashCode ^
-      sure.hashCode;
+  int get hashCode => from.hashCode ^ to.hashCode ^ line.hashCode ^ metres.hashCode ^ by.hashCode ^ sure.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -149,21 +129,10 @@ class YfSeenAt {
   /// Metres a second, less than 0 when not known.
   final double speed;
 
-  const YfSeenAt({
-    required this.lon,
-    required this.lat,
-    required this.when,
-    required this.off,
-    required this.speed,
-  });
+  const YfSeenAt({required this.lon, required this.lat, required this.when, required this.off, required this.speed});
 
   @override
-  int get hashCode =>
-      lon.hashCode ^
-      lat.hashCode ^
-      when.hashCode ^
-      off.hashCode ^
-      speed.hashCode;
+  int get hashCode => lon.hashCode ^ lat.hashCode ^ when.hashCode ^ off.hashCode ^ speed.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -183,12 +152,7 @@ class YfVisit {
   final PlatformInt64 from;
   final PlatformInt64 to;
 
-  const YfVisit({
-    required this.lon,
-    required this.lat,
-    required this.from,
-    required this.to,
-  });
+  const YfVisit({required this.lon, required this.lat, required this.from, required this.to});
 
   @override
   int get hashCode => lon.hashCode ^ lat.hashCode ^ from.hashCode ^ to.hashCode;

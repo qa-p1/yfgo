@@ -1,0 +1,506 @@
+[
+ {
+  "name": "OpenStreetMap",
+  "hosts": [],
+  "what": "Streets, places, names and buildings of the map",
+  "licence": "ODbL 1.0",
+  "link": "https://www.openstreetmap.org/copyright",
+  "credit": "© OpenStreetMap",
+  "inFiles": true
+ },
+ {
+  "name": "Protomaps",
+  "hosts": [
+   "build.protomaps.com"
+  ],
+  "what": "The planet map file",
+  "licence": "ODbL 1.0 (data)",
+  "link": "https://protomaps.com",
+  "credit": "Protomaps",
+  "inFiles": true
+ },
+ {
+  "name": "Overture Maps",
+  "hosts": [
+   "overturemaps-us-west-2.s3.amazonaws.com"
+  ],
+  "what": "Phones, websites and more places",
+  "licence": "CDLA Permissive 2.0",
+  "link": "https://overturemaps.org",
+  "credit": "Overture Maps Foundation",
+  "inFiles": true
+ },
+ {
+  "name": "BRouter",
+  "hosts": [
+   "brouter.de"
+  ],
+  "what": "The files that ways are found in",
+  "licence": "ODbL 1.0 (data), MIT (format)",
+  "link": "https://brouter.de",
+  "credit": "BRouter",
+  "inFiles": true,
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "QRank and Wikidata",
+  "hosts": [
+   "www.wikidata.org",
+   "query.wikidata.org"
+  ],
+  "what": "How known a place is, and facts",
+  "licence": "CC0",
+  "link": "https://www.wikidata.org",
+  "credit": "Wikidata",
+  "inFiles": true,
+  "gap": 200,
+  "atOnce": 2
+ },
+ {
+  "name": "Natural Earth",
+  "hosts": [],
+  "what": "Borders seen from far",
+  "licence": "Public domain",
+  "link": "https://www.naturalearthdata.com",
+  "credit": "Natural Earth",
+  "inFiles": true
+ },
+ {
+  "name": "yfgo world files",
+  "hosts": [
+   "github.com",
+   "api.github.com",
+   "release-assets.githubusercontent.com",
+   "objects.githubusercontent.com",
+   "*.githubusercontent.com",
+   "qa-p1.github.io"
+  ],
+  "what": "Our monthly copy of the map, routes and places",
+  "licence": "As above",
+  "link": "https://github.com/qa-p1/yfgo",
+  "credit": "",
+  "atOnce": 8
+ },
+ {
+  "name": "OpenFreeMap",
+  "hosts": [
+   "tiles.openfreemap.org"
+  ],
+  "what": "The online map when our own files cannot be reached",
+  "licence": "ODbL 1.0 (data)",
+  "link": "https://openfreemap.org",
+  "credit": "OpenFreeMap © OpenMapTiles",
+  "atOnce": 8
+ },
+ {
+  "name": "Mapterhorn",
+  "hosts": [
+   "tiles.mapterhorn.com"
+  ],
+  "what": "Heights",
+  "licence": "See the list on their page",
+  "link": "https://mapterhorn.com/attribution",
+  "credit": "Mapterhorn",
+  "atOnce": 6
+ },
+ {
+  "name": "Terrain tiles on AWS",
+  "hosts": [
+   "s3.amazonaws.com",
+   "elevation-tiles-prod.s3.amazonaws.com"
+  ],
+  "what": "Heights, second choice",
+  "licence": "Public domain and others",
+  "link": "https://registry.opendata.aws/terrain-tiles/",
+  "credit": "Terrain Tiles",
+  "atOnce": 6
+ },
+ {
+  "name": "Sentinel-2 cloudless",
+  "hosts": [
+   "tiles.maps.eox.at",
+   "a.tiles.maps.eox.at",
+   "b.tiles.maps.eox.at"
+  ],
+  "what": "Satellite pictures",
+  "licence": "CC BY 4.0",
+  "link": "https://s2maps.eu",
+  "credit": "Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017)",
+  "atOnce": 6
+ },
+ {
+  "name": "Photon",
+  "hosts": [
+   "photon.komoot.io"
+  ],
+  "what": "Search online, 400 ms after the last letter",
+  "licence": "ODbL 1.0 (data)",
+  "link": "https://photon.komoot.io",
+  "credit": "Photon by komoot",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "Nominatim",
+  "hosts": [
+   "nominatim.openstreetmap.org"
+  ],
+  "what": "A whole address, only after return is pressed",
+  "licence": "ODbL 1.0",
+  "link": "https://operations.osmfoundation.org/policies/nominatim/",
+  "credit": "© OpenStreetMap",
+  "gap": 1100,
+  "atOnce": 1
+ },
+ {
+  "name": "Wikimedia Commons",
+  "hosts": [
+   "commons.wikimedia.org",
+   "upload.wikimedia.org"
+  ],
+  "what": "Pictures of places",
+  "licence": "Shown for each picture",
+  "link": "https://commons.wikimedia.org",
+  "credit": "",
+  "gap": 150,
+  "atOnce": 3
+ },
+ {
+  "name": "Wikipedia",
+  "hosts": [
+   "*.wikipedia.org"
+  ],
+  "what": "The story of a place",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://www.wikipedia.org",
+  "credit": "Wikipedia",
+  "gap": 150,
+  "atOnce": 2
+ },
+ {
+  "name": "Wikivoyage",
+  "hosts": [
+   "*.wikivoyage.org"
+  ],
+  "what": "Good to know about a country",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://www.wikivoyage.org",
+  "credit": "Wikivoyage",
+  "gap": 150,
+  "atOnce": 2
+ },
+ {
+  "name": "Panoramax",
+  "hosts": [
+   "api.panoramax.xyz",
+   "*.panoramax.xyz",
+   "panoramax.ign.fr",
+   "panoramax.openstreetmap.fr"
+  ],
+  "what": "Street pictures",
+  "licence": "Shown for each picture",
+  "link": "https://panoramax.fr",
+  "credit": "Panoramax",
+  "gap": 100,
+  "atOnce": 4
+ },
+ {
+  "name": "Mapillary",
+  "hosts": [
+   "graph.mapillary.com",
+   "*.fbcdn.net"
+  ],
+  "what": "Street pictures, only with your own key",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://www.mapillary.com",
+  "credit": "Mapillary",
+  "gap": 100,
+  "atOnce": 4
+ },
+ {
+  "name": "Mangrove",
+  "hosts": [
+   "api.mangrove.reviews"
+  ],
+  "what": "Open reviews, read and written",
+  "licence": "CC BY 4.0",
+  "link": "https://mangrove.reviews",
+  "credit": "Mangrove",
+  "gap": 300,
+  "atOnce": 2
+ },
+ {
+  "name": "Open-Meteo",
+  "hosts": [
+   "api.open-meteo.com",
+   "air-quality-api.open-meteo.com",
+   "marine-api.open-meteo.com"
+  ],
+  "what": "Weather, air and sea, for a place rounded to 10 km",
+  "licence": "CC BY 4.0",
+  "link": "https://open-meteo.com",
+  "credit": "Weather data by Open-Meteo.com",
+  "gap": 200,
+  "atOnce": 2
+ },
+ {
+  "name": "MET Norway",
+  "hosts": [
+   "api.met.no"
+  ],
+  "what": "Weather, second choice",
+  "licence": "CC BY 4.0",
+  "link": "https://api.met.no",
+  "credit": "MET Norway",
+  "gap": 500,
+  "atOnce": 1
+ },
+ {
+  "name": "RainViewer",
+  "hosts": [
+   "api.rainviewer.com",
+   "tilecache.rainviewer.com"
+  ],
+  "what": "Rain of the past two hours",
+  "licence": "Free for personal use",
+  "link": "https://www.rainviewer.com",
+  "credit": "RainViewer",
+  "gap": 60,
+  "atOnce": 4
+ },
+ {
+  "name": "Transitous",
+  "hosts": [
+   "api.transitous.org"
+  ],
+  "what": "Metro, bus and train",
+  "licence": "Shown for each source",
+  "link": "https://transitous.org/sources/",
+  "credit": "Transitous",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "Mobility Database",
+  "hosts": [
+   "bit.ly",
+   "storage.googleapis.com",
+   "files.mobilitydatabase.org",
+   "otd.delhi.gov.in"
+  ],
+  "what": "Timetables of a city",
+  "licence": "Shown for each city",
+  "link": "https://mobilitydatabase.org",
+  "credit": "Mobility Database",
+  "gap": 500,
+  "atOnce": 2
+ },
+ {
+  "name": "GDACS",
+  "hosts": [
+   "www.gdacs.org"
+  ],
+  "what": "Storms, floods and fires",
+  "licence": "Free with credit",
+  "link": "https://www.gdacs.org",
+  "credit": "GDACS",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "USGS",
+  "hosts": [
+   "earthquake.usgs.gov"
+  ],
+  "what": "Earthquakes",
+  "licence": "Public domain",
+  "link": "https://earthquake.usgs.gov",
+  "credit": "USGS",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "NASA GIBS",
+  "hosts": [
+   "gibs.earthdata.nasa.gov"
+  ],
+  "what": "Fires seen from space",
+  "licence": "Free with credit",
+  "link": "https://earthdata.nasa.gov/gibs",
+  "credit": "NASA GIBS",
+  "atOnce": 4
+ },
+ {
+  "name": "NOAA",
+  "hosts": [
+   "services.swpc.noaa.gov",
+   "www.nhc.noaa.gov"
+  ],
+  "what": "Northern lights and storms",
+  "licence": "Public domain",
+  "link": "https://www.swpc.noaa.gov",
+  "credit": "NOAA",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "adsb.lol",
+  "hosts": [
+   "api.adsb.lol"
+  ],
+  "what": "Planes above you, every 10 seconds while the page is open",
+  "licence": "ODbL 1.0",
+  "link": "https://adsb.lol",
+  "credit": "adsb.lol",
+  "gap": 10000,
+  "atOnce": 1
+ },
+ {
+  "name": "OpenHistoricalMap",
+  "hosts": [
+   "vtiles.openhistoricalmap.org",
+   "www.openhistoricalmap.org"
+  ],
+  "what": "Old maps",
+  "licence": "CC0 and others",
+  "link": "https://www.openhistoricalmap.org",
+  "credit": "OpenHistoricalMap",
+  "atOnce": 4
+ },
+ {
+  "name": "Waymarked Trails",
+  "hosts": [
+   "tile.waymarkedtrails.org"
+  ],
+  "what": "Marked trails",
+  "licence": "CC BY-SA 3.0",
+  "link": "https://waymarkedtrails.org",
+  "credit": "Waymarked Trails",
+  "atOnce": 2
+ },
+ {
+  "name": "OpenSeaMap",
+  "hosts": [
+   "tiles.openseamap.org",
+   "t1.openseamap.org"
+  ],
+  "what": "Sea marks",
+  "licence": "CC BY-SA 2.0",
+  "link": "https://www.openseamap.org",
+  "credit": "OpenSeaMap",
+  "atOnce": 2
+ },
+ {
+  "name": "OpenRailwayMap",
+  "hosts": [
+   "a.tiles.openrailwaymap.org",
+   "b.tiles.openrailwaymap.org",
+   "tiles.openrailwaymap.org"
+  ],
+  "what": "Railways",
+  "licence": "CC BY-SA 2.0",
+  "link": "https://www.openrailwaymap.org",
+  "credit": "OpenRailwayMap",
+  "atOnce": 2
+ },
+ {
+  "name": "OpenStreetMap API",
+  "hosts": [
+   "api.openstreetmap.org",
+   "www.openstreetmap.org",
+   "master.apis.dev.openstreetmap.org"
+  ],
+  "what": "Your changes and notes to the map",
+  "licence": "ODbL 1.0",
+  "link": "https://www.openstreetmap.org",
+  "credit": "© OpenStreetMap",
+  "gap": 500,
+  "atOnce": 2
+ },
+ {
+  "name": "Fuel prices",
+  "hosts": [
+   "creativecommons.tankerkoenig.de",
+   "data.economie.gouv.fr",
+   "www.mimit.gov.it",
+   "sedeaplicaciones.minetur.gob.es",
+   "api.e-control.at"
+  ],
+  "what": "Prices that countries publish",
+  "licence": "CC BY 4.0 and national open licences",
+  "link": "https://creativecommons.tankerkoenig.de",
+  "credit": "Tankerkönig, data.economie.gouv.fr, MIMIT, MITECO, E-Control",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "Open Charge Map",
+  "hosts": [
+   "api.openchargemap.io"
+  ],
+  "what": "Chargers, only with your own key",
+  "licence": "CC BY 4.0",
+  "link": "https://openchargemap.org",
+  "credit": "Open Charge Map",
+  "gap": 500,
+  "atOnce": 1
+ },
+ {
+  "name": "TomTom",
+  "hosts": [
+   "api.tomtom.com"
+  ],
+  "what": "Traffic, only with your own key",
+  "licence": "Your own agreement with TomTom",
+  "link": "https://developer.tomtom.com",
+  "credit": "© TomTom",
+  "atOnce": 4
+ },
+ {
+  "name": "Frankfurter",
+  "hosts": [
+   "api.frankfurter.dev",
+   "api.frankfurter.app"
+  ],
+  "what": "Exchange rates of the European Central Bank",
+  "licence": "Free",
+  "link": "https://frankfurter.dev",
+  "credit": "Frankfurter, ECB",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
+  "name": "Nostr relays",
+  "hosts": [
+   "relay.damus.io",
+   "nos.lol",
+   "relay.primal.net",
+   "relay.nostr.band",
+   "nostr.mom"
+  ],
+  "what": "Carry encrypted messages between your devices and friends. They cannot read them",
+  "licence": "Open",
+  "link": "https://nostr.com",
+  "credit": "",
+  "atOnce": 4
+ },
+ {
+  "name": "Phosphor icons and Bricolage Grotesque",
+  "hosts": [],
+  "what": "The icons and the letters of the app",
+  "licence": "MIT, OFL 1.1",
+  "link": "https://phosphoricons.com",
+  "credit": "",
+  "inFiles": true
+ },
+ {
+  "name": "Noto fonts",
+  "hosts": [],
+  "what": "Letters of other scripts on the map",
+  "licence": "OFL 1.1",
+  "link": "https://notofonts.github.io",
+  "credit": "",
+  "inFiles": true
+ }
+]
