@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 
 import '../core/log.dart';
+import '../core/spot.dart';
 import 'geo.dart';
 import 'style.dart';
 
@@ -36,8 +37,14 @@ class MapTap {
 
 /// Something that the map draws: a place, a pin, a station.
 class MapThing {
-  const MapThing(this.layer, this.about, this.at);
+  const MapThing(this.layer, this.about, this.at, {this.id, this.spot});
   final String layer;
+
+  /// Its number in the map data: what the index has as the id of a place.
+  final int? id;
+
+  /// The place of a pin or a dot that a page put there.
+  final Spot? spot;
   final Map<String, Object?> about;
   final Point? at;
 }
@@ -46,11 +53,14 @@ enum Follow { off, centre, turn, tilt }
 
 /// A pin. [icon] is a kind (`cafe`), a number (`3`) or `flag`.
 class Pin {
-  const Pin(this.at, {this.icon = 'place', this.text = '', this.id = '', this.size = 1, this.order = 0});
+  const Pin(this.at, {this.icon = 'place', this.text = '', this.id = '', this.size = 1, this.order = 0, this.spot});
   final Point at;
   final String icon, text, id;
   final double size;
   final int order;
+
+  /// Opens when somebody taps the pin.
+  final Spot? spot;
 }
 
 /// Everything a page may do with the map. What is put on it stays there when the look changes, until it is wiped.
@@ -255,13 +265,25 @@ class MapHands extends ChangeNotifier {
     ]),
   );
 
-  void mark(List<Pin> pins) => put(
-    'pins',
-    collection([
-      for (final p in pins)
-        pointAt(p.at, {'icon': 'pin-${p.icon}', 't': p.text, 'id': p.id, 's': p.size, 'k': -p.order}),
-    ]),
-  );
+  void mark(List<Pin> pins) {
+    _spots
+      ..removeWhere((k, _) => !k.startsWith('d'))
+      ..addAll({for (final p in pins) p.id: ?p.spot});
+    put(
+      'pins',
+      collection([
+        for (final p in pins)
+          pointAt(p.at, {'icon': 'pin-${p.icon}', 't': p.text, 'id': p.id, 's': p.size, 'k': -p.order}),
+      ]),
+    );
+  }
+
+  final Map<String, Spot> _spots = {};
+
+  /// Which places the dots are, by the `id` that is written in them. It begins with `d`.
+  void know(Map<String, Spot> dots) => _spots
+    ..removeWhere((k, _) => k.startsWith('d'))
+    ..addAll(dots);
 
   /// Takes everything off, or only these.
   void wipe([
@@ -343,10 +365,21 @@ class MapHands extends ChangeNotifier {
       );
       return [
         for (final f in l)
-          MapThing(f.layerId ?? '', f.properties.cast<String, Object?>(), switch (f.geometry) {
-            ml.Point(:final position) => (position.x.toDouble(), position.y.toDouble()),
-            _ => null,
-          }),
+          MapThing(
+            f.layerId ?? '',
+            f.properties.cast<String, Object?>(),
+            switch (f.geometry) {
+              ml.Point(:final position) => (position.x.toDouble(), position.y.toDouble()),
+              _ => null,
+            },
+            id: switch (f.id) {
+              final int i => i,
+              final num n => n.toInt(),
+              final String s => int.tryParse(s),
+              _ => null,
+            },
+            spot: _spots['${f.properties['id']}'],
+          ),
       ];
     } on Object catch (e) {
       Log.warn('map', e);

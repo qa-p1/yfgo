@@ -41,6 +41,9 @@ dependencies:
     path: rust_builder
   path_provider: ^2.1.7
   url_launcher: ^6.3.3
+  record: ^7.2.0
+  speech_to_text: ^7.5.0
+  archive: ^4.8.0
 
 dev_dependencies:
   flutter_test:

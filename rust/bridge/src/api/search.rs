@@ -434,6 +434,11 @@ impl YfIndex {
         }
     }
 
+    /// The lines of a street (`kind` is `street`) by its number, to draw it.
+    pub fn street_lines(&self, id: i64, lon: f64, lat: f64) -> Vec<Vec<(f64, f64)>> {
+        self.inner.street_lines(id as u64, (lon, lat))
+    }
+
     /// A place by its number, near where it was.
     pub fn place(&self, id: i64, lon: f64, lat: f64) -> Option<YfPlace> {
         self.inner.place(id as u64, (lon, lat)).map(place)

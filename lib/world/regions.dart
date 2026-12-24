@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/bridge/api/area.dart';
 import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/bridge/api/tiles.dart';
 import '../core/folder.dart';
 import '../core/log.dart';
+import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/words/words.dart';
 
@@ -125,6 +127,21 @@ class Engine {
   final YfIndex? index;
   final YfRoads? roads;
   final List<Region> regions;
+
+  static final Map<String, YfShape?> _shapes = {};
+
+  /// Whether a saved region has this point, with this part of it.
+  bool covers(Point at, [Part part = Part.places]) => regions.any((r) {
+    if (!r.parts.containsKey(part)) return false;
+    final s = _shapes.putIfAbsent(r.shape, () {
+      try {
+        return YfShape.fromJson(text: r.shape);
+      } on Object {
+        return null; // a region of somebody who wrote no shape
+      }
+    });
+    return s == null || s.has(lon: at.$1, lat: at.$2);
+  });
 }
 
 /// The small world inside the app: 60,000 known places and the map to zoom 6, as files.

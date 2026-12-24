@@ -916,6 +916,19 @@ impl Index {
         })
     }
 
+    /// The lines of a street by its number, near where it was.
+    pub fn street_lines(&self, id: PlaceId, at: Point) -> Vec<Vec<Point>> {
+        let mut out = vec![];
+        for f in &self.files {
+            for i in f.streets_near(at) {
+                if f.id(i) == id {
+                    out.extend(f.street(i).map(|s| s.1.lines).unwrap_or_default());
+                }
+            }
+        }
+        out
+    }
+
     /// Where a point is, in words.
     pub fn at(&self, at: Point) -> Address {
         let mut a = Address {

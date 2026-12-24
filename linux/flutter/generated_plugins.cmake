@@ -5,6 +5,7 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   app_links_linux
   maplibre_native
+  record_linux
   url_launcher_linux
 )
 

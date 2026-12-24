@@ -486,6 +486,14 @@
   "atOnce": 4
  },
  {
+  "name": "sherpa-onnx models",
+  "hosts": [],
+  "what": "Models for listening and natural voices, loaded when you want them",
+  "licence": "Whisper: MIT. Voices: each its own",
+  "link": "https://github.com/k2-fsa/sherpa-onnx",
+  "credit": "k2-fsa, OpenAI Whisper"
+ },
+ {
   "name": "Phosphor icons and Bricolage Grotesque",
   "hosts": [],
   "what": "The icons and the letters of the app",

@@ -8,6 +8,7 @@ import '../core/sheet/covered.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
 import 'hands.dart';
+import 'taps.dart';
 import 'yf_map.dart';
 
 /// What always floats over the map: layers and the compass at the top right, "where am I" above the sheet, and the credit.
@@ -30,6 +31,7 @@ class MapChrome extends ConsumerWidget {
         final room = MediaQuery.sizeOf(context).height - c.bottom - c.top - safe.top;
         return Stack(
           children: [
+            MapTaps(at: at),
             PositionedDirectional(
               start: c.left + 12,
               bottom: c.bottom + (wide ? 12 + safe.bottom : 8),

@@ -431,6 +431,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfBounds dco_decode_box_autoadd_yf_bounds(dynamic raw);
 
   @protected
+  YfBuilding dco_decode_box_autoadd_yf_building(dynamic raw);
+
+  @protected
   YfBy dco_decode_box_autoadd_yf_by(dynamic raw);
 
   @protected
@@ -468,6 +471,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfOn dco_decode_box_autoadd_yf_on(dynamic raw);
+
+  @protected
+  YfPieceAt dco_decode_box_autoadd_yf_piece_at(dynamic raw);
 
   @protected
   YfPlace dco_decode_box_autoadd_yf_place(dynamic raw);
@@ -777,6 +783,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfBounds? dco_decode_opt_box_autoadd_yf_bounds(dynamic raw);
+
+  @protected
+  YfBuilding? dco_decode_opt_box_autoadd_yf_building(dynamic raw);
 
   @protected
   YfBy? dco_decode_opt_box_autoadd_yf_by(dynamic raw);
@@ -1675,6 +1684,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfBounds sse_decode_box_autoadd_yf_bounds(SseDeserializer deserializer);
 
   @protected
+  YfBuilding sse_decode_box_autoadd_yf_building(SseDeserializer deserializer);
+
+  @protected
   YfBy sse_decode_box_autoadd_yf_by(SseDeserializer deserializer);
 
   @protected
@@ -1712,6 +1724,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfOn sse_decode_box_autoadd_yf_on(SseDeserializer deserializer);
+
+  @protected
+  YfPieceAt sse_decode_box_autoadd_yf_piece_at(SseDeserializer deserializer);
 
   @protected
   YfPlace sse_decode_box_autoadd_yf_place(SseDeserializer deserializer);
@@ -2021,6 +2036,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfBounds? sse_decode_opt_box_autoadd_yf_bounds(SseDeserializer deserializer);
+
+  @protected
+  YfBuilding? sse_decode_opt_box_autoadd_yf_building(SseDeserializer deserializer);
 
   @protected
   YfBy? sse_decode_opt_box_autoadd_yf_by(SseDeserializer deserializer);
@@ -3015,6 +3033,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_yf_bounds(YfBounds self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_yf_building(YfBuilding self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_yf_by(YfBy self, SseSerializer serializer);
 
   @protected
@@ -3052,6 +3073,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_yf_on(YfOn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_piece_at(YfPieceAt self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_yf_place(YfPlace self, SseSerializer serializer);
@@ -3364,6 +3388,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_yf_bounds(YfBounds? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_building(YfBuilding? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_yf_by(YfBy? self, SseSerializer serializer);

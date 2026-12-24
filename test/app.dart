@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,8 @@ import 'package:yfgo/app.dart';
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/location.dart';
 import 'package:yfgo/core/point.dart';
+import 'package:yfgo/core/settings.dart';
+import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/router.dart';
 import 'package:yfgo/world/regions.dart';
@@ -37,6 +40,7 @@ Future<ProviderContainer> pumpApp(
   EdgeInsets safe = EdgeInsets.zero,
   List<Override> overrides = const [],
 }) async {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true; // one for each test
   late Directory home;
   await tester.runAsync(() async {
     home = await Directory.systemTemp.createTemp('yfgo');
@@ -64,7 +68,9 @@ Future<ProviderContainer> pumpApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-  final box = ProviderContainer(overrides: [...appOverrides, ...overrides]);
+  final box = ProviderContainer(
+    overrides: [...appOverrides, amountsProvider.overrideWithValue(const Amounts()), ...overrides],
+  );
   addTearDown(box.dispose);
   // Opened outside the time of the test, or it would wait for itself.
   await tester.runAsync(() => box.read(engineProvider.future));
