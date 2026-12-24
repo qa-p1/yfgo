@@ -401,7 +401,14 @@ class WayFinder {
 
 /// Somebody sets off: what directions hand to guidance.
 class Going {
-  const Going({required this.way, required this.to, this.stops = const [], this.avoid = const {}, this.home = false});
+  const Going({
+    required this.way,
+    required this.to,
+    this.stops = const [],
+    this.avoid = const {},
+    this.home = false,
+    this.then,
+  });
   final Way way;
   final Spot to;
 
@@ -411,4 +418,7 @@ class Going {
 
   /// It ends where it began: a round.
   final bool home;
+
+  /// Where the person walks to from [to], when that is only a place to park.
+  final Spot? then;
 }

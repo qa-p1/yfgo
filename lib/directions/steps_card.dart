@@ -9,36 +9,9 @@ import '../core/settings.dart';
 import '../core/ui/turns.dart';
 import '../core/words/words.dart';
 import '../map/yf_map.dart';
+import '../world/landmarks.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
-
-/// Things that people see and know at a corner.
-const _seen = [
-  'worship',
-  'temple',
-  'mosque',
-  'church',
-  'gurdwara',
-  'synagogue',
-  'monument',
-  'fort',
-  'museum',
-  'theatre',
-  'cinema', //
-  'hotel',
-  'restaurant',
-  'cafe',
-  'fast_food',
-  'bank',
-  'fuel',
-  'police',
-  'post_office',
-  'metro',
-  'market',
-  'mall',
-  'school',
-  'library', 'embassy', 'park', 'fountain', 'supermarket', 'pharmacy', 'hospital', 'sight', 'bakery',
-];
 
 /// For each turn of a way what stands there, by the number of the step.
 final landmarksProvider = FutureProvider.autoDispose.family<Map<int, String>, Way>((ref, way) async {
@@ -51,7 +24,7 @@ final landmarksProvider = FutureProvider.autoDispose.family<Map<int, String>, Wa
     final near = await index.near(
       lon: at.$1,
       lat: at.$2,
-      only: const YfFilter(flags: [], open: false, kinds: _seen),
+      only: const YfFilter(flags: [], open: false, kinds: seenAtCorners),
       within: 45,
       most: 6,
       when: Clock.unix,

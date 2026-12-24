@@ -43,6 +43,8 @@ Each has a limit, a time to keep answers, and a second choice.
   something. Notes work without an account.
 - **Fuel prices:** open lists of Germany (own key), France, Italy, Spain and Austria. Elsewhere the person's own price.
 - **Traffic:** TomTom, only with the person's own free key.
+- **Natural voice and listening:** Supertonic 3 (OpenRAIL-M) and Whisper tiny (MIT), packed by sherpa-onnx, loaded from its releases only
+  when wanted.
 - **Money:** Frankfurter, the rates of the European Central Bank. Keep a day.
 
 ## Not used

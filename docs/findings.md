@@ -128,3 +128,7 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 - `qr` 4.0.1 (BSD-3) makes the squares to scan. `image_picker` 1.2.4 (BSD-3) takes a picture.
 - `connectivity_plus` 7.3.1 (BSD-3) tells Wi-Fi from mobile data, so large things wait for Wi-Fi.
 - `p256` 0.13 (Apache-2.0 or MIT) in the core signs reviews for Mangrove.
+- Piper voices no longer speak with `sherpa_onnx` 2: it lost the part that turned letters into sounds, and answers with an empty sound. So
+  the natural voice is Supertonic 3 (model OpenRAIL-M, code MIT, 129 MB): one model, ten voices, 17 of the 26 languages of guidance. On
+  four cores of a computer a sentence of 3 seconds is made in 0.6 seconds. With three steps a listening model could not read back what it
+  said, with five it could, so it takes five. Where it is late or makes nothing, the voice of the system speaks.

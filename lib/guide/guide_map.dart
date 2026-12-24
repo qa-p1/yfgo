@@ -1,0 +1,140 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:yf_kit/yf_kit.dart';
+
+import '../core/log.dart';
+import '../core/point.dart';
+import '../map/geo.dart';
+import '../map/hands.dart';
+import '../map/me.dart';
+import '../map/on_map.dart';
+import '../map/style.dart';
+import '../world/ways.dart';
+import 'guide_service.dart';
+
+/// Moves the map with the drive and draws the way that is left. The camera is the engine's own and glides from one position to
+/// the next in the second between them, so nothing is worked out here for each frame.
+mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
+  /// The map goes with you. A finger on the map stops it, and it comes back by itself.
+  final ValueNotifier<bool> following = ValueNotifier(true);
+  Timer? _back;
+  int _version = -1;
+  double _from = -1;
+
+  static const _near = 9000.0;
+
+  @override
+  List<String> get overlays => const ['route', 'lines', 'alts', 'pins', 'dots'];
+
+  @override
+  void initState() {
+    super.initState();
+    hands.byHand.addListener(_touched);
+    unawaited(WakelockPlus.enable().catchError((Object e) => Log.warn('guide', e)));
+  }
+
+  @override
+  void dispose() {
+    _back?.cancel();
+    hands.byHand.removeListener(_touched);
+    drawMeElsewhere(false);
+    following.dispose();
+    unawaited(WakelockPlus.disable().catchError((Object e) => Log.warn('guide', e)));
+    super.dispose();
+  }
+
+  void _touched() {
+    if (!hands.byHand.value || !onTop) return;
+    leave();
+    _back = Timer(const Duration(seconds: 14), follow);
+  }
+
+  /// The map stands still, or shows the whole way.
+  void leave() {
+    _back?.cancel();
+    following.value = false;
+    drawMeElsewhere(false);
+  }
+
+  void follow() {
+    if (!mounted) return;
+    _back?.cancel();
+    following.value = true;
+    drawMeElsewhere(true);
+    hands.put('me', collection(const []));
+    _move(ref.read(guideProvider), quick: false);
+  }
+
+  void whole() {
+    final v = ref.read(guideProvider);
+    if (v == null) return;
+    leave();
+    hands.fit([v.way.at(v.now?.gone ?? 0).$1, ...v.way.line.skip(v.way.at(v.now?.gone ?? 0).$2)]);
+    _back = Timer(const Duration(seconds: 14), follow);
+  }
+
+  @override
+  void drawOnMap() {
+    _version = -1;
+    hands.follow.value = Follow.off;
+    if (following.value) {
+      drawMeElsewhere(true);
+      hands.put('me', collection(const []));
+    }
+    show(ref.read(guideProvider));
+  }
+
+  /// Called for each new view of the guidance.
+  void show(GuideView? v) {
+    if (v == null || !onTop) return;
+    final gone = v.now?.gone ?? 0;
+    if (_version != v.version || (gone - _from).abs() > _near * 0.6) {
+      _version = v.version;
+      _from = gone;
+      // The far part is drawn once in a while, the near one each second.
+      hands
+        ..put('lines', collection([if (v.left > _near) _line(v.way, gone + _near, double.infinity, far: true)]))
+        ..mark([
+          for (final (i, s) in v.stopsLeft.indexed) Pin(s.at, icon: '${i + 1}', id: 'stop $i', spot: s),
+          Pin(v.going.to.at, icon: 'flag', id: 'to', order: 9, spot: v.going.to),
+          if (v.going.then case final t?) Pin(t.at, icon: t.kind, id: 'then', spot: t),
+        ]);
+    }
+    hands.put('route', collection([_line(v.way, gone, _from + _near)]));
+    if (following.value) _move(v);
+  }
+
+  Map<String, Object?> _line(Way w, double from, double to, {bool far = false}) {
+    final (a, i) = w.at(from);
+    final (b, j) = w.at(math.min(to, w.along.last));
+    return lineOf(
+      [a, ...w.line.sublist(math.min(i, j), j), b],
+      {
+        if (far) ...{'c': hex(context.yf.accent), 'w': 8},
+        if (!far && w.travel == Travel.walk) 'dash': 1,
+      },
+    );
+  }
+
+  static double zoomOf(GuideView v) {
+    if (v.way.travel == Travel.walk) return 18.2;
+    if (v.way.travel == Travel.bike) return 17.4;
+    final speed = v.now?.speed ?? 0, near = (v.now?.turn.metres ?? 1000) < math.max(130, speed * 4);
+    final z = speed < 30 ? 17.4 : (speed < 55 ? 16.9 : (speed < 85 ? 16.1 : 15.2));
+    return near ? z + 0.5 : z;
+  }
+
+  double tiltOf(GuideView? v) => MediaQuery.disableAnimationsOf(context) ? 0 : (v?.way.travel == Travel.walk ? 48 : 56);
+
+  void _move(GuideView? v, {bool quick = true}) {
+    if (v == null) return;
+    final n = v.now;
+    final Point at = n == null ? v.way.line.first : (n.lon, n.lat);
+    final double turn = n?.heading ?? (v.way.line.length > 1 ? bearingTo(v.way.line[0], v.way.line[1]) : 0.0);
+    hands.glide(at, zoom: zoomOf(v), bearing: turn, pitch: tiltOf(v), time: quick ? 1000 : 500);
+  }
+}

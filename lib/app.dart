@@ -8,13 +8,18 @@ import 'core/entries.dart';
 import 'core/net/sources.dart';
 import 'core/fake.dart';
 import 'core/folder.dart';
+import 'core/opened.dart';
 import 'core/rust.dart';
 import 'core/settings.dart';
 import 'core/ui/colours.dart';
 import 'core/words/words.dart';
+import 'guide/guide_service.dart';
+import 'guide/home.dart';
+import 'home_page.dart';
 import 'map/kinds.dart';
 import 'parts.dart';
 import 'router.dart';
+import 'world/files.dart';
 import 'world/pieces.dart';
 import 'world/regions.dart';
 
@@ -28,8 +33,27 @@ Future<void> startYfgo({String? core}) async {
   await Words.use(own == 'system' ? PlatformDispatcher.instance.locale.languageCode : own);
 }
 
+/// `yfgo://home` and the like: shortcuts of the system, long presses on the icon, and what one says to the phone. Null for
+/// links to places.
+String? shortcut(String text) {
+  final u = Uri.tryParse(text.trim());
+  if (u == null || !u.isScheme('yfgo')) return null;
+  return switch (u.host) {
+    'home' => '/go?to=home',
+    'work' => '/go?to=work',
+    'parked' => '/parked',
+    'search' => '/search',
+    'record' => '/record',
+    'departures' => '/departures',
+    _ => null,
+  };
+}
+
 /// What the providers of the app start with. Tests add theirs.
-final appOverrides = [partsProvider.overrideWithValue(parts)];
+final appOverrides = [
+  partsProvider.overrideWithValue(parts),
+  homeCards.overrideWith((ref) => const [GuideRuns()]),
+];
 
 class YfgoApp extends ConsumerStatefulWidget {
   const YfgoApp({super.key});
@@ -46,6 +70,11 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
       for (final p in ref.read(partsProvider)) {
         p.start?.call(ref);
       }
+      Opened.listen(_opened);
+      // A guidance that ran when the app was killed goes on by itself.
+      ref.read(guideProvider.notifier).goOn().then((on) {
+        if (on && mounted) ref.read(routerProvider).push('/guide');
+      });
     });
   }
 
@@ -53,6 +82,19 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
   void dispose() {
     Words.changed.removeListener(_again);
     super.dispose();
+  }
+
+  /// A file goes to the page of files, a picture to the one that reads places out of it, and a link or an address to search.
+  void _opened(Opened x) {
+    if (!mounted) return;
+    final router = ref.read(routerProvider);
+    if (!x.isFile) {
+      router.push(shortcut(x.text) ?? '/search?q=${Uri.encodeQueryComponent(x.text)}');
+      return;
+    }
+    x.isPicture
+        ? router.push('/search/picture', extra: x.path)
+        : router.push('/file', extra: OpenedFile(x.path, x.name));
   }
 
   void _again() => setState(() {});

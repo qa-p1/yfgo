@@ -222,7 +222,7 @@ class WayCard extends ConsumerWidget {
               ],
             ),
           ),
-          Text(wayWhy(a, m), style: YfType.caption.copyWith(color: p.inkSoft)),
+          if (name == null) Text(wayWhy(a, m), style: YfType.caption.copyWith(color: p.inkSoft)),
           if (more.isNotEmpty) Text(large(more.join(', ')), style: YfType.caption.copyWith(color: p.inkSoft)),
         ],
       ),

@@ -128,7 +128,11 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
 
   void _tell() => widget.controller.height.value = _heightAt(_at.value);
 
+  /// A finger caught it while it moved, and nobody has sent it anywhere since.
+  bool _held = false;
+
   void _settle(SheetRest to, double speed) {
+    _held = false;
     widget.controller.rest.value = to;
     if (to != SheetRest.full && _list.hasClients && _list.offset != 0) _list.jumpTo(0);
     final i = _at.value.floor().clamp(0, 1);
@@ -145,13 +149,16 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
   // A pull. Down is more than 0 in `dy`.
 
   void _down(DragDownDetails d) {
+    _held = _at.isAnimating;
     _at.stop(); // a moving sheet or list can be caught
     if (_list.hasClients) _listHold = _list.position.hold(() => _listHold = null);
   }
 
   void _cancel() {
     _listHold?.cancel();
-    if (!_pulling) _rest(0);
+    // Only a sheet that was caught goes on. A button in it may have sent the sheet somewhere in this very tap.
+    if (_held && !_pulling) _rest(0);
+    _held = false;
   }
 
   void _start(DragStartDetails d) {
