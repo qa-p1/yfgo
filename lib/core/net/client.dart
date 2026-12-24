@@ -120,7 +120,9 @@ class YfClient {
     // Without [follow] the answer says where it leads in `headers['location']`, and nobody else is asked.
     if (keep == null || !follow) return _ask('GET', uri, why, range, headers, null, limit, cancelled, follow);
     final name = '$uri|${range?.from}-${range?.to}';
-    return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() => _same.remove(name));
+    return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() {
+      _same.remove(name); // in a block: given back, it would wait for itself
+    });
   }
 
   /// Sends something. Never kept, never sent twice.
