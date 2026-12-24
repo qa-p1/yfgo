@@ -33,13 +33,13 @@ class LineNow extends Notifier<Line> {
   }
 
   Future<void> _open() async {
-    try {
+    // A computer without a service for it (Linux without NetworkManager) throws where nobody can catch it but a zone.
+    await runZonedGuarded(() async {
       final c = Connectivity();
-      _hears = c.onConnectivityChanged.listen(_heard, onError: (Object e) => Log.warn('line', e));
       _heard(await c.checkConnectivity());
-    } on Object catch (e) {
-      Log.warn('line', e); // a computer without a service for it
-    }
+      if (!ref.mounted) return;
+      _hears = c.onConnectivityChanged.listen(_heard, onError: (Object e) => Log.warn('line', e));
+    }, (e, _) => Log.say('line', 'no word from the system: ${e.runtimeType}'));
   }
 
   void _heard(List<ConnectivityResult> l) {

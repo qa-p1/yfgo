@@ -135,7 +135,7 @@ class Downloads extends Notifier<List<Loading>> {
     if (_now?.wish.id == wish.id) _now!.stop();
     // What a person asks for goes before what yfgo wants by itself.
     final others = state.where((l) => l.wish.id != wish.id).toList();
-    final at = wish.auto ? others.length : others.indexWhere((l) => l.wish.auto && l.stage != LoadStage.runs);
+    final at = wish.auto ? others.length : others.indexWhere((l) => l.wish.auto);
     others.insert(at < 0 ? others.length : at, Loading(wish));
     state = others;
     if (!wish.auto && (_now?.wish.auto ?? false)) _now!.stop();

@@ -194,6 +194,23 @@ void main() {
     expect(Directory('${home.path}/regions/one').existsSync(), isFalse);
   });
 
+  test('what a person asks for goes before what yfgo loads by itself', () async {
+    final net = FakeNet(littleWorld())..wait = const Duration(milliseconds: 20), b = box(net);
+    final d = b.read(downloadsProvider.notifier), done = <String>[];
+    b.listen(
+      regionsProvider,
+      (_, l) => done.addAll([
+        for (final r in l)
+          if (r.parts.length == 3 && !done.contains(r.id)) r.id,
+      ]),
+    );
+    await d.start(wish(id: 'auto', auto: true));
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    await d.start(wish(id: 'mine', metres: 400));
+    await ended(b);
+    expect(done, ['mine', 'auto']);
+  });
+
   test('cancelled, nothing of it is left', () async {
     final net = FakeNet(littleWorld())..wait = const Duration(milliseconds: 30), b = box(net);
     final d = b.read(downloadsProvider.notifier);

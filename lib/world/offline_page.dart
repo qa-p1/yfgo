@@ -67,7 +67,7 @@ class _OfflinePageState extends ConsumerState<OfflinePage> with OnMap {
     final settings = ref.read(settingsProvider.notifier);
     final fresh = [
       for (final l in loads)
-        if (!regions.any((r) => r.id == l.wish.id)) l,
+        if (!l.wish.auto && !regions.any((r) => r.id == l.wish.id)) l,
     ];
     final own = regions.where((r) => !r.auto).toList(), auto = regions.where((r) => r.auto).toList();
     return MapPage(
@@ -75,28 +75,33 @@ class _OfflinePageState extends ConsumerState<OfflinePage> with OnMap {
       head: PageTop(w('Offline maps')),
       children: [
         Text(w('Any place, any size.'), style: YfType.display.copyWith(color: p.ink)),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            IntrinsicWidth(
-              child: YfPrimaryButton(
-                icon: Ph.scribble,
-                label: w('Draw an area'),
-                onTap: () => context.push('/offline/draw'),
-              ),
-            ),
-            YfQuietButton(
+        LayoutBuilder(
+          builder: (context, box) {
+            final draw = YfPrimaryButton(
+              icon: Ph.scribble,
+              label: w('Draw an area'),
+              onTap: () => context.push('/offline/draw'),
+            );
+            final trip = YfQuietButton(
               icon: Ph.path,
               label: w('Along a trip'),
               onPage: true,
               onTap: () => context.push('/offline/trip'),
-            ),
-          ],
+            );
+            return box.maxWidth / MediaQuery.textScalerOf(context).scale(1) < 320
+                ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 8, children: [draw, trip])
+                : Row(
+                    spacing: 8,
+                    children: [
+                      Expanded(flex: 11, child: draw),
+                      Expanded(flex: 9, child: trip),
+                    ],
+                  );
+          },
         ),
         if (own.isNotEmpty || fresh.isNotEmpty)
           RowsCard([
-            for (final l in fresh.where((l) => !l.wish.auto)) LoadingRow(l),
+            for (final l in fresh) LoadingRow(l),
             for (final r in own) RegionRow(r, loading: loads.where((l) => l.wish.id == r.id).firstOrNull),
             if (room != null && regions.isNotEmpty) _RoomBar(regions: regions, free: room.free, all: room.all),
           ])

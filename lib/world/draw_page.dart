@@ -35,6 +35,23 @@ class _DrawAreaPageState extends ConsumerState<DrawAreaPage> with OnMap {
   Point? _middle;
   AppFailure? _failure;
 
+  /// The directory of what is seen comes before the finger does, so the first size is there at once.
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _warm());
+  }
+
+  Future<void> _warm() async {
+    if (!mounted) return;
+    final s = YfShape.fromJson(text: squareAsk(hands.seen));
+    try {
+      await ref.read(sizesProvider).map(s, 15);
+    } on Object {
+      return; // said when a line is drawn
+    }
+  }
+
   @override
   void dispose() {
     _sheet.dispose();
@@ -123,6 +140,11 @@ class _DrawAreaPageState extends ConsumerState<DrawAreaPage> with OnMap {
                   setState(() => _drawing = false);
                   _sheet.go(SheetRest.half); // what comes next is under it
                   redraw();
+                  // Now the page covers more of the map: the shape comes into what is left.
+                  Future<void>.delayed(
+                    const Duration(milliseconds: 350),
+                    () => mounted && onTop && !_drawing ? hands.fit(_line) : null,
+                  ).ignore();
                 },
               ),
             ),
