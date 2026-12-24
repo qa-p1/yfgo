@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>yfgo prototype</title>
+<meta name="claude:search" content="A working prototype of yfgo, a free map app for phone and computer built on OpenStreetMap. A real map of central Delhi with search, routes for car, metro, cycle and walk, spoken turn by turn in 3D, offline regions drawn with a finger, real building shadows, round trips, heart shaped runs, meet in the middle, and a searchable list of everything it does.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<link rel="stylesheet" href="lib/maplibre-gl.css"><link rel="stylesheet" href="icons.css"><link rel="stylesheet" href="style.css"></head>
+<body><div id="bar"><b>Prototype</b><span>Real streets of central Delhi. Friends, hours, reviews and live data are made up.</span><span class="g"></span><button data-a="as:phone">Phone</button><button data-a="as:pc">Computer</button><button data-a="go:features">Everything it does</button><button data-a="go:looks">Colours and icon</button></div>
+<div id="frame"><div id="app"><nav id="rail" aria-label="Pages"></nav><section id="panel"><div id="grab"></div><div id="page"><p class="t" style="padding:6px 0">Getting the streets of Delhi…</p></div></section><nav id="nav" aria-label="Pages"></nav>
+<div id="mapbox"><div id="map"></div><div id="map2"></div><div id="cut"><span></span></div><canvas id="ink"></canvas><div id="credit">© OpenStreetMap</div></div><div id="float"></div><div id="cover"></div><div id="toast" role="status"></div></div></div>
+<script src="lib/maplibre-gl.js"></script><script src="icons.js"></script><script src="features.js"></script><script src="engine.js"></script><script src="mapstyle.js"></script><script src="app.js"></script><script src="pages.js"></script><script src="tools.js"></script><script src="start.js"></script>
+</body></html>

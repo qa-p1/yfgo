@@ -1,0 +1,48 @@
+# Where the data is from
+
+Every source yfgo uses, what it is for, what it allows, and the limits the app keeps. The page "Where facts come from" in the
+app is made from `assets/sources.json`, which says the same. Read the terms again when you build a part, and write a change here.
+
+Every request has the user agent `yfgo/<version> (+https://github.com/qa-p1/yfgo)`.
+
+## In the world files
+
+- **OpenStreetMap,** ODbL 1.0. Credit "© OpenStreetMap" on the map, always. Through **Protomaps** (planet map, credit in the
+  sources page).
+- **Overture Maps, places,** CDLA Permissive 2.0. Credit in the sources page.
+- **BRouter** route files, from OpenStreetMap (ODbL), format MIT.
+- **QRank,** how often Wikidata items are read, public domain.
+- **Wikidata,** CC0. **Natural Earth,** public domain, for borders seen from far.
+
+## Asked while the app runs
+
+Each has a limit, a time to keep answers, and a second choice.
+
+- **Online map:** our own world files, then OpenFreeMap.
+- **Heights:** Mapterhorn, then the terrarium tiles on AWS. Keep 90 days.
+- **Satellite:** Sentinel-2 cloudless by EOX, the 2016 set (CC BY 4.0, credit on the map while seen). Zoom to 14.
+- **Search online:** Photon, 1 request a second, only 400 ms after the last letter, added below. Nominatim only for a whole address
+  after return is pressed, 1 a second, never while typing, as its terms ask.
+- **Pictures:** Wikimedia Commons by Wikidata item, then by place. Show author and licence on each. Keep 30 days.
+- **Words:** Wikipedia summaries, in the person's language, then English (CC BY-SA, with a link).
+- **Street pictures:** Panoramax (licence is shown for each).
+- **Reviews:** Mangrove, read and written (CC BY 4.0). The key is made on the device.
+- **Weather, air, sea:** Open-Meteo (CC BY 4.0, free for apps that earn nothing), with the place rounded to 10 km. Then met.no.
+- **Rain:** RainViewer, past two hours. Credit while seen.
+- **Metro, bus, train:** Transitous, 1 request a second. Then GTFS files of the city from the Mobility Database, each with its own
+  licence, saved with a region.
+- **Shared bikes:** GBFS files listed by MobilityData.
+- **Warnings:** GDACS and USGS (public). Fires: NASA GIBS pictures. Storms: NOAA.
+- **Northern lights:** NOAA. **Darkness of the sky:** a small picture made once from VIIRS, in the app.
+- **Planes:** adsb.lol (ODbL), every 10 s, only while the page is open.
+- **Old maps:** OpenHistoricalMap (CC0 and others, credit while seen).
+- **Trails, sea marks, railways:** Waymarked Trails, OpenSeaMap, OpenRailwayMap. Only while the layer is on. Keep 30 days.
+- **Changes to the map:** the OpenStreetMap API with the person's own OpenStreetMap account, asked for only when they fix
+  something. Notes work without an account.
+- **Fuel prices:** open lists of Germany (own key), France, Italy, Spain and Austria. Elsewhere the person's own price.
+- **Traffic:** TomTom, only with the person's own free key.
+- **Money:** Frankfurter, the rates of the European Central Bank. Keep a day.
+
+## Not used
+
+Google, Apple and Foursquare places, live traffic taken from other apps, and pictures or ratings from sites that do not allow it.

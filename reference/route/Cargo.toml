@@ -1,0 +1,9 @@
+[package]
+name = "yfgo-route"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Reads BRouter's open route files and finds ways in them, with no internet."
+
+[profile.release]
+debug = 1

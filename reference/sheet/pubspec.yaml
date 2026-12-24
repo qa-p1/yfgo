@@ -1,0 +1,13 @@
+name: yfgo_sheet
+description: The sheet over the map. It rests in three places and never breaks.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.38.0"
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

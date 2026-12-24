@@ -1,0 +1,12 @@
+[package]
+name = "yfgo-area"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Finds the pieces of one large map file that lie inside any shape, and what they weigh."
+
+[dependencies]
+flate2 = "1"
+
+[dev-dependencies]
+ureq = "3"
