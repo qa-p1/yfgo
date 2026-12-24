@@ -1,0 +1,37 @@
+# O: regions and the packs (also F5, F7)
+
+## F5 tiles, commit 6bfffe0
+
+- `tiles.rs` reads and writes PMTiles, many files as one map, and `mvt.rs` reads and writes vector pieces.
+- Tests: headers and lists against a real file, damaged files, and a map cut from another and read back.
+- Next: a file that is open is mapped into memory. Windows does not let anybody write over it, so a new region goes into a new file.
+
+## O1 shapes, and the map part of O2 and O4, commits 6167ffa, 454ec0f, 8c7ae16
+
+- `area/shape.rs` has any shape: circle, square, drawn line, border, way with a width, and lists of them. `area/write.rs` loads a
+  region, stops at any byte and goes on, and asks only for pieces that changed when a region is made new.
+- A map cut here passes `pmtiles verify` of the go-pmtiles program.
+- Next: the core never loads by itself. It says which bytes it wants, Dart gets them and gives them back.
+- Not measured: how long the size of a whole country takes on a phone.
+
+## O2 the index of a region, commit 1dcc683
+
+- `pack/` joins the places of the map with the places of the world files, each place once, and writes one search index.
+- With 200 pairs of central Delhi sorted by hand, 193 of the same places were found and at most 1 of 200 different ones was joined.
+  The 7 others show twice.
+- Measured on the shared test machine: central Delhi, 2,807 places and streets, 54 ms. São Paulo, 859,000, 10.5 s and 210 MB at
+  most, of which 25 MB is the map file itself. 1.7 million, 18 to 23 s and about 345 MB.
+- The plan wants 1 million places with under 200 MB. This is a little more than that, by these numbers.
+- Next: without `world.json` the map alone still gives an index, but without hours and phone numbers. The map pieces do not have
+  them. Only the world files do.
+
+## F7 the world files, commit b0e8c79
+
+- `rust/world` makes them and `.github/workflows/world.yml` runs it each month and by hand. It keeps the newest two releases.
+- Tested with a local server that breaks off, and with one that answers like the GitHub API. Against real data: the planet file on
+  AWS (96.46 GB) was opened, its parts found in 25 s, 300 MB of lines read in 6 s and of points in 4.6 s, and one real Overture
+  file with 5.69 million places read in 13 s.
+- It has never run in full. From these parts it should take 1.5 to 2 hours on 4 cores.
+- Protomaps, brouter.de and QRank could not be reached from this machine, so those three steps ran only against the local server.
+- Next: start the workflow by hand once and look at `world.json` before the app relies on it. Places that lie on both sides of a
+  whole degree are not compared with each other, so a few there can show twice.
