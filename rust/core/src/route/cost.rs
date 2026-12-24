@@ -123,6 +123,11 @@ pub struct Sign {
 /// Somebody who knows what stands along a street: the search index in the app, a list in a test.
 pub trait Signs: Send + Sync {
     fn along(&self, line: &[Point]) -> Vec<Sign>;
+
+    /// Whether it knows limits of height, width, length or weight. A search asks nothing when it does not.
+    fn limits(&self) -> bool {
+        true
+    }
 }
 
 /// Gives a share from 0 to 1 for the line of a street at a moment: how much of it is in the shade, or how lively it is.
@@ -634,13 +639,14 @@ impl Profile {
         let (Some(v), Some(s)) = (&self.vehicle, &self.signs) else {
             return false;
         };
-        s.along(line).iter().any(|s| match s.kind {
-            SignKind::MaxHeight(m) => v.height > m,
-            SignKind::MaxWidth(m) => v.width > m,
-            SignKind::MaxLength(m) => v.length > m,
-            SignKind::MaxWeight(m) => v.weight > m,
-            _ => false,
-        })
+        s.limits()
+            && s.along(line).iter().any(|s| match s.kind {
+                SignKind::MaxHeight(m) => v.height > m,
+                SignKind::MaxWidth(m) => v.width > m,
+                SignKind::MaxLength(m) => v.length > m,
+                SignKind::MaxWeight(m) => v.weight > m,
+                _ => false,
+            })
     }
 
     /// What going along a street costs. Infinite when it must not be used.

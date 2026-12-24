@@ -7,6 +7,7 @@ pub mod facts;
 pub mod file;
 pub mod find;
 pub mod finish;
+pub mod map;
 pub mod net;
 pub mod order;
 pub mod pack;
@@ -21,6 +22,7 @@ pub use cost::{price, Avoid, Cost, Fuel, Learnt, Prices, Share, Sign, SignKind, 
 pub use cost::{Vehicle, VehicleKind, Wish};
 pub use facts::{Kind, Surface};
 pub use finish::{Act, Arrow, Found, Has, Lane, Leg, Names, Piece, Step, StreetFacts, Thing, Why};
+pub use map::FromMap;
 pub use pack::{pack_routes, Bytes, Packing, Part};
 pub use plain::{MapStreet, MapStreets};
 pub use reach::{Reach, Reached};

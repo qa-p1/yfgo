@@ -611,9 +611,16 @@ impl Maker<'_> {
             if let Some((off, _, i, t)) = crate::nearest_on(line, sign.at) {
                 if off < 25.0 {
                     let next = along[(i + 1).min(along.len() - 1)];
+                    let metres = before + along[i] + (next - along[i]) * t;
+                    // A long school lies beside many streets, and one word about it is enough.
+                    let school = super::cost::SignKind::School;
+                    let again = |o: &Thing| o.kind == school && (metres - o.metres).abs() < 300.0;
+                    if sign.kind == school && f.things.iter().rev().take(50).any(again) {
+                        continue;
+                    }
                     f.things.push(Thing {
                         kind: sign.kind,
-                        metres: before + along[i] + (next - along[i]) * t,
+                        metres,
                         at: sign.at,
                     });
                 }
@@ -804,17 +811,24 @@ impl Maker<'_> {
             names.street(l[i], l[i + 1])
         };
         let mut known: Vec<(u32, Option<StreetFacts>)> = vec![];
-        for s in steps.iter_mut() {
+        let next: Vec<f64> = steps.iter().skip(1).map(|s| s.metres).chain([f64::MAX]).collect();
+        for (s, next) in steps.iter_mut().zip(next) {
             if matches!(s.act, Act::Arrive | Act::Stop) {
                 continue;
             }
             let i = ways.partition_point(|w| w.0 < s.metres - 0.5);
             // A roundabout and a ramp have no name of their own: the street behind them has.
-            for &(_, w) in ways[i.min(ways.len())..].iter().take(12) {
-                let f = self.net.facts(w);
-                if f.roundabout {
-                    continue;
+            let behind = ways[i.min(ways.len())..]
+                .iter()
+                .filter(|w| !self.net.facts(w.1).roundabout);
+            let mut ramp = false;
+            for &(from, w) in behind.take(12) {
+                // What comes after the next turn is not this street, except at the end of a ramp.
+                if from > next - 0.5 && !ramp {
+                    break;
                 }
+                let f = self.net.facts(w);
+                ramp = f.link;
                 let got = match known.iter().find(|k| k.0 == w) {
                     Some(k) => k.1.clone(),
                     None => {

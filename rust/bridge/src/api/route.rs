@@ -187,7 +187,7 @@ impl From<YfFuel> for route::Fuel {
 
 /// The kind of a street.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum YfKind {
+pub enum YfStreetKind {
     Motorway,
     Trunk,
     Primary,
@@ -208,7 +208,7 @@ pub enum YfKind {
     Other,
 }
 
-impl From<route::Kind> for YfKind {
+impl From<route::Kind> for YfStreetKind {
     fn from(v: route::Kind) -> Self {
         match v {
             route::Kind::Motorway => Self::Motorway,
@@ -233,27 +233,27 @@ impl From<route::Kind> for YfKind {
     }
 }
 
-impl From<YfKind> for route::Kind {
-    fn from(v: YfKind) -> Self {
+impl From<YfStreetKind> for route::Kind {
+    fn from(v: YfStreetKind) -> Self {
         match v {
-            YfKind::Motorway => Self::Motorway,
-            YfKind::Trunk => Self::Trunk,
-            YfKind::Primary => Self::Primary,
-            YfKind::Secondary => Self::Secondary,
-            YfKind::Tertiary => Self::Tertiary,
-            YfKind::Road => Self::Road,
-            YfKind::Residential => Self::Residential,
-            YfKind::Living => Self::Living,
-            YfKind::Service => Self::Service,
-            YfKind::Track => Self::Track,
-            YfKind::Cycleway => Self::Cycleway,
-            YfKind::Path => Self::Path,
-            YfKind::Footway => Self::Footway,
-            YfKind::Pedestrian => Self::Pedestrian,
-            YfKind::Bridleway => Self::Bridleway,
-            YfKind::Steps => Self::Steps,
-            YfKind::Ferry => Self::Ferry,
-            YfKind::Other => Self::Other,
+            YfStreetKind::Motorway => Self::Motorway,
+            YfStreetKind::Trunk => Self::Trunk,
+            YfStreetKind::Primary => Self::Primary,
+            YfStreetKind::Secondary => Self::Secondary,
+            YfStreetKind::Tertiary => Self::Tertiary,
+            YfStreetKind::Road => Self::Road,
+            YfStreetKind::Residential => Self::Residential,
+            YfStreetKind::Living => Self::Living,
+            YfStreetKind::Service => Self::Service,
+            YfStreetKind::Track => Self::Track,
+            YfStreetKind::Cycleway => Self::Cycleway,
+            YfStreetKind::Path => Self::Path,
+            YfStreetKind::Footway => Self::Footway,
+            YfStreetKind::Pedestrian => Self::Pedestrian,
+            YfStreetKind::Bridleway => Self::Bridleway,
+            YfStreetKind::Steps => Self::Steps,
+            YfStreetKind::Ferry => Self::Ferry,
+            YfStreetKind::Other => Self::Other,
         }
     }
 }
@@ -551,7 +551,7 @@ impl From<&YfTrip> for route::Trip {
 
 /// Why somebody would take a way. `amount` belongs to it: seconds, metres, percent or a count.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum YfWhy {
+pub enum YfWayWhy {
     Fastest,
     /// Metres shorter than the fastest.
     Shorter,
@@ -583,7 +583,7 @@ pub struct YfWayAbout {
     pub seconds: f64,
     pub climb: f64,
     pub descent: f64,
-    pub why: YfWhy,
+    pub why: YfWayWhy,
     pub amount: f64,
     /// The share in the shade from 0 to 1, when somebody could tell.
     pub shade: Option<f64>,
@@ -616,7 +616,7 @@ pub struct YfPiece {
     pub to: u32,
     pub metres: f64,
     pub seconds: f64,
-    pub kind: YfKind,
+    pub kind: YfStreetKind,
     pub link: bool,
     pub surface: YfSurface,
     /// km/h, 0 when no sign is known.
@@ -753,18 +753,18 @@ impl YfWay {
         let f = &self.inner;
         use route::Why as W;
         let (why, amount) = match f.why {
-            W::Fastest => (YfWhy::Fastest, 0.0),
-            W::Shorter(v) => (YfWhy::Shorter, v),
-            W::Shortest => (YfWhy::Shortest, 0.0),
-            W::Calmer(v) => (YfWhy::Calmer, v),
-            W::MoreShade(v) => (YfWhy::MoreShade, v),
-            W::MoreLight(v) => (YfWhy::MoreLight, v),
-            W::NoToll => (YfWhy::NoToll, 0.0),
-            W::LessClimb(v) => (YfWhy::LessClimb, v),
-            W::FewerTurns(v) => (YfWhy::FewerTurns, v as f64),
-            W::NoSteps => (YfWhy::NoSteps, 0.0),
-            W::New(v) => (YfWhy::New, v),
-            W::Slower(v) => (YfWhy::Slower, v),
+            W::Fastest => (YfWayWhy::Fastest, 0.0),
+            W::Shorter(v) => (YfWayWhy::Shorter, v),
+            W::Shortest => (YfWayWhy::Shortest, 0.0),
+            W::Calmer(v) => (YfWayWhy::Calmer, v),
+            W::MoreShade(v) => (YfWayWhy::MoreShade, v),
+            W::MoreLight(v) => (YfWayWhy::MoreLight, v),
+            W::NoToll => (YfWayWhy::NoToll, 0.0),
+            W::LessClimb(v) => (YfWayWhy::LessClimb, v),
+            W::FewerTurns(v) => (YfWayWhy::FewerTurns, v as f64),
+            W::NoSteps => (YfWayWhy::NoSteps, 0.0),
+            W::New(v) => (YfWayWhy::New, v),
+            W::Slower(v) => (YfWayWhy::Slower, v),
         };
         YfWayAbout {
             by: f.by.into(),
@@ -941,7 +941,7 @@ pub struct YfOn {
     /// Metres between the position and the street.
     pub off: f64,
     pub heading: f64,
-    pub kind: YfKind,
+    pub kind: YfStreetKind,
     pub limit: u32,
     pub bridge: bool,
     pub tunnel: bool,
@@ -1115,7 +1115,7 @@ pub struct YfDrawn {
 
 /// What to draw with a run.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum YfForm {
+pub enum YfDrawForm {
     Heart,
     Star,
     /// The words in `words`, at most 12 letters and digits.
@@ -1137,6 +1137,17 @@ impl YfRoads {
         Ok(Self {
             inner: Mutex::new(Roads::open(&files)?),
         })
+    }
+
+    /// Takes names, schools, and the streets of regions without a route file from saved `map.pmtiles` files. Call it after
+    /// `open`, and again when the regions or the language (two letters) change. Without files the map is not used any more.
+    pub fn use_map(&self, files: Vec<String>, language: String) -> Result<(), YfError> {
+        let files: Vec<PathBuf> = files.into_iter().map(PathBuf::from).collect();
+        let map = Arc::new(route::FromMap::new(yfgo_core::Tiles::open(&files)?, &language));
+        let mut r = hold(&self.inner);
+        r.know(Some(map.clone()), Some(map.clone()));
+        r.use_map(map);
+        Ok(())
     }
 
     /// Lets go of streets that were read, when the system says that memory is short.
@@ -1266,7 +1277,7 @@ impl YfRoads {
     pub fn draw(
         &self,
         middle: (f64, f64),
-        form: YfForm,
+        form: YfDrawForm,
         words: String,
         own: Vec<f64>,
         metres: f64,
@@ -1274,10 +1285,10 @@ impl YfRoads {
         stop: &YfStop,
     ) -> Result<YfDrawn, YfError> {
         let form = match form {
-            YfForm::Heart => walk::Form::Heart,
-            YfForm::Star => walk::Form::Star,
-            YfForm::Words => walk::Form::Words(words),
-            YfForm::Own => walk::Form::Own(points(&own)),
+            YfDrawForm::Heart => walk::Form::Heart,
+            YfDrawForm::Star => walk::Form::Star,
+            YfDrawForm::Words => walk::Form::Words(words),
+            YfDrawForm::Own => walk::Form::Own(points(&own)),
         };
         let d = hold(&self.inner).draw(middle, &form, metres, by.into(), &stop.inner)?;
         Ok(YfDrawn {

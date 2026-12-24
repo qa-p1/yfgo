@@ -26,8 +26,14 @@ pages and the garage are not in it.
   anything itself: it says which byte ranges it `wants`, takes them with `give`, and `finish` writes. `pack_routes` does it in one call.
 - **Damaged files** never stop the others. A damaged cell counts as empty land, and only if no way is found the error is
   `broken` and not `nothing`.
-- **Names, lanes, signs** come through the traits `Names` and `Signs`, streets of the map through `MapStreets`. They still need
-  somebody who reads them from the tiles, see `requests.md`.
+- **Names, schools, streets of the map** come from `route/map.rs`: `FromMap` reads the saved `map.pmtiles`. In the bridge that is
+  `YfRoads.useMap(files, language)`; without that call no turn has a street name. Tested on the real piece of Connaught Place: a
+  drive without any route file is 1,965 m and with one 1,966 m. A piece is read in under 1 ms.
+- **Lanes are not in the map pieces**, and neither are towns on signs nor limits of height, width and weight. The code for them works
+  and is tested with made up data, but in the app `lanes` stays empty until a source for `turn:lanes` is there. The page must hide
+  the row of lanes then, and must not say that a height was checked.
+- **Bridge:** `rust/bridge/src/api/{route,guide,transit}.rs`. Checked in a copy with generated code, from Dart through the real
+  library: pack a region, find ways, follow one until it arrives, save, resume, stop, reach, heart, order, timetables.
 - **Memory:** more than 600,000 streets are let go before the next question.
 
 ## G2: Wishes and vehicles (Rust)

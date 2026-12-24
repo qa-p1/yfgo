@@ -325,7 +325,7 @@ impl Roads {
                 long += me.net.streets[(w >> 1) as usize].long as f64;
             }
             let off = unlike(&line, &l);
-            let score = off + (long / metres - 1.0).abs() * 0.04;
+            let score = off + (long / metres - 1.0).abs() * 0.12;
             if best.as_ref().is_none_or(|b| score < b.0) {
                 *best = Some((score, t, raw, line, long));
             }

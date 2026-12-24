@@ -340,11 +340,25 @@ fn a_heart_is_a_heart() {
         let d = r.draw(mid, &form, 9_000.0, By::Walk, &s).unwrap();
         assert!(d.off < 0.12, "{form:?} {}", d.off);
         assert!(
-            (d.found.metres / 9_000.0 - 1.0).abs() < 0.35,
+            (d.found.metres / 9_000.0 - 1.0).abs() < 0.2,
             "{form:?} {}",
             d.found.metres
         );
     }
+}
+
+#[test]
+fn a_short_heart_is_about_as_long_as_asked() {
+    let d = roads()
+        .draw(HERE, &walk::Form::Heart, 4_000.0, By::Walk, &Stop::new())
+        .unwrap();
+    println!("{} m, off {}", d.found.metres, d.off);
+    assert!(
+        (d.found.metres / 4_000.0 - 1.0).abs() < 0.2 && d.off < 0.08,
+        "{} {}",
+        d.found.metres,
+        d.off
+    );
 }
 
 #[test]
