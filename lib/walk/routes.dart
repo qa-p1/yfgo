@@ -21,6 +21,7 @@ final walkPart = PartOfApp(
       (context, state) => RoundPage(
         surprise: state.uri.queryParameters['new'] == '1',
         by: state.uri.queryParameters['by'] == 'bike' ? YfBy.bike : YfBy.walk,
+        shade: state.uri.queryParameters['shade'] == '1',
       ),
     ),
     yfRoute('/arrow', (context, state) {

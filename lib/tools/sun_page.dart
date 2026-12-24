@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/codes.dart';
 import '../core/bridge/api/sky.dart';
 import '../core/clock.dart';
+import '../core/entries.dart';
 import '../core/location.dart';
 import '../core/point.dart';
 import '../core/settings.dart';
@@ -270,6 +272,13 @@ class _SunPageState extends ConsumerState<SunPage> {
             ].join(', '),
           ),
         ]),
+        if (hasPage(ref, '/walk/round'))
+          YfQuietButton(
+            label: w('A walk in the shade'),
+            icon: Ph.personSimpleWalk,
+            onPage: true,
+            onTap: () => context.push('/walk/round?shade=1'),
+          ),
         Text(
           w(
             'The orange lines point to where the sun comes up and goes down. Where no height is mapped, a house counts as one floor.',

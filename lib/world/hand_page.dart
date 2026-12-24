@@ -233,7 +233,7 @@ class _TakePageState extends ConsumerState<TakePage> {
               icon: Ph.qrCode,
               label: w('Scan the code'),
               onTap: () async {
-                final s = await context.push<String>('/scan');
+                final s = await context.push<String>('/scan?give=1');
                 if (s != null && mounted) await _open(s);
               },
             ),

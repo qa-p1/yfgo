@@ -140,3 +140,5 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
   the natural voice is Supertonic 3 (model OpenRAIL-M, code MIT, 129 MB): one model, ten voices, 17 of the 26 languages of guidance. On
   four cores of a computer a sentence of 3 seconds is made in 0.6 seconds. With three steps a listening model could not read back what it
   said, with five it could, so it takes five. Where it is late or makes nothing, the voice of the system speaks.
+- `flutter_blue_plus` 2 has a licence of its own: free for persons and for those who earn nothing with it, paid for companies. yfgo uses
+  it as `License.nonprofit`. Whoever sells a copy of yfgo needs their own licence for it.

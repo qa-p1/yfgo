@@ -15,7 +15,6 @@ import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/tell.dart';
 import 'package:yfgo/core/weather.dart';
-import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/directions/directions_page.dart';
 import 'package:yfgo/guide/guide_service.dart';
 import 'package:yfgo/guide/parked.dart';

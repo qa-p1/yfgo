@@ -27,10 +27,13 @@ import 'rounds.dart';
 
 /// "I have 40 minutes": a round that starts and ends here, another one with each tap.
 class RoundPage extends ConsumerStatefulWidget {
-  const RoundPage({super.key, this.surprise = false, this.by = YfBy.walk});
+  const RoundPage({super.key, this.surprise = false, this.shade = false, this.by = YfBy.walk});
 
   /// Through streets where the person has never been.
   final bool surprise;
+
+  /// Where the houses give shade.
+  final bool shade;
   final YfBy by;
   @override
   ConsumerState<RoundPage> createState() => _RoundPageState();
@@ -41,7 +44,11 @@ class _RoundPageState extends ConsumerState<RoundPage> with OnMap {
   Timer? _wait;
   double _minutes = 40;
   late YfBy _by = widget.by;
-  late YfWish _wish = widget.surprise ? YfWish.newStreets : YfWish.quiet;
+  late YfWish _wish = widget.surprise
+      ? YfWish.newStreets
+      : widget.shade
+      ? YfWish.shade
+      : YfWish.quiet;
   late int _seed = DateTime.now().millisecondsSinceEpoch % 100000;
   Way? _way;
   List<(YfPlace, double)> _see = const [];
