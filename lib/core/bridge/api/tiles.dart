@@ -11,6 +11,13 @@ import 'stop.dart';
 
 // These functions are ignored because they are not marked as `pub`: `lock`
 
+YfPieceName yfOmtFrom({required int z, required int x, required int y}) =>
+    RustLib.instance.api.crateApiTilesYfOmtFrom(z: z, x: x, y: y);
+
+/// Turns a piece of OpenFreeMap (OpenMapTiles, unpacked or gzip) into the piece `z/x/y` as our style reads it.
+Future<Uint8List> yfOmt({required List<int> bytes, required int z, required int x, required int y}) =>
+    RustLib.instance.api.crateApiTilesYfOmt(bytes: bytes, z: z, x: x, y: y);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfCache>>
 abstract class YfCache implements RustOpaqueInterface {
   PlatformInt64 bytes();
@@ -86,6 +93,23 @@ class YfKept {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is YfKept && runtimeType == other.runtimeType && bytes == other.bytes && when == other.when;
+}
+
+/// Which piece of OpenFreeMap has to be loaded for a piece of ours.
+class YfPieceName {
+  final int z;
+  final int x;
+  final int y;
+
+  const YfPieceName({required this.z, required this.x, required this.y});
+
+  @override
+  int get hashCode => z.hashCode ^ x.hashCode ^ y.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfPieceName && runtimeType == other.runtimeType && z == other.z && x == other.x && y == other.y;
 }
 
 /// An answer about a far file: either `need` says which bytes to load first, or it is `done`.

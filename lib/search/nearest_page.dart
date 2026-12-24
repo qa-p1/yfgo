@@ -209,9 +209,7 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
                       under: PlainRow.underText(
                         context,
                         [
-                          Spot.of(h.place!).title == w('A place on the map')
-                              ? a.way(h.metres)
-                              : Spot.of(h.place!).title,
+                          h.place!.name.isEmpty ? a.way(h.metres) : Spot.of(h.place!).title,
                           if (h.guessed) w('time is a guess'),
                         ].join(', '),
                       ),

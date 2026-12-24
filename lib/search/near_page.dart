@@ -54,7 +54,7 @@ const wideKinds = {
 };
 
 class _NearPageState extends ConsumerState<NearPage> with OnMap {
-  late final Finder _find = Finder(ProviderScope.containerOf(context, listen: false));
+  late final Finder _find;
   final _sheet = MapSheetController()..rest.value = SheetRest.half;
   YfFilter _only = const YfFilter(flags: [], open: false, kinds: []);
   List<YfNear>? _all;
@@ -66,6 +66,7 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
   @override
   void initState() {
     super.initState();
+    _find = Finder(ProviderScope.containerOf(context, listen: false));
     WidgetsBinding.instance.addPostFrameCallback((_) => _ask());
   }
 
@@ -109,7 +110,14 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
         if (far != null) l = far;
       }
       setState(() {
-        _all = l ?? const [];
+        // A place that two sources have a little differently is shown once.
+        final seen = <(String, int, int)>{};
+        _all = [
+          for (final n in l ?? const <YfNear>[])
+            if (n.place.name.isEmpty ||
+                seen.add((n.place.name.toLowerCase(), (n.place.lon * 700).round(), (n.place.lat * 700).round())))
+              n,
+        ];
         _failure = null;
         _from = from;
       });

@@ -42,3 +42,5 @@ stay when the look changes. A layer with tiles of its own registers `MapTiles.gi
   map is a plain field. `box.read(mapProvider).drawn` has what is on the map.
 - After a change in `rust/bridge/src/api`: `flutter_rust_bridge_codegen generate`, then `cargo build -p rust_lib_yfgo` for the tests.
   A `Yf…` name must be used once only across all api files.
+- In widget tests, do not `await` a change of the database inside `tester.runAsync` while a page listens to it: the page's question waits
+  for the time of the test and holds the database. Start it with `.ignore()` and wait with `untilTrue(t, () => …)`.

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/spot.dart';
 import '../core/words/words.dart';
 import 'icons.g.dart';
 import 'looks/kind_colours.dart';
@@ -28,6 +29,10 @@ class Kind {
     return t.isEmpty ? t : t.substring(0, 1).toUpperCase() + t.substring(1);
   }
 }
+
+/// What a place is called on the screen: its name, or what it is ("Toilets") when nobody gave it one.
+String titleOf(Spot s) =>
+    s.name.isEmpty && s.names.isEmpty && s.kind != 'place' && s.kind != 'house' ? Kinds.of(s.kind).title : s.title;
 
 abstract final class Kinds {
   static List<Kind> all = const [];

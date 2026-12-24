@@ -145,7 +145,7 @@ class PlaceRow extends ConsumerWidget {
     final open = about == null || about.hours.isEmpty
         ? null
         : OpenHours.say(about.hours, about.lon, about.lat, a, when: when);
-    final name = title ?? spot.title, kind = Kinds.of(spot.kind);
+    final name = title ?? titleOf(spot), kind = Kinds.of(spot.kind);
     final where = spot.kind == 'place' ? spot.street : kind.title;
     final facts = [
       if (where.isNotEmpty && where != name) where,

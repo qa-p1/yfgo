@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/errors.dart';
 import '../core/log.dart';
 import '../map/tiles.dart';
+import 'online.dart';
 import 'regions.dart';
 
 /// Somebody who gives pieces of the map from far: our own world files, then OpenFreeMap. In the order they are tried.
@@ -12,8 +13,8 @@ abstract class FarPieces {
   Future<PieceAnswer> piece(int z, int x, int y, Future<void> cancelled);
 }
 
-/// Set by `online.dart`.
-final farPiecesProvider = Provider<FarPieces?>((ref) => null);
+/// Null where the app must stay with what is saved, as in some tests.
+final farPiecesProvider = Provider<FarPieces?>((ref) => ref.watch(onlinePiecesProvider));
 
 /// Gives the map engine its pieces: from the regions, then from the kept ones, then from the internet.
 final mapPiecesProvider = Provider<void>((ref) {

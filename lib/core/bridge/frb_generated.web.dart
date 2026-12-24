@@ -1141,6 +1141,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfPieceId dco_decode_yf_piece_id(dynamic raw);
 
   @protected
+  YfPieceName dco_decode_yf_piece_name(dynamic raw);
+
+  @protected
   YfPieceStep dco_decode_yf_piece_step(dynamic raw);
 
   @protected
@@ -2436,6 +2439,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfPieceId sse_decode_yf_piece_id(SseDeserializer deserializer);
+
+  @protected
+  YfPieceName sse_decode_yf_piece_name(SseDeserializer deserializer);
 
   @protected
   YfPieceStep sse_decode_yf_piece_step(SseDeserializer deserializer);
@@ -3834,6 +3840,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_piece_id(YfPieceId self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_piece_name(YfPieceName self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_piece_step(YfPieceStep self, SseSerializer serializer);

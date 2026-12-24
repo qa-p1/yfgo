@@ -132,7 +132,8 @@ Future<FoundInText> findInText(String text, YfIndex index, Point near, YfAsk Fun
   final hour = _hour.firstMatch(text)?[0];
   final link = yfReadLink(text: text);
   if (link?.at != null) return FoundInText([Spot(at: link!.at!, name: link.text, source: 'link')], hour: hour);
-  for (final p in text.split(RegExp(r'\s*[\n,]\s*'))) {
+  final pair = RegExp(r'-?\d{1,3}\.\d{3,}\s*[,;/ ]\s*-?\d{1,3}\.\d{3,}').firstMatch(text)?[0];
+  for (final p in [?pair, ...text.split(RegExp(r'\s*[\n,]\s*'))]) {
     final at = p.length > 5 ? yfReadCode(text: p, nearLon: near.$1, nearLat: near.$2) : null;
     if (at != null) return FoundInText([Spot(at: at, source: 'link')], hour: hour);
   }
@@ -140,13 +141,13 @@ Future<FoundInText> findInText(String text, YfIndex index, Point near, YfAsk Fun
   for (final p in partsOf(text)) {
     final a = await index.find(ask: ask(p), stop: YfStop());
     for (final (i, h) in [?a.lead, ...a.near.take(3)].indexed) {
-      final letters = h.place.name.length / p.length;
-      // A place counts when most of the words are its name, and a long name more than a short one.
-      final s =
-          h.why.words * (0.6 + 0.4 * (letters > 1 ? 1 / letters : letters)) + p.length.clamp(0, 30) / 200 - i * 0.03;
-      if (h.why.words < 0.75 || s < 0.7) continue;
+      // A place counts when what was written is its name or the start of it, and a long name counts more than a short one.
+      final part = (p.length / h.place.name.length).clamp(0, 1), area = h.place.group == 'area' ? 0.3 : 0.0;
+      // A street beside the name of a place says where it is, and is not the place itself.
+      final s = h.why.words * (0.8 + 0.2 * part) + p.length / 200 - area;
+      if (h.why.words < 0.8 || (p.length < 5 && h.why.words < 1) || (h.why.words < 0.9 && part < 0.25)) continue;
       final old = best[h.place.id];
-      if (old == null || s > old.$1) best[h.place.id] = (s, Spot.of(h.place));
+      if (old == null || s - i * 0.03 > old.$1) best[h.place.id] = (s - i * 0.03, Spot.of(h.place));
     }
   }
   final l = best.values.toList()..sort((a, b) => b.$1.compareTo(a.$1));

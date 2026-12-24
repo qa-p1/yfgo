@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:flutter/widgets.dart' hide Table;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yf_kit/yf_kit.dart';
-import 'package:yfgo/core/db/db.dart';
 import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/yours.dart';
@@ -75,14 +74,15 @@ void main() {
 
   testWidgets('find-14: last searches, pinned and forgotten', (t) async {
     final box = await pumpApp(t);
-    await t.runAsync(() async {
-      await box.read(recents).add(words: 'samosa');
-      await box
-          .read(recents)
-          .add(
-            spot: const Spot(at: (77.2295, 28.6129), name: 'India Gate', kind: 'sight'),
-          );
-    });
+    box.read(recents).add(words: 'samosa').ignore();
+    await untilTrue(t, () => box.read(recentsProvider).length == 1);
+    box
+        .read(recents)
+        .add(
+          spot: const Spot(at: (77.2295, 28.6129), name: 'India Gate', kind: 'sight'),
+        )
+        .ignore();
+    await untilTrue(t, () => box.read(recentsProvider).length == 2);
     box.read(routerProvider).push('/search');
     await settle(t);
     expect(find.text('Last time'), findsOneWidget);
@@ -94,20 +94,18 @@ void main() {
     await settle(t);
     await t.tap(find.text('Forget all'));
     await settle(t);
-    final left = await t.runAsync(() => box.read(dbProvider).all(Table.searches));
-    expect(left!.length, 1);
-    await t.runAsync(() async {
-      box.read(settingsProvider.notifier).put(keepSearches, false);
-      await box.read(recents).add(words: 'secret');
-    });
-    expect((await t.runAsync(() => box.read(dbProvider).all(Table.searches)))!.length, 1);
+    await untilTrue(t, () => box.read(recentsProvider).length == 1);
+    expect(box.read(recentsProvider).single.pinned, isTrue);
+    box.read(settingsProvider.notifier).put(keepSearches, false);
+    box.read(recents).add(words: 'secret').ignore();
+    await settle(t);
+    expect(box.read(recentsProvider).length, 1);
   });
 
   testWidgets('find-15: your own name for a place is found first', (t) async {
     final box = await pumpApp(t);
-    await t.runAsync(
-      () => box.read(yourPlaces).set(const Spot(at: (77.2205, 28.6290), name: 'Block 7'), {'own': 'the good dosa'}),
-    );
+    box.read(yourPlaces).set(const Spot(at: (77.2205, 28.6290), name: 'Block 7'), {'own': 'the good dosa'}).ignore();
+    await untilTrue(t, () => box.read(yourPlacesProvider).isNotEmpty);
     box.read(routerProvider).push('/search');
     await settle(t);
     await type(t, 'good dosa');

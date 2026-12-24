@@ -66,7 +66,7 @@ void showSpots(MapHands hands, List<Spot> spots, {int pins = 12, List<Pin> also 
     ..mark([
       ...also,
       for (final (i, s) in spots.take(pins).indexed)
-        Pin(s.at, icon: s.kind, text: s.title, id: 's$i', size: 0.72, order: 100 - i, spot: s),
+        Pin(s.at, icon: s.kind, text: titleOf(s), id: 's$i', size: 0.72, order: 100 - i, spot: s),
     ])
     ..put(
       'dots',

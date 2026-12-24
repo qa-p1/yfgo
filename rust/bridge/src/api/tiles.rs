@@ -156,3 +156,26 @@ impl Default for YfPlanet {
         Self::new()
     }
 }
+
+/// Which piece of OpenFreeMap has to be loaded for a piece of ours.
+pub struct YfPieceName {
+    pub z: u8,
+    pub x: u32,
+    pub y: u32,
+}
+
+#[frb(sync)]
+pub fn yf_omt_from(z: u8, x: u32, y: u32) -> YfPieceName {
+    let (z, x, y) = yfgo_core::omt::from(z, x, y);
+    YfPieceName { z, x, y }
+}
+
+/// Turns a piece of OpenFreeMap (OpenMapTiles, unpacked or gzip) into the piece `z/x/y` as our style reads it.
+pub fn yf_omt(bytes: Vec<u8>, z: u8, x: u32, y: u32) -> Result<Vec<u8>, YfError> {
+    let plain = if bytes.starts_with(&[0x1f, 0x8b]) {
+        yfgo_core::area::format::unpack(&bytes, yfgo_core::area::Pack::Gzip, 64 << 20)?
+    } else {
+        bytes
+    };
+    Ok(yfgo_core::omt::convert(&plain, z, x, y)?)
+}
