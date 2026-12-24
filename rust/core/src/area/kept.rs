@@ -28,11 +28,11 @@ impl<T> Step<T> {
 
 /// Reads bytes from a file on this device or, in programs that may wait, from a server.
 pub trait Source {
-    fn read(&mut self, from: u64, len: u64) -> Result<Vec<u8>>;
+    fn load(&mut self, from: u64, len: u64) -> Result<Vec<u8>>;
 }
 
 impl Source for std::fs::File {
-    fn read(&mut self, from: u64, len: u64) -> Result<Vec<u8>> {
+    fn load(&mut self, from: u64, len: u64) -> Result<Vec<u8>> {
         use std::io::{Read, Seek, SeekFrom};
         self.seek(SeekFrom::Start(from))?;
         let mut b = vec![];
@@ -60,8 +60,17 @@ pub struct Pieces {
 impl Pieces {
     pub(crate) fn new(entries: Vec<Entry>, head: Head) -> Self {
         let mut seen = HashSet::new();
-        let bytes = entries.iter().filter(|e| seen.insert(e.offset)).map(|e| e.length as u64).sum();
-        Self { entries, bytes, head, same: vec![] }
+        let bytes = entries
+            .iter()
+            .filter(|e| seen.insert(e.offset))
+            .map(|e| e.length as u64)
+            .sum();
+        Self {
+            entries,
+            bytes,
+            head,
+            same: vec![],
+        }
     }
 
     /// How many bytes must be loaded: all, or for an update only what changed.
@@ -148,9 +157,17 @@ impl Kept {
         };
         let want = shape.cover((head.zoom.0, head.zoom.1.min(deepest)));
         let (mut entries, mut need): (Vec<Entry>, _) = (vec![], vec![]);
-        self.collect(&self.root.clone(), u64::MAX, &want, 0, false, &mut need, &mut |_, dir| {
-            entries.extend(dir.iter().filter(|e| touches(&want, e.id..e.id + e.run as u64)));
-        })?;
+        self.collect(
+            &self.root.clone(),
+            u64::MAX,
+            &want,
+            0,
+            false,
+            &mut need,
+            &mut |_, dir| {
+                entries.extend(dir.iter().filter(|e| touches(&want, e.id..e.id + e.run as u64)));
+            },
+        )?;
         if !need.is_empty() {
             return Ok(self.ask(need));
         }
@@ -165,22 +182,30 @@ impl Kept {
         };
         let want = shape.cover((head.zoom.0, head.zoom.1.min(deepest)));
         let (mut sum, mut seen, mut need) = (0, HashSet::new(), vec![]);
-        self.collect(&self.root.clone(), u64::MAX, &want, 0, true, &mut need, &mut |whole, dir| {
-            if let Some((own, again)) = whole {
-                sum += *own;
-                sum += again
-                    .iter()
-                    .filter(|e| seen.insert(e.0))
-                    .map(|e| e.1 as u64)
-                    .sum::<u64>();
-                return;
-            }
-            for e in dir.iter().filter(|e| touches(&want, e.id..e.id + e.run as u64)) {
-                if seen.insert(e.offset) {
-                    sum += e.length as u64;
+        self.collect(
+            &self.root.clone(),
+            u64::MAX,
+            &want,
+            0,
+            true,
+            &mut need,
+            &mut |whole, dir| {
+                if let Some((own, again)) = whole {
+                    sum += *own;
+                    sum += again
+                        .iter()
+                        .filter(|e| seen.insert(e.0))
+                        .map(|e| e.1 as u64)
+                        .sum::<u64>();
+                    return;
                 }
-            }
-        })?;
+                for e in dir.iter().filter(|e| touches(&want, e.id..e.id + e.run as u64)) {
+                    if seen.insert(e.offset) {
+                        sum += e.length as u64;
+                    }
+                }
+            },
+        )?;
         if !need.is_empty() {
             return Ok(self.ask(need));
         }
@@ -252,7 +277,12 @@ impl Kept {
             let all = want
                 .get(want.partition_point(|w| w.end <= e.id))
                 .is_some_and(|w| w.start <= e.id && w.end >= next);
-            if let Some(s) = self.leaves.get(&at).and_then(|l| l.sum.as_ref()).filter(|_| all && sums) {
+            if let Some(s) = self
+                .leaves
+                .get(&at)
+                .and_then(|l| l.sum.as_ref())
+                .filter(|_| all && sums)
+            {
                 on(Some(s), &[]);
                 continue;
             }
@@ -297,7 +327,9 @@ impl Kept {
         let d = Arc::new(directory(&l.raw, self.head.as_ref().map_or(Pack::Gzip, |h| h.pack))?);
         self.count += d.len();
         while self.count > OPEN {
-            let Some(old) = self.open.iter().min_by_key(|o| o.1 .0).map(|o| *o.0) else { break };
+            let Some(old) = self.open.iter().min_by_key(|o| o.1 .0).map(|o| *o.0) else {
+                break;
+            };
             if let Some((_, d)) = self.open.remove(&old) {
                 self.count -= d.len();
             }
@@ -355,7 +387,13 @@ impl Kept {
             let from = u64::from_le_bytes(p.try_into().ok()?);
             let raw = take()?;
             directory(raw, k.head()?.pack).ok()?;
-            k.leaves.insert(from, Leaf { raw: raw.to_vec(), sum: None });
+            k.leaves.insert(
+                from,
+                Leaf {
+                    raw: raw.to_vec(),
+                    sum: None,
+                },
+            );
         }
         Some(k)
     }
@@ -368,7 +406,7 @@ impl Kept {
 }
 
 fn front<T>() -> Step<T> {
-    Step::Need(vec![0..FRONT])
+    Step::Need(std::iter::once(0..FRONT).collect())
 }
 
 fn touches(want: &[Range<u64>], r: Range<u64>) -> bool {
@@ -376,18 +414,29 @@ fn touches(want: &[Range<u64>], r: Range<u64>) -> bool {
     want.get(i).is_some_and(|w| w.start < r.end)
 }
 
+/// Something that asks for bytes and takes them.
+pub trait Asks {
+    fn give(&mut self, from: u64, bytes: &[u8]) -> Result<()>;
+}
+
+impl Asks for Kept {
+    fn give(&mut self, from: u64, bytes: &[u8]) -> Result<()> {
+        Kept::give(self, from, bytes)
+    }
+}
+
 /// Asks a source for everything that a question needs until it is answered. For files on this device.
-pub fn until<T>(
-    kept: &mut Kept,
+pub fn until<K: Asks, T>(
+    kept: &mut K,
     source: &mut dyn Source,
-    question: &mut dyn FnMut(&mut Kept) -> Result<Step<T>>,
+    question: &mut dyn FnMut(&mut K) -> Result<Step<T>>,
 ) -> Result<T> {
     for _ in 0..64 {
         match question(kept)? {
             Step::Done(t) => return Ok(t),
             Step::Need(l) => {
                 for r in l {
-                    let b = match source.read(r.start, r.end - r.start) {
+                    let b = match source.load(r.start, r.end - r.start) {
                         // The first 16 KB may be more than a small file has.
                         Err(Error::Broken(_)) if r.start == 0 => small_front(source)?,
                         b => b?,
@@ -401,13 +450,13 @@ pub fn until<T>(
 }
 
 fn small_front(source: &mut dyn Source) -> Result<Vec<u8>> {
-    let h = Head::read(&source.read(0, 127)?)?;
-    source.read(0, h.root.0.saturating_add(h.root.1))
+    let h = Head::read(&source.load(0, 127)?)?;
+    source.load(0, h.root.0.saturating_add(h.root.1))
 }
 
 /// Finds the pieces inside a shape. Reads only directories, no map.
 pub fn pieces(source: &mut dyn Source, shape: &Shape, deepest: u8) -> Result<Pieces> {
-    until(&mut Kept::new(), source, &mut |k| k.pieces(shape, deepest))
+    until(&mut Kept::new(), source, &mut |k: &mut Kept| k.pieces(shape, deepest))
 }
 
 /// The byte ranges to ask for, joined where less than `gap` bytes lie between them, none longer than `most` unless one
@@ -430,7 +479,7 @@ pub fn ranges(entries: &[Entry], data: u64, gap: u64, most: u64) -> Vec<Range<u6
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::testing::{file, Dice};
     use std::fs::File;
@@ -442,9 +491,9 @@ mod tests {
     /// Counts what is asked.
     struct Counting(File, u64);
     impl Source for Counting {
-        fn read(&mut self, from: u64, len: u64) -> Result<Vec<u8>> {
+        fn load(&mut self, from: u64, len: u64) -> Result<Vec<u8>> {
             self.1 += 1;
-            self.0.read(from, len)
+            self.0.load(from, len)
         }
     }
 
@@ -462,7 +511,7 @@ mod tests {
         let mut f = cp();
         let p = pieces(&mut f, &Shape::square(77.215, 28.630, 77.220, 28.635), 15).unwrap();
         let e = p.entries.last().unwrap();
-        assert_eq!(&f.read(p.head.data.0 + e.offset, 2).unwrap(), &[0x1f, 0x8b]);
+        assert_eq!(&f.load(p.head.data.0 + e.offset, 2).unwrap(), &[0x1f, 0x8b]);
     }
 
     /// A map large enough to have directories under directories.
@@ -493,12 +542,19 @@ mod tests {
         let mut r = Dice(6);
         for i in 0..40 {
             let (x, y, w) = (r.between(76.7, 77.5), r.between(28.3, 28.8), r.between(0.01, 0.4));
-            let shape = Shape::Line { points: vec![(x, y), (x + w, y), (x + w / 2.0, y + w)] };
-            let exact = until(&mut k, &mut s, &mut |k| k.pieces(&shape, 15)).unwrap().bytes;
-            let size = until(&mut k, &mut s, &mut |k| k.size(&shape, 15)).unwrap();
+            let shape = Shape::Line {
+                points: vec![(x, y), (x + w, y), (x + w / 2.0, y + w)],
+            };
+            let exact = until(&mut k, &mut s, &mut |k: &mut Kept| k.pieces(&shape, 15))
+                .unwrap()
+                .bytes;
+            let size = until(&mut k, &mut s, &mut |k: &mut Kept| k.size(&shape, 15)).unwrap();
             assert!((size as f64 / exact as f64 - 1.0).abs() < 0.01, "{i}: {size} {exact}");
             let before = s.1;
-            assert_eq!(until(&mut k, &mut s, &mut |k| k.size(&shape, 15)).unwrap(), size);
+            assert_eq!(
+                until(&mut k, &mut s, &mut |k: &mut Kept| k.size(&shape, 15)).unwrap(),
+                size
+            );
             assert_eq!(s.1, before, "the second answer asks nothing");
         }
         // Kept on disk, all of it is there again.
@@ -506,8 +562,8 @@ mod tests {
         assert!(Kept::load("planet 2", &saved).is_none() && Kept::load("planet 1", &saved[..200]).is_none());
         let mut again = Kept::load("planet 1", &saved).unwrap();
         let shape = Shape::square(76.8, 28.4, 77.2, 28.7);
-        let a = until(&mut k, &mut s, &mut |k| k.size(&shape, 15)).unwrap();
-        let b = until(&mut again, &mut s, &mut |k| k.size(&shape, 15)).unwrap();
+        let a = until(&mut k, &mut s, &mut |k: &mut Kept| k.size(&shape, 15)).unwrap();
+        let b = until(&mut again, &mut s, &mut |k: &mut Kept| k.size(&shape, 15)).unwrap();
         assert!((a as f64 / b as f64 - 1.0).abs() < 0.01);
     }
 
@@ -520,8 +576,8 @@ mod tests {
         for _ in 0..200 {
             let (z, at) = (10 + r.below(6) as u8, (r.between(76.4, 78.0), r.between(28.0, 29.2)));
             let (x, y) = crate::mvt::piece(z, at);
-            let found = until(&mut k, &mut s, &mut |k| k.piece(z, x, y)).unwrap();
-            let bytes = found.map(|r| s.0.read(r.start, r.end - r.start).unwrap());
+            let found = until(&mut k, &mut s, &mut |k: &mut Kept| k.piece(z, x, y)).unwrap();
+            let bytes = found.map(|r| s.0.load(r.start, r.end - r.start).unwrap());
             assert_eq!(bytes, t.get(z, x, y));
         }
     }
@@ -544,7 +600,7 @@ mod tests {
     fn nonsense_is_an_error_and_no_crash() {
         struct Junk(Vec<u8>);
         impl Source for Junk {
-            fn read(&mut self, from: u64, len: u64) -> Result<Vec<u8>> {
+            fn load(&mut self, from: u64, len: u64) -> Result<Vec<u8>> {
                 self.0
                     .get(from as usize..(from + len) as usize)
                     .map(<[u8]>::to_vec)

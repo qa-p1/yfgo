@@ -58,6 +58,11 @@ impl File {
         Ok(String::from_utf8_lossy(&b).into_owned())
     }
 
+    /// When a map was made, by the words of its maker. 0 where they do not say.
+    pub fn made_of(about: &[u8]) -> i64 {
+        made(about).unwrap_or(0)
+    }
+
     /// One piece, packed as the file keeps it (`head.tiles`).
     pub fn raw(&self, z: u8, x: u32, y: u32) -> Option<&[u8]> {
         if z > 30 || x >= 1 << z || y >= 1 << z {
@@ -225,10 +230,12 @@ pub struct Cache {
 
 struct Store {
     file: std::fs::File,
-    /// Number of the piece: where it is, how long, when it was kept (Unix seconds).
-    list: HashMap<u64, (u64, u32, i64)>,
+    list: Places,
     end: u64,
 }
+
+/// Number of the piece: where it is, how long, when it was kept (Unix seconds).
+type Places = HashMap<u64, (u64, u32, i64)>;
 
 const MARK: [u8; 4] = *b"yfc1";
 
@@ -250,7 +257,7 @@ impl Cache {
     }
 
     /// Reads the list and ends before the first piece that is not whole.
-    fn list(file: &mut std::fs::File) -> Result<(HashMap<u64, (u64, u32, i64)>, u64)> {
+    fn list(file: &mut std::fs::File) -> Result<(Places, u64)> {
         use std::io::{BufReader, Read, Seek};
         let size = file.metadata()?.len();
         file.rewind()?;

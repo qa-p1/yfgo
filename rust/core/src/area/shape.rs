@@ -10,9 +10,13 @@ use std::ops::Range;
 #[serde(rename_all = "lowercase", tag = "is")]
 pub enum Shape {
     /// A line drawn with a finger, closed by itself. Everything it goes around is inside, also where it crosses itself.
-    Line { points: Vec<Point> },
+    Line {
+        points: Vec<Point>,
+    },
     /// Borders of a country or a state: outer lines and holes in any order.
-    Borders { rings: Vec<Vec<Point>> },
+    Borders {
+        rings: Vec<Vec<Point>>,
+    },
     Circle {
         at: Point,
         metres: f64,
@@ -24,7 +28,9 @@ pub enum Shape {
         stops: Vec<(Point, f64)>,
     },
     /// All of these together.
-    List { shapes: Vec<Shape> },
+    List {
+        shapes: Vec<Shape>,
+    },
     /// The same shape, but with less detail than the rest.
     Shallow {
         shape: Box<Shape>,
@@ -99,7 +105,12 @@ impl Shape {
         } else {
             (crate::lon(x.0 * 360.0 - 180.0), crate::lon(x.1 * 360.0 - 180.0))
         };
-        Some(crate::Bounds { west, south, east, north })
+        Some(crate::Bounds {
+            west,
+            south,
+            east,
+            north,
+        })
     }
 
     /// Square kilometres, from the pieces that it touches, good to about one percent.
@@ -178,7 +189,9 @@ impl Shape {
                 let mut before: Option<Point> = None;
                 for &p in line {
                     // Long steps are cut, because a straight way over the globe is bent on the map.
-                    let steps = before.map_or(1, |b| (crate::metres(b, p) / 100_000.0).ceil().clamp(1.0, 500.0) as usize);
+                    let steps = before.map_or(1, |b| {
+                        (crate::metres(b, p) / 100_000.0).ceil().clamp(1.0, 500.0) as usize
+                    });
                     for i in 1..=steps {
                         let q = match before {
                             Some(b) if i < steps => go(b, bearing(b, p), crate::metres(b, p) * i as f64 / steps as f64),
@@ -264,11 +277,17 @@ impl Flat {
                 }
                 l.push(w);
             }
-            let (Some(&a), Some(&b)) = (l.first(), l.last()) else { continue };
+            let (Some(&a), Some(&b)) = (l.first(), l.last()) else {
+                continue;
+            };
             // It went around the whole world: it goes around a pole. Close it along that end of the map.
             let around = (b.0 + (a.0 - b.0 - (a.0 - b.0).round()) - a.0).round();
             if around != 0.0 {
-                let end = if l.iter().map(|p| p.1).sum::<f64>() / l.len() as f64 > 0.5 { 1.0 } else { 0.0 };
+                let end = if l.iter().map(|p| p.1).sum::<f64>() / l.len() as f64 > 0.5 {
+                    1.0
+                } else {
+                    0.0
+                };
                 l.push((a.0 + around, a.1));
                 l.push((a.0 + around, end));
                 l.push((a.0, end));
@@ -296,7 +315,13 @@ impl Flat {
             let s = |y: f64| (((y - top) / strip) as usize).min(n - 1);
             (s(a)..=s(b)).for_each(|k| strips[k].push(i as u32));
         }
-        Some(Self { edges, strips, top, strip, round })
+        Some(Self {
+            edges,
+            strips,
+            top,
+            strip,
+            round,
+        })
     }
 
     fn inside(&self, p: (f64, f64)) -> bool {
@@ -304,7 +329,9 @@ impl Flat {
         if k < 0.0 {
             return false;
         }
-        let Some(strip) = self.strips.get(k as usize) else { return false };
+        let Some(strip) = self.strips.get(k as usize) else {
+            return false;
+        };
         let (mut around, mut times) = (0i32, 0u32);
         for &i in strip {
             let [a, b] = self.edges[i as usize];
@@ -422,9 +449,7 @@ fn to_edge([a, b]: [(f64, f64); 2], p: (f64, f64)) -> f64 {
 
 /// How far a square is from a line that does not go through it.
 fn away(e: [(f64, f64); 2], (l, t): (f64, f64), w: f64) -> f64 {
-    let to_square = |p: (f64, f64)| {
-        (p.0.clamp(l, l + w) - p.0).hypot(p.1.clamp(t, t + w) - p.1)
-    };
+    let to_square = |p: (f64, f64)| (p.0.clamp(l, l + w) - p.0).hypot(p.1.clamp(t, t + w) - p.1);
     [(l, t), (l + w, t), (l, t + w), (l + w, t + w)]
         .iter()
         .map(|&c| to_edge(e, c))
@@ -470,7 +495,10 @@ mod tests {
 
     #[test]
     fn a_triangle_takes_less_than_its_box() {
-        let tri = Shape::Line { points: vec![(77.0, 28.0), (78.0, 28.0), (77.0, 29.0)] }.cover((0, 15));
+        let tri = Shape::Line {
+            points: vec![(77.0, 28.0), (78.0, 28.0), (77.0, 29.0)],
+        }
+        .cover((0, 15));
         let all = Shape::square(77.0, 28.0, 78.0, 29.0).cover((0, 15));
         let share = many(&tri) as f64 / many(&all) as f64;
         assert!((0.48..0.56).contains(&share), "{share}");
@@ -479,12 +507,16 @@ mod tests {
     #[test]
     fn a_line_that_crosses_itself_keeps_all_it_goes_around() {
         // A figure of eight, then a line that goes twice around the same place.
-        let eight = Shape::Line { points: vec![(77.0, 28.0), (78.0, 29.0), (78.0, 28.0), (77.0, 29.0)] };
+        let eight = Shape::Line {
+            points: vec![(77.0, 28.0), (78.0, 29.0), (78.0, 28.0), (77.0, 29.0)],
+        };
         let c = eight.cover((0, 13));
         assert!(covers(&c, 13, (77.1, 28.5)) && covers(&c, 13, (77.9, 28.5)));
         assert!(!covers(&c, 13, (77.5, 28.1)) && !covers(&c, 13, (77.5, 28.9)));
         let a = [(77.0, 28.0), (78.0, 28.0), (78.0, 29.0), (77.0, 29.0)];
-        let twice = Shape::Line { points: a.iter().chain(&a).copied().collect() };
+        let twice = Shape::Line {
+            points: a.iter().chain(&a).copied().collect(),
+        };
         assert!(twice.has((77.5, 28.5)) && covers(&twice.cover((0, 13)), 13, (77.5, 28.5)));
     }
 
@@ -505,17 +537,24 @@ mod tests {
 
     #[test]
     fn a_ring_around_a_pole_keeps_the_pole() {
-        let south = Shape::Borders { rings: vec![(0..36).map(|i| (i as f64 * 10.0 - 180.0, -70.0)).collect()] };
+        let south = Shape::Borders {
+            rings: vec![(0..36).map(|i| (i as f64 * 10.0 - 180.0, -70.0)).collect()],
+        };
         let c = south.cover((0, 8));
         assert!(covers(&c, 8, (12.0, -80.0)) && covers(&c, 8, (-179.0, -84.0)) && !covers(&c, 8, (12.0, -60.0)));
-        let north = Shape::Circle { at: (30.0, 89.0), metres: 1_000_000.0 };
+        let north = Shape::Circle {
+            at: (30.0, 89.0),
+            metres: 1_000_000.0,
+        };
         assert!(covers(&north.cover((0, 8)), 8, (-150.0, 84.0)) && !north.has((30.0, 70.0)));
     }
 
     #[test]
     fn holes_of_a_country_stay_out() {
         let ring = |x0: f64, x1: f64| vec![(x0, -x1 + 28.0), (x1, -x1 + 28.0), (x1, -x0 + 28.0), (x0, -x0 + 28.0)];
-        let africa = Shape::Borders { rings: vec![ring(20.0, 30.0), ring(24.0, 26.0)] };
+        let africa = Shape::Borders {
+            rings: vec![ring(20.0, 30.0), ring(24.0, 26.0)],
+        };
         assert!(africa.has((21.0, 1.0)) && !africa.has((25.0, 3.0)));
     }
 
@@ -541,7 +580,11 @@ mod tests {
     #[test]
     fn a_band_is_wider_at_its_stops() {
         let (delhi, agra) = ((77.2167, 28.6315), (78.0421, 27.1751));
-        let s = Shape::Band { line: vec![delhi, agra], metres: 2_000.0, stops: vec![(agra, 8_000.0)] };
+        let s = Shape::Band {
+            line: vec![delhi, agra],
+            metres: 2_000.0,
+            stops: vec![(agra, 8_000.0)],
+        };
         let c = s.cover((0, 14));
         let mut r = Dice(2);
         for _ in 0..3_000 {
@@ -555,7 +598,11 @@ mod tests {
             }
         }
         assert!(covers(&c, 14, go(agra, 90.0, 7_500.0)) && s.has(go(agra, 90.0, 7_500.0)));
-        let less = Shape::Shallow { shape: Box::new(s), deepest: 12 }.cover((0, 14));
+        let less = Shape::Shallow {
+            shape: Box::new(s),
+            deepest: 12,
+        }
+        .cover((0, 14));
         assert!(less.iter().all(|r| piece_of(r.end - 1).0 <= 12) && !less.is_empty());
     }
 
@@ -581,11 +628,27 @@ mod tests {
 
     #[test]
     fn too_little_is_nothing_and_no_crash() {
-        assert!(Shape::Line { points: vec![(1.0, 1.0)] }.cover((0, 15)).is_empty());
-        assert!(Shape::Line { points: vec![(f64::NAN, 1.0); 5] }.cover((0, 15)).is_empty());
+        assert!(Shape::Line {
+            points: vec![(1.0, 1.0)]
+        }
+        .cover((0, 15))
+        .is_empty());
+        assert!(Shape::Line {
+            points: vec![(f64::NAN, 1.0); 5]
+        }
+        .cover((0, 15))
+        .is_empty());
         assert!(Shape::List { shapes: vec![] }.bounds().is_none());
-        let point = Shape::Circle { at: (77.0, 28.0), metres: 0.0 };
+        let point = Shape::Circle {
+            at: (77.0, 28.0),
+            metres: 0.0,
+        };
         assert!(point.km2() < 0.01);
-        Shape::Band { line: vec![(77.0, 28.0)], metres: 100.0, stops: vec![] }.cover((0, 15));
+        Shape::Band {
+            line: vec![(77.0, 28.0)],
+            metres: 100.0,
+            stops: vec![],
+        }
+        .cover((0, 15));
     }
 }

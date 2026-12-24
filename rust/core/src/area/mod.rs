@@ -3,7 +3,10 @@
 pub mod format;
 pub mod kept;
 pub mod shape;
+pub mod sums;
+pub mod write;
 
 pub use format::{number, Entry, Head, Pack, Writer};
 pub use kept::{pieces, ranges, Kept, Pieces, Source, Step};
 pub use shape::Shape;
+pub use write::{changed, write_region, Go, Job, Plan, Progress};

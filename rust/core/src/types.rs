@@ -18,6 +18,8 @@ pub enum Error {
     Broken(String),
     /// There is nothing to work with here, such as no streets near a point.
     Nothing(String),
+    /// The disk has no room left.
+    Full,
     /// A newer request came.
     Stopped,
 }
@@ -28,6 +30,7 @@ impl Error {
             Error::File(_) => "file",
             Error::Broken(_) => "broken",
             Error::Nothing(_) => "nothing",
+            Error::Full => "full",
             Error::Stopped => "stopped",
         }
     }
@@ -37,7 +40,7 @@ impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Error::File(t) | Error::Broken(t) | Error::Nothing(t) => write!(f, "{}: {t}", self.code()),
-            Error::Stopped => write!(f, "stopped"),
+            Error::Full | Error::Stopped => write!(f, "{}", self.code()),
         }
     }
 }
@@ -48,6 +51,7 @@ impl From<std::io::Error> for Error {
     fn from(e: std::io::Error) -> Self {
         match e.kind() {
             std::io::ErrorKind::InvalidData | std::io::ErrorKind::UnexpectedEof => Error::Broken(e.to_string()),
+            std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded => Error::Full,
             _ => Error::File(e.to_string()),
         }
     }
