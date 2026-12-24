@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart';
 import '../core/words/words.dart';
 import 'kinds.dart';
 import 'looks/kind_colours.dart';
+import 'looks/inks.dart';
 import 'looks/look.dart';
 
 /// Which names the map shows.
@@ -90,6 +91,10 @@ List<Object> _is(List<String> kinds) => [
   _roadKind,
   ['literal', kinds],
 ];
+
+/// Puts the colours of a look into layers that say [Inks.words] and [Inks.wordsHalo].
+String tinted(String json, Look l) =>
+    json.replaceAll('"${Inks.words}"', '"${l.text}"').replaceAll('"${Inks.wordsHalo}"', '"${l.halo}"');
 
 String hex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
@@ -1141,58 +1146,61 @@ String mapStyle(
     i < 0 ? all.add(add) : all.insert(i, add);
   }
 
-  return jsonEncode({
-    'version': 8,
-    'light': {
-      'anchor': 'map',
-      'position': [1.3, 210, 40],
-      'intensity': dark ? 0.15 : 0.32,
-      'color': '#ffffff',
-    },
-    'sky': {
-      'sky-color': dark ? '#0E1622' : '#A9D3F5',
-      'horizon-color': dark ? '#26354A' : '#E9F3FA',
-      'fog-color': dark ? '#171C24' : '#EEF2F5',
-      'sky-horizon-blend': 0.7,
-      'horizon-fog-blend': 0.6,
-      'fog-ground-blend': 0.8,
-      'atmosphere-blend': 0,
-    },
-    if (s.terrain) 'terrain': {'source': 'heights', 'exaggeration': 1.2},
-    'glyphs': 'yfgo://letters/{fontstack}/{range}.pbf',
-    'sources': {
-      'm': {
-        'type': 'vector',
-        'tiles': ['yfgo://map/{z}/{x}/{y}'],
-        'minzoom': 0,
-        'maxzoom': 15,
+  return tinted(
+    jsonEncode({
+      'version': 8,
+      'light': {
+        'anchor': 'map',
+        'position': [1.3, 210, 40],
+        'intensity': dark ? 0.15 : 0.32,
+        'color': '#ffffff',
       },
-      if (c.satellite)
-        'satellite': {
-          'type': 'raster',
-          'tiles': ['yfgo://satellite/{z}/{x}/{y}'],
-          'tileSize': 256,
-          'maxzoom': 14,
+      'sky': {
+        'sky-color': dark ? '#0E1622' : '#A9D3F5',
+        'horizon-color': dark ? '#26354A' : '#E9F3FA',
+        'fog-color': dark ? '#171C24' : '#EEF2F5',
+        'sky-horizon-blend': 0.7,
+        'horizon-fog-blend': 0.6,
+        'fog-ground-blend': 0.8,
+        'atmosphere-blend': 0,
+      },
+      if (s.terrain) 'terrain': {'source': 'heights', 'exaggeration': 1.2},
+      'glyphs': 'yfgo://letters/{fontstack}/{range}.pbf',
+      'sources': {
+        'm': {
+          'type': 'vector',
+          'tiles': ['yfgo://map/{z}/{x}/{y}'],
+          'minzoom': 0,
+          'maxzoom': 15,
         },
-      if (s.terrain)
-        'heights': {
-          'type': 'raster-dem',
-          'tiles': ['yfgo://heights/{z}/{x}/{y}'],
-          'tileSize': 512,
-          'maxzoom': 12,
-          'encoding': 'terrarium',
-        },
-      for (final o in overlays)
-        o: {
-          'type': 'geojson',
-          'data': drawn[o] ?? _collection(null),
-          'tolerance': 0.2,
-          if (o == 'route') 'lineMetrics': true,
-        },
-      ...sources,
-    },
-    'layers': all,
-  });
+        if (c.satellite)
+          'satellite': {
+            'type': 'raster',
+            'tiles': ['yfgo://satellite/{z}/{x}/{y}'],
+            'tileSize': 256,
+            'maxzoom': 14,
+          },
+        if (s.terrain)
+          'heights': {
+            'type': 'raster-dem',
+            'tiles': ['yfgo://heights/{z}/{x}/{y}'],
+            'tileSize': 512,
+            'maxzoom': 12,
+            'encoding': 'terrarium',
+          },
+        for (final o in overlays)
+          o: {
+            'type': 'geojson',
+            'data': drawn[o] ?? _collection(null),
+            'tolerance': 0.2,
+            if (o == 'route') 'lineMetrics': true,
+          },
+        ...sources,
+      },
+      'layers': all,
+    }),
+    c,
+  );
 }
 
 /// Each name of OpenStreetMap once, with the first kind that has it.

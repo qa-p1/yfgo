@@ -251,22 +251,26 @@ class _WhereAmI extends ConsumerWidget {
           Follow.off => Follow.centre,
           Follow.centre => Follow.turn,
           Follow.turn => Follow.tilt,
-          Follow.tilt => Follow.centre,
+          Follow.tilt => Follow.off,
         };
+        if (f == Follow.tilt) await hands.fly(at, bearing: 0, pitch: 0);
       },
     ),
   );
 }
 
 /// Says calmly why there is no location, and what helps.
+/// Why the map does not know where you are, calmly.
+String sayNoHere(NoHere no) => switch (no) {
+  NoHere.off => w('The location of this device is switched off.'),
+  NoHere.refused => w('yfgo may not see where you are. Everything else works.'),
+  NoHere.refusedForGood => w('The settings of this device keep your location from yfgo.'),
+  _ => w('This device does not know where it is. Search for a place, or move the map there.'),
+};
+
 void showNoHere(BuildContext context, WidgetRef ref, NoHere no) => showYfToast(
   context,
-  switch (no) {
-    NoHere.off => w('The location of this device is switched off.'),
-    NoHere.refused => w('yfgo may not see where you are. Everything else works.'),
-    NoHere.refusedForGood => w('The settings of this device keep your location from yfgo.'),
-    _ => w('This device does not know where it is. Search for a place, or move the map there.'),
-  },
+  sayNoHere(no),
   action: no == NoHere.off || no == NoHere.refusedForGood ? w('Settings') : null,
   onAction: () => ref.read(meProvider.notifier).openSettings(),
 );

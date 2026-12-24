@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -7,6 +8,7 @@ import 'package:maplibre/maplibre.dart' as ml;
 import '../core/log.dart';
 import '../core/spot.dart';
 import 'geo.dart';
+import 'looks/look.dart';
 import 'style.dart';
 
 /// Where the map looks.
@@ -96,7 +98,11 @@ class MapHands extends ChangeNotifier {
   /// What was drawn when the map widget made the style that is loading now.
   Map<String, Object?>? _made;
   static Map<String, Object?>? _data(Map<String, Object?> source) => source['data'] as Map<String, Object?>?;
-  void made() => _made = {..._drawn, for (final x in _sources.entries) x.key: ?_data(x.value)};
+  Look _look = Look.calm;
+  void made(Look look) {
+    _look = look;
+    _made = {..._drawn, for (final x in _sources.entries) x.key: ?_data(x.value)};
+  }
 
   void attach(ml.MapController map) => _map = map;
   void styleIs(ml.StyleController? style) {
@@ -371,7 +377,9 @@ class MapHands extends ChangeNotifier {
         if (s.layers[l['id']! as String] == null) {
           final below = l['below'] as String?;
           await s.layers.add(
-            ml.StyleLayer.fromJson({...l}..remove('below')),
+            ml.StyleLayer.fromJson(
+              (jsonDecode(tinted(jsonEncode(l), _look)) as Map).cast<String, Object?>()..remove('below'),
+            ),
             belowLayerId: below != null && s.layers[below] != null ? below : null,
           );
         }

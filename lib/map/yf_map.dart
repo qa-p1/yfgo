@@ -223,7 +223,7 @@ class _YfMapState extends ConsumerState<YfMap> {
     // A new style is made only when a wish changed. What pages draw goes straight to the map.
     if (_wish != wish || _made == null) {
       _wish = wish;
-      hands.made();
+      hands.made(wish.look);
       _made = mapStyle(wish, drawn: hands.drawn, sources: hands.sources, layers: hands.layers);
     }
     hands.still = MediaQuery.disableAnimationsOf(context);

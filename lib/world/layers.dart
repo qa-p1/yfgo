@@ -213,7 +213,7 @@ final _contours = MapLayer(
         'text-font': ['Bricolage'],
         'text-size': 10,
       },
-      'paint': {'text-color': Inks.heightWords, 'text-halo-color': Inks.halo, 'text-halo-width': 1.2},
+      'paint': {'text-color': Inks.words, 'text-halo-color': Inks.wordsHalo, 'text-halo-width': 1.2},
     },
   ],
   start: (ref, hands) {
@@ -282,7 +282,7 @@ MapLayer _dots({
         'text-anchor': 'top',
         'text-optional': true,
       },
-      'paint': {'text-color': Inks.stepFreeWords, 'text-halo-color': Inks.halo, 'text-halo-width': 1.6},
+      'paint': {'text-color': Inks.words, 'text-halo-color': Inks.wordsHalo, 'text-halo-width': 1.6},
     },
   ],
   start: (ref, hands) {

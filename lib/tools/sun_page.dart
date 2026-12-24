@@ -258,7 +258,7 @@ class _SunPageState extends ConsumerState<SunPage> {
             YfRow(
               icon: Ph.moonStars,
               title: w('Light until {t}', {'t': hour(day.dusk!)}),
-              detail: w('First light {t}, {n} of day', {'t': hour(day.dawn!), 'n': a.time(day.light.toDouble())}),
+              detail: w('First light {t}, {n} of daylight', {'t': hour(day.dawn!), 'n': a.time(day.light.toDouble())}),
             ),
           YfRow(
             icon: Ph.moon,

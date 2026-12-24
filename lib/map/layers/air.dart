@@ -90,7 +90,7 @@ final airLayer = MapLayer(
         'text-font': ['Bricolage'],
         'text-size': 15,
       },
-      'paint': {'text-color': Inks.oldTown, 'text-halo-color': Inks.halo, 'text-halo-width': 2},
+      'paint': {'text-color': Inks.words, 'text-halo-color': Inks.wordsHalo, 'text-halo-width': 2},
     },
   ],
   start: (ref, hands) {
