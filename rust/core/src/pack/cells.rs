@@ -199,6 +199,22 @@ impl List {
     }
 }
 
+/// The places of one square as one frame.
+pub fn pack(places: &[Place]) -> Result<Vec<u8>> {
+    let mut z = zstd::Encoder::new(vec![], 15)?;
+    z.include_checksum(true)?;
+    let (mut b, mut n) = (vec![], vec![]);
+    for p in places {
+        b.clear();
+        n.clear();
+        p.write(p.kind.0 as u64, &mut b);
+        put_varint(&mut n, b.len() as u64);
+        z.write_all(&n)?;
+        z.write_all(&b)?;
+    }
+    Ok(z.finish()?)
+}
+
 /// Writes the file. Squares come in the order of their numbers.
 pub struct Writer<W: Write> {
     to: W,
@@ -212,26 +228,19 @@ impl<W: Write> Writer<W> {
 
     /// All places of one square, the best known first.
     pub fn put(&mut self, cell: u32, places: &[Place]) -> Result<()> {
-        if self.cells.last().is_some_and(|l| l.0 >= cell) {
-            return Err(broken("the squares are not in order"));
-        }
         if places.is_empty() {
             return Ok(());
         }
-        let mut z = zstd::Encoder::new(vec![], 15)?;
-        z.include_checksum(true)?;
-        let (mut b, mut n) = (vec![], vec![]);
-        for p in places {
-            b.clear();
-            n.clear();
-            p.write(p.kind.0 as u64, &mut b);
-            put_varint(&mut n, b.len() as u64);
-            z.write_all(&n)?;
-            z.write_all(&b)?;
+        self.put_packed(cell, &pack(places)?)
+    }
+
+    /// The same, packed before by [`pack`] in another thread.
+    pub fn put_packed(&mut self, cell: u32, frame: &[u8]) -> Result<()> {
+        if self.cells.last().is_some_and(|l| l.0 >= cell) {
+            return Err(broken("the squares are not in order"));
         }
-        let f = z.finish()?;
-        self.to.write_all(&f)?;
-        self.cells.push((cell, f.len() as u64));
+        self.to.write_all(frame)?;
+        self.cells.push((cell, frame.len() as u64));
         Ok(())
     }
 

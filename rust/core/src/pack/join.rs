@@ -26,6 +26,22 @@ pub struct Key {
     said: Vec<Kind>,
     phone: String,
     site: String,
+    /// Which letters stand beside each other in the name, and in the short one.
+    letters: (u128, u128),
+}
+
+/// One bit for each two letters that stand beside each other in a word.
+fn letters(s: &str) -> u128 {
+    s.as_bytes()
+        .windows(2)
+        .filter(|w| !w.contains(&b' '))
+        .fold(0, |m, w| m | 1 << ((w[0] as u32 * 31 + w[1] as u32) & 127))
+}
+
+/// Two names cannot be much more alike than this: a changed letter changes two of these bits.
+fn at_most(a: u128, b: u128, long: usize) -> f32 {
+    let differ = (a & !b).count_ones().max((b & !a).count_ones());
+    1.0 - (differ / 2) as f32 / long.max(3) as f32
 }
 
 impl Key {
@@ -33,6 +49,7 @@ impl Key {
         let name = latin(&plain(&p.name)).into_owned();
         Self {
             at: p.at,
+            letters: (letters(&name), letters(&without_kind(&name))),
             short: without_kind(&name),
             said: said(&name),
             name,
@@ -194,6 +211,21 @@ pub fn same(a: &Key, b: &Key) -> bool {
     if a.name == b.name || a.name.replace(' ', "") == b.name.replace(' ', "") {
         return true;
     }
+    // "Vee Bona" and "Vee Bona The Gift Junction".
+    let (less, more) = if a.short.len() < b.short.len() { (a, b) } else { (b, a) };
+    let starts = far <= NEAR / 2.0
+        && (less.short.contains(' ') || less.short.len() > 5 && far <= 25.0)
+        && more
+            .short
+            .strip_prefix(less.short.as_str())
+            .is_some_and(|r| r.starts_with(' '))
+        && !against(a.kind, b.kind);
+    // Most neighbours have quite other names. That is seen without comparing them letter by letter.
+    let most_short = at_most(a.letters.1, b.letters.1, a.short.len().max(b.short.len()));
+    let most_whole = at_most(a.letters.0, b.letters.0, a.name.len().max(b.name.len()));
+    if !starts && most_short.max(most_whole) <= if sure { 0.5 } else { ALIKE } {
+        return false;
+    }
     // The name says more about the kind than the list it is in.
     let of = |k: &Key| {
         let mut l: Vec<Kind> = k.said.iter().copied().filter(|k| !group(*k).is_empty()).collect();
@@ -215,15 +247,6 @@ pub fn same(a: &Key, b: &Key) -> bool {
     };
     // Two words with nothing in common, unless it is one name written together: "Club House", "Clubhouse".
     let apart = own_words(&a.short, &b.short) && whole < 0.9;
-    // "Vee Bona" and "Vee Bona The Gift Junction".
-    let (less, more) = if a.short.len() < b.short.len() { (a, b) } else { (b, a) };
-    let starts = far <= NEAR / 2.0
-        && (less.short.contains(' ') || less.short.len() > 5 && far <= 25.0)
-        && more
-            .short
-            .strip_prefix(less.short.as_str())
-            .is_some_and(|r| r.starts_with(' '))
-        && !against(a.kind, b.kind);
     // A hotel and the restaurant in it have one phone, so the names must have something in common.
     (names > ALIKE && !apart) || (starts && fa == fb) || (sure && names > 0.5)
 }
@@ -231,8 +254,59 @@ pub fn same(a: &Key, b: &Key) -> bool {
 /// Places by where they are, to find those that may be the same.
 #[derive(Default)]
 pub struct Grid {
-    squares: HashMap<(i32, i32), Vec<u32>>,
+    squares: HashMap<(i32, i32), Vec<Quick>>,
     keys: Vec<Key>,
+}
+
+/// Enough of a key to see that most of the neighbours are other places. In the middle of a large city there are thousands.
+#[derive(Clone, Copy)]
+struct Quick {
+    at: (f32, f32),
+    letters: (u128, u128),
+    long: (u16, u16),
+    /// Sums of phone and website, 0 for none.
+    same: (u32, u32),
+    /// The first letters of the short name.
+    first: [u8; 4],
+    i: u32,
+}
+
+fn sum(s: &str) -> u32 {
+    if s.is_empty() {
+        0
+    } else {
+        (crate::search::other_id(s) as u32).max(1)
+    }
+}
+
+impl Quick {
+    fn of(k: &Key, i: u32) -> Self {
+        let mut first = [0; 4];
+        first.iter_mut().zip(k.short.bytes()).for_each(|(f, b)| *f = b);
+        let long = |s: &str| s.len().min(u16::MAX as usize) as u16;
+        Self {
+            at: (k.at.0 as f32, k.at.1 as f32),
+            letters: k.letters,
+            long: (long(&k.name), long(&k.short)),
+            same: (sum(&k.phone), sum(&k.site)),
+            first,
+            i,
+        }
+    }
+
+    fn may_be(&self, o: &Quick, wide: f32) -> bool {
+        // A little more than 200 m, for what `f32` leaves out.
+        if (self.at.1 - o.at.1).abs() > 0.0019 || (self.at.0 - o.at.0).abs() > wide {
+            return false;
+        }
+        let one = |a: u32, b: u32| a != 0 && a == b;
+        if self.first == o.first || one(self.same.0, o.same.0) || one(self.same.1, o.same.1) {
+            return true;
+        }
+        let long = |a: u16, b: u16| a.max(b) as usize;
+        at_most(self.letters.0, o.letters.0, long(self.long.0, o.long.0)) > ALIKE
+            || at_most(self.letters.1, o.letters.1, long(self.long.1, o.long.1)) > ALIKE
+    }
 }
 
 /// Side of a square in degrees: about 220 m from north to south.
@@ -248,7 +322,10 @@ fn square(at: Point) -> (i32, i32) {
 impl Grid {
     pub fn put(&mut self, k: Key) -> usize {
         let i = self.keys.len();
-        self.squares.entry(square(k.at)).or_default().push(i as u32);
+        self.squares
+            .entry(square(k.at))
+            .or_default()
+            .push(Quick::of(&k, i as u32));
         self.keys.push(k);
         i
     }
@@ -256,14 +333,19 @@ impl Grid {
     /// The nearest one that is the same as this.
     pub fn same(&self, k: &Key) -> Option<usize> {
         let mut best: Option<(f64, usize)> = None;
+        let mine = Quick::of(k, 0);
+        let wide = (0.0019 / k.at.1.to_radians().cos().max(0.01)) as f32;
         for up in -1..=1 {
             let row = square((k.at.0, k.at.1 + up as f64 * SIDE));
             for x in row.0 - 1..=row.0 + 1 {
-                for &i in self.squares.get(&(x, row.1)).into_iter().flatten() {
-                    let o = &self.keys[i as usize];
+                for q in self.squares.get(&(x, row.1)).into_iter().flatten() {
+                    if !mine.may_be(q, wide) {
+                        continue;
+                    }
+                    let o = &self.keys[q.i as usize];
                     let d = metres(k.at, o.at);
                     if best.is_none_or(|b| d < b.0) && same(k, o) {
-                        best = Some((d, i as usize));
+                        best = Some((d, q.i as usize));
                     }
                 }
             }
