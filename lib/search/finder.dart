@@ -18,6 +18,7 @@ import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
 import '../map/yf_map.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import 'along.dart';
 import 'links.dart';
@@ -64,6 +65,15 @@ class Finder extends ChangeNotifier {
 
   /// The map alone decides where to rank from, not the person. After "Search this area".
   bool here = false;
+
+  /// Where nothing is saved, the places around are loaded from the world files as soon as somebody wants to search. A list that
+  /// has places near already is not made again: nothing moves under a finger.
+  Future<void> bringAround() async {
+    final at = box.read(meProvider).at ?? ((view.$1 + view.$3) / 2, (view.$2 + view.$4) / 2);
+    if ((await box.read(engineProvider.future)).covers(at) || _gone) return;
+    if (await box.read(areaOnlineProvider).index(at) == null || _gone) return;
+    if (!empty && (answer?.near.isEmpty ?? true)) await again();
+  }
 
   final _run = Latest(), _wayRun = Latest();
   Timer? _wait;

@@ -4,7 +4,7 @@ name: far
 on:
   # A workflow that is not on main yet cannot be started by hand, so a change of the measuring starts it too.
   push:
-    paths: [tool/speed_far.dart, .github/workflows/far.yml]
+    paths: [tool/speed_far.dart, rust/core/src/omt.rs, .github/workflows/far.yml]
   workflow_dispatch:
     inputs:
       release: { description: "World files to measure", default: "world-202612" }
@@ -16,7 +16,7 @@ jobs:
   speed:
     strategy:
       fail-fast: false
-      matrix: { os: [ubuntu-24.04, macos-15] }
+      matrix: { os: [ubuntu-24.04] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -30,6 +30,9 @@ jobs:
       - run: cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
       - run: flutter pub get
       - run: flutter test --dart-define=WORLD=${{ inputs.release || 'world-202612' }} tool/speed_far.dart
+      # The pieces that were just recorded are the test of the converter.
+      - run: cargo test --manifest-path rust/Cargo.toml -p yfgo-core omt -- --nocapture
+        env: { YFGO_OMT: '${{ github.workspace }}/build/far' }
       - run: cat build/far/numbers.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: 'far-${{ matrix.os }}', path: build/far }

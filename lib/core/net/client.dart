@@ -104,6 +104,9 @@ class YfClient {
   final Map<String, Future<Answer>> _same = {};
   final Set<HttpClientRequest> _running = {};
 
+  /// Answers that were saved with a region: looked at before anybody is asked, also when "Only offline" is on.
+  Future<Uint8List?> Function(Uri uri)? shelf;
+
   String get agent => 'yfgo/$version (+https://github.com/qa-p1/yfgo)';
 
   /// Asks for an address. [keep] is how long the answer may be used again without asking. When there is no connection an
@@ -120,6 +123,17 @@ class YfClient {
   }) {
     // Without [follow] the answer says where it leads in `headers['location']`, and nobody else is asked.
     if (keep == null || !follow) return _ask('GET', uri, why, range, headers, null, limit, cancelled, follow);
+    if (shelf != null && range == null) {
+      return shelf!(uri).then((b) {
+        if (b == null) return _once(uri, why, range, keep, headers, limit);
+        _note(uri.host, why, 0, true);
+        return Answer(200, b, kept: true);
+      });
+    }
+    return _once(uri, why, range, keep, headers, limit);
+  }
+
+  Future<Answer> _once(Uri uri, Why why, Range? range, Duration keep, Map<String, String> headers, Duration limit) {
     final name = '$uri|${range?.from}-${range?.to}';
     return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() {
       _same.remove(name); // in a block: given back, it would wait for itself

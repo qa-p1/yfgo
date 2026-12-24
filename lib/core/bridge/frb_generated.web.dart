@@ -76,6 +76,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPackingPtr =>
       wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
 
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPicturesPtr =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures;
+
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPiecesPtr =>
       wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
 
@@ -155,6 +158,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfPacking dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw);
+
+  @protected
+  YfPictures dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    dynamic raw,
+  );
 
   @protected
   YfPieces dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
@@ -247,6 +255,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfPacking dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw);
 
   @protected
+  YfPictures dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(dynamic raw);
+
+  @protected
   YfPieces dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
 
   @protected
@@ -327,6 +338,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfPacking dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(dynamic raw);
+
+  @protected
+  YfPictures dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(dynamic raw);
 
   @protected
   YfPieces dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(dynamic raw);
@@ -697,6 +711,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<YfPieceId> dco_decode_list_yf_piece_id(dynamic raw);
+
+  @protected
+  List<YfPieceName> dco_decode_list_yf_piece_name(dynamic raw);
+
+  @protected
+  List<YfPlace> dco_decode_list_yf_place(dynamic raw);
 
   @protected
   List<YfRange> dco_decode_list_yf_range(dynamic raw);
@@ -1341,6 +1361,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfPictures sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   YfPieces sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
@@ -1481,6 +1506,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  YfPictures sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   YfPieces sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     SseDeserializer deserializer,
   );
@@ -1603,6 +1633,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfPacking sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPictures sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
     SseDeserializer deserializer,
   );
 
@@ -1995,6 +2030,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<YfPieceId> sse_decode_list_yf_piece_id(SseDeserializer deserializer);
+
+  @protected
+  List<YfPieceName> sse_decode_list_yf_piece_name(SseDeserializer deserializer);
+
+  @protected
+  List<YfPlace> sse_decode_list_yf_place(SseDeserializer deserializer);
 
   @protected
   List<YfRange> sse_decode_list_yf_range(SseDeserializer deserializer);
@@ -2654,6 +2695,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    YfPictures self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
@@ -2822,6 +2869,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    YfPictures self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     YfPieces self,
     SseSerializer serializer,
@@ -2974,6 +3027,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     YfPacking self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    YfPictures self,
     SseSerializer serializer,
   );
 
@@ -3390,6 +3449,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_yf_piece_id(List<YfPieceId> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_piece_name(List<YfPieceName> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_place(List<YfPlace> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_range(List<YfRange> self, SseSerializer serializer);
@@ -4112,6 +4177,16 @@ class RustLibWire implements BaseWire {
   ) => wasmModule
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(ptr);
 
+  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(ptr);
+
+  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(ptr);
+
   void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     int ptr,
   ) => wasmModule
@@ -4350,6 +4425,12 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
   external void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
     int ptr,
   );
+
+  external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(int ptr);
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPictures(int ptr);
 
   external void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
     int ptr,

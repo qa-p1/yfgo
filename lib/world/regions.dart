@@ -27,6 +27,9 @@ class Region {
     required this.parts,
     this.made = 0,
     this.auto = false,
+    this.versions = const {},
+    this.names = const {},
+    this.uses = const [],
   });
 
   factory Region.fromJson(Directory folder, Map<String, Object?> j) => Region(
@@ -38,6 +41,17 @@ class Region {
       for (final e in ((j['parts'] as Map?) ?? const {}).entries)
         ?Part.values.asNameMap()[e.key]: (e.value as Map)['size'] as int? ?? 0,
     },
+    versions: {
+      for (final e in ((j['parts'] as Map?) ?? const {}).entries)
+        if ((e.value as Map)['version'] is String) ?Part.values.asNameMap()[e.key]: '${(e.value as Map)['version']}',
+    },
+    names: {
+      for (final e in ((j['parts'] as Map?) ?? const {}).entries)
+        // A name with a path in it is from somebody who wants to write elsewhere.
+        if ((e.value as Map)['file'] case final String n when RegExp(r'^[\w.-]+$').hasMatch(n))
+          ?Part.values.asNameMap()[e.key]: n,
+    },
+    uses: [for (final u in j['uses'] as List? ?? const []) '$u'],
     made: j['made'] as int? ?? 0,
     auto: j['auto'] == true,
   );
@@ -57,18 +71,53 @@ class Region {
   /// yfgo loaded it by itself: the area around you, or a trip.
   final bool auto;
 
+  /// Which data each part was made from, so that an update knows what is new.
+  final Map<Part, String> versions;
+
+  /// The names of files that are not the usual ones: an update writes a new file beside the old one.
+  final Map<Part, String> names;
+
+  /// Other regions that have pieces of the map which this one shows too. Shared pieces are on the device once.
+  final List<String> uses;
+
   int get size => parts.values.fold(0, (a, b) => a + b);
-  String file(Part p) =>
-      '${folder.path}/${switch (p) {
-        Part.map => 'map.pmtiles',
-        Part.routes => 'routes.rd5s',
-        Part.places => 'places.yfs',
-        Part.heights => 'heights.pmtiles',
-        Part.satellite => 'satellite.pmtiles',
-        Part.stories => 'stories.db',
-        Part.photos => 'photos.db',
-        Part.times => 'times.yft',
-      }}';
+  String file(Part p) => '${folder.path}/${names[p] ?? usualName(p)}';
+
+  static String usualName(Part p) => switch (p) {
+    Part.map => 'map.pmtiles',
+    Part.routes => 'routes.rd5s',
+    Part.places => 'places.yfs',
+    Part.heights => 'heights.pmtiles',
+    Part.satellite => 'satellite.pmtiles',
+    Part.stories => 'stories.db',
+    Part.photos => 'photos.db',
+    Part.times => 'times.yft',
+  };
+
+  Region copy({
+    String? name,
+    String? shape,
+    Map<Part, int>? parts,
+    int? made,
+    bool? auto,
+    Map<Part, String>? versions,
+    Map<Part, String>? names,
+    List<String>? uses,
+  }) => Region(
+    folder: folder,
+    id: id,
+    name: name ?? this.name,
+    shape: shape ?? this.shape,
+    parts: parts ?? this.parts,
+    made: made ?? this.made,
+    auto: auto ?? this.auto,
+    versions: versions ?? this.versions,
+    names: names ?? this.names,
+    uses: uses ?? this.uses,
+  );
+
+  /// Writes `region.json`.
+  Future<void> save() => Folder.write(File('${folder.path}/region.json'), utf8.encode(jsonEncode(toJson())));
 
   Map<String, Object?> toJson() => {
     'v': 1,
@@ -76,8 +125,9 @@ class Region {
     'name': name,
     'shape': jsonDecode(shape),
     'parts': {
-      for (final e in parts.entries) e.key.name: {'size': e.value},
+      for (final e in parts.entries) e.key.name: {'size': e.value, 'version': ?versions[e.key], 'file': ?names[e.key]},
     },
+    if (uses.isNotEmpty) 'uses': uses,
     'made': made,
     'auto': auto,
   };
@@ -95,9 +145,13 @@ class Regions extends Notifier<List<Region>> {
   /// Looks at the folders before the first frame.
   static Future<void> open() async => _first = await _read(Settings.early(regionFolders));
 
-  static Future<List<Region>> _read(List<String> more) async {
+  static Future<List<Region>> _read(List<String> more) =>
+      read([Folder.folder('regions'), for (final m in more) Directory(m)]);
+
+  /// The regions in some folders, newest data first.
+  static Future<List<Region>> read(List<Directory> roots) async {
     final out = <Region>[];
-    for (final root in [Folder.folder('regions'), for (final m in more) Directory(m)]) {
+    for (final root in roots) {
       if (!await root.exists()) continue; // the card is not in the phone now
       await for (final d in root.list()) {
         final f = File('${d.path}/region.json');
@@ -116,6 +170,25 @@ class Regions extends Notifier<List<Region>> {
   List<Region> build() => _first;
 
   Future<void> again() async => state = _first = await _read(ref.read(settingsProvider.notifier).get(regionFolders));
+}
+
+/// Small areas that were loaded by themselves because somebody searched or asked for a way where nothing is saved. They are
+/// regions without a map, are not shown as such, and the oldest go: see `area_online.dart`.
+final nearAreasProvider = NotifierProvider<NearAreas, List<Region>>(NearAreas.new);
+
+class NearAreas extends Notifier<List<Region>> {
+  @override
+  List<Region> build() {
+    _read();
+    return const [];
+  }
+
+  Future<void> _read() async {
+    final l = await Regions.read([Folder.folder('near')]);
+    if (ref.mounted && l.isNotEmpty) state = l;
+  }
+
+  Future<void> again() async => state = await Regions.read([Folder.folder('near')]);
 }
 
 /// All saved regions as one map, one index and one net of streets. Made new when a region comes or goes.
@@ -167,7 +240,7 @@ final engineProvider = AsyncNotifierProvider<EngineNow, Engine>(EngineNow.new);
 class EngineNow extends AsyncNotifier<Engine> {
   @override
   Future<Engine> build() async {
-    final regions = ref.watch(regionsProvider);
+    final regions = [...ref.watch(regionsProvider), ...ref.watch(nearAreasProvider)];
     final (smallMap, smallIndex) = await smallWorld();
     List<String> files(Part p) => [
       for (final r in regions)

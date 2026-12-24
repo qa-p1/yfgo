@@ -31,6 +31,9 @@ abstract class YfIndex implements RustOpaqueInterface {
   /// How many places of these kinds lie inside a shape.
   Future<PlatformInt64> countInside({required YfFilter only, required YfStop stop});
 
+  /// The most known places that Wikidata has, the best one first.
+  Future<List<YfPlace>> famous({required int most});
+
   /// Finds what the words mean. A new letter should stop the search before.
   Future<YfAnswer> find({required YfAsk ask, required YfStop stop});
 

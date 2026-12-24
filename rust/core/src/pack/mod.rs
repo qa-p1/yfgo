@@ -41,6 +41,31 @@ pub fn make_index(work: &Work, to: &Path, stop: &Stop, on: &mut dyn FnMut(f32)) 
     Ok(n)
 }
 
+/// Writes an index from the places of the world alone: all of the loaded squares, for a place without a saved map.
+pub fn make_places(list: &List, load: &Load, to: &Path, made: i64, stop: &Stop) -> Result<usize> {
+    let mut index = Builder::new(to)?;
+    let mut areas = pieces::Areas::default();
+    let mut fill = || -> Result<()> {
+        load.each(list, stop, &mut |p| {
+            areas.put(&p);
+            Ok(())
+        })?;
+        load.each(list, stop, &mut |mut p| {
+            if p.area.is_empty() || !p.area.contains(',') {
+                p.area = areas.of(p.at, &p.name);
+            }
+            index.put(&p)
+        })
+    };
+    if let Err(e) = fill() {
+        index.forget();
+        return Err(e);
+    }
+    let n = index.len();
+    index.finish(made, stop)?;
+    Ok(n)
+}
+
 fn fill(work: &Work, index: &mut Builder, stop: &Stop, on: &mut dyn FnMut(f32)) -> Result<()> {
     let found = pieces::read(work.map, index, stop, &mut |f| on(f * 0.5))?;
     let mut left: HashSet<u64> = found.places.ids().into_iter().collect();

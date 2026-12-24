@@ -24,6 +24,7 @@ import '../map/kinds.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../place/place.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import 'search.dart';
 
@@ -209,7 +210,8 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
     _for = at;
     _when = Clock.unix;
     try {
-      final index = (await ref.read(engineProvider.future)).index;
+      // Where nothing is saved, the places around come from the world files.
+      final index = await ref.read(areaOnlineProvider).index(at) ?? (await ref.read(engineProvider.future)).index;
       final now = ref.read(weatherProvider(weatherAt(at))).value?.now;
       final l = index == null
           ? const <AroundPart>[]

@@ -470,6 +470,70 @@ pub fn write_region(
     job.finish()
 }
 
+/// Leaves out what other saved regions have already, so that regions that lie over each other keep shared pieces once.
+pub fn leave_out(p: &mut Pieces, others: &[MapFile]) {
+    let left: Vec<Entry> = std::mem::take(&mut p.entries)
+        .into_iter()
+        .filter(|e| {
+            !others
+                .iter()
+                .any(|o| (0..e.run.max(1)).all(|i| o.entry(e.id + i as u64).is_some()))
+        })
+        .collect();
+    let deepest = p.head.zoom;
+    *p = Pieces::new(left, p.head.clone());
+    p.head.zoom = deepest;
+}
+
+/// Writes one map with all pieces of a shape that some files have together: when a region that others shared with goes, and
+/// before one is given to somebody else. `files`: the best first.
+pub fn join_maps(
+    files: &[std::path::PathBuf],
+    shape: &crate::area::Shape,
+    to: &Path,
+    stop: &crate::Stop,
+) -> Result<()> {
+    let maps = files.iter().map(|f| MapFile::open(f)).collect::<Result<Vec<_>>>()?;
+    let first = maps.first().ok_or_else(|| Error::Nothing("there is no map".into()))?;
+    let b = shape.bounds().map_or(first.head.bounds, |b| {
+        if b.west <= b.east {
+            [b.west, b.south, b.east, b.north]
+        } else {
+            [-180.0, b.south, 180.0, b.north]
+        }
+    });
+    let (low, deep) = maps
+        .iter()
+        .fold((30, 0), |z, m| (m.head.zoom.0.min(z.0), m.head.zoom.1.max(z.1)));
+    let mut about: serde_json::Value = serde_json::from_str(&first.about()?).unwrap_or(serde_json::json!({}));
+    if let Some(m) = about.as_object_mut() {
+        m.insert("yfgo:made".into(), first.made.into());
+    }
+    let mut w = crate::area::format::Writer::new(
+        to,
+        (low, deep),
+        b,
+        first.head.kind,
+        first.head.tiles,
+        &about.to_string(),
+    )?;
+    for (i, id) in shape.cover((low, deep)).into_iter().flatten().enumerate() {
+        if i % 1024 == 0 && stop.stopped() {
+            return Err(Error::Stopped);
+        }
+        let Some(m) = maps
+            .iter()
+            .filter(|m| m.head.tiles == first.head.tiles)
+            .find_map(|m| m.by_number(id))
+        else {
+            continue;
+        };
+        let (z, x, y) = crate::area::format::piece_of(id);
+        w.put(z, x, y, m)?;
+    }
+    w.finish()
+}
+
 /// Reads every piece once. For a region that came from somebody else, or a disk that is not trusted.
 pub fn whole(path: &Path, stop: &crate::Stop) -> Result<()> {
     let f = MapFile::open(path)?;
@@ -484,6 +548,43 @@ pub fn whole(path: &Path, stop: &crate::Stop) -> Result<()> {
         }
         Ok(())
     })
+}
+
+#[cfg(test)]
+mod shared {
+    use super::*;
+    use crate::area::kept::{until, Kept};
+    use crate::area::Shape;
+    use crate::testing::{file, folder};
+
+    #[test]
+    fn regions_over_each_other_keep_a_piece_once() {
+        let dir = folder("shared");
+        let mut far = std::fs::File::open(file("cp.pmtiles")).unwrap();
+        let (a, b) = (
+            Shape::square(77.205, 28.62, 77.22, 28.64),
+            Shape::square(77.212, 28.62, 77.23, 28.64),
+        );
+        let mut kept = Kept::new();
+        let mut get =
+            |s: &Shape, far: &mut std::fs::File| until(&mut kept, far, &mut |k: &mut Kept| k.pieces(s, 15)).unwrap();
+        let pa = get(&a, &mut far);
+        let (fa, fb) = (dir.join("a.pmtiles"), dir.join("b.pmtiles"));
+        write_region(&mut far, &pa, &fa, None, &mut |_| Go::On).unwrap();
+        let whole = get(&b, &mut far);
+        let mut pb = whole.clone();
+        leave_out(&mut pb, &[MapFile::open(&fa).unwrap()]);
+        assert!(!pb.entries.is_empty() && pb.entries.len() < whole.entries.len() && pb.bytes < whole.bytes);
+        write_region(&mut far, &pb, &fb, None, &mut |_| Go::On).unwrap();
+        // The first one goes: the second gets what it had from it.
+        let fc = dir.join("c.pmtiles");
+        join_maps(&[fb, fa], &b, &fc, &crate::Stop::new()).unwrap();
+        let c = MapFile::open(&fc).unwrap();
+        let source = MapFile::open(&file("cp.pmtiles")).unwrap();
+        for e in &whole.entries {
+            assert_eq!(c.by_number(e.id), source.by_number(e.id));
+        }
+    }
 }
 
 #[cfg(test)]

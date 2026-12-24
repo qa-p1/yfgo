@@ -33,6 +33,14 @@ Future<PlatformInt64> yfMakeIndex({
   howFar: howFar,
 );
 
+/// Writes a search index from the loaded places alone, for around a point where no map is saved.
+Future<PlatformInt64> yfMakePlaces({
+  required YfPlacesLoad places,
+  required String to,
+  required PlatformInt64 made,
+  required YfStop stop,
+}) => RustLib.instance.api.crateApiPackYfMakePlaces(places: places, to: to, made: made, stop: stop);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfHowFar>>
 abstract class YfHowFar implements RustOpaqueInterface {
   static Future<YfHowFar> default_() => RustLib.instance.api.crateApiPackYfHowFarDefault();
@@ -41,6 +49,31 @@ abstract class YfHowFar implements RustOpaqueInterface {
 
   /// 0 to 1.
   double part_();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfPictures>>
+abstract class YfPictures implements RustOpaqueInterface {
+  /// `kind`: `png`, `jpg` or `webp`. `about`: JSON with the credit.
+  static Future<YfPictures> begin({
+    required String to,
+    required int lowest,
+    required int deepest,
+    required YfShape shape,
+    required String kind,
+    required String about,
+  }) => RustLib.instance.api.crateApiPackYfPicturesBegin(
+    to: to,
+    lowest: lowest,
+    deepest: deepest,
+    shape: shape,
+    kind: kind,
+    about: about,
+  );
+
+  Future<void> finish();
+
+  /// One piece, in the order that `YfShape::pieces` gives them.
+  Future<void> put({required int z, required int x, required int y, required List<int> picture});
 }
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfPlacesLoad>>

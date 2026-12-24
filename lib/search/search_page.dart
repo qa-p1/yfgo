@@ -63,6 +63,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
   void initState() {
     super.initState();
     _find = Finder(ProviderScope.containerOf(context, listen: false), pick: _picks)..addListener(_changed);
+    unawaited(_find.bringAround().catchError((_) {})); // no connection: what is saved is searched
     if (widget.words.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _enter(widget.words));
     } else if (widget.listen) {

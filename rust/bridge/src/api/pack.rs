@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use yfgo_core::pack::cells::{List, Load};
-use yfgo_core::pack::{make_index, Work};
+use yfgo_core::pack::{make_index, make_places, Work};
 use yfgo_core::tiles::File;
 
 /// The list of the world's places (`places.list`), kept by the app for each month.
@@ -116,4 +116,67 @@ pub fn yf_make_index(
         how_far.part.store((f * 1000.0) as u32, Ordering::Relaxed)
     })?;
     Ok(n as i64)
+}
+
+/// Writes a search index from the loaded places alone, for around a point where no map is saved.
+pub fn yf_make_places(places: YfPlacesLoad, to: String, made: i64, stop: &YfStop) -> Result<i64, YfError> {
+    let load = places.lock();
+    Ok(make_places(&places.list, &load, &PathBuf::from(to), made, &stop.inner)? as i64)
+}
+
+/// A map file of pictures that the app loaded one by one, such as satellite pictures.
+#[frb(opaque)]
+pub struct YfPictures {
+    inner: Mutex<Option<yfgo_core::area::format::Writer>>,
+}
+
+impl YfPictures {
+    /// `kind`: `png`, `jpg` or `webp`. `about`: JSON with the credit.
+    pub fn begin(
+        to: String,
+        lowest: u8,
+        deepest: u8,
+        shape: &YfShape,
+        kind: String,
+        about: String,
+    ) -> Result<YfPictures, YfError> {
+        let b = shape.inner.bounds();
+        let bounds = b.map_or([-180.0, -85.0, 180.0, 85.0], |b| {
+            if b.west <= b.east {
+                [b.west, b.south, b.east, b.north]
+            } else {
+                [-180.0, b.south, 180.0, b.north]
+            }
+        });
+        let kind = match kind.as_str() {
+            "png" => 2,
+            "webp" => 4,
+            _ => 3,
+        };
+        let to = PathBuf::from(to);
+        let w = yfgo_core::area::format::Writer::new(
+            &to,
+            (lowest, deepest),
+            bounds,
+            kind,
+            yfgo_core::area::Pack::Plain,
+            &about,
+        )?;
+        Ok(Self {
+            inner: Mutex::new(Some(w)),
+        })
+    }
+    /// One piece, in the order that `YfShape::pieces` gives them.
+    pub fn put(&self, z: u8, x: u32, y: u32, picture: Vec<u8>) -> Result<(), YfError> {
+        match self.inner.lock().unwrap_or_else(|p| p.into_inner()).as_mut() {
+            Some(w) => Ok(w.put(z, x, y, &picture)?),
+            None => Ok(()),
+        }
+    }
+    pub fn finish(&self) -> Result<(), YfError> {
+        match self.inner.lock().unwrap_or_else(|p| p.into_inner()).take() {
+            Some(w) => Ok(w.finish()?),
+            None => Ok(()),
+        }
+    }
 }
