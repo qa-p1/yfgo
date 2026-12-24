@@ -257,6 +257,40 @@ impl Found {
         };
         self.pieces.iter().map(|p| p.metres * l(p)).sum::<f64>() / self.metres.max(1.0)
     }
+    /// The way as bytes, to keep it or to send it to another device.
+    pub fn save(&self) -> crate::Result<Vec<u8>> {
+        let text = serde_json::to_vec(self).map_err(|e| crate::Error::Broken(e.to_string()))?;
+        Ok(zstd::encode_all(text.as_slice(), 3)?)
+    }
+
+    pub fn load(data: &[u8]) -> crate::Result<Self> {
+        use std::io::Read;
+        let mut text = vec![];
+        zstd::stream::read::Decoder::new(data)?
+            .take(256 << 20)
+            .read_to_end(&mut text)?;
+        let f: Found = serde_json::from_slice(&text).map_err(|e| crate::Error::Broken(e.to_string()))?;
+        f.is_whole()
+            .then_some(f)
+            .ok_or_else(|| crate::Error::Broken("the saved way is damaged".into()))
+    }
+
+    /// Whether all its numbers point to something that is there.
+    pub fn is_whole(&self) -> bool {
+        let n = self.line.len();
+        let fits = |i: u32| (i as usize) < n;
+        n > 1
+            && !self.steps.is_empty()
+            && (self.heights.is_empty() || self.heights.len() == n)
+            && self.steps.iter().all(|s| fits(s.at))
+            && self.pieces.iter().all(|p| fits(p.from) && fits(p.to) && p.from < p.to)
+            && self
+                .legs
+                .iter()
+                .all(|l| fits(l.from) && fits(l.to) && l.track.0 <= l.track.1 && l.track.1 as usize <= self.track.len())
+            && self.line.iter().all(|p| p.0.is_finite() && p.1.is_finite())
+    }
+
     /// The turns that a person has to make.
     pub fn turns(&self) -> usize {
         let no = |a: Act| matches!(a, Act::Start | Act::Stop | Act::Arrive | Act::Straight | Act::Merge);

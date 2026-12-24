@@ -170,6 +170,16 @@ pub struct State {
     pub ways: Ways,
 }
 
+impl State {
+    pub fn save(&self) -> Result<String> {
+        serde_json::to_string(self).map_err(|e| Error::Broken(e.to_string()))
+    }
+
+    pub fn load(text: &str) -> Result<Self> {
+        serde_json::from_str(text).map_err(|e| Error::Broken(e.to_string()))
+    }
+}
+
 /// Something with a name that is seen from the street, from `Index::near`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Mark {
@@ -272,14 +282,7 @@ impl Guide {
 
     pub fn load(text: &str, words: &Talk) -> Result<Self> {
         let (way, state): (Found, State) = serde_json::from_str(text).map_err(|e| Error::Broken(e.to_string()))?;
-        let fits = |i: u32| (i as usize) < way.line.len();
-        let whole = way.line.len() > 1
-            && !way.steps.is_empty()
-            && way.steps.iter().all(|s| fits(s.at))
-            && way.pieces.iter().all(|p| fits(p.from) && fits(p.to) && p.from < p.to)
-            && way.legs.iter().all(|l| fits(l.from) && fits(l.to))
-            && way.line.iter().all(|p| p.0.is_finite() && p.1.is_finite());
-        if !whole {
+        if !way.is_whole() {
             return Err(Error::Broken("the saved trip is damaged".into()));
         }
         Ok(Self::resume(way, words, state))

@@ -1,4 +1,5 @@
 //! Metro, bus and train without internet: the timetables of a city in one small file, and trips from door to door with it.
+mod door;
 mod gtfs;
 mod plan;
 mod times;

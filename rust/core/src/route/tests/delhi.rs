@@ -402,6 +402,23 @@ fn heights_and_hardness_of_a_ride() {
     assert!(h.iter().all(|x| x.slope.abs() < 25.0));
 }
 
+#[test]
+fn a_way_is_kept_and_read_again() {
+    let mut r = roads();
+    let f = one(&mut r, HERE, TOMB, By::Car, Wish::Fast);
+    let b = f.save().unwrap();
+    let g = Found::load(&b).unwrap();
+    assert!(f.steps.len() == g.steps.len() && f.track == g.track && f.line.len() == g.line.len());
+    assert!((f.seconds - g.seconds).abs() < 1e-6);
+    for i in 0..200 {
+        let mut c = b.clone();
+        let n = i * 131 % b.len();
+        c[n] ^= 1 << (i % 8);
+        let _ = Found::load(&c);
+        assert!(Found::load(&b[..n]).is_err());
+    }
+}
+
 /// Prints what the search gives for a person to look at: `cargo test look_at -- --ignored --nocapture`.
 #[test]
 #[ignore]

@@ -700,3 +700,34 @@ fn big_city() {
         s.elapsed()
     );
 }
+
+#[test]
+fn the_walks_are_real_ways() {
+    let t = Times::read(&[&zip(&metro())]).unwrap();
+    let mut r = crate::route::tests::delhi::roads();
+    let stop = crate::Stop::new();
+    let (a, b) = (crate::route::tests::delhi::HERE, crate::route::tests::delhi::TOMB);
+    for by in [false, true] {
+        let mut q = ask(a, crate::go(b, 270.0, 900.0), delhi(THURSDAY, 10, 0));
+        q.extra.ride.arrive_by = by;
+        let l = t.plan_on(&q, &mut r, &stop).unwrap();
+        assert!(!l.is_empty());
+        for x in &l {
+            whole(x);
+            assert!(if by { x.arrive <= q.when } else { x.leave >= q.when });
+            for p in [&x.parts[0], x.parts.last().unwrap()] {
+                let long: f64 = p.line.windows(2).map(|w| metres(w[0], w[1])).sum();
+                assert!(
+                    p.line.len() > 3 && (long - p.metres).abs() < 30.0,
+                    "{long} {}",
+                    p.metres
+                );
+            }
+        }
+    }
+    // Without streets the guess stays.
+    let empty = Folder::new("nostreets");
+    let mut none = crate::route::Roads::open(std::slice::from_ref(&empty.0)).unwrap();
+    let q = ask(a, at(22), delhi(THURSDAY, 10, 0));
+    assert_eq!(t.plan_on(&q, &mut none, &stop).unwrap(), t.plan(&q));
+}
