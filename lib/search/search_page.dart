@@ -192,7 +192,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
                     autofocus: widget.words.isEmpty && !widget.listen,
                     onPage: true,
                     icon: Ph.magnifyingGlass,
-                    hint: w('Place, street, code or a question'),
+                    hint: w('Place, street or question'),
                     keyboard: TextInputType.webSearch,
                     onChanged: _type,
                     onSubmitted: _enter,

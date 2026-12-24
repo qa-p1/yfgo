@@ -730,6 +730,22 @@ impl Index {
             let key = self.files[c.file].key(c.i);
             let name = key.split('\n').next().unwrap_or("");
             let group = kinds().about(c.hot.kind).group.as_str();
+            // A station with a point for each line, or a quarter that is in the map twice, is one thing and no chain.
+            let same = match group {
+                "move" => 600.0,
+                "sight" | "park" | "public" | "faith" => 300.0,
+                "area" if kinds().about(c.hot.kind).id != "street" => 6_000.0,
+                _ => 0.0,
+            };
+            let twice = |o: &Cand| {
+                metres(o.hot.at, c.hot.at) < same
+                    && kinds().about(o.hot.kind).group == group
+                    && (group != "area" || o.hot.kind == c.hot.kind)
+                    && self.files[o.file].key(o.i).split('\n').next() == Some(name)
+            };
+            if same > 0.0 && !name.is_empty() && out.iter().any(|(o, _)| twice(o)) {
+                continue;
+            }
             // Two towns with one name are two towns, and what has no name is no chain.
             let single = name.is_empty() || matches!(group, "area" | "nature");
             if !single {

@@ -29,9 +29,7 @@ const searchOnline = Setting('search.online', true);
 /// One search with everything it found. The page listens to it. What was found on the device comes first, and what comes later
 /// from the internet is put below, so nothing that is seen moves.
 class Finder extends ChangeNotifier {
-  Finder(this.box, {this.pick = false}) {
-    view = box.read(mapProvider).seen;
-  }
+  Finder(this.box, {this.pick = false});
 
   final ProviderContainer box;
 
@@ -62,7 +60,7 @@ class Finder extends ChangeNotifier {
   final Set<String> without = {};
 
   /// The box of the map that is searched. It changes only when the person says "Search this area" or types after moving the map.
-  late (double, double, double, double) view;
+  late (double, double, double, double) view = box.read(mapProvider).seen;
 
   /// The map alone decides where to rank from, not the person. After "Search this area".
   bool here = false;
