@@ -2,10 +2,13 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
 import '../core/page.dart';
+import '../core/settings.dart';
 import 'auto.dart';
 import 'download.dart';
 import 'draw_page.dart';
 import 'hand_page.dart';
+import 'night.dart';
+import 'notice.dart';
 import 'offline_page.dart';
 import 'online.dart';
 import 'region_page.dart';
@@ -22,7 +25,9 @@ final worldPart = PartOfApp(
       ..read(shelfProvider)
       ..read(downloadsProvider)
       ..read(autoProvider)
-      ..read(updatesProvider);
+      ..read(updatesProvider)
+      ..read(noticeProvider);
+    ref.listenManual(setting(updatesAlone), (_, on) => planNight(on).ignore(), fireImmediately: true);
   },
   routes: [
     yfRoute('/offline', (context, s) => const OfflinePage()),

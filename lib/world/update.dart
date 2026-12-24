@@ -52,13 +52,14 @@ class Updates {
   final Ref _ref;
   Timer? _clock;
 
-  Future<int> look() async {
+  /// [woken]: the system has chosen this moment, at night on Wi-Fi or while the phone charges.
+  Future<int> look({bool woken = false}) async {
     final s = _ref.read(settingsProvider.notifier);
     if (!s.get(updatesAlone) || s.get(onlyOffline)) return 0;
     final now = DateTime.fromMillisecondsSinceEpoch(Clock.unix * 1000);
     final regions = [
       for (final r in _ref.read(regionsProvider))
-        if (mayUpdate(line: _ref.read(lineProvider), now: now, made: r.made)) r,
+        if (woken || mayUpdate(line: _ref.read(lineProvider), now: now, made: r.made)) r,
     ];
     if (regions.isEmpty) return 0;
     try {

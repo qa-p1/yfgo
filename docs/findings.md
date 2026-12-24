@@ -127,6 +127,8 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
   test recordings on Linux: 1.0 s for 6.6 s of speech and 1.5 s for 16.7 s, after 27 s of unpacking.
 - `qr` 4.0.1 (BSD-3) makes the squares to scan. `image_picker` 1.2.4 (BSD-3) takes a picture.
 - `connectivity_plus` 7.3.1 (BSD-3) tells Wi-Fi from mobile data, so large things wait for Wi-Fi.
+- `workmanager` 0.10.11 (MIT) wakes yfgo at night for new maps, on Android and iOS. `fs4` 1.1.1 (MIT or Apache-2.0) in the bridge says how
+  much room is free.
 - `p256` 0.13 (Apache-2.0 or MIT) in the core signs reviews for Mangrove.
 - Piper voices no longer speak with `sherpa_onnx` 2: it lost the part that turned letters into sounds, and answers with an empty sound. So
   the natural voice is Supertonic 3 (model OpenRAIL-M, code MIT, 129 MB): one model, ten voices, 17 of the 26 languages of guidance. On
