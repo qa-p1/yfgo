@@ -16,10 +16,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       ShellRoute(
         builder: (context, state, child) => AppShell(at: state.uri.path, child: child),
-        routes: [
-          yfRoute('/', (context, state) => const HomePage()),
-          for (final p in parts) ...p.routes,
-        ],
+        routes: [yfRoute('/', (context, state) => const HomePage()), for (final p in parts) ...p.routes],
       ),
     ],
     errorPageBuilder: (context, state) => MapRoutePage<void>(key: state.pageKey, child: const HomePage()),

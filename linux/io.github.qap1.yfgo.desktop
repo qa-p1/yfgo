@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=yfgo
+Comment=Free private maps that work without internet
+Exec=yfgo %u
+Icon=io.github.qap1.yfgo
+Categories=Utility;Maps;Geography;
+MimeType=x-scheme-handler/geo;x-scheme-handler/yfgo;application/gpx+xml;application/vnd.google-earth.kml+xml;application/geo+json;
+Keywords=map;route;navigation;offline;gps;
+StartupWMClass=io.github.qap1.yfgo

@@ -34,7 +34,7 @@ class Region {
     shape: jsonEncode(j['shape'] ?? const {}),
     parts: {
       for (final e in ((j['parts'] as Map?) ?? const {}).entries)
-        if (Part.values.asNameMap()[e.key] case final p?) p: (e.value as Map)['size'] as int? ?? 0,
+        ?Part.values.asNameMap()[e.key]: (e.value as Map)['size'] as int? ?? 0,
     },
     made: j['made'] as int? ?? 0,
     auto: j['auto'] == true,

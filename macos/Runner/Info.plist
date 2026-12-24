@@ -28,5 +28,128 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>To show where you are on the map, find what is near, and guide you. It stays on this device.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>To go on guiding you, recording your way and keeping your diary while yfgo is closed. It stays on this device.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>To go on guiding you, recording your way and keeping your diary while yfgo is closed. It stays on this device.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>To read codes and signs, and to show the way in the picture of the camera. No picture is sent.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To search and give orders by voice. What you say is understood on this device.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>To search and give orders by voice.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>To share places with people near you without internet, and to read your sensors.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>To share places and maps with devices in the same Wi-Fi.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>To put your photos on the map where you took them. They stay on this device.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>To save a picture of the map.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>io.github.qap1.yfgo</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>yfgo</string>
+				<string>geo</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Tracks and places</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.topografix.gpx</string>
+				<string>com.google.earth.kml</string>
+				<string>com.google.earth.kmz</string>
+				<string>public.geojson</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.topografix.gpx</string>
+			<key>UTTypeDescription</key>
+			<string>GPX track</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.xml</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>gpx</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.google.earth.kml</string>
+			<key>UTTypeDescription</key>
+			<string>KML places</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.xml</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kml</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.google.earth.kmz</string>
+			<key>UTTypeDescription</key>
+			<string>KMZ places</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.zip-archive</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kmz</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>public.geojson</string>
+			<key>UTTypeDescription</key>
+			<string>GeoJSON</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>geojson</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

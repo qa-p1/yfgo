@@ -11,6 +11,7 @@ import '../core/settings.dart';
 import '../core/sheet/covered.dart';
 import '../core/words/words.dart';
 import 'hands.dart';
+import 'looks/kind_colours.dart';
 import 'looks/look.dart';
 import 'me.dart';
 import 'signs.dart';
@@ -159,7 +160,7 @@ class _YfMapState extends ConsumerState<YfMap> {
             maxZoom: 21,
             maxPitch: const ml.PitchLimit.fixed(68),
             padding: cover,
-            loadColor: _colour(wish.look.land),
+            loadColor: colourOf(wish.look.land),
             gestures: widget.gestures ? const ml.MapGestures() : const ml.MapGestures.none(),
             fallbackFonts: mapFonts,
           ),
@@ -186,8 +187,6 @@ class _YfMapState extends ConsumerState<YfMap> {
       ),
     );
   }
-
-  static Color _colour(String hex) => Color(0xFF000000 | int.parse(hex.substring(1, 7), radix: 16));
 }
 
 /// Noto for the scripts that our own letters (`assets/letters`) do not have.

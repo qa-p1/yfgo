@@ -21,12 +21,24 @@ class DirectionsAsk {
 
 /// The door into directions. Other folders use only this file of `directions/`.
 abstract final class Directions {
-  static Future<void> open(BuildContext context, Spot to, {Spot? from, YfBy? by, YfWish? wish, List<Spot> stops = const []}) =>
-      context.push('/directions', extra: DirectionsAsk(to: to, from: from, by: by, wish: wish, stops: stops));
+  static Future<void> open(
+    BuildContext context,
+    Spot to, {
+    Spot? from,
+    YfBy? by,
+    YfWish? wish,
+    List<Spot> stops = const [],
+  }) => context.push(
+    '/directions',
+    extra: DirectionsAsk(to: to, from: from, by: by, wish: wish, stops: stops),
+  );
 
-  static Future<void> start(BuildContext context, Spot to, {YfBy? by, YfWish? wish}) =>
-      context.push('/directions', extra: DirectionsAsk(to: to, by: by, wish: wish, go: true));
+  static Future<void> start(BuildContext context, Spot to, {YfBy? by, YfWish? wish}) => context.push(
+    '/directions',
+    extra: DirectionsAsk(to: to, by: by, wish: wish, go: true),
+  );
 
   /// A way that is made already: a round trip, a heart, a file. Shown with Start, heights and so on.
-  static Future<void> show(BuildContext context, YfWay way, {String title = ''}) => context.push('/directions/way', extra: (way, title));
+  static Future<void> show(BuildContext context, YfWay way, {String title = ''}) =>
+      context.push('/directions/way', extra: (way, title));
 }

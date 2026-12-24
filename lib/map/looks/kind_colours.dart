@@ -39,3 +39,6 @@ const signEdge = Color(0xFFFFFFFF);
 /// The soft dark under a sign, and the ink of a plane.
 const signShadow = Color(0x330F1928);
 const signInk = Color(0xFF151B23);
+
+/// `#RRGGBB` of a look, for things that Flutter draws.
+Color colourOf(String hex) => Color(0xFF000000 | int.parse(hex.substring(1, 7), radix: 16));

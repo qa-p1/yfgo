@@ -36,7 +36,14 @@ class AppShell extends ConsumerWidget {
             Positioned.fill(child: MapChrome(at: at)),
             Positioned.fill(child: child),
             if (bar) Positioned(left: 0, right: 0, bottom: 0, child: BottomBar(index: root)),
-            if (rail > 0) Positioned(left: 0, top: 0, bottom: 0, width: rail, child: _Rail(index: root)),
+            if (rail > 0)
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: rail,
+                child: _Rail(index: root),
+              ),
           ],
         ),
       ),
@@ -125,7 +132,10 @@ class _Rail extends StatelessWidget {
                         child: FittedBox(child: YfWordmark('yfgo', size: 22)),
                       ),
                     for (final (i, x) in _icons.indexed)
-                      SizedBox(width: 48, child: _Item(icon: x, on: i == index, onTap: () => goRoot(context, i))),
+                      SizedBox(
+                        width: 48,
+                        child: _Item(icon: x, on: i == index, onTap: () => goRoot(context, i)),
+                      ),
                     const Spacer(),
                     SizedBox(
                       width: 48,

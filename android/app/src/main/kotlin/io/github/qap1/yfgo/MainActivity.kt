@@ -1,5 +1,6 @@
 package io.github.qap1.yfgo
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+/** A fragment activity, because Health Connect asks for its permissions through one. */
+class MainActivity : FlutterFragmentActivity()
