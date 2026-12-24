@@ -141,6 +141,14 @@ pub fn offset(at: Point, when: i64) -> i32 {
         .map_or(0, |t| t.offset().fix().local_minus_utc())
 }
 
+/// When a day begins by the clock of a place, in Unix seconds. `date`: days since 1 January 1970.
+pub fn midnight(at: Point, date: i64) -> i64 {
+    let utc = date * 86_400;
+    // The clock may change in this night, so look twice.
+    let first = utc - offset(at, utc) as i64;
+    utc - offset(at, first) as i64
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

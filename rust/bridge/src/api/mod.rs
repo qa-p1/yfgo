@@ -1,7 +1,9 @@
 pub mod about;
 pub mod area;
 pub mod codes;
+pub mod hours;
 pub mod pack;
 pub mod search;
+pub mod sky;
 pub mod stop;
 pub mod tiles;

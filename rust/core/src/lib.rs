@@ -3,10 +3,12 @@
 pub mod area;
 pub mod codes;
 pub mod geo;
+pub mod holidays;
 pub mod hours;
 pub mod mvt;
 pub mod pack;
 pub mod search;
+pub mod sky;
 #[cfg(test)]
 mod testing;
 pub mod tiles;
