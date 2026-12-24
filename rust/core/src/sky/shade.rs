@@ -352,6 +352,23 @@ pub fn line_to(at: Point, azimuth: f64, far: f64) -> Vec<Point> {
     (0..=n).map(|i| go(at, azimuth, far * i as f64 / n as f64)).collect()
 }
 
+/// The building that a point is in, or the nearest one within so many metres.
+pub fn building_at(list: &[Building], at: Point, within: f64) -> Option<&Building> {
+    let far = |b: &Building| {
+        let ring: Vec<[f64; 2]> = b.ring.iter().map(|p| [p.0, p.1]).collect();
+        if inside(&ring, [at.0, at.1]) {
+            0.0
+        } else {
+            crate::types::nearest_on(&b.ring, at).map_or(f64::MAX, |n| n.0)
+        }
+    };
+    list.iter()
+        .map(|b| (far(b), b))
+        .filter(|(d, _)| *d <= within)
+        .min_by(|a, b| a.0.total_cmp(&b.0).then(b.1.height.total_cmp(&a.1.height)))
+        .map(|(_, b)| b)
+}
+
 /// The buildings of one piece of the map (unpacked). Buildings on the edge of a piece are cut there, so give also the pieces
 /// around. One without a height gets that of a low house.
 pub fn of_piece(plain: &[u8], z: u8, x: u32, y: u32) -> crate::Result<Vec<Building>> {

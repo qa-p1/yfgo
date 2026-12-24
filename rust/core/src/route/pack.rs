@@ -53,7 +53,7 @@ impl Packed {
             return Err(bad("the list of a file of streets is damaged"));
         }
         let mut list = HashMap::new();
-        for e in raw.chunks_exact(ENTRY) {
+        for e in raw.as_chunks::<ENTRY>().0 {
             let two = |i: usize| (e[i] as i32) << 8 | e[i + 1] as i32;
             let long = |i: usize| e[i..i + 8].iter().fold(0u64, |v, &b| v << 8 | b as u64) as usize;
             let (from, size, cells) = (long(8), long(16), e[5] as i32);
@@ -212,7 +212,7 @@ impl Packing {
             What::Head(i) => {
                 let f = self.files.get_mut(i).ok_or_else(|| bad("no such file"))?;
                 let mut ends = [0u64; 25];
-                for (d, c) in ends.iter_mut().zip(data.chunks_exact(8)) {
+                for (d, c) in ends.iter_mut().zip(data.as_chunks::<8>().0) {
                     *d = c.iter().fold(0, |v, &b| v << 8 | b as u64);
                 }
                 if ends[0] >> 48 != Words::VERSION {

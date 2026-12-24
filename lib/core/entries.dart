@@ -52,3 +52,18 @@ final partsProvider = Provider<List<PartOfApp>>((ref) => const []);
 final entriesProvider = Provider<List<Entry>>(
   (ref) => [for (final p in ref.watch(partsProvider)) ...p.entries]..sort((a, b) => a.order.compareTo(b.order)),
 );
+
+/// Whether some folder of the app has this page, so a button that leads there is shown only when it is.
+bool hasPage(WidgetRef ref, String route) {
+  final path = route.split('?').first;
+  bool any(List<RouteBase> l, String before) => l.any((r) {
+    if (r is! GoRoute) return any(r.routes, before);
+    final own = r.path.startsWith('/') ? r.path : '$before/${r.path}';
+    final want = path.split('/'), have = own.split('/');
+    final fits =
+        want.length == have.length &&
+        [for (var i = 0; i < want.length; i++) have[i].startsWith(':') || have[i] == want[i]].every((x) => x);
+    return fits || any(r.routes, own);
+  });
+  return ref.read(partsProvider).any((p) => any(p.routes, ''));
+}

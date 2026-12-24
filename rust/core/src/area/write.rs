@@ -221,7 +221,7 @@ impl Job {
         self.log.seek(SeekFrom::Start(0))?;
         self.log.read_to_end(&mut b)?;
         let mut good = 0;
-        for line in b.chunks_exact(12) {
+        for line in b.as_chunks::<12>().0 {
             let n = |i: usize| u32::from_le_bytes([line[i], line[i + 1], line[i + 2], line[i + 3]]);
             let (chunk, sum) = (n(0), n(4));
             if n(8) != crc(&line[..8]) {

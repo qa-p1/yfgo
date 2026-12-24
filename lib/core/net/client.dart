@@ -33,7 +33,8 @@ enum Why {
   fix('Your change to the map'),
   together('Your devices and friends'),
   link('A link you opened'),
-  sky('Sky and planes');
+  sky('Sky and planes'),
+  model('A model for listening or a voice');
 
   const Why(this.english);
   final String english;
@@ -114,10 +115,14 @@ class YfClient {
     Map<String, String> headers = const {},
     Duration limit = const Duration(seconds: 25),
     Future<void>? cancelled,
+    bool follow = true,
   }) {
-    if (keep == null) return _ask('GET', uri, why, range, headers, null, limit, cancelled);
+    // Without [follow] the answer says where it leads in `headers['location']`, and nobody else is asked.
+    if (keep == null || !follow) return _ask('GET', uri, why, range, headers, null, limit, cancelled, follow);
     final name = '$uri|${range?.from}-${range?.to}';
-    return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() => _same.remove(name));
+    return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() {
+      _same.remove(name); // in a block: given back, it would wait for itself
+    });
   }
 
   /// Sends something. Never kept, never sent twice.
@@ -186,8 +191,9 @@ class YfClient {
     Map<String, String> headers,
     List<int>? body,
     Duration limit,
-    Future<void>? cancelled,
-  ) async {
+    Future<void>? cancelled, [
+    bool follow = true,
+  ]) async {
     if (offline()) throw OnlyOffline();
     if (uri.scheme != 'https' && !_local(uri.host)) throw AppFailure('net', w('This address is not safe to ask.'));
     final host = uri.host;
@@ -209,6 +215,7 @@ class YfClient {
       Future<Answer> run() async {
         final r = request = await http.openUrl(how, uri);
         _running.add(r);
+        r.followRedirects = follow;
         headers.forEach(r.headers.set);
         if (range != null) r.headers.set('range', 'bytes=${range.from}-${range.to}');
         if (body != null) {

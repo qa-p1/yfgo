@@ -53,4 +53,7 @@ abstract final class Kinds {
   }
 
   static Kind of(String id) => _byId[id] ?? _none;
+
+  /// The kind for a value of OpenStreetMap, such as `fast_food`, or null.
+  static Kind? ofOsm(String value) => _byId[value] ?? all.where((k) => k.osm.contains(value)).firstOrNull;
 }

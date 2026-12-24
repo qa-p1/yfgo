@@ -19,7 +19,7 @@ pub(crate) fn flat(l: &[Point]) -> Vec<f64> {
 }
 
 pub(crate) fn points(l: &[f64]) -> Vec<Point> {
-    l.chunks_exact(2).map(|c| (c[0], c[1])).collect()
+    l.as_chunks::<2>().0.iter().map(|c| (c[0], c[1])).collect()
 }
 
 /// How somebody moves.

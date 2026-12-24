@@ -337,3 +337,13 @@ pub fn yf_shade_shape(buildings: &YfBuildings, sun: YfAngles) -> YfShape {
         },
     }
 }
+
+/// The building at a point, or the nearest one within `within` metres. `piece` is the piece of the map that the point is in.
+pub fn yf_building_at(piece: YfPieceAt, lon: f64, lat: f64, within: f64) -> Option<YfBuilding> {
+    let l = sky::shade::of_piece(&piece.bytes, piece.z, piece.x, piece.y).ok()?;
+    sky::shade::building_at(&l, (lon, lat), within).map(|b| YfBuilding {
+        ring: b.ring.clone(),
+        base: b.base,
+        height: b.height,
+    })
+}

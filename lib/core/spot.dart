@@ -77,6 +77,19 @@ class Spot {
     if (source.isNotEmpty) 'source': source,
   };
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Spot &&
+          other.id == id &&
+          other.at == at &&
+          other.name == name &&
+          other.kind == kind &&
+          (other.about == null) == (about == null) &&
+          other.about?.wikidata == about?.wikidata;
+  @override
+  int get hashCode => Object.hash(id, at, name, kind, about == null);
+
   /// The same place: the same number, or the same name within 60 m.
   bool same(Spot o) => (id != null && id == o.id) || (name == o.name && metresBetween(at, o.at) < 60);
 }

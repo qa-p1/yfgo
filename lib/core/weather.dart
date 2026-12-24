@@ -1,9 +1,12 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:yf_kit/yf_kit.dart';
 
 import 'clock.dart';
 import 'errors.dart';
 import 'net/client.dart';
 import 'point.dart';
+import 'words/words.dart';
 
 /// The weather of one hour. What is null is not known.
 class WeatherHour {
@@ -189,3 +192,29 @@ Forecast readMetNo(Object? json, int asked) {
     asked: asked,
   );
 }
+
+/// The sky in words and as a sign, by its WMO code.
+(String, IconData) skySays(int? code, {bool night = false}) => switch (code) {
+  0 => (w('Clear'), night ? PhFill.moonStars : PhFill.sun),
+  1 || 2 => (w('Some clouds'), night ? PhFill.cloudMoon : PhFill.cloudSun),
+  3 => (w('Cloudy'), PhFill.cloud),
+  45 || 48 => (w('Fog'), PhFill.cloudFog),
+  51 || 53 || 55 || 56 || 57 => (w('Drizzle'), PhFill.cloudRain),
+  61 || 63 || 65 || 66 || 67 || 80 || 81 || 82 => (w('Rain'), PhFill.cloudRain),
+  71 || 73 || 75 || 77 || 85 || 86 => (w('Snow'), PhFill.cloudSnow),
+  95 || 96 || 99 => (w('Thunderstorm'), PhFill.cloudLightning),
+  _ => (w('Weather'), PhFill.cloudSun),
+};
+
+/// How the air is, by the European index.
+String airSays(double index) => index <= 20
+    ? w('good')
+    : index <= 40
+    ? w('fair')
+    : index <= 60
+    ? w('moderate')
+    : index <= 80
+    ? w('poor')
+    : index <= 100
+    ? w('very poor')
+    : w('extremely poor');

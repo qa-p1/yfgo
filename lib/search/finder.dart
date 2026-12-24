@@ -1,0 +1,418 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/bridge/api/codes.dart';
+import '../core/bridge/api/search.dart';
+import '../core/clock.dart';
+import '../core/entries.dart';
+import '../core/errors.dart';
+import '../core/location.dart';
+import '../core/log.dart';
+import '../core/net/client.dart';
+import '../core/point.dart';
+import '../core/rust.dart';
+import '../core/settings.dart';
+import '../core/spot.dart';
+import '../core/words/words.dart';
+import '../core/yours.dart';
+import '../map/yf_map.dart';
+import '../world/regions.dart';
+import 'along.dart';
+import 'links.dart';
+import 'online.dart';
+
+/// Also asks Photon when the device knows little about the place that is searched.
+const searchOnline = Setting('search.online', true);
+
+/// One search with everything it found. The page listens to it. What was found on the device comes first, and what comes later
+/// from the internet is put below, so nothing that is seen moves.
+class Finder extends ChangeNotifier {
+  Finder(this.box, {this.pick = false});
+
+  final ProviderContainer box;
+
+  /// The person chooses a place for another page: no tools and settings among the results.
+  final bool pick;
+
+  String words = '';
+  YfAnswer? answer;
+
+  /// From the internet, those that are not in [answer] already.
+  List<Spot> online = const [];
+
+  /// `asking`, `failed`, `offline` or empty.
+  String onlineState = '';
+
+  /// On the way: the minutes that each place adds, by its number.
+  List<AlongHit>? along;
+
+  /// `home` when a way home is asked for and nobody said where that is.
+  String missing = '';
+  AppFailure? failure;
+
+  /// "12 Janpath", of which only the street is known.
+  bool withoutNumber = false;
+  bool busy = false;
+  int took = 0;
+  YfFilter only = const YfFilter(flags: [], open: false, kinds: []);
+  final Set<String> without = {};
+
+  /// The box of the map that is searched. It changes only when the person says "Search this area" or types after moving the map.
+  late (double, double, double, double) view = box.read(mapProvider).seen;
+
+  /// The map alone decides where to rank from, not the person. After "Search this area".
+  bool here = false;
+
+  final _run = Latest(), _wayRun = Latest();
+  Timer? _wait;
+  Completer<void>? _online;
+  int _turn = 0;
+  bool _gone = false;
+
+  @override
+  void dispose() {
+    _gone = true;
+    _run.stop();
+    _wayRun.stop();
+    _wait?.cancel();
+    _hush();
+    super.dispose();
+  }
+
+  void _tell() => _gone ? null : notifyListeners();
+  void _hush() {
+    if (!(_online?.isCompleted ?? true)) _online!.complete();
+    _online = null;
+  }
+
+  bool get empty => words.trim().isEmpty && only.kinds.isEmpty && only.shape == null;
+  bool get filtered => only.open || only.flags.isNotEmpty;
+
+  /// Everything found nearby, for the map.
+  List<YfPlace> get places => [
+    if (along != null) ...along!.map((a) => a.place) else ...?answer?.near.map((h) => h.place),
+  ];
+
+  /// From where the distances are.
+  Point? get from => answer == null ? null : (answer!.fromLon, answer!.fromLat);
+
+  Future<void> type(String to, {bool entered = false}) async {
+    if (to != words) without.clear();
+    words = to;
+    await _find(entered: entered);
+  }
+
+  Future<void> again() => _find(entered: true);
+
+  Future<void> filter({List<String>? flags, bool? open, List<String>? kinds, String? shape}) {
+    only = YfFilter(
+      flags: flags ?? only.flags,
+      open: open ?? only.open,
+      kinds: kinds ?? only.kinds,
+      shape: shape ?? only.shape,
+    );
+    return _find(entered: true);
+  }
+
+  /// Takes away one thing that was understood.
+  Future<void> drop(String chip) {
+    without.add(chip);
+    return _find(entered: true);
+  }
+
+  Future<void> searchHere() {
+    view = box.read(mapProvider).seen;
+    here = true;
+    return _find(entered: true);
+  }
+
+  YfAsk askFor(String text) {
+    final me = box.read(meProvider).at;
+    return YfAsk(
+      words: text,
+      me: here ? null : me,
+      view: YfBounds(west: view.$1, south: view.$2, east: view.$3, north: view.$4),
+      when: Clock.unix,
+      language: Words.language,
+      yours: box.read(yoursForSearch),
+      only: only,
+      without: without.toList(),
+      pages: pick
+          ? const []
+          : [
+              for (final (i, e) in box.read(entriesProvider).indexed)
+                ('$i', '${e.title}, ${w(e.title)}, ${e.words.replaceAll(' ', ', ')}'),
+            ],
+      limit: 400,
+      most: 24,
+    );
+  }
+
+  Future<void> _find({required bool entered}) async {
+    final turn = ++_turn;
+    _wait?.cancel();
+    _wayRun.stop();
+    _hush();
+    if (empty) {
+      _run.stop();
+      answer = null;
+      online = const [];
+      onlineState = missing = '';
+      along = null;
+      failure = null;
+      busy = withoutNumber = false;
+      return _tell();
+    }
+    busy = true;
+    if (entered) _tell();
+    final clock = Stopwatch()..start();
+    try {
+      final index = (await box.read(engineProvider.future)).index;
+      var text = words.trim(), bare = false;
+      YfAnswer? a;
+      if (index != null) {
+        a = await _run((stop) => index.find(ask: askFor(text), stop: stop));
+        if (turn != _turn) return;
+        final street = _noNumber(text);
+        if (a != null && _nothing(a) && street != null) {
+          final b = await _run((stop) => index.find(ask: askFor(street), stop: stop));
+          if (turn != _turn) return;
+          final streets = b.near.where((h) => h.place.kind == 'street').toList();
+          if (streets.isNotEmpty) {
+            bare = true;
+            a = b;
+          }
+        }
+      }
+      answer = a;
+      withoutNumber = bare;
+      took = clock.elapsedMilliseconds;
+      failure = null;
+      missing = '';
+      along = null;
+      online = const [];
+      onlineState = '';
+      busy = false;
+      _tell();
+      if (a?.link case final link?) return await _open(link, turn);
+      if (a != null && a.understood.any((c) => c.what == 'along')) return await _along(a, turn);
+      _later(turn, entered);
+    } on AppFailure catch (e) {
+      if (e.stopped || turn != _turn) return;
+      failure = e;
+      busy = false;
+      _tell();
+    }
+  }
+
+  static bool _nothing(YfAnswer a) =>
+      a.near.isEmpty && a.lead == null && a.far.isEmpty && a.kinds.isEmpty && a.action.isEmpty && a.link == null;
+
+  /// "12 Janpath" and "Janpath 12" without the number, null when there is none.
+  static String? _noNumber(String s) {
+    final t = s
+        .replaceFirst(RegExp(r'^\d+[a-zA-Z]?(?:[-/]\d+[a-zA-Z]?)?,?\s+'), '')
+        .replaceFirst(RegExp(r',?\s+\d+[a-zA-Z]?(?:[-/]\d+[a-zA-Z]?)?$'), '');
+    return t == s || t.length < 3 ? null : t;
+  }
+
+  // Later, below.
+
+  /// Whether the internet can add something: this part of the world is not saved, or hardly anything was found.
+  Future<bool> _wantsOnline(YfAnswer? a) async {
+    if (words.trim().length < 3 || only.kinds.isNotEmpty || only.shape != null) return false;
+    final s = box.read(settingsProvider.notifier);
+    if (!s.get(searchOnline)) return false;
+    if (a != null && (a.understood.isNotEmpty || a.action.isNotEmpty || a.pages.isNotEmpty)) return false;
+    if (a == null) return true;
+    final e = await box.read(engineProvider.future);
+    return !e.covers((a.fromLon, a.fromLat)) || a.near.where((h) => h.why.words > 0.75).length < 2;
+  }
+
+  void _later(int turn, bool entered) {
+    _wait = Timer(const Duration(milliseconds: 400), () async {
+      if (!await _wantsOnline(answer) || turn != _turn) return;
+      if (box.read(settingsProvider.notifier).get(onlyOffline)) {
+        onlineState = 'offline';
+        return _tell();
+      }
+      final near = from ?? box.read(meProvider).at ?? ((view.$1 + view.$3) / 2, (view.$2 + view.$4) / 2);
+      final gone = _online = Completer<void>();
+      final o = OnlineSearch(box.read(clientProvider));
+      onlineState = 'asking';
+      _tell();
+      try {
+        var l = await o.photon(words.trim(), near, Words.language, gone.future);
+        if (l.isEmpty && entered && turn == _turn) l = await o.nominatim(words.trim(), near, Words.language);
+        if (turn != _turn) return;
+        final known = [
+          for (final p in [...places, ?answer?.lead?.place]) Spot.of(p),
+        ];
+        online = [
+          for (final s in l)
+            if (!known.any((k) => k.same(s) || (k.title == s.title && metresBetween(k.at, s.at) < 300))) s,
+        ];
+        onlineState = '';
+      } on AppFailure catch (e) {
+        if (turn != _turn || e.stopped) return;
+        onlineState = e is OnlyOffline ? 'offline' : 'failed';
+      }
+      _tell();
+    });
+  }
+
+  Future<void> _open(String link, int turn) async {
+    busy = true;
+    _tell();
+    try {
+      final to = await openShortLink(box.read(clientProvider), link);
+      if (turn != _turn) return;
+      busy = false;
+      if (to == null) {
+        failure = AppFailure('link', w('This link does not say where it leads.'));
+      } else if (to.at != null) {
+        linked = Spot(at: to.at!, name: to.text, source: 'link');
+      } else if (to.what == 'words') {
+        return await type(to.text, entered: true);
+      } else {
+        failure = AppFailure('link', w('This link does not say where it leads.'));
+      }
+    } on AppFailure catch (e) {
+      if (turn != _turn) return;
+      busy = false;
+      failure = e is OnlyOffline
+          ? AppFailure('only-offline', w('A short link must be opened once, and "Only offline" is on.'))
+          : e;
+    }
+    _tell();
+  }
+
+  /// Where a short link led.
+  Spot? linked;
+
+  Future<void> _along(YfAnswer a, int turn) async {
+    final what = a.understood.firstWhere((c) => c.what == 'along').text;
+    var to = a.target;
+    if (to == null && (what == 'home' || what == 'work')) to = box.read(roleProvider(what))?.spot.at;
+    final me = box.read(meProvider).at;
+    if (to == null || me == null) {
+      missing = to == null ? what : 'me';
+      return _tell();
+    }
+    busy = true;
+    _tell();
+    try {
+      final e = await box.read(engineProvider.future);
+      final chips = a.understood;
+      final l = await _wayRun(
+        (stop) => alongTrip(
+          e,
+          from: me,
+          to: to!,
+          only: YfFilter(
+            flags: {
+              ...only.flags,
+              for (final c in chips)
+                if (c.what == 'flag') c.text,
+            }.toList(),
+            open: only.open || chips.any((c) => c.what == 'open'),
+            kinds: {
+              ...only.kinds,
+              for (final c in chips)
+                if (c.what == 'kind') ?kindTitled(c.text),
+            }.toList(),
+          ),
+          stop: stop,
+        ),
+      );
+      if (turn != _turn) return;
+      along = l;
+      busy = false;
+    } on AppFailure catch (e) {
+      if (e.stopped || turn != _turn) return;
+      busy = false;
+      failure = e;
+    }
+    _tell();
+  }
+
+  /// All branches of a chain, the nearest first.
+  Future<List<YfNear>> branches(YfHit h) async {
+    final index = (await box.read(engineProvider.future)).index;
+    if (index == null) return const [];
+    try {
+      final l = await index.near(
+        lon: from?.$1 ?? h.place.lon,
+        lat: from?.$2 ?? h.place.lat,
+        only: YfFilter(flags: only.flags, open: only.open, kinds: [h.place.kind], shape: only.shape),
+        within: 25000,
+        most: 400,
+        when: Clock.unix,
+      );
+      final ids = {h.place.id, ...h.more.inner}; // the list itself gives BigInt
+      return l.where((n) => ids.contains(n.place.id)).toList();
+    } on Object catch (e) {
+      Log.warn('search', e);
+      return const [];
+    }
+  }
+
+  /// "93 within 1.5 km", kept while the page is open.
+  final Map<String, Future<int>> _counts = {};
+  Future<int> count(String kind) {
+    final at = from ?? (0, 0);
+    return _counts['$kind $at'] ??= () async {
+      try {
+        final index = (await box.read(engineProvider.future)).index;
+        final l = await index?.near(
+          lon: at.$1,
+          lat: at.$2,
+          only: YfFilter(flags: const [], open: false, kinds: [kind]),
+          within: 1500,
+          most: 100,
+          when: Clock.unix,
+        );
+        return l?.length ?? 0;
+      } on Object {
+        return 0;
+      }
+    }();
+  }
+}
+
+/// The id of a kind by its title in the language of the app, as a chip has it.
+String? kindTitled(String title) =>
+    yfKinds(language: Words.language)
+        .where((k) => k.title.toLowerCase() == title.toLowerCase())
+        .map((k) => k.id)
+        .firstOrNull;
+
+/// The parts of the score in plain words, one line: why a result is there.
+String whyWords(YfHit h, String typed) {
+  final y = h.why;
+  final l = <String>[
+    if (y.words >= 0.99)
+      w('it has exactly this name')
+    else if (y.words >= 0.9)
+      w('its name starts with what you typed')
+    else if (y.words >= 0.78)
+      w('a word of its name fits')
+    else if (y.words > 0)
+      w('its name is like what you typed'),
+    if (y.near > 0.7) w('it is close') else if (y.near > 0.3) w('it is not far for its kind'),
+    if (y.known > 0.6) w('many people know it') else if (y.known > 0.35) w('it is quite known'),
+    if (y.you > 0.05) w('you were interested in it before'),
+    if (y.now > 0.7) w('it fits this hour'),
+  ];
+  if (l.isEmpty) return w('It is one of the nearest of its kind.');
+  final all = l.length == 1 ? l.single : w('{a} and {b}', {'a': l.sublist(0, l.length - 1).join(', '), 'b': l.last});
+  return w('It is here because {why}.', {'why': all});
+}
+
+/// The first code that a text has, for pages that only need a point.
+Point? pointIn(String text, Point near) {
+  final l = yfReadLink(text: text);
+  return l?.at ?? yfReadCode(text: text, nearLon: near.$1, nearLat: near.$2);
+}

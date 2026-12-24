@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
@@ -101,8 +102,8 @@ class MapPageState extends State<MapPage> {
     final children = [
       for (final (i, c) in widget.children.indexed)
         Padding(
-          padding: side.copyWith(top: i == 0 ? 0 : widget.gap),
-          child: c,
+          padding: side,
+          child: GapAbove(gap: i == 0 ? 0 : widget.gap, child: c),
         ),
     ];
     final head = Padding(padding: side.copyWith(bottom: 14), child: widget.head);
@@ -150,6 +151,40 @@ class MapPageState extends State<MapPage> {
         ],
       ),
     );
+  }
+}
+
+/// Room above a block, and none when the block has nothing to show now.
+class GapAbove extends SingleChildRenderObjectWidget {
+  const GapAbove({super.key, required this.gap, super.child});
+  final double gap;
+  @override
+  RenderObject createRenderObject(BuildContext context) => _GapAbove(gap);
+  @override
+  void updateRenderObject(BuildContext context, covariant RenderObject renderObject) =>
+      (renderObject as _GapAbove).gap = gap;
+}
+
+class _GapAbove extends RenderShiftedBox {
+  _GapAbove(this._gap) : super(null);
+  double _gap;
+  set gap(double v) {
+    if (_gap == v) return;
+    _gap = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    final c = child;
+    if (c == null) {
+      size = constraints.smallest;
+      return;
+    }
+    c.layout(constraints.widthConstraints(), parentUsesSize: true);
+    final up = c.size.height == 0 ? 0.0 : _gap;
+    (c.parentData! as BoxParentData).offset = Offset(0, up);
+    size = constraints.constrain(Size(c.size.width, c.size.height + up));
   }
 }
 

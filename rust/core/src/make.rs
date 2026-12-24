@@ -74,7 +74,7 @@ impl Solid {
         flat.iter().for_each(|p| {
             self.corner([p[0], p[1], high]);
         });
-        for t in top.chunks_exact(3) {
+        for t in top.as_chunks::<3>().0 {
             let at = |i: u32| flat[i as usize];
             let (a, b, c) = (at(t[0]), at(t[1]), at(t[2]));
             let left = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0.0;

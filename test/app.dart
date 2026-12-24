@@ -11,6 +11,8 @@ import 'package:yfgo/core/db/db.dart' show Table, dbProvider;
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/location.dart';
 import 'package:yfgo/core/point.dart';
+import 'package:yfgo/core/settings.dart';
+import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/router.dart';
 import 'package:yfgo/world/regions.dart';
@@ -40,6 +42,7 @@ Future<ProviderContainer> pumpApp(
   EdgeInsets safe = EdgeInsets.zero,
   List<Override> overrides = const [],
 }) async {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true; // one for each test
   late Directory home;
   await tester.runAsync(() async {
     home = await Directory.systemTemp.createTemp('yfgo');
@@ -68,7 +71,10 @@ Future<ProviderContainer> pumpApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-  final box = ProviderContainer(overrides: [...appOverrides, ...overrides]);
+  final box = ProviderContainer(
+    retry: (_, _) => null, // as in main.dart: nothing asks again by itself
+    overrides: [...appOverrides, amountsProvider.overrideWithValue(const Amounts()), ...overrides],
+  );
   addTearDown(box.dispose);
   // Opened outside the time of the test, or it would wait for itself.
   await tester.runAsync(() async {
@@ -98,6 +104,15 @@ Future<void> until(WidgetTester tester, Finder what) async {
     await tester.pump(const Duration(milliseconds: 20));
   }
   fail('Did not come: $what');
+}
+
+/// Waits for something to be true, two seconds at most.
+Future<void> untilTrue(WidgetTester tester, bool Function() what) async {
+  for (var i = 0; i < 100 && !what(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  expect(what(), isTrue);
 }
 
 bool _read = false;

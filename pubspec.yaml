@@ -41,6 +41,11 @@ dependencies:
     path: rust_builder
   path_provider: ^2.1.7
   url_launcher: ^6.3.3
+  record: ^7.2.0
+  speech_to_text: ^7.5.0
+  archive: ^4.8.0
+  qr: ^4.0.1
+  image_picker: ^1.2.4
   audioplayers: 6.8.1
   flutter_local_notifications: 23.2.0
   timezone: 0.11.2

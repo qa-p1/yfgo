@@ -59,6 +59,14 @@ List<(double, double)> yfLineTo({
 Future<YfShape> yfShadeShape({required YfBuildings buildings, required YfAngles sun}) =>
     RustLib.instance.api.crateApiSkyYfShadeShape(buildings: buildings, sun: sun);
 
+/// The building at a point, or the nearest one within `within` metres. `piece` is the piece of the map that the point is in.
+Future<YfBuilding?> yfBuildingAt({
+  required YfPieceAt piece,
+  required double lon,
+  required double lat,
+  required double within,
+}) => RustLib.instance.api.crateApiSkyYfBuildingAt(piece: piece, lon: lon, lat: lat, within: within);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfBuildings>>
 abstract class YfBuildings implements RustOpaqueInterface {
   int count();

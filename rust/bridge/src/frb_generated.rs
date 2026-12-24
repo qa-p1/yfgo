@@ -52,7 +52,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 338242206;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1346172525;
 
 // Section: executor
 
@@ -2549,6 +2549,56 @@ fn wire__crate__api__search__YfIndex_place_impl(
                     }
                     let api_that_guard = api_that_guard.unwrap();
                     let output_ok = Ok::<_, ()>(crate::api::search::YfIndex::place(
+                        &*api_that_guard,
+                        api_id,
+                        api_lon,
+                        api_lat,
+                    ))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__search__YfIndex_street_lines_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "YfIndex_street_lines",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfIndex>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_id = <i64>::sse_decode(&mut deserializer);
+            let api_lon = <f64>::sse_decode(&mut deserializer);
+            let api_lat = <f64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = Ok::<_, ()>(crate::api::search::YfIndex::street_lines(
                         &*api_that_guard,
                         api_id,
                         api_lon,
@@ -7767,6 +7817,38 @@ fn wire__crate__api__route__yf_avoid_nothing_impl(
         },
     )
 }
+fn wire__crate__api__sky__yf_building_at_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "yf_building_at",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_piece = <crate::api::sky::YfPieceAt>::sse_decode(&mut deserializer);
+            let api_lon = <f64>::sse_decode(&mut deserializer);
+            let api_lat = <f64>::sse_decode(&mut deserializer);
+            let api_within = <f64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::sky::yf_building_at(api_piece, api_lon, api_lat, api_within))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__search__yf_check_index_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -8538,6 +8620,31 @@ fn wire__crate__api__sky__yf_prayers_impl(
         },
     )
 }
+fn wire__crate__api__codes__yf_public_key_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "yf_public_key",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_secret = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, crate::api::stop::YfError>((move || {
+                let output_ok = crate::api::codes::yf_public_key(api_secret)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__sky__yf_qibla_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -8656,6 +8763,32 @@ fn wire__crate__api__sky__yf_shade_shape_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__api__codes__yf_sign_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "yf_sign",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_secret = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_words = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, crate::api::stop::YfError>((move || {
+                let output_ok = crate::api::codes::yf_sign(api_secret, api_words)?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -10427,6 +10560,17 @@ impl SseDecode for Option<crate::api::search::YfBounds> {
     }
 }
 
+impl SseDecode for Option<crate::api::sky::YfBuilding> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::YfBuilding>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::route::YfBy> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10656,6 +10800,15 @@ impl SseDecode for (i64, i64) {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <i64>::sse_decode(deserializer);
         let mut var_field1 = <i64>::sse_decode(deserializer);
+        return (var_field0, var_field1);
+    }
+}
+
+impl SseDecode for (Vec<u8>, Vec<u8>) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_field0 = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_field1 = <Vec<u8>>::sse_decode(deserializer);
         return (var_field0, var_field1);
     }
 }
@@ -13083,94 +13236,96 @@ fn pde_ffi_dispatcher_primary_impl(
         58 => wire__crate__api__search__YfIndex_near_impl(port, ptr, rust_vec_len, data_len),
         59 => wire__crate__api__search__YfIndex_open_impl(port, ptr, rust_vec_len, data_len),
         60 => wire__crate__api__search__YfIndex_place_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__api__area__YfJob_begin_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__crate__api__area__YfJob_finish_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__area__YfJob_give_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__api__area__YfJob_go_on_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__crate__api__area__YfJob_left_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__area__YfLands_list_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__crate__api__area__YfLands_read_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__area__YfLands_shape_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__crate__api__files__YfLayer_for_map_impl(port, ptr, rust_vec_len, data_len),
-        71 => wire__crate__api__files__YfLayer_lines_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__crate__api__files__YfLayer_make_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__crate__api__files__YfLayer_marks_impl(port, ptr, rust_vec_len, data_len),
-        75 => wire__crate__api__files__YfLayer_open_impl(port, ptr, rust_vec_len, data_len),
-        76 => wire__crate__api__files__YfLayer_read_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__files__YfLayer_steps_impl(port, ptr, rust_vec_len, data_len),
-        78 => wire__crate__api__files__YfLayer_write_impl(port, ptr, rust_vec_len, data_len),
-        79 => wire__crate__api__view__YfModel_flat_impl(port, ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__view__YfModel_stl_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__view__YfModel_three_mf_impl(port, ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__route__YfPacking_finish_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__route__YfPacking_give_impl(port, ptr, rust_vec_len, data_len),
-        85 => wire__crate__api__route__YfPacking_open_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__route__YfPacking_wants_impl(port, ptr, rust_vec_len, data_len),
-        90 => wire__crate__api__area__YfPieces_mark_same_impl(port, ptr, rust_vec_len, data_len),
-        91 => wire__crate__api__area__YfPieces_to_load_impl(port, ptr, rust_vec_len, data_len),
-        92 => wire__crate__api__pack__YfPlacesLoad_begin_impl(port, ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__pack__YfPlacesLoad_give_impl(port, ptr, rust_vec_len, data_len),
-        96 => wire__crate__api__pack__YfPlacesLoad_left_impl(port, ptr, rust_vec_len, data_len),
-        97 => wire__crate__api__tiles__YfPlanet_default_impl(port, ptr, rust_vec_len, data_len),
-        98 => wire__crate__api__tiles__YfPlanet_give_impl(port, ptr, rust_vec_len, data_len),
-        99 => wire__crate__api__tiles__YfPlanet_load_impl(port, ptr, rust_vec_len, data_len),
-        101 => wire__crate__api__tiles__YfPlanet_piece_impl(port, ptr, rust_vec_len, data_len),
-        102 => wire__crate__api__tiles__YfPlanet_save_impl(port, ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__tiles__YfPlanet_unpack_impl(port, ptr, rust_vec_len, data_len),
-        105 => wire__crate__api__route__YfReach_edge_impl(port, ptr, rust_vec_len, data_len),
-        107 => wire__crate__api__route__YfReach_streets_impl(port, ptr, rust_vec_len, data_len),
-        108 => wire__crate__api__route__YfRoads_again_impl(port, ptr, rust_vec_len, data_len),
-        109 => wire__crate__api__route__YfRoads_charged_impl(port, ptr, rust_vec_len, data_len),
-        110 => wire__crate__api__route__YfRoads_draw_impl(port, ptr, rust_vec_len, data_len),
-        111 => wire__crate__api__route__YfRoads_forget_impl(port, ptr, rust_vec_len, data_len),
-        113 => wire__crate__api__route__YfRoads_matched_impl(port, ptr, rust_vec_len, data_len),
-        114 => wire__crate__api__route__YfRoads_open_impl(port, ptr, rust_vec_len, data_len),
-        115 => wire__crate__api__route__YfRoads_order_impl(port, ptr, rust_vec_len, data_len),
-        116 => wire__crate__api__route__YfRoads_range_impl(port, ptr, rust_vec_len, data_len),
-        117 => wire__crate__api__route__YfRoads_reach_impl(port, ptr, rust_vec_len, data_len),
-        118 => wire__crate__api__route__YfRoads_round_impl(port, ptr, rust_vec_len, data_len),
-        119 => wire__crate__api__route__YfRoads_shady_sides_impl(port, ptr, rust_vec_len, data_len),
-        120 => wire__crate__api__route__YfRoads_shaped_impl(port, ptr, rust_vec_len, data_len),
-        121 => wire__crate__api__route__YfRoads_straight_impl(port, ptr, rust_vec_len, data_len),
-        122 => wire__crate__api__route__YfRoads_table_impl(port, ptr, rust_vec_len, data_len),
-        123 => wire__crate__api__route__YfRoads_use_limits_impl(port, ptr, rust_vec_len, data_len),
-        124 => wire__crate__api__route__YfRoads_use_map_impl(port, ptr, rust_vec_len, data_len),
-        125 => wire__crate__api__route__YfRoads_ways_impl(port, ptr, rust_vec_len, data_len),
-        133 => wire__crate__api__area__YfShape_km2_impl(port, ptr, rust_vec_len, data_len),
-        142 => wire__crate__api__stop__YfStop_default_impl(port, ptr, rust_vec_len, data_len),
-        146 => wire__crate__api__area__YfSums_default_impl(port, ptr, rust_vec_len, data_len),
-        147 => wire__crate__api__area__YfSums_give_impl(port, ptr, rust_vec_len, data_len),
-        148 => wire__crate__api__area__YfSums_need_impl(port, ptr, rust_vec_len, data_len),
-        150 => wire__crate__api__tiles__YfTiles_get_impl(port, ptr, rust_vec_len, data_len),
-        153 => wire__crate__api__tiles__YfTiles_open_impl(port, ptr, rust_vec_len, data_len),
-        155 => wire__crate__api__transit__YfTimes_around_impl(port, ptr, rust_vec_len, data_len),
-        156 => wire__crate__api__transit__YfTimes_board_impl(port, ptr, rust_vec_len, data_len),
-        157 => wire__crate__api__transit__YfTimes_first_last_impl(port, ptr, rust_vec_len, data_len),
-        158 => wire__crate__api__transit__YfTimes_network_impl(port, ptr, rust_vec_len, data_len),
-        159 => wire__crate__api__transit__YfTimes_open_impl(port, ptr, rust_vec_len, data_len),
-        160 => wire__crate__api__transit__YfTimes_plan_impl(port, ptr, rust_vec_len, data_len),
-        161 => wire__crate__api__transit__YfTimes_plan_on_impl(port, ptr, rust_vec_len, data_len),
-        164 => wire__crate__api__route__YfWay_from_router_impl(port, ptr, rust_vec_len, data_len),
-        167 => wire__crate__api__route__YfWay_learnt_impl(port, ptr, rust_vec_len, data_len),
-        170 => wire__crate__api__route__YfWay_load_impl(port, ptr, rust_vec_len, data_len),
-        174 => wire__crate__api__route__YfWay_save_impl(port, ptr, rust_vec_len, data_len),
-        178 => wire__crate__api__pack__YfWorldPlaces_bytes_impl(port, ptr, rust_vec_len, data_len),
-        180 => wire__crate__api__pack__YfWorldPlaces_read_impl(port, ptr, rust_vec_len, data_len),
-        183 => wire__crate__api__about__init_app_impl(port, ptr, rust_vec_len, data_len),
-        186 => wire__crate__api__route__limit_cells_impl(port, ptr, rust_vec_len, data_len),
-        187 => wire__crate__api__transit__make_times_impl(port, ptr, rust_vec_len, data_len),
-        189 => wire__crate__api__route__write_limits_impl(port, ptr, rust_vec_len, data_len),
-        193 => wire__crate__api__search__yf_check_index_impl(port, ptr, rust_vec_len, data_len),
-        194 => wire__crate__api__area__yf_check_map_impl(port, ptr, rust_vec_len, data_len),
-        197 => wire__crate__api__visits__yf_day_impl(port, ptr, rust_vec_len, data_len),
-        198 => wire__crate__api__area__yf_drop_job_impl(port, ptr, rust_vec_len, data_len),
-        201 => wire__crate__api__search__yf_filter_default_impl(port, ptr, rust_vec_len, data_len),
-        207 => wire__crate__api__pack__yf_make_index_impl(port, ptr, rust_vec_len, data_len),
-        208 => wire__crate__api__area__yf_map_size_impl(port, ptr, rust_vec_len, data_len),
-        209 => wire__crate__api__files__yf_mark_default_impl(port, ptr, rust_vec_len, data_len),
-        215 => wire__crate__api__area__yf_pieces_impl(port, ptr, rust_vec_len, data_len),
-        221 => wire__crate__api__sky__yf_shade_shape_impl(port, ptr, rust_vec_len, data_len),
-        222 => wire__crate__api__view__yf_simplify_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__search__YfIndex_street_lines_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__area__YfJob_begin_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__area__YfJob_finish_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__area__YfJob_give_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__area__YfJob_go_on_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__area__YfJob_left_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__area__YfLands_list_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__area__YfLands_read_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__area__YfLands_shape_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__files__YfLayer_for_map_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__files__YfLayer_lines_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__files__YfLayer_make_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__crate__api__files__YfLayer_marks_impl(port, ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__files__YfLayer_open_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__files__YfLayer_read_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__files__YfLayer_steps_impl(port, ptr, rust_vec_len, data_len),
+        79 => wire__crate__api__files__YfLayer_write_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__crate__api__view__YfModel_flat_impl(port, ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__view__YfModel_stl_impl(port, ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__view__YfModel_three_mf_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__route__YfPacking_finish_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__route__YfPacking_give_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__route__YfPacking_open_impl(port, ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__route__YfPacking_wants_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__crate__api__area__YfPieces_mark_same_impl(port, ptr, rust_vec_len, data_len),
+        92 => wire__crate__api__area__YfPieces_to_load_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__crate__api__pack__YfPlacesLoad_begin_impl(port, ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__pack__YfPlacesLoad_give_impl(port, ptr, rust_vec_len, data_len),
+        97 => wire__crate__api__pack__YfPlacesLoad_left_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__tiles__YfPlanet_default_impl(port, ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__tiles__YfPlanet_give_impl(port, ptr, rust_vec_len, data_len),
+        100 => wire__crate__api__tiles__YfPlanet_load_impl(port, ptr, rust_vec_len, data_len),
+        102 => wire__crate__api__tiles__YfPlanet_piece_impl(port, ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__tiles__YfPlanet_save_impl(port, ptr, rust_vec_len, data_len),
+        104 => wire__crate__api__tiles__YfPlanet_unpack_impl(port, ptr, rust_vec_len, data_len),
+        106 => wire__crate__api__route__YfReach_edge_impl(port, ptr, rust_vec_len, data_len),
+        108 => wire__crate__api__route__YfReach_streets_impl(port, ptr, rust_vec_len, data_len),
+        109 => wire__crate__api__route__YfRoads_again_impl(port, ptr, rust_vec_len, data_len),
+        110 => wire__crate__api__route__YfRoads_charged_impl(port, ptr, rust_vec_len, data_len),
+        111 => wire__crate__api__route__YfRoads_draw_impl(port, ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__route__YfRoads_forget_impl(port, ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__route__YfRoads_matched_impl(port, ptr, rust_vec_len, data_len),
+        115 => wire__crate__api__route__YfRoads_open_impl(port, ptr, rust_vec_len, data_len),
+        116 => wire__crate__api__route__YfRoads_order_impl(port, ptr, rust_vec_len, data_len),
+        117 => wire__crate__api__route__YfRoads_range_impl(port, ptr, rust_vec_len, data_len),
+        118 => wire__crate__api__route__YfRoads_reach_impl(port, ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__route__YfRoads_round_impl(port, ptr, rust_vec_len, data_len),
+        120 => wire__crate__api__route__YfRoads_shady_sides_impl(port, ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__route__YfRoads_shaped_impl(port, ptr, rust_vec_len, data_len),
+        122 => wire__crate__api__route__YfRoads_straight_impl(port, ptr, rust_vec_len, data_len),
+        123 => wire__crate__api__route__YfRoads_table_impl(port, ptr, rust_vec_len, data_len),
+        124 => wire__crate__api__route__YfRoads_use_limits_impl(port, ptr, rust_vec_len, data_len),
+        125 => wire__crate__api__route__YfRoads_use_map_impl(port, ptr, rust_vec_len, data_len),
+        126 => wire__crate__api__route__YfRoads_ways_impl(port, ptr, rust_vec_len, data_len),
+        134 => wire__crate__api__area__YfShape_km2_impl(port, ptr, rust_vec_len, data_len),
+        143 => wire__crate__api__stop__YfStop_default_impl(port, ptr, rust_vec_len, data_len),
+        147 => wire__crate__api__area__YfSums_default_impl(port, ptr, rust_vec_len, data_len),
+        148 => wire__crate__api__area__YfSums_give_impl(port, ptr, rust_vec_len, data_len),
+        149 => wire__crate__api__area__YfSums_need_impl(port, ptr, rust_vec_len, data_len),
+        151 => wire__crate__api__tiles__YfTiles_get_impl(port, ptr, rust_vec_len, data_len),
+        154 => wire__crate__api__tiles__YfTiles_open_impl(port, ptr, rust_vec_len, data_len),
+        156 => wire__crate__api__transit__YfTimes_around_impl(port, ptr, rust_vec_len, data_len),
+        157 => wire__crate__api__transit__YfTimes_board_impl(port, ptr, rust_vec_len, data_len),
+        158 => wire__crate__api__transit__YfTimes_first_last_impl(port, ptr, rust_vec_len, data_len),
+        159 => wire__crate__api__transit__YfTimes_network_impl(port, ptr, rust_vec_len, data_len),
+        160 => wire__crate__api__transit__YfTimes_open_impl(port, ptr, rust_vec_len, data_len),
+        161 => wire__crate__api__transit__YfTimes_plan_impl(port, ptr, rust_vec_len, data_len),
+        162 => wire__crate__api__transit__YfTimes_plan_on_impl(port, ptr, rust_vec_len, data_len),
+        165 => wire__crate__api__route__YfWay_from_router_impl(port, ptr, rust_vec_len, data_len),
+        168 => wire__crate__api__route__YfWay_learnt_impl(port, ptr, rust_vec_len, data_len),
+        171 => wire__crate__api__route__YfWay_load_impl(port, ptr, rust_vec_len, data_len),
+        175 => wire__crate__api__route__YfWay_save_impl(port, ptr, rust_vec_len, data_len),
+        179 => wire__crate__api__pack__YfWorldPlaces_bytes_impl(port, ptr, rust_vec_len, data_len),
+        181 => wire__crate__api__pack__YfWorldPlaces_read_impl(port, ptr, rust_vec_len, data_len),
+        184 => wire__crate__api__about__init_app_impl(port, ptr, rust_vec_len, data_len),
+        187 => wire__crate__api__route__limit_cells_impl(port, ptr, rust_vec_len, data_len),
+        188 => wire__crate__api__transit__make_times_impl(port, ptr, rust_vec_len, data_len),
+        190 => wire__crate__api__route__write_limits_impl(port, ptr, rust_vec_len, data_len),
+        194 => wire__crate__api__sky__yf_building_at_impl(port, ptr, rust_vec_len, data_len),
+        195 => wire__crate__api__search__yf_check_index_impl(port, ptr, rust_vec_len, data_len),
+        196 => wire__crate__api__area__yf_check_map_impl(port, ptr, rust_vec_len, data_len),
+        199 => wire__crate__api__visits__yf_day_impl(port, ptr, rust_vec_len, data_len),
+        200 => wire__crate__api__area__yf_drop_job_impl(port, ptr, rust_vec_len, data_len),
+        203 => wire__crate__api__search__yf_filter_default_impl(port, ptr, rust_vec_len, data_len),
+        209 => wire__crate__api__pack__yf_make_index_impl(port, ptr, rust_vec_len, data_len),
+        210 => wire__crate__api__area__yf_map_size_impl(port, ptr, rust_vec_len, data_len),
+        211 => wire__crate__api__files__yf_mark_default_impl(port, ptr, rust_vec_len, data_len),
+        217 => wire__crate__api__area__yf_pieces_impl(port, ptr, rust_vec_len, data_len),
+        224 => wire__crate__api__sky__yf_shade_shape_impl(port, ptr, rust_vec_len, data_len),
+        226 => wire__crate__api__view__yf_simplify_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -13204,86 +13359,88 @@ fn pde_ffi_dispatcher_sync_impl(
         52 => wire__crate__api__pack__YfHowFar_new_impl(ptr, rust_vec_len, data_len),
         53 => wire__crate__api__pack__YfHowFar_part_impl(ptr, rust_vec_len, data_len),
         55 => wire__crate__api__search__YfIndex_count_impl(ptr, rust_vec_len, data_len),
-        66 => wire__crate__api__area__YfJob_progress_impl(ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__files__YfLayer_name_impl(ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__view__YfModel_sides_impl(ptr, rust_vec_len, data_len),
-        87 => wire__crate__api__area__YfPieces_about_at_impl(ptr, rust_vec_len, data_len),
-        88 => wire__crate__api__area__YfPieces_bytes_impl(ptr, rust_vec_len, data_len),
-        89 => wire__crate__api__area__YfPieces_count_impl(ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__pack__YfPlacesLoad_bytes_impl(ptr, rust_vec_len, data_len),
-        94 => wire__crate__api__pack__YfPlacesLoad_done_impl(ptr, rust_vec_len, data_len),
-        100 => wire__crate__api__tiles__YfPlanet_new_impl(ptr, rust_vec_len, data_len),
-        104 => wire__crate__api__route__YfReach_at_impl(ptr, rust_vec_len, data_len),
-        106 => wire__crate__api__route__YfReach_metres_impl(ptr, rust_vec_len, data_len),
-        112 => wire__crate__api__route__YfRoads_knows_limits_impl(ptr, rust_vec_len, data_len),
-        126 => wire__crate__api__area__YfShape_all_impl(ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__area__YfShape_band_impl(ptr, rust_vec_len, data_len),
-        128 => wire__crate__api__area__YfShape_borders_impl(ptr, rust_vec_len, data_len),
-        129 => wire__crate__api__area__YfShape_bounds_impl(ptr, rust_vec_len, data_len),
-        130 => wire__crate__api__area__YfShape_circle_impl(ptr, rust_vec_len, data_len),
-        131 => wire__crate__api__area__YfShape_from_json_impl(ptr, rust_vec_len, data_len),
-        132 => wire__crate__api__area__YfShape_has_impl(ptr, rust_vec_len, data_len),
-        134 => wire__crate__api__area__YfShape_line_impl(ptr, rust_vec_len, data_len),
-        135 => wire__crate__api__area__YfShape_rings_impl(ptr, rust_vec_len, data_len),
-        136 => wire__crate__api__area__YfShape_square_impl(ptr, rust_vec_len, data_len),
-        137 => wire__crate__api__area__YfShape_to_json_impl(ptr, rust_vec_len, data_len),
-        138 => wire__crate__api__area__YfShape_trip_impl(ptr, rust_vec_len, data_len),
-        139 => wire__crate__api__view__YfSkyline_covered_impl(ptr, rust_vec_len, data_len),
-        140 => wire__crate__api__view__YfSkyline_edge_impl(ptr, rust_vec_len, data_len),
-        141 => wire__crate__api__view__YfSkyline_eye_impl(ptr, rust_vec_len, data_len),
-        143 => wire__crate__api__stop__YfStop_new_impl(ptr, rust_vec_len, data_len),
-        144 => wire__crate__api__stop__YfStop_stop_impl(ptr, rust_vec_len, data_len),
-        145 => wire__crate__api__stop__YfStop_stopped_impl(ptr, rust_vec_len, data_len),
-        149 => wire__crate__api__area__YfSums_new_impl(ptr, rust_vec_len, data_len),
-        151 => wire__crate__api__tiles__YfTiles_made_impl(ptr, rust_vec_len, data_len),
-        152 => wire__crate__api__tiles__YfTiles_missing_impl(ptr, rust_vec_len, data_len),
-        154 => wire__crate__api__tiles__YfTiles_zoom_impl(ptr, rust_vec_len, data_len),
-        162 => wire__crate__api__transit__YfTimes_valid_impl(ptr, rust_vec_len, data_len),
-        163 => wire__crate__api__route__YfWay_about_impl(ptr, rust_vec_len, data_len),
-        165 => wire__crate__api__route__YfWay_hardness_impl(ptr, rust_vec_len, data_len),
-        166 => wire__crate__api__route__YfWay_heights_impl(ptr, rust_vec_len, data_len),
-        168 => wire__crate__api__route__YfWay_legs_impl(ptr, rust_vec_len, data_len),
-        169 => wire__crate__api__route__YfWay_line_impl(ptr, rust_vec_len, data_len),
-        171 => wire__crate__api__route__YfWay_pieces_impl(ptr, rust_vec_len, data_len),
-        172 => wire__crate__api__route__YfWay_price_impl(ptr, rust_vec_len, data_len),
-        173 => wire__crate__api__route__YfWay_profile_impl(ptr, rust_vec_len, data_len),
-        175 => wire__crate__api__route__YfWay_seconds_along_impl(ptr, rust_vec_len, data_len),
-        176 => wire__crate__api__route__YfWay_steps_impl(ptr, rust_vec_len, data_len),
-        177 => wire__crate__api__route__YfWay_things_impl(ptr, rust_vec_len, data_len),
-        179 => wire__crate__api__pack__YfWorldPlaces_made_impl(ptr, rust_vec_len, data_len),
-        181 => wire__crate__api__about__core_version_impl(ptr, rust_vec_len, data_len),
-        182 => wire__crate__api__guide__country_of_guide_impl(ptr, rust_vec_len, data_len),
-        184 => wire__crate__api__route__learnt_step_impl(ptr, rust_vec_len, data_len),
-        185 => wire__crate__api__route__learnt_use_impl(ptr, rust_vec_len, data_len),
-        188 => wire__crate__api__guide__sentence_impl(ptr, rust_vec_len, data_len),
-        190 => wire__crate__api__view__yf_antipode_impl(ptr, rust_vec_len, data_len),
-        191 => wire__crate__api__view__yf_area_impl(ptr, rust_vec_len, data_len),
-        192 => wire__crate__api__route__yf_avoid_nothing_impl(ptr, rust_vec_len, data_len),
-        195 => wire__crate__api__view__yf_climb_impl(ptr, rust_vec_len, data_len),
-        196 => wire__crate__api__hours__yf_date_at_impl(ptr, rust_vec_len, data_len),
-        199 => wire__crate__api__files__yf_file_end_impl(ptr, rust_vec_len, data_len),
-        200 => wire__crate__api__files__yf_file_name_impl(ptr, rust_vec_len, data_len),
-        202 => wire__crate__api__search__yf_flags_impl(ptr, rust_vec_len, data_len),
-        203 => wire__crate__api__hours__yf_holiday_impl(ptr, rust_vec_len, data_len),
-        204 => wire__crate__api__view__yf_horizon_impl(ptr, rust_vec_len, data_len),
-        205 => wire__crate__api__search__yf_kinds_impl(ptr, rust_vec_len, data_len),
-        206 => wire__crate__api__sky__yf_line_to_impl(ptr, rust_vec_len, data_len),
-        210 => wire__crate__api__view__yf_middle_impl(ptr, rust_vec_len, data_len),
-        211 => wire__crate__api__sky__yf_moon_impl(ptr, rust_vec_len, data_len),
-        212 => wire__crate__api__sky__yf_moon_day_impl(ptr, rust_vec_len, data_len),
-        213 => wire__crate__api__view__yf_moved_impl(ptr, rust_vec_len, data_len),
-        214 => wire__crate__api__sky__yf_next_moon_impl(ptr, rust_vec_len, data_len),
-        216 => wire__crate__api__sky__yf_prayer_method_impl(ptr, rust_vec_len, data_len),
-        217 => wire__crate__api__sky__yf_prayers_impl(ptr, rust_vec_len, data_len),
-        218 => wire__crate__api__sky__yf_qibla_impl(ptr, rust_vec_len, data_len),
-        219 => wire__crate__api__codes__yf_read_code_impl(ptr, rust_vec_len, data_len),
-        220 => wire__crate__api__codes__yf_read_link_impl(ptr, rust_vec_len, data_len),
-        223 => wire__crate__api__sky__yf_sun_impl(ptr, rust_vec_len, data_len),
-        224 => wire__crate__api__sky__yf_sun_day_impl(ptr, rust_vec_len, data_len),
-        225 => wire__crate__api__sky__yf_tonight_impl(ptr, rust_vec_len, data_len),
-        226 => wire__crate__api__route__yf_trip_simple_impl(ptr, rust_vec_len, data_len),
-        227 => wire__crate__api__codes__yf_write_code_impl(ptr, rust_vec_len, data_len),
-        228 => wire__crate__api__codes__yf_zone_impl(ptr, rust_vec_len, data_len),
+        67 => wire__crate__api__area__YfJob_progress_impl(ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__files__YfLayer_name_impl(ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__view__YfModel_sides_impl(ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__area__YfPieces_about_at_impl(ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__area__YfPieces_bytes_impl(ptr, rust_vec_len, data_len),
+        90 => wire__crate__api__area__YfPieces_count_impl(ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__pack__YfPlacesLoad_bytes_impl(ptr, rust_vec_len, data_len),
+        95 => wire__crate__api__pack__YfPlacesLoad_done_impl(ptr, rust_vec_len, data_len),
+        101 => wire__crate__api__tiles__YfPlanet_new_impl(ptr, rust_vec_len, data_len),
+        105 => wire__crate__api__route__YfReach_at_impl(ptr, rust_vec_len, data_len),
+        107 => wire__crate__api__route__YfReach_metres_impl(ptr, rust_vec_len, data_len),
+        113 => wire__crate__api__route__YfRoads_knows_limits_impl(ptr, rust_vec_len, data_len),
+        127 => wire__crate__api__area__YfShape_all_impl(ptr, rust_vec_len, data_len),
+        128 => wire__crate__api__area__YfShape_band_impl(ptr, rust_vec_len, data_len),
+        129 => wire__crate__api__area__YfShape_borders_impl(ptr, rust_vec_len, data_len),
+        130 => wire__crate__api__area__YfShape_bounds_impl(ptr, rust_vec_len, data_len),
+        131 => wire__crate__api__area__YfShape_circle_impl(ptr, rust_vec_len, data_len),
+        132 => wire__crate__api__area__YfShape_from_json_impl(ptr, rust_vec_len, data_len),
+        133 => wire__crate__api__area__YfShape_has_impl(ptr, rust_vec_len, data_len),
+        135 => wire__crate__api__area__YfShape_line_impl(ptr, rust_vec_len, data_len),
+        136 => wire__crate__api__area__YfShape_rings_impl(ptr, rust_vec_len, data_len),
+        137 => wire__crate__api__area__YfShape_square_impl(ptr, rust_vec_len, data_len),
+        138 => wire__crate__api__area__YfShape_to_json_impl(ptr, rust_vec_len, data_len),
+        139 => wire__crate__api__area__YfShape_trip_impl(ptr, rust_vec_len, data_len),
+        140 => wire__crate__api__view__YfSkyline_covered_impl(ptr, rust_vec_len, data_len),
+        141 => wire__crate__api__view__YfSkyline_edge_impl(ptr, rust_vec_len, data_len),
+        142 => wire__crate__api__view__YfSkyline_eye_impl(ptr, rust_vec_len, data_len),
+        144 => wire__crate__api__stop__YfStop_new_impl(ptr, rust_vec_len, data_len),
+        145 => wire__crate__api__stop__YfStop_stop_impl(ptr, rust_vec_len, data_len),
+        146 => wire__crate__api__stop__YfStop_stopped_impl(ptr, rust_vec_len, data_len),
+        150 => wire__crate__api__area__YfSums_new_impl(ptr, rust_vec_len, data_len),
+        152 => wire__crate__api__tiles__YfTiles_made_impl(ptr, rust_vec_len, data_len),
+        153 => wire__crate__api__tiles__YfTiles_missing_impl(ptr, rust_vec_len, data_len),
+        155 => wire__crate__api__tiles__YfTiles_zoom_impl(ptr, rust_vec_len, data_len),
+        163 => wire__crate__api__transit__YfTimes_valid_impl(ptr, rust_vec_len, data_len),
+        164 => wire__crate__api__route__YfWay_about_impl(ptr, rust_vec_len, data_len),
+        166 => wire__crate__api__route__YfWay_hardness_impl(ptr, rust_vec_len, data_len),
+        167 => wire__crate__api__route__YfWay_heights_impl(ptr, rust_vec_len, data_len),
+        169 => wire__crate__api__route__YfWay_legs_impl(ptr, rust_vec_len, data_len),
+        170 => wire__crate__api__route__YfWay_line_impl(ptr, rust_vec_len, data_len),
+        172 => wire__crate__api__route__YfWay_pieces_impl(ptr, rust_vec_len, data_len),
+        173 => wire__crate__api__route__YfWay_price_impl(ptr, rust_vec_len, data_len),
+        174 => wire__crate__api__route__YfWay_profile_impl(ptr, rust_vec_len, data_len),
+        176 => wire__crate__api__route__YfWay_seconds_along_impl(ptr, rust_vec_len, data_len),
+        177 => wire__crate__api__route__YfWay_steps_impl(ptr, rust_vec_len, data_len),
+        178 => wire__crate__api__route__YfWay_things_impl(ptr, rust_vec_len, data_len),
+        180 => wire__crate__api__pack__YfWorldPlaces_made_impl(ptr, rust_vec_len, data_len),
+        182 => wire__crate__api__about__core_version_impl(ptr, rust_vec_len, data_len),
+        183 => wire__crate__api__guide__country_of_guide_impl(ptr, rust_vec_len, data_len),
+        185 => wire__crate__api__route__learnt_step_impl(ptr, rust_vec_len, data_len),
+        186 => wire__crate__api__route__learnt_use_impl(ptr, rust_vec_len, data_len),
+        189 => wire__crate__api__guide__sentence_impl(ptr, rust_vec_len, data_len),
+        191 => wire__crate__api__view__yf_antipode_impl(ptr, rust_vec_len, data_len),
+        192 => wire__crate__api__view__yf_area_impl(ptr, rust_vec_len, data_len),
+        193 => wire__crate__api__route__yf_avoid_nothing_impl(ptr, rust_vec_len, data_len),
+        197 => wire__crate__api__view__yf_climb_impl(ptr, rust_vec_len, data_len),
+        198 => wire__crate__api__hours__yf_date_at_impl(ptr, rust_vec_len, data_len),
+        201 => wire__crate__api__files__yf_file_end_impl(ptr, rust_vec_len, data_len),
+        202 => wire__crate__api__files__yf_file_name_impl(ptr, rust_vec_len, data_len),
+        204 => wire__crate__api__search__yf_flags_impl(ptr, rust_vec_len, data_len),
+        205 => wire__crate__api__hours__yf_holiday_impl(ptr, rust_vec_len, data_len),
+        206 => wire__crate__api__view__yf_horizon_impl(ptr, rust_vec_len, data_len),
+        207 => wire__crate__api__search__yf_kinds_impl(ptr, rust_vec_len, data_len),
+        208 => wire__crate__api__sky__yf_line_to_impl(ptr, rust_vec_len, data_len),
+        212 => wire__crate__api__view__yf_middle_impl(ptr, rust_vec_len, data_len),
+        213 => wire__crate__api__sky__yf_moon_impl(ptr, rust_vec_len, data_len),
+        214 => wire__crate__api__sky__yf_moon_day_impl(ptr, rust_vec_len, data_len),
+        215 => wire__crate__api__view__yf_moved_impl(ptr, rust_vec_len, data_len),
+        216 => wire__crate__api__sky__yf_next_moon_impl(ptr, rust_vec_len, data_len),
+        218 => wire__crate__api__sky__yf_prayer_method_impl(ptr, rust_vec_len, data_len),
+        219 => wire__crate__api__sky__yf_prayers_impl(ptr, rust_vec_len, data_len),
+        220 => wire__crate__api__codes__yf_public_key_impl(ptr, rust_vec_len, data_len),
+        221 => wire__crate__api__sky__yf_qibla_impl(ptr, rust_vec_len, data_len),
+        222 => wire__crate__api__codes__yf_read_code_impl(ptr, rust_vec_len, data_len),
+        223 => wire__crate__api__codes__yf_read_link_impl(ptr, rust_vec_len, data_len),
+        225 => wire__crate__api__codes__yf_sign_impl(ptr, rust_vec_len, data_len),
+        227 => wire__crate__api__sky__yf_sun_impl(ptr, rust_vec_len, data_len),
+        228 => wire__crate__api__sky__yf_sun_day_impl(ptr, rust_vec_len, data_len),
+        229 => wire__crate__api__sky__yf_tonight_impl(ptr, rust_vec_len, data_len),
+        230 => wire__crate__api__route__yf_trip_simple_impl(ptr, rust_vec_len, data_len),
+        231 => wire__crate__api__codes__yf_write_code_impl(ptr, rust_vec_len, data_len),
+        232 => wire__crate__api__codes__yf_zone_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -17505,6 +17662,16 @@ impl SseEncode for Option<crate::api::search::YfBounds> {
     }
 }
 
+impl SseEncode for Option<crate::api::sky::YfBuilding> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::YfBuilding>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::route::YfBy> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -17713,6 +17880,14 @@ impl SseEncode for (i64, i64) {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i64>::sse_encode(self.0, serializer);
         <i64>::sse_encode(self.1, serializer);
+    }
+}
+
+impl SseEncode for (Vec<u8>, Vec<u8>) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.0, serializer);
+        <Vec<u8>>::sse_encode(self.1, serializer);
     }
 }
 
