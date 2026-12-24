@@ -291,16 +291,21 @@ class YfTurn {
   /// "Turn left onto Janpath", in the language of the voice.
   final String text;
 
+  /// What stands at the corner, empty when there is nothing good.
+  final String landmark;
+
   const YfTurn({
     required this.index,
     required this.step,
     required this.metres,
     required this.seconds,
     required this.text,
+    required this.landmark,
   });
 
   @override
-  int get hashCode => index.hashCode ^ step.hashCode ^ metres.hashCode ^ seconds.hashCode ^ text.hashCode;
+  int get hashCode =>
+      index.hashCode ^ step.hashCode ^ metres.hashCode ^ seconds.hashCode ^ text.hashCode ^ landmark.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -311,7 +316,8 @@ class YfTurn {
           step == other.step &&
           metres == other.metres &&
           seconds == other.seconds &&
-          text == other.text;
+          text == other.text &&
+          landmark == other.landmark;
 }
 
 /// How distances are said.

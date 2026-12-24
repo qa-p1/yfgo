@@ -1,0 +1,82 @@
+{
+ "about": "Public fares by city. transit: price up to so many km, null for further. taxi: the first fare with its km, then money for a km up to a distance. night: from hour, to hour, times, plus. Everyone can improve it: please give the source and the day from which it counts.",
+ "transit": [
+  {
+   "city": "Delhi",
+   "agency": ["Delhi Metro", "DMRC"],
+   "class": "metro",
+   "currency": "INR",
+   "km": [[2, 11], [5, 21], [12, 32], [21, 43], [32, 54], [null, 64]],
+   "sunday": [[5, 11], [12, 21], [21, 32], [32, 43], [null, 54]],
+   "since": "2025-08-25",
+   "source": "https://www.theweek.in/news/india/2025/08/25/delhi-metro-fare-hike-minimum-ticket-price-now-is-11-check-full-details-here.html"
+  }
+ ],
+ "taxi": [
+  {
+   "city": "Delhi",
+   "at": [77.21, 28.61],
+   "within": 45,
+   "currency": "INR",
+   "night": [23, 5, 1.25, 0],
+   "rates": [
+    {"name": "Auto", "first": 30, "firstKm": 1.5, "km": [[null, 11]]},
+    {"name": "Taxi", "first": 40, "firstKm": 1, "km": [[null, 17]]},
+    {"name": "Taxi with cool air", "first": 40, "firstKm": 1, "km": [[null, 20]]}
+   ],
+   "since": "2023-01-09",
+   "source": "https://www.thestatesman.com/india/delhi-government-raises-auto-taxi-fares-rs-11-per-km-for-autos-rs-20-for-ac-taxis-beyond-initial-charges-1503145930.html"
+  },
+  {
+   "city": "Mumbai",
+   "at": [72.88, 19.08],
+   "within": 40,
+   "currency": "INR",
+   "rates": [
+    {"name": "Auto", "first": 27, "firstKm": 1.5, "km": [[null, 18.22]]},
+    {"name": "Taxi", "first": 33, "firstKm": 1.5, "km": [[null, 21.9]]}
+   ],
+   "since": "2026-09-01",
+   "source": "https://www.freepressjournal.in/mumbai/mumbai-taxi-auto-fares-to-rise-from-september-1-minimum-fares-to-increase-from-31-to-33-and-26-to-27"
+  },
+  {
+   "city": "Bengaluru",
+   "at": [77.59, 12.97],
+   "within": 35,
+   "currency": "INR",
+   "night": [22, 5, 1.5, 0],
+   "rates": [{"name": "Auto", "first": 36, "firstKm": 2, "km": [[null, 18]]}],
+   "since": "2025-08-01",
+   "source": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-auto-fares-to-increase-from-august-1-3630129"
+  },
+  {
+   "city": "Berlin",
+   "at": [13.4, 52.52],
+   "within": 25,
+   "currency": "EUR",
+   "rates": [{"name": "Taxi", "first": 4.3, "firstKm": 0, "km": [[3, 2.8], [7, 2.6], [null, 2.1]]}],
+   "since": "2026-07-01",
+   "source": "https://www.berlin.de/en/public-transportation/1756978-2913840-taxi-phone-numbers-fares-rules.en.html"
+  },
+  {
+   "city": "New York",
+   "at": [-73.95, 40.73],
+   "within": 25,
+   "currency": "USD",
+   "night": [20, 6, 1, 1],
+   "rates": [{"name": "Taxi", "first": 4.5, "firstKm": 0, "km": [[null, 2.175]]}],
+   "since": "2026-12-23",
+   "source": "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page"
+  },
+  {
+   "city": "Tokyo",
+   "at": [139.72, 35.68],
+   "within": 18,
+   "currency": "JPY",
+   "night": [22, 5, 1.2, 0],
+   "rates": [{"name": "Taxi", "first": 500, "firstKm": 1, "km": [[null, 431]]}],
+   "since": "2026-04-20",
+   "source": "https://www.timeout.com/tokyo/news/all-of-tokyos-taxis-just-increased-their-prices-042026"
+  }
+ ]
+}

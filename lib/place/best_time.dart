@@ -43,7 +43,7 @@ BestTime bestTime(
   Point at, {
   required int now,
   YfHours? hours,
-  Weather? weather,
+  Forecast? weather,
   bool outside = true,
   bool Function(int when)? inShade,
   int next = 30,
@@ -85,10 +85,10 @@ BestTime bestTime(
         good -= 0.12; // the sun is hard then nearly everywhere
       }
       if ((h?.uv ?? 0) >= 8) good -= 0.1;
-      if (h?.rainy ?? false) good -= 0.5;
-      final air = weather?.airAt(mid);
-      if (air != null && air > 150) good -= 0.08;
-    } else if (h?.rainy ?? false) {
+      if (h?.wet ?? false) good -= 0.5;
+      final air = h?.air;
+      if (air != null && air > 80) good -= 0.08;
+    } else if (h?.wet ?? false) {
       good += 0.1; // a good hour for a museum
       why.add(w('dry inside while it rains'));
     }

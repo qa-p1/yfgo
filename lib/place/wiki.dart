@@ -19,13 +19,8 @@ class Story {
   /// When it was loaded, Unix seconds.
   final int? from;
   Map<String, Object?> toJson() => {'t': title, 's': text, 'l': language, 'u': link, 'f': from};
-  factory Story.fromJson(Map<String, Object?> j) => Story(
-    title: '${j['t']}',
-    text: '${j['s']}',
-    language: '${j['l']}',
-    link: '${j['u']}',
-    from: j['f'] as int?,
-  );
+  factory Story.fromJson(Map<String, Object?> j) =>
+      Story(title: '${j['t']}', text: '${j['s']}', language: '${j['l']}', link: '${j['u']}', from: j['f'] as int?);
 
   /// Two sentences, for the card.
   String get short {
@@ -224,11 +219,7 @@ String plainText(String html) => html
     .trim();
 
 /// The languages in which a story is looked for: the person's, English, and that of the place.
-List<String> storyLanguages(Spot s) => {
-  Words.language,
-  'en',
-  if (_wikipedia(s) case (final l, _)?) l,
-}.toList();
+List<String> storyLanguages(Spot s) => {Words.language, 'en', if (_wikipedia(s) case (final l, _)?) l}.toList();
 
 (String, String)? _wikipedia(Spot s) {
   final t = s.about?.more.where((m) => m.$1 == 'wikipedia').firstOrNull?.$2;
@@ -298,4 +289,3 @@ Future<Map<String, Object?>?> storyOf(YfClient client, String q, String language
   }
   return null;
 }
-

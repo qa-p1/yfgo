@@ -1,11 +1,13 @@
 //! Metro, bus and train without internet: the timetables of a city in one small file, and trips from door to door with it.
 mod door;
 mod gtfs;
+mod lines;
 mod plan;
 mod times;
 mod zip;
 mod zone;
 
+pub use lines::{NetLine, NetStop};
 pub use plan::{Care, Leave, Part, Ride, RideStop, RideWish, Runs, Station, Vehicle};
 pub use times::Class;
 pub use zone::Zone;

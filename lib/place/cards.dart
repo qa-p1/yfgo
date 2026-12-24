@@ -65,7 +65,9 @@ class LateCard extends ConsumerWidget {
     };
     if (says == null) return const SizedBox.shrink();
     final other = ref.watch(openInsteadProvider((spot, there))).value;
-    final until = other == null ? null : OpenHours.say(other.place.hours, other.place.lon, other.place.lat, a, when: there);
+    final until = other == null
+        ? null
+        : OpenHours.say(other.place.hours, other.place.lon, other.place.lat, a, when: there);
     return YfCard(
       color: context.yf.warnSoft,
       child: Column(
@@ -213,7 +215,11 @@ class BestTimeCard extends ConsumerWidget {
       outside: outside,
       inShade: shade == null
           ? null
-          : (when) => shade.inShade(lon: at.$1, lat: at.$2, sun: yfSun(lon: at.$1, lat: at.$2, when: when)),
+          : (when) => shade.inShade(
+              lon: at.$1,
+              lat: at.$2,
+              sun: yfSun(lon: at.$1, lat: at.$2, when: when),
+            ),
     );
     final p = context.yf, best = b.from;
     if (best == null) return const SizedBox.shrink();
@@ -329,9 +335,7 @@ class PhotosCard extends ConsumerWidget {
         itemBuilder: (context, i) => YfPress(
           onTap: () => context.push('/place/photos', extra: (spot, i)),
           radius: YfRadii.card,
-          label: all[i].photo == null
-              ? w('Your photo')
-              : w('Photo by {who}', {'who': all[i].photo!.author}),
+          label: all[i].photo == null ? w('Your photo') : w('Photo by {who}', {'who': all[i].photo!.author}),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(YfRadii.card),
             child: SizedBox(width: i == 0 ? 190 : 132, height: 132, child: all[i].small()),
@@ -426,7 +430,10 @@ class _PhotosPageState extends ConsumerState<PhotosPage> {
                       label: w('Remove your photo'),
                       onTap: () async {
                         await ref.read(yourPlaces).set(widget.spot, {
-                          'photos': [for (final o in own) if (o != now!.file) o],
+                          'photos': [
+                            for (final o in own)
+                              if (o != now!.file) o,
+                          ],
                         });
                         if (context.mounted && all.length < 2) Navigator.of(context).pop();
                       },
@@ -492,7 +499,9 @@ class ReviewsCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(w('Open reviews'), style: YfType.strong.copyWith(color: p.ink))),
+              Expanded(
+                child: Text(w('Open reviews'), style: YfType.strong.copyWith(color: p.ink)),
+              ),
               if (mean != null) YfPill(a.number(mean, 1), icon: PhFill.star, accent: true),
             ],
           ),
@@ -507,7 +516,11 @@ class ReviewsCard extends ConsumerWidget {
               lines: 2,
             )
           else if (l.isEmpty)
-            PlainRow.underText(context, w('Nobody has written an open review yet. yfgo does not show ratings that are not open.'), lines: 3),
+            PlainRow.underText(
+              context,
+              w('Nobody has written an open review yet. yfgo does not show ratings that are not open.'),
+              lines: 3,
+            ),
           for (final x in l.take(3)) ReviewLine(x),
           Row(
             spacing: 8,

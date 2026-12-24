@@ -107,9 +107,7 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
       );
     }
     final m = await e.roads?.matched(
-      track: [
-        YfFix(lon: full.at.$1, lat: full.at.$2, when: 0, off: 25, speed: -1, heading: -1),
-      ],
+      track: [YfFix(lon: full.at.$1, lat: full.at.$2, when: 0, off: 25, speed: -1, heading: -1)],
       by: YfBy.walk,
     );
     street = m?.on_.whereType<YfOn>().firstOrNull;

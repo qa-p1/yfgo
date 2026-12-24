@@ -29,6 +29,8 @@ Each has a limit, a time to keep answers, and a second choice.
 - **Reviews:** Mangrove, read and written (CC BY 4.0). The key is made on the device.
 - **Weather, air, sea:** Open-Meteo (CC BY 4.0, free for apps that earn nothing), with the place rounded to 10 km. Then met.no.
 - **Rain:** RainViewer, past two hours. Credit while seen.
+- **Ways without a saved region:** Valhalla of FOSSGIS, 1 request a second, a name in the user agent, and its name beside the way. Only the
+  stops and the kind of travel are sent.
 - **Metro, bus, train:** Transitous, 1 request a second. Then GTFS files of the city from the Mobility Database, each with its own
   licence, saved with a region.
 - **Shared bikes:** GBFS files listed by MobilityData.

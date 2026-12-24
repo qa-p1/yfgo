@@ -588,6 +588,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
 
   @protected
+  List<(int, Uint8List)> dco_decode_list_record_u_32_list_prim_u_8_strict(dynamic raw);
+
+  @protected
   List<YfAlert> dco_decode_list_yf_alert(dynamic raw);
 
   @protected
@@ -660,6 +663,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfLight> dco_decode_list_yf_light(dynamic raw);
 
   @protected
+  List<YfLimitCell> dco_decode_list_yf_limit_cell(dynamic raw);
+
+  @protected
   List<YfLineAbout> dco_decode_list_yf_line_about(dynamic raw);
 
   @protected
@@ -667,6 +673,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<YfNear> dco_decode_list_yf_near(dynamic raw);
+
+  @protected
+  List<YfNetLine> dco_decode_list_yf_net_line(dynamic raw);
+
+  @protected
+  List<YfNetStop> dco_decode_list_yf_net_stop(dynamic raw);
 
   @protected
   List<YfPart> dco_decode_list_yf_part(dynamic raw);
@@ -711,6 +723,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfSeenAt> dco_decode_list_yf_seen_at(dynamic raw);
 
   @protected
+  List<YfShadySides> dco_decode_list_yf_shady_sides(dynamic raw);
+
+  @protected
   List<YfSpan> dco_decode_list_yf_span(dynamic raw);
 
   @protected
@@ -721,6 +736,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<YfStopAt> dco_decode_list_yf_stop_at(dynamic raw);
+
+  @protected
+  List<YfThing> dco_decode_list_yf_thing(dynamic raw);
 
   @protected
   List<YfTrackStep> dco_decode_list_yf_track_step(dynamic raw);
@@ -863,6 +881,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (String, String) dco_decode_record_string_string(dynamic raw);
+
+  @protected
+  (int, Uint8List) dco_decode_record_u_32_list_prim_u_8_strict(dynamic raw);
 
   @protected
   (int, int) dco_decode_record_u_8_u_8(dynamic raw);
@@ -1051,6 +1072,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfLightSort dco_decode_yf_light_sort(dynamic raw);
 
   @protected
+  YfLimitCell dco_decode_yf_limit_cell(dynamic raw);
+
+  @protected
   YfLineAbout dco_decode_yf_line_about(dynamic raw);
 
   @protected
@@ -1076,6 +1100,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfNear dco_decode_yf_near(dynamic raw);
+
+  @protected
+  YfNetLine dco_decode_yf_net_line(dynamic raw);
+
+  @protected
+  YfNetStop dco_decode_yf_net_stop(dynamic raw);
 
   @protected
   YfNow dco_decode_yf_now(dynamic raw);
@@ -1165,6 +1195,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSeenAt dco_decode_yf_seen_at(dynamic raw);
 
   @protected
+  YfShadySides dco_decode_yf_shady_sides(dynamic raw);
+
+  @protected
   YfSizeStep dco_decode_yf_size_step(dynamic raw);
 
   @protected
@@ -1190,6 +1223,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSurface dco_decode_yf_surface(dynamic raw);
+
+  @protected
+  YfThing dco_decode_yf_thing(dynamic raw);
+
+  @protected
+  YfThingKind dco_decode_yf_thing_kind(dynamic raw);
 
   @protected
   YfTrackStep dco_decode_yf_track_step(dynamic raw);
@@ -1844,6 +1883,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<(String, String)> sse_decode_list_record_string_string(SseDeserializer deserializer);
 
   @protected
+  List<(int, Uint8List)> sse_decode_list_record_u_32_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
   List<YfAlert> sse_decode_list_yf_alert(SseDeserializer deserializer);
 
   @protected
@@ -1916,6 +1958,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfLight> sse_decode_list_yf_light(SseDeserializer deserializer);
 
   @protected
+  List<YfLimitCell> sse_decode_list_yf_limit_cell(SseDeserializer deserializer);
+
+  @protected
   List<YfLineAbout> sse_decode_list_yf_line_about(SseDeserializer deserializer);
 
   @protected
@@ -1923,6 +1968,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<YfNear> sse_decode_list_yf_near(SseDeserializer deserializer);
+
+  @protected
+  List<YfNetLine> sse_decode_list_yf_net_line(SseDeserializer deserializer);
+
+  @protected
+  List<YfNetStop> sse_decode_list_yf_net_stop(SseDeserializer deserializer);
 
   @protected
   List<YfPart> sse_decode_list_yf_part(SseDeserializer deserializer);
@@ -1967,6 +2018,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfSeenAt> sse_decode_list_yf_seen_at(SseDeserializer deserializer);
 
   @protected
+  List<YfShadySides> sse_decode_list_yf_shady_sides(SseDeserializer deserializer);
+
+  @protected
   List<YfSpan> sse_decode_list_yf_span(SseDeserializer deserializer);
 
   @protected
@@ -1977,6 +2031,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<YfStopAt> sse_decode_list_yf_stop_at(SseDeserializer deserializer);
+
+  @protected
+  List<YfThing> sse_decode_list_yf_thing(SseDeserializer deserializer);
 
   @protected
   List<YfTrackStep> sse_decode_list_yf_track_step(SseDeserializer deserializer);
@@ -2121,6 +2178,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (String, String) sse_decode_record_string_string(SseDeserializer deserializer);
+
+  @protected
+  (int, Uint8List) sse_decode_record_u_32_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
   (int, int) sse_decode_record_u_8_u_8(SseDeserializer deserializer);
@@ -2309,6 +2369,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfLightSort sse_decode_yf_light_sort(SseDeserializer deserializer);
 
   @protected
+  YfLimitCell sse_decode_yf_limit_cell(SseDeserializer deserializer);
+
+  @protected
   YfLineAbout sse_decode_yf_line_about(SseDeserializer deserializer);
 
   @protected
@@ -2334,6 +2397,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfNear sse_decode_yf_near(SseDeserializer deserializer);
+
+  @protected
+  YfNetLine sse_decode_yf_net_line(SseDeserializer deserializer);
+
+  @protected
+  YfNetStop sse_decode_yf_net_stop(SseDeserializer deserializer);
 
   @protected
   YfNow sse_decode_yf_now(SseDeserializer deserializer);
@@ -2423,6 +2492,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfSeenAt sse_decode_yf_seen_at(SseDeserializer deserializer);
 
   @protected
+  YfShadySides sse_decode_yf_shady_sides(SseDeserializer deserializer);
+
+  @protected
   YfSizeStep sse_decode_yf_size_step(SseDeserializer deserializer);
 
   @protected
@@ -2448,6 +2520,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfSurface sse_decode_yf_surface(SseDeserializer deserializer);
+
+  @protected
+  YfThing sse_decode_yf_thing(SseDeserializer deserializer);
+
+  @protected
+  YfThingKind sse_decode_yf_thing_kind(SseDeserializer deserializer);
 
   @protected
   YfTrackStep sse_decode_yf_track_step(SseDeserializer deserializer);
@@ -3197,6 +3275,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_record_string_string(List<(String, String)> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_record_u_32_list_prim_u_8_strict(List<(int, Uint8List)> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_yf_alert(List<YfAlert> self, SseSerializer serializer);
 
   @protected
@@ -3269,6 +3350,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_light(List<YfLight> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_yf_limit_cell(List<YfLimitCell> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_yf_line_about(List<YfLineAbout> self, SseSerializer serializer);
 
   @protected
@@ -3276,6 +3360,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_yf_near(List<YfNear> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_net_line(List<YfNetLine> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_net_stop(List<YfNetStop> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_part(List<YfPart> self, SseSerializer serializer);
@@ -3320,6 +3410,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_seen_at(List<YfSeenAt> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_yf_shady_sides(List<YfShadySides> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_yf_span(List<YfSpan> self, SseSerializer serializer);
 
   @protected
@@ -3330,6 +3423,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_yf_stop_at(List<YfStopAt> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_thing(List<YfThing> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_yf_track_step(List<YfTrackStep> self, SseSerializer serializer);
@@ -3480,6 +3576,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_record_string_string((String, String) self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_record_u_32_list_prim_u_8_strict((int, Uint8List) self, SseSerializer serializer);
 
   @protected
   void sse_encode_record_u_8_u_8((int, int) self, SseSerializer serializer);
@@ -3668,6 +3767,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_yf_light_sort(YfLightSort self, SseSerializer serializer);
 
   @protected
+  void sse_encode_yf_limit_cell(YfLimitCell self, SseSerializer serializer);
+
+  @protected
   void sse_encode_yf_line_about(YfLineAbout self, SseSerializer serializer);
 
   @protected
@@ -3693,6 +3795,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_near(YfNear self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_net_line(YfNetLine self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_net_stop(YfNetStop self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_now(YfNow self, SseSerializer serializer);
@@ -3782,6 +3890,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_yf_seen_at(YfSeenAt self, SseSerializer serializer);
 
   @protected
+  void sse_encode_yf_shady_sides(YfShadySides self, SseSerializer serializer);
+
+  @protected
   void sse_encode_yf_size_step(YfSizeStep self, SseSerializer serializer);
 
   @protected
@@ -3807,6 +3918,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_surface(YfSurface self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_thing(YfThing self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_thing_kind(YfThingKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_track_step(YfTrackStep self, SseSerializer serializer);

@@ -124,6 +124,11 @@ pub struct Sign {
 pub trait Signs: Send + Sync {
     fn along(&self, line: &[Point]) -> Vec<Sign>;
 
+    /// Only limits of height, width, length and weight, for the search, which asks for many streets.
+    fn tight(&self, line: &[Point]) -> Vec<Sign> {
+        self.along(line)
+    }
+
     /// Whether it knows limits of height, width, length or weight. A search asks nothing when it does not.
     fn limits(&self) -> bool {
         true
@@ -640,7 +645,7 @@ impl Profile {
             return false;
         };
         s.limits()
-            && s.along(line).iter().any(|s| match s.kind {
+            && s.tight(line).iter().any(|s| match s.kind {
                 SignKind::MaxHeight(m) => v.height > m,
                 SignKind::MaxWidth(m) => v.width > m,
                 SignKind::MaxLength(m) => v.length > m,

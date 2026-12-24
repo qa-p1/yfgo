@@ -9,8 +9,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'stop.dart';
 
-// These functions are ignored because they are not marked as `pub`: `flat`, `gone`, `hold`, `lanes`, `points`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+// These functions are ignored because they are not marked as `pub`: `buildings`, `flat`, `gone`, `hold`, `lanes`, `of`, `points`, `trip`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 /// Units and money for 100 km from the fuel book. The error is `nothing` until there are two full fills.
 (double, double) learntUse({required List<YfFill> fills}) => RustLib.instance.api.crateApiRouteLearntUse(fills: fills);
@@ -18,6 +18,14 @@ import 'stop.dart';
 /// The length of a step in metres and the steps in a minute, learnt from walks: metres, steps, seconds of each.
 (double, double)? learntStep({required List<(double, int, double)> walks}) =>
     RustLib.instance.api.crateApiRouteLearntStep(walks: walks);
+
+/// Which bytes of the world file `limits` a region needs. `list` is `limits.list`.
+Future<List<YfLimitCell>> limitCells({required List<int> list, required List<Float64List> shapes}) =>
+    RustLib.instance.api.crateApiRouteLimitCells(list: list, shapes: shapes);
+
+/// Writes `limits.yfl` from the squares as they came.
+Future<void> writeLimits({required List<(int, Uint8List)> cells, required String to}) =>
+    RustLib.instance.api.crateApiRouteWriteLimits(cells: cells, to: to);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfPacking>>
 abstract class YfPacking implements RustOpaqueInterface {
@@ -82,6 +90,9 @@ abstract class YfRoads implements RustOpaqueInterface {
   /// Lets go of streets that were read, when the system says that memory is short.
   Future<void> forget();
 
+  /// Whether limits of height, width, length and weight are known here.
+  bool knowsLimits();
+
   /// The streets that a track was on. Without `by` it is guessed from the speeds. For guidance the last 12 positions are
   /// enough, and the last answer goes to `YfGuide.at`.
   Future<YfMatched> matched({required List<YfFix> track, YfBy? by});
@@ -130,6 +141,9 @@ abstract class YfRoads implements RustOpaqueInterface {
     required YfStop stop,
   });
 
+  /// The shade on the left and on the right for each part of a way between two turns. Empty without buildings.
+  Future<List<YfShadySides>> shadySides({required YfWay way, required PlatformInt64 when});
+
   /// A way as close as the streets allow to a line that was drawn.
   Future<YfWay> shaped({required List<double> line, required YfBy by, required YfStop stop});
 
@@ -138,6 +152,10 @@ abstract class YfRoads implements RustOpaqueInterface {
 
   /// The seconds from each place to each other one, row after row.
   Future<Float64List> table({required List<(double, double)> stops, required YfBy by, required YfStop stop});
+
+  /// Says where the `limits.yfl` files are: lanes, towns on signs, and how high and heavy a vehicle may be. Call it before
+  /// `use_map`. Without them these are not known.
+  Future<void> useLimits({required List<String> files});
 
   /// Takes names, schools, and the streets of regions without a route file from saved `map.pmtiles` files. Call it after
   /// `open`, and again when the regions or the language (two letters) change. Without files the map is not used any more.
@@ -151,10 +169,21 @@ abstract class YfRoads implements RustOpaqueInterface {
 abstract class YfWay implements RustOpaqueInterface {
   YfWayAbout about();
 
+  /// The answer of an open router (Valhalla) as ways, for where no streets are saved. `silent` as in `YfTrip`.
+  static Future<List<YfWay>> fromRouter({
+    required String text,
+    required YfBy by,
+    required YfWish wish,
+    required List<bool> silent,
+  }) => RustLib.instance.api.crateApiRouteYfWayFromRouter(text: text, by: by, wish: wish, silent: silent);
+
   List<YfHardness> hardness();
 
   /// Metres above the sea at each point of the line. Empty when no height is known.
   Float32List heights();
+
+  /// How long its streets really took. `metres` that were done and the moments in Unix seconds, in their order.
+  Future<List<YfLearnt>> learnt({required List<double> metres, required List<double> when});
 
   List<YfLeg> legs();
 
@@ -177,6 +206,9 @@ abstract class YfWay implements RustOpaqueInterface {
   Float64List secondsAlong();
 
   List<YfStep> steps();
+
+  /// Cameras, bumps, schools, crossings and limits on the way.
+  List<YfThing> things();
 }
 
 /// What to do at one place of the way.
@@ -671,6 +703,27 @@ class YfLeg {
           silent == other.silent;
 }
 
+/// The squares of the world file with limits that shapes touch. Shapes are closed lines of longitude, latitude.
+class YfLimitCell {
+  final int cell;
+  final PlatformInt64 from;
+  final PlatformInt64 to;
+
+  const YfLimitCell({required this.cell, required this.from, required this.to});
+
+  @override
+  int get hashCode => cell.hashCode ^ from.hashCode ^ to.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfLimitCell &&
+          runtimeType == other.runtimeType &&
+          cell == other.cell &&
+          from == other.from &&
+          to == other.to;
+}
+
 /// A track laid on the streets.
 class YfMatched {
   /// One for each position, empty where no street fits.
@@ -912,6 +965,29 @@ class YfReached {
           to == other.to;
 }
 
+/// The shade on both sides of a part of a way, from 0 to 1.
+class YfShadySides {
+  final int from;
+  final int to;
+  final double left;
+  final double right;
+
+  const YfShadySides({required this.from, required this.to, required this.left, required this.right});
+
+  @override
+  int get hashCode => from.hashCode ^ to.hashCode ^ left.hashCode ^ right.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfShadySides &&
+          runtimeType == other.runtimeType &&
+          from == other.from &&
+          to == other.to &&
+          left == other.left &&
+          right == other.right;
+}
+
 class YfStep {
   final YfAct act;
 
@@ -1008,6 +1084,35 @@ enum YfStreetKind {
 /// What a street is made of.
 enum YfSurface { unknown, smooth, stones, cobbles, gravel, ground, soft }
 
+class YfThing {
+  final YfThingKind kind;
+  final double value;
+
+  /// From the start.
+  final double metres;
+  final double lon;
+  final double lat;
+
+  const YfThing({required this.kind, required this.value, required this.metres, required this.lon, required this.lat});
+
+  @override
+  int get hashCode => kind.hashCode ^ value.hashCode ^ metres.hashCode ^ lon.hashCode ^ lat.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfThing &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          value == other.value &&
+          metres == other.metres &&
+          lon == other.lon &&
+          lat == other.lat;
+}
+
+/// What stands on a way. `value` is the limit in metres or tonnes for the last four.
+enum YfThingKind { camera, bump, school, zebra, railway, maxHeight, maxWidth, maxLength, maxWeight }
+
 /// A question for ways. `YfTrip.simple` fills in what is seldom needed.
 class YfTrip {
   final List<(double, double)> stops;
@@ -1038,6 +1143,9 @@ class YfTrip {
   /// The steepest climb in percent for wheels, 0 for the usual 8.
   final double steepest;
 
+  /// Places that are open at that hour, as longitude, latitude and so on: lit ways go past them.
+  final Float64List open;
+
   const YfTrip({
     required this.stops,
     required this.silent,
@@ -1052,6 +1160,7 @@ class YfTrip {
     required this.visited,
     required this.learnt,
     required this.steepest,
+    required this.open,
   });
 
   static YfTrip simple({
@@ -1075,7 +1184,8 @@ class YfTrip {
       most.hashCode ^
       visited.hashCode ^
       learnt.hashCode ^
-      steepest.hashCode;
+      steepest.hashCode ^
+      open.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -1094,7 +1204,8 @@ class YfTrip {
           most == other.most &&
           visited == other.visited &&
           learnt == other.learnt &&
-          steepest == other.steepest;
+          steepest == other.steepest &&
+          open == other.open;
 }
 
 /// A vehicle of the garage. 0 stands for "not known" and forbids nothing.

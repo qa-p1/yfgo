@@ -307,6 +307,23 @@ impl YfTimes {
         self.inner.first_last(&stop, when).into_iter().map(one).collect()
     }
 
+    /// The lines of some kinds with their stations, for the map of the metro.
+    pub fn network(&self, classes: Vec<YfClass>) -> Vec<YfNetLine> {
+        let classes: Vec<transit::Class> = classes.into_iter().map(Into::into).collect();
+        let stop = |s: transit::NetStop| YfNetStop {
+            id: s.id,
+            name: s.name,
+            lon: s.at.0,
+            lat: s.at.1,
+        };
+        let one = |l: transit::NetLine| YfNetLine {
+            vehicle: (&l.vehicle).into(),
+            line: flat(&l.line),
+            stops: l.stops.into_iter().map(stop).collect(),
+        };
+        self.inner.network(&classes).into_iter().map(one).collect()
+    }
+
     /// Stations and stops around a place, the nearest first.
     pub fn around(&self, at: (f64, f64), metres: f64) -> Vec<YfStation> {
         let one = |s: transit::Station| YfStation {
@@ -319,6 +336,22 @@ impl YfTimes {
         };
         self.inner.around(at, metres).into_iter().map(one).collect()
     }
+}
+
+/// A line of the network with its stations in order. A branch is a line of its own.
+#[derive(Clone, Debug, PartialEq)]
+pub struct YfNetLine {
+    pub vehicle: YfRideVehicle,
+    pub line: Vec<f64>,
+    pub stops: Vec<YfNetStop>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct YfNetStop {
+    pub id: String,
+    pub name: String,
+    pub lon: f64,
+    pub lat: f64,
 }
 
 /// Makes the `times.yft` of a region from published timetables (GTFS files on this device). With `shapes`, closed lines of

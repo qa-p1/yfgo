@@ -61,7 +61,7 @@ String aroundTitle(Point at, int now, Amounts a, {WeatherHour? wet}) {
     lat: at.$2,
     date: yfDateAt(lon: at.$1, lat: at.$2, when: now),
   );
-  if (wet != null && wet.at > now) return w('Rain from about {t}.', {'t': a.hour(wet.at, zone: z)});
+  if (wet != null && wet.when > now) return w('Rain from about {t}.', {'t': a.hour(wet.when, zone: z)});
   if (wet != null) return w('It rains. Somewhere dry?');
   final g = s.goldenEvening;
   return switch (dayTimeAt(at, now)) {
@@ -195,7 +195,7 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
               index,
               at,
               _when,
-              rain: now?.rainy ?? false,
+              rain: now?.wet ?? false,
               hot: (now?.feels ?? 0) > 37,
               usual: ref.read(setting(learnSetting)) ? ref.read(recentsProvider) : const [],
               amounts: ref.read(amountsProvider),
@@ -333,20 +333,20 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
     );
   }
 
-  static WeatherHour? _rainSoon(Weather? w) {
+  static WeatherHour? _rainSoon(Forecast? f) {
     final now = Clock.unix;
-    return w?.hours.where((h) => h.rainy && h.at + 3600 > now && h.at < now + 3 * 3600).firstOrNull;
+    return f?.hours.where((h) => h.wet && h.when + 3600 > now && h.when < now + 3 * 3600).firstOrNull;
   }
 }
 
 class _WeatherCard extends ConsumerWidget {
   const _WeatherCard({required this.at, required this.weather});
   final Point at;
-  final AsyncValue<Weather> weather;
+  final AsyncValue<Forecast> weather;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final a = ref.watch(amountsProvider), h = weather.value?.now, air = weather.value?.airAt(Clock.unix);
+    final a = ref.watch(amountsProvider), h = weather.value?.now, air = weather.value?.now?.air;
     if (weather.isLoading && !weather.hasValue) return const RowsComing(rows: 1);
     if (h == null) {
       final e = weather.error;
@@ -363,7 +363,7 @@ class _WeatherCard extends ConsumerWidget {
     }
     final sun = yfSun(lon: at.$1, lat: at.$2, when: Clock.unix);
     final (say, icon) = skySays(h.code, night: sun.height < -2);
-    final hot = air != null && air > 150;
+    final hot = air != null && air > 80;
     return RowsCard([
       PlainRow(
         lead: YfBadge(icon),
@@ -376,7 +376,7 @@ class _WeatherCard extends ConsumerWidget {
           ].join(', '),
         ),
         under: air == null
-            ? PlainRow.underText(context, w('Open-Meteo, for this part of town'))
+            ? PlainRow.underText(context, w('{who}, for this part of town', {'who': weather.value!.from}))
             : PlainRow.underText(
                 context,
                 hot

@@ -28,7 +28,7 @@ jobs:
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: rust, shared-key: bridge }
-      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev ninja-build libsqlite3-dev
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev ninja-build libsqlite3-dev
       - run: cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
       - run: flutter pub get
       - run: dart format -l 120 --set-exit-if-changed lib test tool

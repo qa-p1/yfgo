@@ -226,9 +226,19 @@ class MapHands extends ChangeNotifier {
 
   Offset? onScreen(Point p) => _style == null ? null : _map?.toScreenLocation(_geo(p));
   Point? under(Offset o) {
-    if (_style == null) return null;
+    if (_style == null) return plain == null ? null : _guess(o, plain!);
     final g = _map?.toLngLat(o);
     return g == null ? null : (g.lon, g.lat);
+  }
+
+  /// The size of the field that tests have in place of the map. There north is up and nothing covers it.
+  Size? plain;
+  Point _guess(Offset o, Size s) {
+    final c = cam.value ?? const Cam((77.21795, 28.63165), 15), per = 360 / (512 * math.pow(2, c.zoom));
+    return (
+      c.at.$1 + (o.dx - s.width / 2) * per,
+      c.at.$2 - (o.dy - s.height / 2) * per * math.cos(c.at.$2 * math.pi / 180),
+    );
   }
 
   // Drawing.

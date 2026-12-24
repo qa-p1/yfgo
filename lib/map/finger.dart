@@ -1,62 +1,53 @@
-import 'dart:math' as math;
-
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/words/words.dart';
-import 'geo.dart';
-import 'yf_map.dart';
+import '../core/point.dart';
+import 'hands.dart';
 
-/// Takes one finger over the map and makes a line of it, for drawing. While it is there one finger does not move the map.
-/// Two fingers, or the wheel, still zoom.
-class FingerLine extends ConsumerStatefulWidget {
-  const FingerLine({super.key, required this.onLine});
+/// Lies over the map while somebody draws a line with a finger. Two fingers still move the map. The points come as places on
+/// earth, thinned so that a long line stays quick.
+class FingerLine extends StatefulWidget {
+  const FingerLine({super.key, required this.map, required this.onLine, this.onMove});
+  final MapHands map;
 
-  /// Called while the finger moves, and once with `done`.
-  final void Function(List<Point> line, bool done) onLine;
+  /// The whole line when the finger leaves.
+  final ValueChanged<List<Point>> onLine;
+
+  /// The line so far.
+  final ValueChanged<List<Point>>? onMove;
+
   @override
-  ConsumerState<FingerLine> createState() => _FingerLineState();
+  State<FingerLine> createState() => _FingerLineState();
 }
 
-class _FingerLineState extends ConsumerState<FingerLine> {
+class _FingerLineState extends State<FingerLine> {
   final List<Point> _line = [];
   Offset? _last;
 
-  void _add(Offset on) {
-    if (_last != null && (on - _last!).distance < 5) return;
-    _last = on;
-    final box = context.findRenderObject()! as RenderBox;
-    final p = ref.read(mapProvider).under(box.localToGlobal(on)) ?? _guess(box.localToGlobal(on));
-    if (p != null) _line.add(p);
-    if (_line.length > 1) widget.onLine(List.of(_line), false);
-  }
-
-  /// Without a map engine, in tests: north is up and the middle of the screen is the middle of the map.
-  Point? _guess(Offset o) {
-    final c = ref.read(mapProvider).cam.value, s = MediaQuery.sizeOf(context);
-    if (c == null || !YfMap.plain) return null;
-    final per = 360 / (512 * math.pow(2, c.zoom));
-    return (
-      c.at.$1 + (o.dx - s.width / 2) * per,
-      c.at.$2 - (o.dy - s.height / 2) * per * math.cos(c.at.$2 * math.pi / 180),
-    );
+  void _add(Offset global) {
+    if (_last != null && (global - _last!).distance < 5) return;
+    _last = global;
+    final p = widget.map.under(global);
+    if (p == null) return;
+    _line.add(p);
+    widget.onMove?.call(List.of(_line));
   }
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: w('Draw here with one finger'),
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onPanStart: (d) {
-        _line.clear();
-        _last = null;
-        _add(d.localPosition);
-      },
-      onPanUpdate: (d) => _add(d.localPosition),
-      onPanEnd: (_) {
-        if (_line.length > 2) widget.onLine(List.of(_line), true);
-      },
-      child: const SizedBox.expand(),
-    ),
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    dragStartBehavior: DragStartBehavior.down,
+    onPanStart: (d) {
+      _line.clear();
+      _last = null;
+      _add(d.globalPosition);
+    },
+    onPanUpdate: (d) => _add(d.globalPosition),
+    onPanEnd: (_) {
+      final l = List.of(_line);
+      _line.clear();
+      if (l.length > 2) widget.onLine(l);
+    },
+    child: const SizedBox.expand(),
   );
 }

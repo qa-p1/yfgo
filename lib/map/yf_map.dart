@@ -122,6 +122,7 @@ class _YfMapState extends ConsumerState<YfMap> {
   @override
   Widget build(BuildContext context) {
     final p = context.yf;
+    if (YfMap.plain) hands.plain = MediaQuery.sizeOf(context);
     if (YfMap.plain) return ColoredBox(color: colourOf(lookNow(ref, p.isDark).land));
     final names = ref.watch(setting(namesSetting));
     final wish = StyleWish(

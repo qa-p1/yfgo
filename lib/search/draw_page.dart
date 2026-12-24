@@ -93,10 +93,11 @@ class _DrawSearchPageState extends ConsumerState<DrawSearchPage> with OnMap {
     return MapPage(
       onMap: _drawing
           ? FingerLine(
-              onLine: (line, done) {
+              map: hands,
+              onMove: (line) => line.length > 2 ? hands.shape('area', [line], filled: 0.12, edge: 3) : null,
+              onLine: (line) {
                 _line = line;
-                hands.shape('area', [line], filled: 0.12, edge: 3);
-                if (!done) return;
+                redraw();
                 setState(() => _drawing = false);
                 _find();
               },

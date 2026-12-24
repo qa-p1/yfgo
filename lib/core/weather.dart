@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yf_kit/yf_kit.dart';
@@ -10,83 +8,189 @@ import 'net/client.dart';
 import 'point.dart';
 import 'words/words.dart';
 
-/// One hour of the forecast. What the service did not say is null.
+/// The weather of one hour. What is null is not known.
 class WeatherHour {
-  const WeatherHour(this.at, {this.heat, this.feels, this.rain, this.wet, this.cloud, this.wind, this.uv, this.code});
+  const WeatherHour({
+    required this.when,
+    this.heat,
+    this.feels,
+    this.rain,
+    this.chance,
+    this.wind,
+    this.gust,
+    this.windFrom,
+    this.uv,
+    this.code,
+    this.clouds,
+    this.air,
+  });
 
-  /// Unix seconds.
-  final int at;
+  /// Its start, Unix seconds.
+  final int when;
 
   /// Degrees Celsius.
   final double? heat, feels;
 
-  /// Millimetres in the hour, and how likely, 0 to 100.
-  final double? rain, wet;
+  /// Millimetres in the hour, and how likely it is in percent.
+  final double? rain, chance;
 
-  /// 0 to 100.
-  final double? cloud;
-
-  /// Metres a second.
-  final double? wind;
+  /// Metres a second, and the direction it comes from.
+  final double? wind, gust, windFrom;
   final double? uv;
 
-  /// WMO code.
+  /// Of the World Meteorological Organization: 0 clear, 61 rain, 95 thunder.
   final int? code;
+  final double? clouds;
 
-  bool get rainy => (rain ?? 0) >= 0.2 && (wet ?? 100) >= 40;
+  /// The European index of the air: up to 20 is good, over 100 is very bad.
+  final double? air;
+
+  bool get wet => (rain ?? 0) >= 0.2;
 }
 
-/// The weather of a place for some days, from Open-Meteo, asked with the place rounded to 10 km.
-class Weather {
-  const Weather(this.hours, {this.from = 0, this.air = const {}});
+class Forecast {
+  const Forecast(this.hours, {this.from = '', this.asked = 0});
   final List<WeatherHour> hours;
 
+  /// Who said it, for the credit.
+  final String from;
+
   /// When it was asked, Unix seconds.
-  final int from;
+  final int asked;
 
-  /// Fine dust as the European or US index by hour, where known.
-  final Map<int, double> air;
-
+  /// The hour of a moment, null when it is too far ahead or gone.
   WeatherHour? at(int when) {
-    WeatherHour? best;
     for (final h in hours) {
-      if (h.at <= when && when - h.at < 5400) best = h;
+      if (when >= h.when && when < h.when + 3600) return h;
     }
-    return best;
+    return null;
   }
 
   WeatherHour? get now => at(Clock.unix);
-  double? airAt(int when) => air[when ~/ 3600 * 3600];
+}
 
-  static Weather read(Object? json, {Object? air, int from = 0}) {
-    final h = (json is Map ? json['hourly'] : null) as Map? ?? const {};
-    final t = (h['time'] as List?) ?? const [];
-    double? n(String k, int i) => ((h[k] as List?)?.elementAtOrNull(i) as num?)?.toDouble();
-    final a = (air is Map ? air['hourly'] : null) as Map? ?? const {};
-    final at = (a['time'] as List?) ?? const [], us = (a['us_aqi'] as List?) ?? const [];
-    return Weather(
-      [
-        for (var i = 0; i < t.length; i++)
-          if (t[i] is num)
-            WeatherHour(
-              (t[i] as num).toInt(),
-              heat: n('temperature_2m', i),
-              feels: n('apparent_temperature', i),
-              rain: n('precipitation', i),
-              wet: n('precipitation_probability', i),
-              cloud: n('cloud_cover', i),
-              wind: n('wind_speed_10m', i),
-              uv: n('uv_index', i),
-              code: n('weather_code', i)?.toInt(),
-            ),
-      ],
-      from: from,
-      air: {
-        for (var i = 0; i < math.min(at.length, us.length); i++)
-          if (at[i] is num && us[i] is num) (at[i] as num).toInt(): (us[i] as num).toDouble(),
-      },
+/// The forecast of a place. Only its place to 10 km leaves the device.
+final weatherProvider = FutureProvider.autoDispose.family<Forecast, Point>((ref, near) async {
+  final link = ref.keepAlive();
+  final f = await askWeather(ref.read(clientProvider), near);
+  ref.onCancel(() => Future<void>.delayed(const Duration(minutes: 20), link.close));
+  return f;
+}, retry: (_, _) => null);
+
+/// The key for [weatherProvider]: all places of the same 10 km share one answer.
+Point weatherAt(Point p) => rounded(p.$1, p.$2);
+
+Future<Forecast> askWeather(YfClient client, Point near) async {
+  final (lon, lat) = rounded(near.$1, near.$2);
+  try {
+    final a = await client.get(
+      Uri.https('api.open-meteo.com', '/v1/forecast', {
+        'latitude': '$lat',
+        'longitude': '$lon',
+        'hourly':
+            'temperature_2m,apparent_temperature,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m,'
+            'wind_direction_10m,uv_index,weather_code,cloud_cover',
+        'wind_speed_unit': 'ms',
+        'timeformat': 'unixtime',
+        'timezone': 'UTC',
+        'forecast_days': '3',
+      }),
+      why: Why.weather,
+      keep: const Duration(minutes: 40),
     );
+    if (a.status != 200) throw const AppFailure('net', '');
+    // The air is a second question. Without it the rest is still good.
+    Map<int, double> air = const {};
+    try {
+      final q = await client.get(
+        Uri.https('air-quality-api.open-meteo.com', '/v1/air-quality', {
+          'latitude': '$lat',
+          'longitude': '$lon',
+          'hourly': 'european_aqi',
+          'timeformat': 'unixtime',
+          'timezone': 'UTC',
+          'forecast_days': '3',
+        }),
+        why: Why.weather,
+        keep: const Duration(hours: 2),
+      );
+      air = readAir(q.json);
+    } on Object {
+      air = const {};
+    }
+    return readOpenMeteo(a.json, air, a.from ?? Clock.unix);
+  } on OnlyOffline {
+    rethrow;
+  } on Object {
+    final a = await client.get(
+      Uri.https('api.met.no', '/weatherapi/locationforecast/2.0/compact', {'lat': '$lat', 'lon': '$lon'}),
+      why: Why.weather,
+      keep: const Duration(minutes: 60),
+    );
+    return readMetNo(a.json, a.from ?? Clock.unix);
   }
+}
+
+double? _n(Object? v) => (v as num?)?.toDouble();
+
+Map<int, double> readAir(Object? json) {
+  final h = ((json as Map)['hourly'] as Map).cast<String, Object?>();
+  final t = (h['time']! as List).cast<num>(), v = h['european_aqi']! as List;
+  return {
+    for (final (i, w) in t.indexed)
+      if (i < v.length && v[i] != null) w.toInt(): (v[i] as num).toDouble(),
+  };
+}
+
+Forecast readOpenMeteo(Object? json, Map<int, double> air, int asked) {
+  final h = ((json as Map)['hourly'] as Map).cast<String, Object?>();
+  final t = (h['time']! as List).cast<num>();
+  Object? v(String k, int i) {
+    final l = h[k] as List?;
+    return l == null || i >= l.length ? null : l[i];
+  }
+
+  return Forecast(
+    [
+      for (final (i, w) in t.indexed)
+        WeatherHour(
+          when: w.toInt(),
+          heat: _n(v('temperature_2m', i)),
+          feels: _n(v('apparent_temperature', i)),
+          rain: _n(v('precipitation', i)),
+          chance: _n(v('precipitation_probability', i)),
+          wind: _n(v('wind_speed_10m', i)),
+          gust: _n(v('wind_gusts_10m', i)),
+          windFrom: _n(v('wind_direction_10m', i)),
+          uv: _n(v('uv_index', i)),
+          code: (v('weather_code', i) as num?)?.toInt(),
+          clouds: _n(v('cloud_cover', i)),
+          air: air[w.toInt()],
+        ),
+    ],
+    from: 'Open-Meteo',
+    asked: asked,
+  );
+}
+
+Forecast readMetNo(Object? json, int asked) {
+  final l = (((json as Map)['properties'] as Map)['timeseries'] as List).cast<Map>();
+  return Forecast(
+    [
+      for (final x in l)
+        if (((x['data'] as Map)['next_1_hours'] as Map?) case final Map next)
+          WeatherHour(
+            when: DateTime.parse(x['time'] as String).millisecondsSinceEpoch ~/ 1000,
+            heat: _n(((x['data'] as Map)['instant'] as Map)['details']['air_temperature']),
+            wind: _n(((x['data'] as Map)['instant'] as Map)['details']['wind_speed']),
+            windFrom: _n(((x['data'] as Map)['instant'] as Map)['details']['wind_from_direction']),
+            clouds: _n(((x['data'] as Map)['instant'] as Map)['details']['cloud_area_fraction']),
+            rain: _n((next['details'] as Map?)?['precipitation_amount']),
+          ),
+    ],
+    from: 'MET Norway',
+    asked: asked,
+  );
 }
 
 /// The sky in words and as a sign, by its WMO code.
@@ -102,57 +206,15 @@ class Weather {
   _ => (w('Weather'), PhFill.cloudSun),
 };
 
-/// How the air is, by the US index.
-String airSays(double aqi) => aqi <= 50
+/// How the air is, by the European index.
+String airSays(double index) => index <= 20
     ? w('good')
-    : aqi <= 100
+    : index <= 40
     ? w('fair')
-    : aqi <= 150
-    ? w('bad for sensitive people')
-    : aqi <= 200
-    ? w('unhealthy')
-    : w('very unhealthy');
-
-/// The weather of a place. Ask with a place that is rounded already (`rounded` in `client.dart`), so all pages share one answer.
-final weatherProvider = FutureProvider.autoDispose.family<Weather, Point>((ref, at) async {
-  final (lon, lat) = rounded(at.$1, at.$2);
-  final client = ref.watch(clientProvider);
-  const keep = Duration(minutes: 40);
-  final a = await client.get(
-    Uri.https('api.open-meteo.com', '/v1/forecast', {
-      'latitude': '$lat',
-      'longitude': '$lon',
-      'hourly': 'temperature_2m,apparent_temperature,precipitation,precipitation_probability,cloud_cover,wind_speed_10m,uv_index,weather_code',
-      'wind_speed_unit': 'ms',
-      'timeformat': 'unixtime',
-      'timezone': 'GMT',
-      'past_hours': '1',
-      'forecast_days': '7',
-    }),
-    why: Why.weather,
-    keep: keep,
-  );
-  if (a.status != 200) throw AppFailure('weather', w('The weather did not answer.'));
-  Object? air;
-  try {
-    final b = await client.get(
-      Uri.https('air-quality-api.open-meteo.com', '/v1/air-quality', {
-        'latitude': '$lat',
-        'longitude': '$lon',
-        'hourly': 'us_aqi,pm2_5',
-        'timeformat': 'unixtime',
-        'timezone': 'GMT',
-        'forecast_days': '5',
-      }),
-      why: Why.weather,
-      keep: keep,
-    );
-    if (b.status == 200) air = b.json;
-  } on AppFailure {
-    air = null; // the weather alone is good, too
-  }
-  return Weather.read(a.json, air: air, from: a.from ?? Clock.unix);
-});
-
-/// The place as the weather is asked for.
-Point weatherAt(Point p) => rounded(p.$1, p.$2);
+    : index <= 60
+    ? w('moderate')
+    : index <= 80
+    ? w('poor')
+    : index <= 100
+    ? w('very poor')
+    : w('extremely poor');
