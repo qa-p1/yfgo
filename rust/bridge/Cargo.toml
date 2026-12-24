@@ -1,0 +1,17 @@
+[package]
+name = "rust_lib_yfgo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "What Dart sees of the core, nothing else."
+
+[lib]
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+yfgo-core = { path = "../core" }
+log = "0.4"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

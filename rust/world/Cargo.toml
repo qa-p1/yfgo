@@ -1,0 +1,9 @@
+[package]
+name = "yfgo-world"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Makes the monthly world files. Runs on GitHub Actions."
+
+[dependencies]
+yfgo-core = { path = "../core" }
