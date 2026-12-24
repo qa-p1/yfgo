@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
@@ -7,6 +8,7 @@ import 'auto.dart';
 import 'download.dart';
 import 'draw_page.dart';
 import 'hand_page.dart';
+import 'keep.dart';
 import 'night.dart';
 import 'notice.dart';
 import 'offline_page.dart';
@@ -20,13 +22,15 @@ import 'update.dart';
 /// The pages, tools and settings of this folder.
 final worldPart = PartOfApp(
   start: (ref) {
-    ref
-      ..read(aheadProvider)
-      ..read(shelfProvider)
-      ..read(downloadsProvider)
-      ..read(autoProvider)
-      ..read(updatesProvider)
-      ..read(noticeProvider);
+    // Listened to for as long as the app lives: what nobody listens to sleeps, and hears nothing itself.
+    void live(ProviderListenable<Object?> p) => ref.listenManual(p, (_, _) {});
+    live(aheadProvider);
+    live(shelfProvider);
+    live(downloadsProvider);
+    live(autoProvider);
+    live(updatesProvider);
+    live(noticeProvider);
+    live(keepProvider);
     ref.listenManual(setting(updatesAlone), (_, on) => planNight(on).ignore(), fireImmediately: true);
   },
   routes: [
@@ -38,6 +42,7 @@ final worldPart = PartOfApp(
       (context, s) => s.extra is SaveAsk ? SavePage(ask: s.extra! as SaveAsk) : const SaveSeenPage(),
     ),
     yfRoute('/offline/region/:id', (context, s) => RegionPage(id: s.pathParameters['id']!)),
+    yfRoute('/offline/before', (context, s) => const BeforePage()),
     yfRoute('/offline/folders', (context, s) => const FoldersPage()),
     yfRoute('/offline/give/:id', (context, s) => GivePage(id: s.pathParameters['id']!)),
     yfRoute('/offline/take', (context, s) => TakePage(link: s.extra is String ? s.extra! as String : null)),
@@ -83,6 +88,14 @@ final worldPart = PartOfApp(
       words: 'offline share nearby wifi file',
       order: 43,
       features: ['offline-8'],
+    ),
+    Entry(
+      'Maps before a trip',
+      Ph.suitcase,
+      '/offline/before',
+      words: 'offline by itself home travel save',
+      order: 44,
+      features: ['offline-6'],
     ),
     Entry(
       'Where maps are kept',

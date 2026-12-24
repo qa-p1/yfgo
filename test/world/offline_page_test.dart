@@ -1,10 +1,12 @@
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Table;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/core/clock.dart';
+import 'package:yfgo/core/db/db.dart';
 import 'package:yfgo/core/net/line.dart';
 import 'package:yfgo/core/settings.dart';
+import 'package:yfgo/core/tell.dart';
 import 'package:yfgo/router.dart';
 import 'package:yfgo/world/download.dart';
 import 'package:yfgo/world/draw_page.dart';
@@ -135,6 +137,7 @@ void main() {
         '/offline/trip',
         '/offline/region/delhi',
         '/offline/folders',
+        '/offline/before',
         '/offline/take',
       ]) {
         box.read(routerProvider).go(r);
@@ -147,6 +150,36 @@ void main() {
         expect(tester.takeException(), isNull, reason: '$r at $size');
       }
       await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('offline-6: before a trip it asks once, then keeps home and where you go', (tester) async {
+    Tell.kept = [];
+    addTearDown(() => Tell.kept = null);
+    final net = FakeNet(littleWorld());
+    final box = await pumpApp(tester, region: false, overrides: [net.override]);
+    final now = Clock.unix;
+    box.read(dbProvider).put(Table.trips, {
+      'name': 'Goa',
+      'start': now + 5 * 86400,
+      'end': now + 9 * 86400,
+      'stops': [
+        [delhi.$1, delhi.$2],
+      ],
+    }, id: 'goa').ignore();
+    await untilTrue(tester, () => Tell.kept!.isNotEmpty);
+    expect(Tell.kept!.single.$3, contains('Goa'));
+    expect(box.read(downloadsProvider), isEmpty, reason: 'nothing before a yes');
+    box.read(routerProvider).push('/offline/before');
+    await until(tester, find.text('Goa'));
+    await tester.tap(find.text('Where you are going'));
+    for (var i = 0; i < 12 && box.read(regionsProvider).isEmpty; i++) {
+      await settle(tester, rounds: 20);
+    }
+    expect(box.read(regionsProvider).single.name, 'Goa');
+    expect(Tell.kept!.length, 1);
+    for (var i = 0; i < 12 && box.read(downloadsProvider).isNotEmpty; i++) {
+      await settle(tester, rounds: 20);
     }
   });
 

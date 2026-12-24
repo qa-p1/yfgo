@@ -11,7 +11,6 @@ import '../core/bridge/api/codes.dart';
 import '../core/bridge/api/search.dart';
 import '../core/bridge/api/stop.dart';
 import '../core/clock.dart';
-import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/net/line.dart';
 import '../core/point.dart';
@@ -137,13 +136,12 @@ class _OfflinePageState extends ConsumerState<OfflinePage> with OnMap {
             value: ref.watch(setting(useMobileData)),
             onChanged: (v) => settings.put(useMobileData, v),
           ),
-          if (hasPage(ref, '/offline/before'))
-            YfRow(
-              icon: Ph.suitcase,
-              title: w('Before a trip'),
-              detail: w('yfgo asks once, then keeps where you are going.'),
-              onTap: () => context.push('/offline/before'),
-            ),
+          YfRow(
+            icon: Ph.suitcase,
+            title: w('Before a trip'),
+            detail: w('yfgo asks once, then keeps where you live and where you are going.'),
+            onTap: () => context.push('/offline/before'),
+          ),
         ]),
         YfSection(w('Only offline')),
         YfCard(
