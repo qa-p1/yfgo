@@ -107,11 +107,11 @@ impl File {
     }
 
     /// Every entry in the order of the numbers.
-    pub fn each(&self, on: &mut dyn FnMut(Entry, &[u8]) -> Result<()>) -> Result<()> {
+    pub fn each<'a>(&'a self, on: &mut dyn FnMut(Entry, &'a [u8]) -> Result<()>) -> Result<()> {
         self.walk(&self.root, on, 0)
     }
 
-    fn walk(&self, dir: &[Entry], on: &mut dyn FnMut(Entry, &[u8]) -> Result<()>, depth: u8) -> Result<()> {
+    fn walk<'a>(&'a self, dir: &[Entry], on: &mut dyn FnMut(Entry, &'a [u8]) -> Result<()>, depth: u8) -> Result<()> {
         if depth > 4 {
             return Err(Error::Broken("the directories go in a circle".into()));
         }

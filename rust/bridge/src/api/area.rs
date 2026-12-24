@@ -382,3 +382,43 @@ pub fn yf_drop_job(to: String) {
 pub fn yf_check_map(file: String, stop: &YfStop) -> Result<(), YfError> {
     Ok(area::write::whole(&PathBuf::from(file), &stop.inner)?)
 }
+
+/// A country or a state with its borders.
+pub struct YfLand {
+    /// `IN`, or `IN-DL` for a state.
+    pub code: String,
+    pub name: String,
+    pub km2: f64,
+}
+
+/// Countries and states of the world, from `assets/borders.zst`.
+#[frb(opaque)]
+pub struct YfLands {
+    inner: area::borders::Lands,
+}
+
+impl YfLands {
+    pub fn read(bytes: Vec<u8>) -> Result<YfLands, YfError> {
+        Ok(Self {
+            inner: area::borders::Lands::read(&bytes)?,
+        })
+    }
+    /// By their name in a language. With a country its states, else all countries.
+    pub fn list(&self, language: String, country: Option<String>) -> Vec<YfLand> {
+        let l = match &country {
+            Some(c) => self.inner.states(c, &language),
+            None => self.inner.countries(&language),
+        };
+        l.into_iter()
+            .map(|l| YfLand {
+                code: l.code.clone(),
+                name: l.name_in(&language).into(),
+                km2: l.km2(),
+            })
+            .collect()
+    }
+    /// To save it, to draw it and to search in it.
+    pub fn shape(&self, code: String) -> Option<YfShape> {
+        self.inner.get(&code).map(|l| YfShape { inner: l.shape() })
+    }
+}

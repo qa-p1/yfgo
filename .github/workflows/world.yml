@@ -1,0 +1,113 @@
+# The world files, once a month and by hand. See "The world files" in docs/architecture.md and `yfgo-world help`.
+# A job that fails can be started again: it goes on with what is in the release already.
+name: world
+
+on:
+  schedule:
+    - cron: "17 3 2 * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Go on with this release, such as world-202612. Empty: this month"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: world
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - run: cargo build --release --manifest-path rust/Cargo.toml -p yfgo-world
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yfgo-world
+          path: rust/target/release/yfgo-world
+      - id: plan
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          tag="${TAG:-world-$(date -u +%Y%m)}"
+          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --prerelease --title "World files $tag" \
+            --notes "Map, routes and places that the app loads from. Made by .github/workflows/world.yml. OpenStreetMap (ODbL), Protomaps, Overture Maps (CDLA Permissive 2.0), BRouter, QRank."
+          rust/target/release/yfgo-world plan --to "$GH_REPO@$tag" > plan.json
+          cat plan.json
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "parts=$(jq -c '[range(.map.parts)]' plan.json)" >> "$GITHUB_OUTPUT"
+
+  map:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: yfgo-world
+      - run: chmod +x yfgo-world && ./yfgo-world copy --part ${{ matrix.part }} --to "$GH_REPO@${{ needs.plan.outputs.tag }}"
+
+  routes:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: yfgo-world
+      - run: chmod +x yfgo-world && ./yfgo-world routes --to "$GH_REPO@${{ needs.plan.outputs.tag }}"
+
+  places:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: yfgo-world
+      # About 25 GB are needed while the places are joined.
+      - run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - run: chmod +x yfgo-world && ./yfgo-world places --work work --to "$GH_REPO@${{ needs.plan.outputs.tag }}"
+
+  list:
+    needs: [plan, map, routes, places]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: yfgo-world
+      - env:
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          chmod +x yfgo-world
+          ./yfgo-world list --to "$GH_REPO@$TAG"
+          gh release download "$TAG" --pattern world.json --clobber
+          # The app reads the list at one address that never changes.
+          gh release view world > /dev/null 2>&1 || gh release create world --prerelease --title "World list" \
+            --notes "world.json says which world files are the newest. The app reads it from here."
+          gh release upload world world.json --clobber
+          # The two newest months stay, because an app may still be loading from the one before.
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | grep -E '^world-[0-9]{6}$' | sort -r | tail -n +3 |
+            while read -r old; do gh release delete "$old" --yes --cleanup-tag; done

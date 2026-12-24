@@ -58,7 +58,11 @@ pub struct Pieces {
 }
 
 impl Pieces {
-    pub(crate) fn new(entries: Vec<Entry>, head: Head) -> Self {
+    pub(crate) fn new(entries: Vec<Entry>, mut head: Head) -> Self {
+        // A map that is cut at a zoom must say so, or whoever draws it asks for pieces that are not there.
+        if let Some(e) = entries.last() {
+            head.zoom.1 = head.zoom.1.min(crate::area::format::piece_of(e.id).0);
+        }
         let mut seen = HashSet::new();
         let bytes = entries
             .iter()

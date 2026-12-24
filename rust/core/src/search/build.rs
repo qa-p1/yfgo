@@ -24,6 +24,8 @@ pub struct Street {
     pub names: Vec<(String, String)>,
     pub lines: Vec<Vec<Point>>,
     pub houses: Vec<(String, Point)>,
+    /// The quarter or town it is in.
+    pub area: String,
 }
 
 struct Waiting {
@@ -113,6 +115,7 @@ impl Builder {
         let p = Place {
             id: crate::search::place::other_id(&format!("street {} {}", s.name, square >> 4)),
             names: s.names.clone(),
+            area: s.area.clone(),
             // A long street is better known than a lane.
             known: (length as f32 / 20_000.0).clamp(0.02, 0.3),
             ..Place::new(&s.name, "street", at)
@@ -127,6 +130,12 @@ impl Builder {
                 .extend(squares.into_iter().filter(|&q| q != square).map(|q| (q, i)));
         }
         Ok(())
+    }
+
+    /// Takes back everything that was put here.
+    pub fn forget(self) {
+        drop(self.spill);
+        let _ = std::fs::remove_file(beside(&self.to, "places"));
     }
 
     /// Writes the index. It gets its name only when it is whole.

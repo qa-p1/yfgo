@@ -4,6 +4,20 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api/about.dart';
+import 'api/area.dart';
+import 'api/codes.dart';
+import 'api/files.dart';
+import 'api/guide.dart';
+import 'api/hours.dart';
+import 'api/pack.dart';
+import 'api/route.dart';
+import 'api/search.dart';
+import 'api/sky.dart';
+import 'api/stop.dart';
+import 'api/tiles.dart';
+import 'api/transit.dart';
+import 'api/view.dart';
+import 'api/visits.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -69,7 +83,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 217573437;
+  int get rustContentHash => 1205734007;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -81,9 +95,1143 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
+  int crateApiSkyYfBuildingsCount({required YfBuildings that});
+
+  double crateApiSkyYfBuildingsCovered({
+    required YfBuildings that,
+    required double lon,
+    required double lat,
+    required double azimuth,
+    required double eye,
+  });
+
+  Future<YfBuildings> crateApiSkyYfBuildingsFromPieces({
+    required List<YfPieceAt> pieces,
+  });
+
+  bool crateApiSkyYfBuildingsInShade({
+    required YfBuildings that,
+    required double lon,
+    required double lat,
+    required YfAngles sun,
+  });
+
+  Future<YfBuildings> crateApiSkyYfBuildingsNew({
+    required List<YfBuilding> list,
+  });
+
+  Future<List<List<List<(double, double)>>>> crateApiSkyYfBuildingsShade({
+    required YfBuildings that,
+    required YfAngles sun,
+  });
+
+  Future<String> crateApiSkyYfBuildingsShadeJson({
+    required YfBuildings that,
+    required YfAngles sun,
+  });
+
+  Future<double> crateApiSkyYfBuildingsShare({
+    required YfBuildings that,
+    required List<(double, double)> line,
+    required YfAngles sun,
+  });
+
+  PlatformInt64 crateApiTilesYfCacheBytes({required YfCache that});
+
+  Future<void> crateApiTilesYfCacheClear({required YfCache that});
+
+  Future<YfKept?> crateApiTilesYfCacheGet({
+    required YfCache that,
+    required int z,
+    required int x,
+    required int y,
+  });
+
+  Future<YfCache> crateApiTilesYfCacheOpen({
+    required String file,
+    required PlatformInt64 most,
+  });
+
+  Future<void> crateApiTilesYfCachePut({
+    required YfCache that,
+    required int z,
+    required int x,
+    required int y,
+    required List<int> bytes,
+    required PlatformInt64 when,
+  });
+
+  Future<void> crateApiVisitsYfFogClear({
+    required YfFog that,
+    required List<(double, double)> line,
+    required double wide,
+  });
+
+  Future<YfFog> crateApiVisitsYfFogDefault();
+
+  bool crateApiVisitsYfFogHas({
+    required YfFog that,
+    required double lon,
+    required double lat,
+  });
+
+  Future<void> crateApiVisitsYfFogJoin({
+    required YfFog that,
+    required YfFog other,
+  });
+
+  Future<double> crateApiVisitsYfFogKm2({required YfFog that});
+
+  YfFog crateApiVisitsYfFogNew();
+
+  Future<YfFog> crateApiVisitsYfFogRead({required List<int> bytes});
+
+  Future<List<List<(double, double)>>> crateApiVisitsYfFogRings({
+    required YfFog that,
+    required YfBounds bounds,
+    required int zoom,
+  });
+
+  Future<YfShape> crateApiVisitsYfFogShape({
+    required YfFog that,
+    required YfBounds bounds,
+  });
+
+  Future<YfKnown> crateApiVisitsYfFogStreets({
+    required YfFog that,
+    required List<List<(double, double)>> streets,
+  });
+
+  Future<Uint8List> crateApiVisitsYfFogWrite({required YfFog that});
+
+  YfNow crateApiGuideYfGuideAt({
+    required YfGuide that,
+    required YfFix fix,
+    YfOn? street,
+  });
+
+  Float64List crateApiGuideYfGuideCorners({required YfGuide that});
+
+  Future<void> crateApiGuideYfGuideLandmarks({
+    required YfGuide that,
+    required List<YfMark> near,
+  });
+
+  void crateApiGuideYfGuideNewWay({required YfGuide that, required YfWay way});
+
+  Future<YfGuide> crateApiGuideYfGuideResume({
+    required YfWay way,
+    required String words,
+    required String state,
+  });
+
+  void crateApiGuideYfGuideSet({
+    required YfGuide that,
+    required YfGuideWays ways,
+  });
+
+  Future<YfGuide> crateApiGuideYfGuideStart({
+    required YfWay way,
+    required String words,
+    required YfGuideWays ways,
+  });
+
+  String crateApiGuideYfGuideState({required YfGuide that});
+
+  YfNow crateApiGuideYfGuideTick({required YfGuide that, required double when});
+
+  void crateApiGuideYfGuideWords({
+    required YfGuide that,
+    required String words,
+  });
+
+  Future<double?> crateApiViewYfHeightsAt({
+    required YfHeights that,
+    required double lon,
+    required double lat,
+  });
+
+  Future<YfModel> crateApiViewYfHeightsCity({
+    required YfHeights that,
+    required YfBounds bounds,
+    required List<YfPieceAt> pieces,
+    required YfModelWish wish,
+  });
+
+  Future<Uint8List?> crateApiViewYfHeightsContours({
+    required YfHeights that,
+    required int z,
+    required int x,
+    required int y,
+    required double step,
+  });
+
+  Future<void> crateApiViewYfHeightsGive({
+    required YfHeights that,
+    required int z,
+    required int x,
+    required int y,
+    required List<int> picture,
+  });
+
+  Future<List<YfPieceId>> crateApiViewYfHeightsMissing({
+    required YfHeights that,
+    required List<(double, double)> line,
+  });
+
+  Future<YfHeights> crateApiViewYfHeightsOpen({
+    required List<String> files,
+    required int zoom,
+  });
+
+  Future<List<YfPeakSeen>> crateApiViewYfHeightsPeaks({
+    required YfHeights that,
+    required YfSkyline skyline,
+    required List<YfPeak> peaks,
+    required double far,
+    required double apart,
+  });
+
+  Future<List<YfHeightAt>> crateApiViewYfHeightsProfile({
+    required YfHeights that,
+    required List<(double, double)> line,
+    required int most,
+  });
+
+  Future<YfSkyline?> crateApiViewYfHeightsSkyline({
+    required YfHeights that,
+    required double lon,
+    required double lat,
+    required double eye,
+    required double far,
+    required YfStop stop,
+  });
+
+  Future<Uint8List?> crateApiViewYfHeightsSlopes({
+    required YfHeights that,
+    required int z,
+    required int x,
+    required int y,
+  });
+
+  Future<YfSteep?> crateApiViewYfHeightsSteep({
+    required YfHeights that,
+    required double lon,
+    required double lat,
+  });
+
+  int crateApiViewYfHeightsZoom({required YfHeights that});
+
+  YfAdvice crateApiHoursYfHoursAdvice({
+    required YfHours that,
+    required PlatformInt64 leave,
+    required PlatformInt64 arrive,
+  });
+
+  List<YfDayHours> crateApiHoursYfHoursDays({
+    required YfHours that,
+    required PlatformInt64 from,
+    required int many,
+  });
+
+  YfNow crateApiHoursYfHoursNow({
+    required YfHours that,
+    required PlatformInt64 when,
+  });
+
+  YfHours crateApiHoursYfHoursRead({
+    required String text,
+    required double lon,
+    required double lat,
+  });
+
+  Future<YfHowFar> crateApiPackYfHowFarDefault();
+
+  YfHowFar crateApiPackYfHowFarNew();
+
+  double crateApiPackYfHowFarPart({required YfHowFar that});
+
+  Future<YfAddress> crateApiSearchYfIndexAt({
+    required YfIndex that,
+    required double lon,
+    required double lat,
+  });
+
+  PlatformInt64 crateApiSearchYfIndexCount({required YfIndex that});
+
+  Future<PlatformInt64> crateApiSearchYfIndexCountInside({
+    required YfIndex that,
+    required YfFilter only,
+    required YfStop stop,
+  });
+
+  Future<YfAnswer> crateApiSearchYfIndexFind({
+    required YfIndex that,
+    required YfAsk ask,
+    required YfStop stop,
+  });
+
+  Future<List<YfNear>> crateApiSearchYfIndexNear({
+    required YfIndex that,
+    required double lon,
+    required double lat,
+    required YfFilter only,
+    required double within,
+    required int most,
+    required PlatformInt64 when,
+  });
+
+  Future<YfIndex> crateApiSearchYfIndexOpen({required List<String> files});
+
+  Future<YfPlace?> crateApiSearchYfIndexPlace({
+    required YfIndex that,
+    required PlatformInt64 id,
+    required double lon,
+    required double lat,
+  });
+
+  Future<YfJob> crateApiAreaYfJobBegin({
+    required String to,
+    required String id,
+    required YfPlanet planet,
+    required YfPieces pieces,
+    required List<int> about,
+    required PlatformInt64 made,
+    required YfShape shape,
+    String? oldMap,
+    required YfSums sums,
+    required YfStop stop,
+  });
+
+  Future<void> crateApiAreaYfJobFinish({required YfJob that});
+
+  Future<YfProgress> crateApiAreaYfJobGive({
+    required YfJob that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  });
+
+  Future<YfJob?> crateApiAreaYfJobGoOn({
+    required String to,
+    required String id,
+  });
+
+  Future<List<YfRange>> crateApiAreaYfJobLeft({required YfJob that});
+
+  YfProgress crateApiAreaYfJobProgress({required YfJob that});
+
+  Future<List<YfLand>> crateApiAreaYfLandsList({
+    required YfLands that,
+    required String language,
+    String? country,
+  });
+
+  Future<YfLands> crateApiAreaYfLandsRead({required List<int> bytes});
+
+  Future<YfShape?> crateApiAreaYfLandsShape({
+    required YfLands that,
+    required String code,
+  });
+
+  Future<String> crateApiFilesYfLayerForMap({
+    required YfLayer that,
+    required double off,
+  });
+
+  Future<List<YfLineAbout>> crateApiFilesYfLayerLines({required YfLayer that});
+
+  Future<YfLayer> crateApiFilesYfLayerMake({
+    required String name,
+    required List<YfMark> marks,
+    required List<YfFileLine> lines,
+  });
+
+  Future<List<YfMark>> crateApiFilesYfLayerMarks({required YfLayer that});
+
+  String crateApiFilesYfLayerName({required YfLayer that});
+
+  Future<YfLayer> crateApiFilesYfLayerOpen({
+    required String path,
+    required String name,
+  });
+
+  Future<YfLayer> crateApiFilesYfLayerRead({
+    required List<int> data,
+    required String name,
+  });
+
+  Future<List<List<YfStep>>> crateApiFilesYfLayerSteps({
+    required YfLayer that,
+    required int line,
+  });
+
+  Future<Uint8List> crateApiFilesYfLayerWrite({
+    required YfLayer that,
+    required YfFileForm form,
+  });
+
+  Future<YfModel> crateApiViewYfModelFlat({
+    required YfBounds bounds,
+    required List<YfBuilding> buildings,
+    required YfModelWish wish,
+  });
+
+  PlatformInt64 crateApiViewYfModelSides({required YfModel that});
+
+  Future<Uint8List> crateApiViewYfModelStl({required YfModel that});
+
+  Future<Uint8List> crateApiViewYfModelThreeMf({
+    required YfModel that,
+    required String name,
+  });
+
+  Future<PlatformInt64> crateApiRouteYfPackingFinish({
+    required YfPacking that,
+    required YfStop stop,
+  });
+
+  Future<void> crateApiRouteYfPackingGive({
+    required YfPacking that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  });
+
+  Future<YfPacking> crateApiRouteYfPackingOpen({
+    required List<YfPart> files,
+    required List<Float64List> shapes,
+    required String to,
+  });
+
+  Future<List<YfRange>> crateApiRouteYfPackingWants({required YfPacking that});
+
+  YfRange crateApiAreaYfPiecesAboutAt({required YfPieces that});
+
+  PlatformInt64 crateApiAreaYfPiecesBytes({required YfPieces that});
+
+  PlatformInt64 crateApiAreaYfPiecesCount({required YfPieces that});
+
+  Future<void> crateApiAreaYfPiecesMarkSame({
+    required YfPieces that,
+    required String oldMap,
+    required YfSums sums,
+  });
+
+  Future<PlatformInt64> crateApiAreaYfPiecesToLoad({required YfPieces that});
+
+  Future<YfPlacesLoad> crateApiPackYfPlacesLoadBegin({
+    required String folder,
+    required YfWorldPlaces world,
+    required YfShape shape,
+  });
+
+  PlatformInt64 crateApiPackYfPlacesLoadBytes({required YfPlacesLoad that});
+
+  PlatformInt64 crateApiPackYfPlacesLoadDone({required YfPlacesLoad that});
+
+  Future<void> crateApiPackYfPlacesLoadGive({
+    required YfPlacesLoad that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  });
+
+  Future<List<YfRange>> crateApiPackYfPlacesLoadLeft({
+    required YfPlacesLoad that,
+  });
+
+  Future<YfPlanet> crateApiTilesYfPlanetDefault();
+
+  Future<void> crateApiTilesYfPlanetGive({
+    required YfPlanet that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  });
+
+  Future<YfPlanet> crateApiTilesYfPlanetLoad({
+    required String id,
+    required List<int> saved,
+  });
+
+  YfPlanet crateApiTilesYfPlanetNew();
+
+  Future<YfPieceStep> crateApiTilesYfPlanetPiece({
+    required YfPlanet that,
+    required int z,
+    required int x,
+    required int y,
+  });
+
+  Future<Uint8List> crateApiTilesYfPlanetSave({
+    required YfPlanet that,
+    required String id,
+  });
+
+  Future<Uint8List> crateApiTilesYfPlanetUnpack({
+    required YfPlanet that,
+    required List<int> bytes,
+  });
+
+  Float64List crateApiRouteYfReachAt({
+    required YfReach that,
+    required List<double> places,
+  });
+
+  Future<List<Float64List>> crateApiRouteYfReachEdge({
+    required YfReach that,
+    required double limit,
+    required int steps,
+  });
+
+  double crateApiRouteYfReachMetres({required YfReach that});
+
+  Future<List<YfReached>> crateApiRouteYfReachStreets({required YfReach that});
+
+  Future<YfWay> crateApiRouteYfRoadsAgain({
+    required YfRoads that,
+    required (double, double) at,
+    required double heading,
+    required YfWay old,
+    required double gone,
+    required YfStop stop,
+  });
+
+  Future<YfCharged> crateApiRouteYfRoadsCharged({
+    required YfRoads that,
+    required YfTrip trip,
+    required List<YfCharger> chargers,
+    required YfCharging how,
+    required YfStop stop,
+  });
+
+  Future<YfDrawn> crateApiRouteYfRoadsDraw({
+    required YfRoads that,
+    required (double, double) middle,
+    required YfDrawForm form,
+    required String words,
+    required List<double> own,
+    required double metres,
+    required YfBy by,
+    required YfStop stop,
+  });
+
+  Future<void> crateApiRouteYfRoadsForget({required YfRoads that});
+
+  Future<YfMatched> crateApiRouteYfRoadsMatched({
+    required YfRoads that,
+    required List<YfFix> track,
+    YfBy? by,
+  });
+
+  Future<YfRoads> crateApiRouteYfRoadsOpen({required List<String> files});
+
+  Future<Uint32List> crateApiRouteYfRoadsOrder({
+    required YfRoads that,
+    required List<(double, double)> stops,
+    required List<bool> fixed,
+    required YfBy by,
+    required bool back,
+    required YfStop stop,
+  });
+
+  Future<YfReach> crateApiRouteYfRoadsRange({
+    required YfRoads that,
+    required (double, double) from,
+    required YfVehicle vehicle,
+    required double units,
+    required YfWeather weather,
+    required bool thereAndBack,
+    required YfStop stop,
+  });
+
+  Future<YfReach> crateApiRouteYfRoadsReach({
+    required YfRoads that,
+    required (double, double) from,
+    required YfBy by,
+    required YfWish wish,
+    required double seconds,
+    required YfStop stop,
+  });
+
+  Future<YfWay> crateApiRouteYfRoadsRound({
+    required YfRoads that,
+    required (double, double) from,
+    required double seconds,
+    required YfBy by,
+    required YfWish wish,
+    required int seed,
+    required List<Float64List> visited,
+    required YfStop stop,
+  });
+
+  Future<YfWay> crateApiRouteYfRoadsShaped({
+    required YfRoads that,
+    required List<double> line,
+    required YfBy by,
+    required YfStop stop,
+  });
+
+  Future<YfWay> crateApiRouteYfRoadsStraight({
+    required YfRoads that,
+    required (double, double) from,
+    required double most,
+    required YfStop stop,
+  });
+
+  Future<Float64List> crateApiRouteYfRoadsTable({
+    required YfRoads that,
+    required List<(double, double)> stops,
+    required YfBy by,
+    required YfStop stop,
+  });
+
+  Future<void> crateApiRouteYfRoadsUseMap({
+    required YfRoads that,
+    required List<String> files,
+    required String language,
+  });
+
+  Future<List<YfWay>> crateApiRouteYfRoadsWays({
+    required YfRoads that,
+    required YfTrip trip,
+    required YfStop stop,
+  });
+
+  YfShape crateApiAreaYfShapeAll({required List<String> shapes});
+
+  YfShape crateApiAreaYfShapeBand({
+    required List<(double, double)> line,
+    required double metres,
+    required List<YfStopAt> stops,
+  });
+
+  YfShape crateApiAreaYfShapeBorders({
+    required List<List<(double, double)>> rings,
+  });
+
+  YfBounds? crateApiAreaYfShapeBounds({required YfShape that});
+
+  YfShape crateApiAreaYfShapeCircle({
+    required double lon,
+    required double lat,
+    required double metres,
+  });
+
+  YfShape crateApiAreaYfShapeFromJson({required String text});
+
+  bool crateApiAreaYfShapeHas({
+    required YfShape that,
+    required double lon,
+    required double lat,
+  });
+
+  Future<double> crateApiAreaYfShapeKm2({required YfShape that});
+
+  YfShape crateApiAreaYfShapeLine({required List<(double, double)> points});
+
+  List<List<(double, double)>> crateApiAreaYfShapeRings({
+    required YfShape that,
+  });
+
+  YfShape crateApiAreaYfShapeSquare({required YfBounds bounds});
+
+  String crateApiAreaYfShapeToJson({required YfShape that});
+
+  YfShape crateApiAreaYfShapeTrip({
+    required List<(double, double)> line,
+    required double metres,
+    required List<YfStopAt> stops,
+  });
+
+  double crateApiViewYfSkylineCovered({
+    required YfSkyline that,
+    required double azimuth,
+  });
+
+  List<(double, double)> crateApiViewYfSkylineEdge({required YfSkyline that});
+
+  double crateApiViewYfSkylineEye({required YfSkyline that});
+
+  Future<YfStop> crateApiStopYfStopDefault();
+
+  YfStop crateApiStopYfStopNew();
+
+  void crateApiStopYfStopStop({required YfStop that});
+
+  bool crateApiStopYfStopStopped({required YfStop that});
+
+  Future<YfSums> crateApiAreaYfSumsDefault();
+
+  Future<void> crateApiAreaYfSumsGive({
+    required YfSums that,
+    required int part_,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  });
+
+  Future<List<YfRange>> crateApiAreaYfSumsNeed({
+    required YfSums that,
+    required int part_,
+    required PlatformInt64 from,
+    required PlatformInt64 to,
+    required YfPieces pieces,
+  });
+
+  YfSums crateApiAreaYfSumsNew();
+
+  Future<Uint8List?> crateApiTilesYfTilesGet({
+    required YfTiles that,
+    required int z,
+    required int x,
+    required int y,
+  });
+
+  PlatformInt64? crateApiTilesYfTilesMade({required YfTiles that});
+
+  List<String> crateApiTilesYfTilesMissing({required YfTiles that});
+
+  Future<YfTiles> crateApiTilesYfTilesOpen({required List<String> files});
+
+  (int, int)? crateApiTilesYfTilesZoom({required YfTiles that});
+
+  YfWayAbout crateApiRouteYfWayAbout({required YfWay that});
+
+  List<YfHardness> crateApiRouteYfWayHardness({required YfWay that});
+
+  Float32List crateApiRouteYfWayHeights({required YfWay that});
+
+  List<YfLeg> crateApiRouteYfWayLegs({required YfWay that});
+
+  Float64List crateApiRouteYfWayLine({required YfWay that});
+
+  Future<YfWay> crateApiRouteYfWayLoad({required List<int> bytes});
+
+  List<YfPiece> crateApiRouteYfWayPieces({required YfWay that});
+
+  YfCost crateApiRouteYfWayPrice({
+    required YfWay that,
+    required YfVehicle vehicle,
+    required YfPrices prices,
+  });
+
+  Float64List crateApiRouteYfWayProfile({
+    required YfWay that,
+    required int steps,
+  });
+
+  Future<Uint8List> crateApiRouteYfWaySave({required YfWay that});
+
+  Float64List crateApiRouteYfWaySecondsAlong({required YfWay that});
+
+  List<YfStep> crateApiRouteYfWaySteps({required YfWay that});
+
+  Future<PlatformInt64> crateApiPackYfWorldPlacesBytes({
+    required YfWorldPlaces that,
+    required YfShape shape,
+  });
+
+  PlatformInt64 crateApiPackYfWorldPlacesMade({required YfWorldPlaces that});
+
+  Future<YfWorldPlaces> crateApiPackYfWorldPlacesRead({
+    required List<int> bytes,
+  });
+
   String crateApiAboutCoreVersion();
 
+  (bool, bool) crateApiGuideCountryOfGuide({required String country});
+
   Future<void> crateApiAboutInitApp();
+
+  (double, double)? crateApiRouteLearntStep({
+    required List<(double, int, double)> walks,
+  });
+
+  (double, double) crateApiRouteLearntUse({required List<YfFill> fills});
+
+  Future<Uint32List> crateApiTransitMakeTimes({
+    required List<String> files,
+    required List<Float64List> shapes,
+    required String to,
+  });
+
+  String crateApiGuideSentence({required String words, required String key});
+
+  (double, double) crateApiViewYfAntipode({
+    required double lon,
+    required double lat,
+  });
+
+  double crateApiViewYfArea({required List<(double, double)> ring});
+
+  YfAvoid crateApiRouteYfAvoidNothing();
+
+  Future<void> crateApiSearchYfCheckIndex({required String file});
+
+  Future<void> crateApiAreaYfCheckMap({
+    required String file,
+    required YfStop stop,
+  });
+
+  YfClimb crateApiViewYfClimb({required List<YfHeightAt> profile});
+
+  PlatformInt64 crateApiHoursYfDateAt({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  });
+
+  Future<List<YfDayPart>> crateApiVisitsYfDay({required List<YfSeenAt> fixes});
+
+  Future<void> crateApiAreaYfDropJob({required String to});
+
+  String crateApiFilesYfFileEnd({required YfFileForm form});
+
+  String crateApiFilesYfFileName({required String name});
+
+  Future<YfFilter> crateApiSearchYfFilterDefault();
+
+  List<YfFlag> crateApiSearchYfFlags();
+
+  YfHoliday crateApiHoursYfHoliday({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+  });
+
+  double crateApiViewYfHorizon({required double eye});
+
+  List<YfKind> crateApiSearchYfKinds({required String language});
+
+  List<(double, double)> crateApiSkyYfLineTo({
+    required double lon,
+    required double lat,
+    required double azimuth,
+    required double metres,
+  });
+
+  Future<PlatformInt64> crateApiPackYfMakeIndex({
+    required String map,
+    YfPlacesLoad? places,
+    required YfShape shape,
+    required String to,
+    required PlatformInt64 made,
+    required YfStop stop,
+    required YfHowFar howFar,
+  });
+
+  Future<YfSizeStep> crateApiAreaYfMapSize({
+    required YfPlanet planet,
+    required YfShape shape,
+    required int deepest,
+  });
+
+  Future<YfMark> crateApiFilesYfMarkDefault();
+
+  (double, double)? crateApiViewYfMiddle({
+    required List<List<(double, double)>> rings,
+  });
+
+  YfMoon crateApiSkyYfMoon({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  });
+
+  (PlatformInt64?, PlatformInt64?) crateApiSkyYfMoonDay({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+  });
+
+  List<List<(double, double)>> crateApiViewYfMoved({
+    required List<List<(double, double)>> rings,
+    required double lon,
+    required double lat,
+    required double turn,
+  });
+
+  PlatformInt64 crateApiSkyYfNextMoon({
+    required PlatformInt64 when,
+    required int quarter,
+  });
+
+  Future<YfPiecesStep> crateApiAreaYfPieces({
+    required YfPlanet planet,
+    required YfShape shape,
+    required int deepest,
+  });
+
+  YfPrayerMethod crateApiSkyYfPrayerMethod({
+    required double lon,
+    required double lat,
+  });
+
+  YfPrayers crateApiSkyYfPrayers({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+    required YfPrayerMethod method,
+  });
+
+  double crateApiSkyYfQibla({required double lon, required double lat});
+
+  (double, double)? crateApiCodesYfReadCode({
+    required String text,
+    required double nearLon,
+    required double nearLat,
+  });
+
+  YfLink? crateApiCodesYfReadLink({required String text});
+
+  Future<YfShape> crateApiSkyYfShadeShape({
+    required YfBuildings buildings,
+    required YfAngles sun,
+  });
+
+  Future<List<(double, double)>> crateApiViewYfSimplify({
+    required List<(double, double)> line,
+    required double off,
+  });
+
+  YfAngles crateApiSkyYfSun({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  });
+
+  YfSunDay crateApiSkyYfSunDay({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+  });
+
+  Future<List<YfStation>> crateApiSkyYfTimesAround({
+    required YfTimes that,
+    required (double, double) at,
+    required double metres,
+  });
+
+  Future<List<YfLeave>> crateApiSkyYfTimesBoard({
+    required YfTimes that,
+    required String stop,
+    required PlatformInt64 when,
+  });
+
+  Future<List<YfRuns>> crateApiSkyYfTimesFirstLast({
+    required YfTimes that,
+    required String stop,
+    required PlatformInt64 when,
+  });
+
+  Future<YfTimes> crateApiSkyYfTimesOpen({required List<String> files});
+
+  Future<List<YfRide>> crateApiSkyYfTimesPlan({
+    required YfTimes that,
+    required YfRideAsk ask,
+  });
+
+  Future<List<YfRide>> crateApiSkyYfTimesPlanOn({
+    required YfTimes that,
+    required YfRideAsk ask,
+    required YfRoads roads,
+    required YfStop stop,
+  });
+
+  (PlatformInt64, PlatformInt64)? crateApiSkyYfTimesValid({
+    required YfTimes that,
+  });
+
+  List<YfLight> crateApiSkyYfTonight({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  });
+
+  YfTrip crateApiRouteYfTripSimple({
+    required List<(double, double)> stops,
+    required YfBy by,
+    required YfWish wish,
+    required PlatformInt64 when,
+  });
+
+  String crateApiCodesYfWriteCode({
+    required double lon,
+    required double lat,
+    required YfForm form,
+  });
+
+  YfZone crateApiCodesYfZone({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  });
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfBuildings;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfBuildings;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfBuildingsPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfCache;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfCache;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfCachePtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfFog;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfFog;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfFogPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfGuide;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfGuide;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfGuidePtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfHeights;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfHeights;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHeightsPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfHours;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfHours;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHoursPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfHowFar;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfHowFar;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfHowFarPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfIndex;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfIndex;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfIndexPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfJob;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfJob;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfJobPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfLands;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfLands;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfLandsPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfLayer;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfLayer;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfLayerPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfModel;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfModel;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfModelPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPacking;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPacking;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPackingPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPieces;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPieces;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPiecesPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPlacesLoad;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPlacesLoad;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPlacesLoadPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPlanet;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPlanet;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfPlanetPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfReach;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfReach;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfReachPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfRoads;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfRoads;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfRoadsPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfShape;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfShape;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfShapePtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfSkyline;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfSkyline;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfSkylinePtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfStop;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfStop;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfStopPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfSums;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfSums;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfSumsPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfTiles;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfTiles;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfTilesPtr;
+
+  RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_YfWay;
+
+  RustArcDecrementStrongCountFnType get rust_arc_decrement_strong_count_YfWay;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWayPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfWorldPlaces;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfWorldPlaces;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfWorldPlacesPtr;
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -95,12 +1243,5867 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   });
 
   @override
+  int crateApiSkyYfBuildingsCount({required YfBuildings that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_32,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsCountConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsCountConstMeta =>
+      const TaskConstMeta(debugName: "YfBuildings_count", argNames: ["that"]);
+
+  @override
+  double crateApiSkyYfBuildingsCovered({
+    required YfBuildings that,
+    required double lon,
+    required double lat,
+    required double azimuth,
+    required double eye,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_f_64(azimuth, serializer);
+          sse_encode_f_64(eye, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsCoveredConstMeta,
+        argValues: [that, lon, lat, azimuth, eye],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsCoveredConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfBuildings_covered",
+        argNames: ["that", "lon", "lat", "azimuth", "eye"],
+      );
+
+  @override
+  Future<YfBuildings> crateApiSkyYfBuildingsFromPieces({
+    required List<YfPieceAt> pieces,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_yf_piece_at(pieces, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsFromPiecesConstMeta,
+        argValues: [pieces],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsFromPiecesConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfBuildings_from_pieces",
+        argNames: ["pieces"],
+      );
+
+  @override
+  bool crateApiSkyYfBuildingsInShade({
+    required YfBuildings that,
+    required double lon,
+    required double lat,
+    required YfAngles sun,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_box_autoadd_yf_angles(sun, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsInShadeConstMeta,
+        argValues: [that, lon, lat, sun],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsInShadeConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfBuildings_in_shade",
+        argNames: ["that", "lon", "lat", "sun"],
+      );
+
+  @override
+  Future<YfBuildings> crateApiSkyYfBuildingsNew({
+    required List<YfBuilding> list,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_yf_building(list, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsNewConstMeta,
+        argValues: [list],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsNewConstMeta =>
+      const TaskConstMeta(debugName: "YfBuildings_new", argNames: ["list"]);
+
+  @override
+  Future<List<List<List<(double, double)>>>> crateApiSkyYfBuildingsShade({
+    required YfBuildings that,
+    required YfAngles sun,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_angles(sun, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_list_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsShadeConstMeta,
+        argValues: [that, sun],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsShadeConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfBuildings_shade",
+        argNames: ["that", "sun"],
+      );
+
+  @override
+  Future<String> crateApiSkyYfBuildingsShadeJson({
+    required YfBuildings that,
+    required YfAngles sun,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_angles(sun, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 7,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsShadeJsonConstMeta,
+        argValues: [that, sun],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsShadeJsonConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfBuildings_shade_json",
+        argNames: ["that", "sun"],
+      );
+
+  @override
+  Future<double> crateApiSkyYfBuildingsShare({
+    required YfBuildings that,
+    required List<(double, double)> line,
+    required YfAngles sun,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            that,
+            serializer,
+          );
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          sse_encode_box_autoadd_yf_angles(sun, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfBuildingsShareConstMeta,
+        argValues: [that, line, sun],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfBuildingsShareConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfBuildings_share",
+        argNames: ["that", "line", "sun"],
+      );
+
+  @override
+  PlatformInt64 crateApiTilesYfCacheBytes({required YfCache that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 9)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfCacheBytesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfCacheBytesConstMeta =>
+      const TaskConstMeta(debugName: "YfCache_bytes", argNames: ["that"]);
+
+  @override
+  Future<void> crateApiTilesYfCacheClear({required YfCache that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfCacheClearConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfCacheClearConstMeta =>
+      const TaskConstMeta(debugName: "YfCache_clear", argNames: ["that"]);
+
+  @override
+  Future<YfKept?> crateApiTilesYfCacheGet({
+    required YfCache that,
+    required int z,
+    required int x,
+    required int y,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_yf_kept,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfCacheGetConstMeta,
+        argValues: [that, z, x, y],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfCacheGetConstMeta => const TaskConstMeta(
+    debugName: "YfCache_get",
+    argNames: ["that", "z", "x", "y"],
+  );
+
+  @override
+  Future<YfCache> crateApiTilesYfCacheOpen({
+    required String file,
+    required PlatformInt64 most,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(file, serializer);
+          sse_encode_i_64(most, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfCacheOpenConstMeta,
+        argValues: [file, most],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfCacheOpenConstMeta => const TaskConstMeta(
+    debugName: "YfCache_open",
+    argNames: ["file", "most"],
+  );
+
+  @override
+  Future<void> crateApiTilesYfCachePut({
+    required YfCache that,
+    required int z,
+    required int x,
+    required int y,
+    required List<int> bytes,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          sse_encode_i_64(when, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 13,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfCachePutConstMeta,
+        argValues: [that, z, x, y, bytes, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfCachePutConstMeta => const TaskConstMeta(
+    debugName: "YfCache_put",
+    argNames: ["that", "z", "x", "y", "bytes", "when"],
+  );
+
+  @override
+  Future<void> crateApiVisitsYfFogClear({
+    required YfFog that,
+    required List<(double, double)> line,
+    required double wide,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          sse_encode_f_64(wide, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogClearConstMeta,
+        argValues: [that, line, wide],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogClearConstMeta => const TaskConstMeta(
+    debugName: "YfFog_clear",
+    argNames: ["that", "line", "wide"],
+  );
+
+  @override
+  Future<YfFog> crateApiVisitsYfFogDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogDefaultConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_default", argNames: []);
+
+  @override
+  bool crateApiVisitsYfFogHas({
+    required YfFog that,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 16)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogHasConstMeta,
+        argValues: [that, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogHasConstMeta => const TaskConstMeta(
+    debugName: "YfFog_has",
+    argNames: ["that", "lon", "lat"],
+  );
+
+  @override
+  Future<void> crateApiVisitsYfFogJoin({
+    required YfFog that,
+    required YfFog other,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            other,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 17,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogJoinConstMeta,
+        argValues: [that, other],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogJoinConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_join", argNames: ["that", "other"]);
+
+  @override
+  Future<double> crateApiVisitsYfFogKm2({required YfFog that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 18,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogKm2ConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogKm2ConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_km2", argNames: ["that"]);
+
+  @override
+  YfFog crateApiVisitsYfFogNew() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 19)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogNewConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogNewConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_new", argNames: []);
+
+  @override
+  Future<YfFog> crateApiVisitsYfFogRead({required List<int> bytes}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiVisitsYfFogReadConstMeta,
+        argValues: [bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogReadConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_read", argNames: ["bytes"]);
+
+  @override
+  Future<List<List<(double, double)>>> crateApiVisitsYfFogRings({
+    required YfFog that,
+    required YfBounds bounds,
+    required int zoom,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_bounds(bounds, serializer);
+          sse_encode_u_8(zoom, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 21,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogRingsConstMeta,
+        argValues: [that, bounds, zoom],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogRingsConstMeta => const TaskConstMeta(
+    debugName: "YfFog_rings",
+    argNames: ["that", "bounds", "zoom"],
+  );
+
+  @override
+  Future<YfShape> crateApiVisitsYfFogShape({
+    required YfFog that,
+    required YfBounds bounds,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_bounds(bounds, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogShapeConstMeta,
+        argValues: [that, bounds],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogShapeConstMeta => const TaskConstMeta(
+    debugName: "YfFog_shape",
+    argNames: ["that", "bounds"],
+  );
+
+  @override
+  Future<YfKnown> crateApiVisitsYfFogStreets({
+    required YfFog that,
+    required List<List<(double, double)>> streets,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          sse_encode_list_list_record_f_64_f_64(streets, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 23,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_known,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogStreetsConstMeta,
+        argValues: [that, streets],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogStreetsConstMeta => const TaskConstMeta(
+    debugName: "YfFog_streets",
+    argNames: ["that", "streets"],
+  );
+
+  @override
+  Future<Uint8List> crateApiVisitsYfFogWrite({required YfFog that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfFogWriteConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfFogWriteConstMeta =>
+      const TaskConstMeta(debugName: "YfFog_write", argNames: ["that"]);
+
+  @override
+  YfNow crateApiGuideYfGuideAt({
+    required YfGuide that,
+    required YfFix fix,
+    YfOn? street,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_fix(fix, serializer);
+          sse_encode_opt_box_autoadd_yf_on(street, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 25)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_now,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideYfGuideAtConstMeta,
+        argValues: [that, fix, street],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideAtConstMeta => const TaskConstMeta(
+    debugName: "YfGuide_at",
+    argNames: ["that", "fix", "street"],
+  );
+
+  @override
+  Float64List crateApiGuideYfGuideCorners({required YfGuide that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_64_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideYfGuideCornersConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideCornersConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_corners", argNames: ["that"]);
+
+  @override
+  Future<void> crateApiGuideYfGuideLandmarks({
+    required YfGuide that,
+    required List<YfMark> near,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          sse_encode_list_yf_mark(near, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 27,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideYfGuideLandmarksConstMeta,
+        argValues: [that, near],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideLandmarksConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfGuide_landmarks",
+        argNames: ["that", "near"],
+      );
+
+  @override
+  void crateApiGuideYfGuideNewWay({required YfGuide that, required YfWay way}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            way,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 28)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideYfGuideNewWayConstMeta,
+        argValues: [that, way],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideNewWayConstMeta => const TaskConstMeta(
+    debugName: "YfGuide_new_way",
+    argNames: ["that", "way"],
+  );
+
+  @override
+  Future<YfGuide> crateApiGuideYfGuideResume({
+    required YfWay way,
+    required String words,
+    required String state,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            way,
+            serializer,
+          );
+          sse_encode_String(words, serializer);
+          sse_encode_String(state, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 29,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiGuideYfGuideResumeConstMeta,
+        argValues: [way, words, state],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideResumeConstMeta => const TaskConstMeta(
+    debugName: "YfGuide_resume",
+    argNames: ["way", "words", "state"],
+  );
+
+  @override
+  void crateApiGuideYfGuideSet({
+    required YfGuide that,
+    required YfGuideWays ways,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_guide_ways(ways, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 30)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideYfGuideSetConstMeta,
+        argValues: [that, ways],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideSetConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_set", argNames: ["that", "ways"]);
+
+  @override
+  Future<YfGuide> crateApiGuideYfGuideStart({
+    required YfWay way,
+    required String words,
+    required YfGuideWays ways,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            way,
+            serializer,
+          );
+          sse_encode_String(words, serializer);
+          sse_encode_box_autoadd_yf_guide_ways(ways, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 31,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiGuideYfGuideStartConstMeta,
+        argValues: [way, words, ways],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideStartConstMeta => const TaskConstMeta(
+    debugName: "YfGuide_start",
+    argNames: ["way", "words", "ways"],
+  );
+
+  @override
+  String crateApiGuideYfGuideState({required YfGuide that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 32)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiGuideYfGuideStateConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideStateConstMeta =>
+      const TaskConstMeta(debugName: "YfGuide_state", argNames: ["that"]);
+
+  @override
+  YfNow crateApiGuideYfGuideTick({
+    required YfGuide that,
+    required double when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(when, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 33)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_now,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideYfGuideTickConstMeta,
+        argValues: [that, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideTickConstMeta => const TaskConstMeta(
+    debugName: "YfGuide_tick",
+    argNames: ["that", "when"],
+  );
+
+  @override
+  void crateApiGuideYfGuideWords({
+    required YfGuide that,
+    required String words,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+            that,
+            serializer,
+          );
+          sse_encode_String(words, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 34)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiGuideYfGuideWordsConstMeta,
+        argValues: [that, words],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideYfGuideWordsConstMeta => const TaskConstMeta(
+    debugName: "YfGuide_words",
+    argNames: ["that", "words"],
+  );
+
+  @override
+  Future<double?> crateApiViewYfHeightsAt({
+    required YfHeights that,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 35,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsAtConstMeta,
+        argValues: [that, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsAtConstMeta => const TaskConstMeta(
+    debugName: "YfHeights_at",
+    argNames: ["that", "lon", "lat"],
+  );
+
+  @override
+  Future<YfModel> crateApiViewYfHeightsCity({
+    required YfHeights that,
+    required YfBounds bounds,
+    required List<YfPieceAt> pieces,
+    required YfModelWish wish,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_bounds(bounds, serializer);
+          sse_encode_list_yf_piece_at(pieces, serializer);
+          sse_encode_box_autoadd_yf_model_wish(wish, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 36,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiViewYfHeightsCityConstMeta,
+        argValues: [that, bounds, pieces, wish],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsCityConstMeta => const TaskConstMeta(
+    debugName: "YfHeights_city",
+    argNames: ["that", "bounds", "pieces", "wish"],
+  );
+
+  @override
+  Future<Uint8List?> crateApiViewYfHeightsContours({
+    required YfHeights that,
+    required int z,
+    required int x,
+    required int y,
+    required double step,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          sse_encode_f_64(step, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 37,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsContoursConstMeta,
+        argValues: [that, z, x, y, step],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsContoursConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfHeights_contours",
+        argNames: ["that", "z", "x", "y", "step"],
+      );
+
+  @override
+  Future<void> crateApiViewYfHeightsGive({
+    required YfHeights that,
+    required int z,
+    required int x,
+    required int y,
+    required List<int> picture,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          sse_encode_list_prim_u_8_loose(picture, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 38,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiViewYfHeightsGiveConstMeta,
+        argValues: [that, z, x, y, picture],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsGiveConstMeta => const TaskConstMeta(
+    debugName: "YfHeights_give",
+    argNames: ["that", "z", "x", "y", "picture"],
+  );
+
+  @override
+  Future<List<YfPieceId>> crateApiViewYfHeightsMissing({
+    required YfHeights that,
+    required List<(double, double)> line,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 39,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_piece_id,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsMissingConstMeta,
+        argValues: [that, line],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsMissingConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfHeights_missing",
+        argNames: ["that", "line"],
+      );
+
+  @override
+  Future<YfHeights> crateApiViewYfHeightsOpen({
+    required List<String> files,
+    required int zoom,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(files, serializer);
+          sse_encode_u_8(zoom, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 40,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiViewYfHeightsOpenConstMeta,
+        argValues: [files, zoom],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsOpenConstMeta => const TaskConstMeta(
+    debugName: "YfHeights_open",
+    argNames: ["files", "zoom"],
+  );
+
+  @override
+  Future<List<YfPeakSeen>> crateApiViewYfHeightsPeaks({
+    required YfHeights that,
+    required YfSkyline skyline,
+    required List<YfPeak> peaks,
+    required double far,
+    required double apart,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+            skyline,
+            serializer,
+          );
+          sse_encode_list_yf_peak(peaks, serializer);
+          sse_encode_f_64(far, serializer);
+          sse_encode_f_64(apart, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 41,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_peak_seen,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsPeaksConstMeta,
+        argValues: [that, skyline, peaks, far, apart],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsPeaksConstMeta => const TaskConstMeta(
+    debugName: "YfHeights_peaks",
+    argNames: ["that", "skyline", "peaks", "far", "apart"],
+  );
+
+  @override
+  Future<List<YfHeightAt>> crateApiViewYfHeightsProfile({
+    required YfHeights that,
+    required List<(double, double)> line,
+    required int most,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          sse_encode_u_32(most, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_height_at,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsProfileConstMeta,
+        argValues: [that, line, most],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsProfileConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfHeights_profile",
+        argNames: ["that", "line", "most"],
+      );
+
+  @override
+  Future<YfSkyline?> crateApiViewYfHeightsSkyline({
+    required YfHeights that,
+    required double lon,
+    required double lat,
+    required double eye,
+    required double far,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_f_64(eye, serializer);
+          sse_encode_f_64(far, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 43,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsSkylineConstMeta,
+        argValues: [that, lon, lat, eye, far, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsSkylineConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfHeights_skyline",
+        argNames: ["that", "lon", "lat", "eye", "far", "stop"],
+      );
+
+  @override
+  Future<Uint8List?> crateApiViewYfHeightsSlopes({
+    required YfHeights that,
+    required int z,
+    required int x,
+    required int y,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 44,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsSlopesConstMeta,
+        argValues: [that, z, x, y],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsSlopesConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfHeights_slopes",
+        argNames: ["that", "z", "x", "y"],
+      );
+
+  @override
+  Future<YfSteep?> crateApiViewYfHeightsSteep({
+    required YfHeights that,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 45,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_yf_steep,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsSteepConstMeta,
+        argValues: [that, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsSteepConstMeta => const TaskConstMeta(
+    debugName: "YfHeights_steep",
+    argNames: ["that", "lon", "lat"],
+  );
+
+  @override
+  int crateApiViewYfHeightsZoom({required YfHeights that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 46)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_8,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHeightsZoomConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHeightsZoomConstMeta =>
+      const TaskConstMeta(debugName: "YfHeights_zoom", argNames: ["that"]);
+
+  @override
+  YfAdvice crateApiHoursYfHoursAdvice({
+    required YfHours that,
+    required PlatformInt64 leave,
+    required PlatformInt64 arrive,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(leave, serializer);
+          sse_encode_i_64(arrive, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 47)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_advice,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiHoursYfHoursAdviceConstMeta,
+        argValues: [that, leave, arrive],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiHoursYfHoursAdviceConstMeta => const TaskConstMeta(
+    debugName: "YfHours_advice",
+    argNames: ["that", "leave", "arrive"],
+  );
+
+  @override
+  List<YfDayHours> crateApiHoursYfHoursDays({
+    required YfHours that,
+    required PlatformInt64 from,
+    required int many,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(from, serializer);
+          sse_encode_u_32(many, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 48)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_day_hours,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiHoursYfHoursDaysConstMeta,
+        argValues: [that, from, many],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiHoursYfHoursDaysConstMeta => const TaskConstMeta(
+    debugName: "YfHours_days",
+    argNames: ["that", "from", "many"],
+  );
+
+  @override
+  YfNow crateApiHoursYfHoursNow({
+    required YfHours that,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 49)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_now,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiHoursYfHoursNowConstMeta,
+        argValues: [that, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiHoursYfHoursNowConstMeta =>
+      const TaskConstMeta(debugName: "YfHours_now", argNames: ["that", "when"]);
+
+  @override
+  YfHours crateApiHoursYfHoursRead({
+    required String text,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(text, serializer);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 50)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiHoursYfHoursReadConstMeta,
+        argValues: [text, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiHoursYfHoursReadConstMeta => const TaskConstMeta(
+    debugName: "YfHours_read",
+    argNames: ["text", "lon", "lat"],
+  );
+
+  @override
+  Future<YfHowFar> crateApiPackYfHowFarDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 51,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfHowFarDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfHowFarDefaultConstMeta =>
+      const TaskConstMeta(debugName: "YfHowFar_default", argNames: []);
+
+  @override
+  YfHowFar crateApiPackYfHowFarNew() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 52)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfHowFarNewConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfHowFarNewConstMeta =>
+      const TaskConstMeta(debugName: "YfHowFar_new", argNames: []);
+
+  @override
+  double crateApiPackYfHowFarPart({required YfHowFar that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 53)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfHowFarPartConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfHowFarPartConstMeta =>
+      const TaskConstMeta(debugName: "YfHowFar_part", argNames: ["that"]);
+
+  @override
+  Future<YfAddress> crateApiSearchYfIndexAt({
+    required YfIndex that,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 54,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_address,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfIndexAtConstMeta,
+        argValues: [that, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexAtConstMeta => const TaskConstMeta(
+    debugName: "YfIndex_at",
+    argNames: ["that", "lon", "lat"],
+  );
+
+  @override
+  PlatformInt64 crateApiSearchYfIndexCount({required YfIndex that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 55)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfIndexCountConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexCountConstMeta =>
+      const TaskConstMeta(debugName: "YfIndex_count", argNames: ["that"]);
+
+  @override
+  Future<PlatformInt64> crateApiSearchYfIndexCountInside({
+    required YfIndex that,
+    required YfFilter only,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_filter(only, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 56,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfIndexCountInsideConstMeta,
+        argValues: [that, only, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexCountInsideConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfIndex_count_inside",
+        argNames: ["that", "only", "stop"],
+      );
+
+  @override
+  Future<YfAnswer> crateApiSearchYfIndexFind({
+    required YfIndex that,
+    required YfAsk ask,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_ask(ask, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 57,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_answer,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfIndexFindConstMeta,
+        argValues: [that, ask, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexFindConstMeta => const TaskConstMeta(
+    debugName: "YfIndex_find",
+    argNames: ["that", "ask", "stop"],
+  );
+
+  @override
+  Future<List<YfNear>> crateApiSearchYfIndexNear({
+    required YfIndex that,
+    required double lon,
+    required double lat,
+    required YfFilter only,
+    required double within,
+    required int most,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_box_autoadd_yf_filter(only, serializer);
+          sse_encode_f_64(within, serializer);
+          sse_encode_u_32(most, serializer);
+          sse_encode_i_64(when, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 58,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_near,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfIndexNearConstMeta,
+        argValues: [that, lon, lat, only, within, most, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexNearConstMeta => const TaskConstMeta(
+    debugName: "YfIndex_near",
+    argNames: ["that", "lon", "lat", "only", "within", "most", "when"],
+  );
+
+  @override
+  Future<YfIndex> crateApiSearchYfIndexOpen({required List<String> files}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(files, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 59,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiSearchYfIndexOpenConstMeta,
+        argValues: [files],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfIndex_open", argNames: ["files"]);
+
+  @override
+  Future<YfPlace?> crateApiSearchYfIndexPlace({
+    required YfIndex that,
+    required PlatformInt64 id,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(id, serializer);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 60,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_yf_place,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfIndexPlaceConstMeta,
+        argValues: [that, id, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfIndexPlaceConstMeta => const TaskConstMeta(
+    debugName: "YfIndex_place",
+    argNames: ["that", "id", "lon", "lat"],
+  );
+
+  @override
+  Future<YfJob> crateApiAreaYfJobBegin({
+    required String to,
+    required String id,
+    required YfPlanet planet,
+    required YfPieces pieces,
+    required List<int> about,
+    required PlatformInt64 made,
+    required YfShape shape,
+    String? oldMap,
+    required YfSums sums,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(to, serializer);
+          sse_encode_String(id, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            planet,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            pieces,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(about, serializer);
+          sse_encode_i_64(made, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            shape,
+            serializer,
+          );
+          sse_encode_opt_String(oldMap, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+            sums,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 61,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfJobBeginConstMeta,
+        argValues: [
+          to,
+          id,
+          planet,
+          pieces,
+          about,
+          made,
+          shape,
+          oldMap,
+          sums,
+          stop,
+        ],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfJobBeginConstMeta => const TaskConstMeta(
+    debugName: "YfJob_begin",
+    argNames: [
+      "to",
+      "id",
+      "planet",
+      "pieces",
+      "about",
+      "made",
+      "shape",
+      "oldMap",
+      "sums",
+      "stop",
+    ],
+  );
+
+  @override
+  Future<void> crateApiAreaYfJobFinish({required YfJob that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 62,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfJobFinishConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfJobFinishConstMeta =>
+      const TaskConstMeta(debugName: "YfJob_finish", argNames: ["that"]);
+
+  @override
+  Future<YfProgress> crateApiAreaYfJobGive({
+    required YfJob that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(from, serializer);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 63,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_progress,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfJobGiveConstMeta,
+        argValues: [that, from, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfJobGiveConstMeta => const TaskConstMeta(
+    debugName: "YfJob_give",
+    argNames: ["that", "from", "bytes"],
+  );
+
+  @override
+  Future<YfJob?> crateApiAreaYfJobGoOn({
+    required String to,
+    required String id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(to, serializer);
+          sse_encode_String(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 64,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfJobGoOnConstMeta,
+        argValues: [to, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfJobGoOnConstMeta =>
+      const TaskConstMeta(debugName: "YfJob_go_on", argNames: ["to", "id"]);
+
+  @override
+  Future<List<YfRange>> crateApiAreaYfJobLeft({required YfJob that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 65,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_range,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfJobLeftConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfJobLeftConstMeta =>
+      const TaskConstMeta(debugName: "YfJob_left", argNames: ["that"]);
+
+  @override
+  YfProgress crateApiAreaYfJobProgress({required YfJob that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 66)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_progress,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfJobProgressConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfJobProgressConstMeta =>
+      const TaskConstMeta(debugName: "YfJob_progress", argNames: ["that"]);
+
+  @override
+  Future<List<YfLand>> crateApiAreaYfLandsList({
+    required YfLands that,
+    required String language,
+    String? country,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+            that,
+            serializer,
+          );
+          sse_encode_String(language, serializer);
+          sse_encode_opt_String(country, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 67,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_land,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfLandsListConstMeta,
+        argValues: [that, language, country],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfLandsListConstMeta => const TaskConstMeta(
+    debugName: "YfLands_list",
+    argNames: ["that", "language", "country"],
+  );
+
+  @override
+  Future<YfLands> crateApiAreaYfLandsRead({required List<int> bytes}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 68,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfLandsReadConstMeta,
+        argValues: [bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfLandsReadConstMeta =>
+      const TaskConstMeta(debugName: "YfLands_read", argNames: ["bytes"]);
+
+  @override
+  Future<YfShape?> crateApiAreaYfLandsShape({
+    required YfLands that,
+    required String code,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+            that,
+            serializer,
+          );
+          sse_encode_String(code, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 69,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfLandsShapeConstMeta,
+        argValues: [that, code],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfLandsShapeConstMeta => const TaskConstMeta(
+    debugName: "YfLands_shape",
+    argNames: ["that", "code"],
+  );
+
+  @override
+  Future<String> crateApiFilesYfLayerForMap({
+    required YfLayer that,
+    required double off,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(off, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 70,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfLayerForMapConstMeta,
+        argValues: [that, off],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerForMapConstMeta => const TaskConstMeta(
+    debugName: "YfLayer_for_map",
+    argNames: ["that", "off"],
+  );
+
+  @override
+  Future<List<YfLineAbout>> crateApiFilesYfLayerLines({required YfLayer that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 71,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_line_about,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfLayerLinesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerLinesConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_lines", argNames: ["that"]);
+
+  @override
+  Future<YfLayer> crateApiFilesYfLayerMake({
+    required String name,
+    required List<YfMark> marks,
+    required List<YfFileLine> lines,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(name, serializer);
+          sse_encode_list_yf_mark(marks, serializer);
+          sse_encode_list_yf_file_line(lines, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 72,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfLayerMakeConstMeta,
+        argValues: [name, marks, lines],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerMakeConstMeta => const TaskConstMeta(
+    debugName: "YfLayer_make",
+    argNames: ["name", "marks", "lines"],
+  );
+
+  @override
+  Future<List<YfMark>> crateApiFilesYfLayerMarks({required YfLayer that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 73,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_mark,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfLayerMarksConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerMarksConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_marks", argNames: ["that"]);
+
+  @override
+  String crateApiFilesYfLayerName({required YfLayer that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 74)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfLayerNameConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerNameConstMeta =>
+      const TaskConstMeta(debugName: "YfLayer_name", argNames: ["that"]);
+
+  @override
+  Future<YfLayer> crateApiFilesYfLayerOpen({
+    required String path,
+    required String name,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(path, serializer);
+          sse_encode_String(name, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 75,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiFilesYfLayerOpenConstMeta,
+        argValues: [path, name],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerOpenConstMeta => const TaskConstMeta(
+    debugName: "YfLayer_open",
+    argNames: ["path", "name"],
+  );
+
+  @override
+  Future<YfLayer> crateApiFilesYfLayerRead({
+    required List<int> data,
+    required String name,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          sse_encode_String(name, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 76,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiFilesYfLayerReadConstMeta,
+        argValues: [data, name],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerReadConstMeta => const TaskConstMeta(
+    debugName: "YfLayer_read",
+    argNames: ["data", "name"],
+  );
+
+  @override
+  Future<List<List<YfStep>>> crateApiFilesYfLayerSteps({
+    required YfLayer that,
+    required int line,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+            that,
+            serializer,
+          );
+          sse_encode_u_32(line, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 77,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_yf_step,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfLayerStepsConstMeta,
+        argValues: [that, line],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerStepsConstMeta => const TaskConstMeta(
+    debugName: "YfLayer_steps",
+    argNames: ["that", "line"],
+  );
+
+  @override
+  Future<Uint8List> crateApiFilesYfLayerWrite({
+    required YfLayer that,
+    required YfFileForm form,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+            that,
+            serializer,
+          );
+          sse_encode_yf_file_form(form, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 78,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiFilesYfLayerWriteConstMeta,
+        argValues: [that, form],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfLayerWriteConstMeta => const TaskConstMeta(
+    debugName: "YfLayer_write",
+    argNames: ["that", "form"],
+  );
+
+  @override
+  Future<YfModel> crateApiViewYfModelFlat({
+    required YfBounds bounds,
+    required List<YfBuilding> buildings,
+    required YfModelWish wish,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_bounds(bounds, serializer);
+          sse_encode_list_yf_building(buildings, serializer);
+          sse_encode_box_autoadd_yf_model_wish(wish, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 79,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiViewYfModelFlatConstMeta,
+        argValues: [bounds, buildings, wish],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfModelFlatConstMeta => const TaskConstMeta(
+    debugName: "YfModel_flat",
+    argNames: ["bounds", "buildings", "wish"],
+  );
+
+  @override
+  PlatformInt64 crateApiViewYfModelSides({required YfModel that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 80)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfModelSidesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfModelSidesConstMeta =>
+      const TaskConstMeta(debugName: "YfModel_sides", argNames: ["that"]);
+
+  @override
+  Future<Uint8List> crateApiViewYfModelStl({required YfModel that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 81,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfModelStlConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfModelStlConstMeta =>
+      const TaskConstMeta(debugName: "YfModel_stl", argNames: ["that"]);
+
+  @override
+  Future<Uint8List> crateApiViewYfModelThreeMf({
+    required YfModel that,
+    required String name,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+            that,
+            serializer,
+          );
+          sse_encode_String(name, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 82,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiViewYfModelThreeMfConstMeta,
+        argValues: [that, name],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfModelThreeMfConstMeta => const TaskConstMeta(
+    debugName: "YfModel_three_mf",
+    argNames: ["that", "name"],
+  );
+
+  @override
+  Future<PlatformInt64> crateApiRouteYfPackingFinish({
+    required YfPacking that,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 83,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfPackingFinishConstMeta,
+        argValues: [that, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfPackingFinishConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfPacking_finish",
+        argNames: ["that", "stop"],
+      );
+
+  @override
+  Future<void> crateApiRouteYfPackingGive({
+    required YfPacking that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(from, serializer);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 84,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfPackingGiveConstMeta,
+        argValues: [that, from, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfPackingGiveConstMeta => const TaskConstMeta(
+    debugName: "YfPacking_give",
+    argNames: ["that", "from", "bytes"],
+  );
+
+  @override
+  Future<YfPacking> crateApiRouteYfPackingOpen({
+    required List<YfPart> files,
+    required List<Float64List> shapes,
+    required String to,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_yf_part(files, serializer);
+          sse_encode_list_list_prim_f_64_strict(shapes, serializer);
+          sse_encode_String(to, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 85,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfPackingOpenConstMeta,
+        argValues: [files, shapes, to],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfPackingOpenConstMeta => const TaskConstMeta(
+    debugName: "YfPacking_open",
+    argNames: ["files", "shapes", "to"],
+  );
+
+  @override
+  Future<List<YfRange>> crateApiRouteYfPackingWants({required YfPacking that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 86,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_range,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfPackingWantsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfPackingWantsConstMeta =>
+      const TaskConstMeta(debugName: "YfPacking_wants", argNames: ["that"]);
+
+  @override
+  YfRange crateApiAreaYfPiecesAboutAt({required YfPieces that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 87)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_range,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfPiecesAboutAtConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfPiecesAboutAtConstMeta =>
+      const TaskConstMeta(debugName: "YfPieces_about_at", argNames: ["that"]);
+
+  @override
+  PlatformInt64 crateApiAreaYfPiecesBytes({required YfPieces that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 88)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfPiecesBytesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfPiecesBytesConstMeta =>
+      const TaskConstMeta(debugName: "YfPieces_bytes", argNames: ["that"]);
+
+  @override
+  PlatformInt64 crateApiAreaYfPiecesCount({required YfPieces that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 89)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfPiecesCountConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfPiecesCountConstMeta =>
+      const TaskConstMeta(debugName: "YfPieces_count", argNames: ["that"]);
+
+  @override
+  Future<void> crateApiAreaYfPiecesMarkSame({
+    required YfPieces that,
+    required String oldMap,
+    required YfSums sums,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            that,
+            serializer,
+          );
+          sse_encode_String(oldMap, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+            sums,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 90,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfPiecesMarkSameConstMeta,
+        argValues: [that, oldMap, sums],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfPiecesMarkSameConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfPieces_mark_same",
+        argNames: ["that", "oldMap", "sums"],
+      );
+
+  @override
+  Future<PlatformInt64> crateApiAreaYfPiecesToLoad({required YfPieces that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 91,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfPiecesToLoadConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfPiecesToLoadConstMeta =>
+      const TaskConstMeta(debugName: "YfPieces_to_load", argNames: ["that"]);
+
+  @override
+  Future<YfPlacesLoad> crateApiPackYfPlacesLoadBegin({
+    required String folder,
+    required YfWorldPlaces world,
+    required YfShape shape,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(folder, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+            world,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            shape,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 92,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiPackYfPlacesLoadBeginConstMeta,
+        argValues: [folder, world, shape],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfPlacesLoadBeginConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfPlacesLoad_begin",
+        argNames: ["folder", "world", "shape"],
+      );
+
+  @override
+  PlatformInt64 crateApiPackYfPlacesLoadBytes({required YfPlacesLoad that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 93)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfPlacesLoadBytesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfPlacesLoadBytesConstMeta =>
+      const TaskConstMeta(debugName: "YfPlacesLoad_bytes", argNames: ["that"]);
+
+  @override
+  PlatformInt64 crateApiPackYfPlacesLoadDone({required YfPlacesLoad that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 94)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfPlacesLoadDoneConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfPlacesLoadDoneConstMeta =>
+      const TaskConstMeta(debugName: "YfPlacesLoad_done", argNames: ["that"]);
+
+  @override
+  Future<void> crateApiPackYfPlacesLoadGive({
+    required YfPlacesLoad that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(from, serializer);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 95,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiPackYfPlacesLoadGiveConstMeta,
+        argValues: [that, from, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfPlacesLoadGiveConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfPlacesLoad_give",
+        argNames: ["that", "from", "bytes"],
+      );
+
+  @override
+  Future<List<YfRange>> crateApiPackYfPlacesLoadLeft({
+    required YfPlacesLoad that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 96,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_range,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfPlacesLoadLeftConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfPlacesLoadLeftConstMeta =>
+      const TaskConstMeta(debugName: "YfPlacesLoad_left", argNames: ["that"]);
+
+  @override
+  Future<YfPlanet> crateApiTilesYfPlanetDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 97,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfPlanetDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetDefaultConstMeta =>
+      const TaskConstMeta(debugName: "YfPlanet_default", argNames: []);
+
+  @override
+  Future<void> crateApiTilesYfPlanetGive({
+    required YfPlanet that,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(from, serializer);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 98,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfPlanetGiveConstMeta,
+        argValues: [that, from, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetGiveConstMeta => const TaskConstMeta(
+    debugName: "YfPlanet_give",
+    argNames: ["that", "from", "bytes"],
+  );
+
+  @override
+  Future<YfPlanet> crateApiTilesYfPlanetLoad({
+    required String id,
+    required List<int> saved,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          sse_encode_list_prim_u_8_loose(saved, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 99,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfPlanetLoadConstMeta,
+        argValues: [id, saved],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetLoadConstMeta => const TaskConstMeta(
+    debugName: "YfPlanet_load",
+    argNames: ["id", "saved"],
+  );
+
+  @override
+  YfPlanet crateApiTilesYfPlanetNew() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 100,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfPlanetNewConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetNewConstMeta =>
+      const TaskConstMeta(debugName: "YfPlanet_new", argNames: []);
+
+  @override
+  Future<YfPieceStep> crateApiTilesYfPlanetPiece({
+    required YfPlanet that,
+    required int z,
+    required int x,
+    required int y,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 101,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_piece_step,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfPlanetPieceConstMeta,
+        argValues: [that, z, x, y],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetPieceConstMeta => const TaskConstMeta(
+    debugName: "YfPlanet_piece",
+    argNames: ["that", "z", "x", "y"],
+  );
+
+  @override
+  Future<Uint8List> crateApiTilesYfPlanetSave({
+    required YfPlanet that,
+    required String id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            that,
+            serializer,
+          );
+          sse_encode_String(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 102,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfPlanetSaveConstMeta,
+        argValues: [that, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetSaveConstMeta =>
+      const TaskConstMeta(debugName: "YfPlanet_save", argNames: ["that", "id"]);
+
+  @override
+  Future<Uint8List> crateApiTilesYfPlanetUnpack({
+    required YfPlanet that,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 103,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfPlanetUnpackConstMeta,
+        argValues: [that, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfPlanetUnpackConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfPlanet_unpack",
+        argNames: ["that", "bytes"],
+      );
+
+  @override
+  Float64List crateApiRouteYfReachAt({
+    required YfReach that,
+    required List<double> places,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_f_64_loose(places, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 104,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_64_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfReachAtConstMeta,
+        argValues: [that, places],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfReachAtConstMeta => const TaskConstMeta(
+    debugName: "YfReach_at",
+    argNames: ["that", "places"],
+  );
+
+  @override
+  Future<List<Float64List>> crateApiRouteYfReachEdge({
+    required YfReach that,
+    required double limit,
+    required int steps,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(limit, serializer);
+          sse_encode_u_32(steps, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 105,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_prim_f_64_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfReachEdgeConstMeta,
+        argValues: [that, limit, steps],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfReachEdgeConstMeta => const TaskConstMeta(
+    debugName: "YfReach_edge",
+    argNames: ["that", "limit", "steps"],
+  );
+
+  @override
+  double crateApiRouteYfReachMetres({required YfReach that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 106,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfReachMetresConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfReachMetresConstMeta =>
+      const TaskConstMeta(debugName: "YfReach_metres", argNames: ["that"]);
+
+  @override
+  Future<List<YfReached>> crateApiRouteYfReachStreets({required YfReach that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 107,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_reached,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfReachStreetsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfReachStreetsConstMeta =>
+      const TaskConstMeta(debugName: "YfReach_streets", argNames: ["that"]);
+
+  @override
+  Future<YfWay> crateApiRouteYfRoadsAgain({
+    required YfRoads that,
+    required (double, double) at,
+    required double heading,
+    required YfWay old,
+    required double gone,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_record_f_64_f_64(at, serializer);
+          sse_encode_f_64(heading, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            old,
+            serializer,
+          );
+          sse_encode_f_64(gone, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 108,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsAgainConstMeta,
+        argValues: [that, at, heading, old, gone, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsAgainConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_again",
+    argNames: ["that", "at", "heading", "old", "gone", "stop"],
+  );
+
+  @override
+  Future<YfCharged> crateApiRouteYfRoadsCharged({
+    required YfRoads that,
+    required YfTrip trip,
+    required List<YfCharger> chargers,
+    required YfCharging how,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_trip(trip, serializer);
+          sse_encode_list_yf_charger(chargers, serializer);
+          sse_encode_box_autoadd_yf_charging(how, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 109,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_charged,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsChargedConstMeta,
+        argValues: [that, trip, chargers, how, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsChargedConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfRoads_charged",
+        argNames: ["that", "trip", "chargers", "how", "stop"],
+      );
+
+  @override
+  Future<YfDrawn> crateApiRouteYfRoadsDraw({
+    required YfRoads that,
+    required (double, double) middle,
+    required YfDrawForm form,
+    required String words,
+    required List<double> own,
+    required double metres,
+    required YfBy by,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_record_f_64_f_64(middle, serializer);
+          sse_encode_yf_draw_form(form, serializer);
+          sse_encode_String(words, serializer);
+          sse_encode_list_prim_f_64_loose(own, serializer);
+          sse_encode_f_64(metres, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 110,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_drawn,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsDrawConstMeta,
+        argValues: [that, middle, form, words, own, metres, by, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsDrawConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_draw",
+    argNames: [
+      "that",
+      "middle",
+      "form",
+      "words",
+      "own",
+      "metres",
+      "by",
+      "stop",
+    ],
+  );
+
+  @override
+  Future<void> crateApiRouteYfRoadsForget({required YfRoads that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 111,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfRoadsForgetConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsForgetConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_forget", argNames: ["that"]);
+
+  @override
+  Future<YfMatched> crateApiRouteYfRoadsMatched({
+    required YfRoads that,
+    required List<YfFix> track,
+    YfBy? by,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_list_yf_fix(track, serializer);
+          sse_encode_opt_box_autoadd_yf_by(by, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 112,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_matched,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfRoadsMatchedConstMeta,
+        argValues: [that, track, by],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsMatchedConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfRoads_matched",
+        argNames: ["that", "track", "by"],
+      );
+
+  @override
+  Future<YfRoads> crateApiRouteYfRoadsOpen({required List<String> files}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(files, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 113,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsOpenConstMeta,
+        argValues: [files],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfRoads_open", argNames: ["files"]);
+
+  @override
+  Future<Uint32List> crateApiRouteYfRoadsOrder({
+    required YfRoads that,
+    required List<(double, double)> stops,
+    required List<bool> fixed,
+    required YfBy by,
+    required bool back,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_list_record_f_64_f_64(stops, serializer);
+          sse_encode_list_bool(fixed, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_bool(back, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 114,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_32_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsOrderConstMeta,
+        argValues: [that, stops, fixed, by, back, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsOrderConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_order",
+    argNames: ["that", "stops", "fixed", "by", "back", "stop"],
+  );
+
+  @override
+  Future<YfReach> crateApiRouteYfRoadsRange({
+    required YfRoads that,
+    required (double, double) from,
+    required YfVehicle vehicle,
+    required double units,
+    required YfWeather weather,
+    required bool thereAndBack,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
+          sse_encode_box_autoadd_yf_vehicle(vehicle, serializer);
+          sse_encode_f_64(units, serializer);
+          sse_encode_box_autoadd_yf_weather(weather, serializer);
+          sse_encode_bool(thereAndBack, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 115,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsRangeConstMeta,
+        argValues: [that, from, vehicle, units, weather, thereAndBack, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsRangeConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_range",
+    argNames: [
+      "that",
+      "from",
+      "vehicle",
+      "units",
+      "weather",
+      "thereAndBack",
+      "stop",
+    ],
+  );
+
+  @override
+  Future<YfReach> crateApiRouteYfRoadsReach({
+    required YfRoads that,
+    required (double, double) from,
+    required YfBy by,
+    required YfWish wish,
+    required double seconds,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_yf_wish(wish, serializer);
+          sse_encode_f_64(seconds, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 116,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsReachConstMeta,
+        argValues: [that, from, by, wish, seconds, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsReachConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_reach",
+    argNames: ["that", "from", "by", "wish", "seconds", "stop"],
+  );
+
+  @override
+  Future<YfWay> crateApiRouteYfRoadsRound({
+    required YfRoads that,
+    required (double, double) from,
+    required double seconds,
+    required YfBy by,
+    required YfWish wish,
+    required int seed,
+    required List<Float64List> visited,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
+          sse_encode_f_64(seconds, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_yf_wish(wish, serializer);
+          sse_encode_u_32(seed, serializer);
+          sse_encode_list_list_prim_f_64_strict(visited, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 117,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsRoundConstMeta,
+        argValues: [that, from, seconds, by, wish, seed, visited, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsRoundConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_round",
+    argNames: [
+      "that",
+      "from",
+      "seconds",
+      "by",
+      "wish",
+      "seed",
+      "visited",
+      "stop",
+    ],
+  );
+
+  @override
+  Future<YfWay> crateApiRouteYfRoadsShaped({
+    required YfRoads that,
+    required List<double> line,
+    required YfBy by,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_f_64_loose(line, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 118,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsShapedConstMeta,
+        argValues: [that, line, by, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsShapedConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_shaped",
+    argNames: ["that", "line", "by", "stop"],
+  );
+
+  @override
+  Future<YfWay> crateApiRouteYfRoadsStraight({
+    required YfRoads that,
+    required (double, double) from,
+    required double most,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_record_f_64_f_64(from, serializer);
+          sse_encode_f_64(most, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 119,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsStraightConstMeta,
+        argValues: [that, from, most, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsStraightConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfRoads_straight",
+        argNames: ["that", "from", "most", "stop"],
+      );
+
+  @override
+  Future<Float64List> crateApiRouteYfRoadsTable({
+    required YfRoads that,
+    required List<(double, double)> stops,
+    required YfBy by,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_list_record_f_64_f_64(stops, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 120,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_64_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsTableConstMeta,
+        argValues: [that, stops, by, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsTableConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_table",
+    argNames: ["that", "stops", "by", "stop"],
+  );
+
+  @override
+  Future<void> crateApiRouteYfRoadsUseMap({
+    required YfRoads that,
+    required List<String> files,
+    required String language,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_list_String(files, serializer);
+          sse_encode_String(language, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 121,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsUseMapConstMeta,
+        argValues: [that, files, language],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsUseMapConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_use_map",
+    argNames: ["that", "files", "language"],
+  );
+
+  @override
+  Future<List<YfWay>> crateApiRouteYfRoadsWays({
+    required YfRoads that,
+    required YfTrip trip,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_trip(trip, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 122,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfRoadsWaysConstMeta,
+        argValues: [that, trip, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfRoadsWaysConstMeta => const TaskConstMeta(
+    debugName: "YfRoads_ways",
+    argNames: ["that", "trip", "stop"],
+  );
+
+  @override
+  YfShape crateApiAreaYfShapeAll({required List<String> shapes}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(shapes, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 123,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfShapeAllConstMeta,
+        argValues: [shapes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeAllConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_all", argNames: ["shapes"]);
+
+  @override
+  YfShape crateApiAreaYfShapeBand({
+    required List<(double, double)> line,
+    required double metres,
+    required List<YfStopAt> stops,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          sse_encode_f_64(metres, serializer);
+          sse_encode_list_yf_stop_at(stops, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 124,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeBandConstMeta,
+        argValues: [line, metres, stops],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeBandConstMeta => const TaskConstMeta(
+    debugName: "YfShape_band",
+    argNames: ["line", "metres", "stops"],
+  );
+
+  @override
+  YfShape crateApiAreaYfShapeBorders({
+    required List<List<(double, double)>> rings,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_list_record_f_64_f_64(rings, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 125,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeBordersConstMeta,
+        argValues: [rings],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeBordersConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_borders", argNames: ["rings"]);
+
+  @override
+  YfBounds? crateApiAreaYfShapeBounds({required YfShape that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 126,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_yf_bounds,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeBoundsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeBoundsConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_bounds", argNames: ["that"]);
+
+  @override
+  YfShape crateApiAreaYfShapeCircle({
+    required double lon,
+    required double lat,
+    required double metres,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_f_64(metres, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 127,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeCircleConstMeta,
+        argValues: [lon, lat, metres],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeCircleConstMeta => const TaskConstMeta(
+    debugName: "YfShape_circle",
+    argNames: ["lon", "lat", "metres"],
+  );
+
+  @override
+  YfShape crateApiAreaYfShapeFromJson({required String text}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(text, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 128,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfShapeFromJsonConstMeta,
+        argValues: [text],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeFromJsonConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_from_json", argNames: ["text"]);
+
+  @override
+  bool crateApiAreaYfShapeHas({
+    required YfShape that,
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 129,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeHasConstMeta,
+        argValues: [that, lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeHasConstMeta => const TaskConstMeta(
+    debugName: "YfShape_has",
+    argNames: ["that", "lon", "lat"],
+  );
+
+  @override
+  Future<double> crateApiAreaYfShapeKm2({required YfShape that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 130,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeKm2ConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeKm2ConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_km2", argNames: ["that"]);
+
+  @override
+  YfShape crateApiAreaYfShapeLine({required List<(double, double)> points}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_f_64(points, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 131,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeLineConstMeta,
+        argValues: [points],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeLineConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_line", argNames: ["points"]);
+
+  @override
+  List<List<(double, double)>> crateApiAreaYfShapeRings({
+    required YfShape that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 132,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeRingsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeRingsConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_rings", argNames: ["that"]);
+
+  @override
+  YfShape crateApiAreaYfShapeSquare({required YfBounds bounds}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_bounds(bounds, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 133,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeSquareConstMeta,
+        argValues: [bounds],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeSquareConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_square", argNames: ["bounds"]);
+
+  @override
+  String crateApiAreaYfShapeToJson({required YfShape that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 134,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeToJsonConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeToJsonConstMeta =>
+      const TaskConstMeta(debugName: "YfShape_to_json", argNames: ["that"]);
+
+  @override
+  YfShape crateApiAreaYfShapeTrip({
+    required List<(double, double)> line,
+    required double metres,
+    required List<YfStopAt> stops,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          sse_encode_f_64(metres, serializer);
+          sse_encode_list_yf_stop_at(stops, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 135,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfShapeTripConstMeta,
+        argValues: [line, metres, stops],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfShapeTripConstMeta => const TaskConstMeta(
+    debugName: "YfShape_trip",
+    argNames: ["line", "metres", "stops"],
+  );
+
+  @override
+  double crateApiViewYfSkylineCovered({
+    required YfSkyline that,
+    required double azimuth,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+            that,
+            serializer,
+          );
+          sse_encode_f_64(azimuth, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 136,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfSkylineCoveredConstMeta,
+        argValues: [that, azimuth],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfSkylineCoveredConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfSkyline_covered",
+        argNames: ["that", "azimuth"],
+      );
+
+  @override
+  List<(double, double)> crateApiViewYfSkylineEdge({required YfSkyline that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 137,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_record_f_32_f_32,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfSkylineEdgeConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfSkylineEdgeConstMeta =>
+      const TaskConstMeta(debugName: "YfSkyline_edge", argNames: ["that"]);
+
+  @override
+  double crateApiViewYfSkylineEye({required YfSkyline that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 138,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfSkylineEyeConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfSkylineEyeConstMeta =>
+      const TaskConstMeta(debugName: "YfSkyline_eye", argNames: ["that"]);
+
+  @override
+  Future<YfStop> crateApiStopYfStopDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 139,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiStopYfStopDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStopYfStopDefaultConstMeta =>
+      const TaskConstMeta(debugName: "YfStop_default", argNames: []);
+
+  @override
+  YfStop crateApiStopYfStopNew() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 140,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiStopYfStopNewConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStopYfStopNewConstMeta =>
+      const TaskConstMeta(debugName: "YfStop_new", argNames: []);
+
+  @override
+  void crateApiStopYfStopStop({required YfStop that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 141,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiStopYfStopStopConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStopYfStopStopConstMeta =>
+      const TaskConstMeta(debugName: "YfStop_stop", argNames: ["that"]);
+
+  @override
+  bool crateApiStopYfStopStopped({required YfStop that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 142,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiStopYfStopStoppedConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStopYfStopStoppedConstMeta =>
+      const TaskConstMeta(debugName: "YfStop_stopped", argNames: ["that"]);
+
+  @override
+  Future<YfSums> crateApiAreaYfSumsDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 143,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfSumsDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfSumsDefaultConstMeta =>
+      const TaskConstMeta(debugName: "YfSums_default", argNames: []);
+
+  @override
+  Future<void> crateApiAreaYfSumsGive({
+    required YfSums that,
+    required int part_,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+            that,
+            serializer,
+          );
+          sse_encode_u_32(part_, serializer);
+          sse_encode_i_64(from, serializer);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 144,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfSumsGiveConstMeta,
+        argValues: [that, part_, from, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfSumsGiveConstMeta => const TaskConstMeta(
+    debugName: "YfSums_give",
+    argNames: ["that", "part_", "from", "bytes"],
+  );
+
+  @override
+  Future<List<YfRange>> crateApiAreaYfSumsNeed({
+    required YfSums that,
+    required int part_,
+    required PlatformInt64 from,
+    required PlatformInt64 to,
+    required YfPieces pieces,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+            that,
+            serializer,
+          );
+          sse_encode_u_32(part_, serializer);
+          sse_encode_i_64(from, serializer);
+          sse_encode_i_64(to, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            pieces,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 145,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_range,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfSumsNeedConstMeta,
+        argValues: [that, part_, from, to, pieces],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfSumsNeedConstMeta => const TaskConstMeta(
+    debugName: "YfSums_need",
+    argNames: ["that", "part_", "from", "to", "pieces"],
+  );
+
+  @override
+  YfSums crateApiAreaYfSumsNew() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 146,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfSumsNewConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfSumsNewConstMeta =>
+      const TaskConstMeta(debugName: "YfSums_new", argNames: []);
+
+  @override
+  Future<Uint8List?> crateApiTilesYfTilesGet({
+    required YfTiles that,
+    required int z,
+    required int x,
+    required int y,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+            that,
+            serializer,
+          );
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 147,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfTilesGetConstMeta,
+        argValues: [that, z, x, y],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfTilesGetConstMeta => const TaskConstMeta(
+    debugName: "YfTiles_get",
+    argNames: ["that", "z", "x", "y"],
+  );
+
+  @override
+  PlatformInt64? crateApiTilesYfTilesMade({required YfTiles that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 148,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfTilesMadeConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfTilesMadeConstMeta =>
+      const TaskConstMeta(debugName: "YfTiles_made", argNames: ["that"]);
+
+  @override
+  List<String> crateApiTilesYfTilesMissing({required YfTiles that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 149,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfTilesMissingConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfTilesMissingConstMeta =>
+      const TaskConstMeta(debugName: "YfTiles_missing", argNames: ["that"]);
+
+  @override
+  Future<YfTiles> crateApiTilesYfTilesOpen({required List<String> files}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(files, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 150,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTilesYfTilesOpenConstMeta,
+        argValues: [files],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfTilesOpenConstMeta =>
+      const TaskConstMeta(debugName: "YfTiles_open", argNames: ["files"]);
+
+  @override
+  (int, int)? crateApiTilesYfTilesZoom({required YfTiles that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 151,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_record_u_8_u_8,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiTilesYfTilesZoomConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTilesYfTilesZoomConstMeta =>
+      const TaskConstMeta(debugName: "YfTiles_zoom", argNames: ["that"]);
+
+  @override
+  YfWayAbout crateApiRouteYfWayAbout({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 152,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_way_about,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayAboutConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayAboutConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_about", argNames: ["that"]);
+
+  @override
+  List<YfHardness> crateApiRouteYfWayHardness({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 153,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_hardness,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayHardnessConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayHardnessConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_hardness", argNames: ["that"]);
+
+  @override
+  Float32List crateApiRouteYfWayHeights({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 154,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_32_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayHeightsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayHeightsConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_heights", argNames: ["that"]);
+
+  @override
+  List<YfLeg> crateApiRouteYfWayLegs({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 155,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_leg,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayLegsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayLegsConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_legs", argNames: ["that"]);
+
+  @override
+  Float64List crateApiRouteYfWayLine({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 156,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_64_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayLineConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayLineConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_line", argNames: ["that"]);
+
+  @override
+  Future<YfWay> crateApiRouteYfWayLoad({required List<int> bytes}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 157,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfWayLoadConstMeta,
+        argValues: [bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayLoadConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_load", argNames: ["bytes"]);
+
+  @override
+  List<YfPiece> crateApiRouteYfWayPieces({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 158,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_piece,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayPiecesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayPiecesConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_pieces", argNames: ["that"]);
+
+  @override
+  YfCost crateApiRouteYfWayPrice({
+    required YfWay that,
+    required YfVehicle vehicle,
+    required YfPrices prices,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_vehicle(vehicle, serializer);
+          sse_encode_box_autoadd_yf_prices(prices, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 159,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_cost,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayPriceConstMeta,
+        argValues: [that, vehicle, prices],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayPriceConstMeta => const TaskConstMeta(
+    debugName: "YfWay_price",
+    argNames: ["that", "vehicle", "prices"],
+  );
+
+  @override
+  Float64List crateApiRouteYfWayProfile({
+    required YfWay that,
+    required int steps,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          sse_encode_u_32(steps, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 160,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_64_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayProfileConstMeta,
+        argValues: [that, steps],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayProfileConstMeta => const TaskConstMeta(
+    debugName: "YfWay_profile",
+    argNames: ["that", "steps"],
+  );
+
+  @override
+  Future<Uint8List> crateApiRouteYfWaySave({required YfWay that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 161,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteYfWaySaveConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWaySaveConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_save", argNames: ["that"]);
+
+  @override
+  Float64List crateApiRouteYfWaySecondsAlong({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 162,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_f_64_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWaySecondsAlongConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWaySecondsAlongConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_seconds_along", argNames: ["that"]);
+
+  @override
+  List<YfStep> crateApiRouteYfWaySteps({required YfWay that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 163,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_step,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfWayStepsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfWayStepsConstMeta =>
+      const TaskConstMeta(debugName: "YfWay_steps", argNames: ["that"]);
+
+  @override
+  Future<PlatformInt64> crateApiPackYfWorldPlacesBytes({
+    required YfWorldPlaces that,
+    required YfShape shape,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            shape,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 164,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfWorldPlacesBytesConstMeta,
+        argValues: [that, shape],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfWorldPlacesBytesConstMeta =>
+      const TaskConstMeta(
+        debugName: "YfWorldPlaces_bytes",
+        argNames: ["that", "shape"],
+      );
+
+  @override
+  PlatformInt64 crateApiPackYfWorldPlacesMade({required YfWorldPlaces that}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 165,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPackYfWorldPlacesMadeConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfWorldPlacesMadeConstMeta =>
+      const TaskConstMeta(debugName: "YfWorldPlaces_made", argNames: ["that"]);
+
+  @override
+  Future<YfWorldPlaces> crateApiPackYfWorldPlacesRead({
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 166,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiPackYfWorldPlacesReadConstMeta,
+        argValues: [bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfWorldPlacesReadConstMeta =>
+      const TaskConstMeta(debugName: "YfWorldPlaces_read", argNames: ["bytes"]);
+
+  @override
   String crateApiAboutCoreVersion() {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 167,
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -117,6 +7120,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "core_version", argNames: []);
 
   @override
+  (bool, bool) crateApiGuideCountryOfGuide({required String country}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(country, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 168,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_record_bool_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiGuideCountryOfGuideConstMeta,
+        argValues: [country],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideCountryOfGuideConstMeta =>
+      const TaskConstMeta(debugName: "country_of_guide", argNames: ["country"]);
+
+  @override
   Future<void> crateApiAboutInitApp() {
     return handler.executeNormal(
       NormalTask(
@@ -125,7 +7155,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 2,
+            funcId: 169,
             port: port_,
           );
         },
@@ -143,6 +7173,2542 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiAboutInitAppConstMeta =>
       const TaskConstMeta(debugName: "init_app", argNames: []);
 
+  @override
+  (double, double)? crateApiRouteLearntStep({
+    required List<(double, int, double)> walks,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_u_32_f_64(walks, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 170,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteLearntStepConstMeta,
+        argValues: [walks],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteLearntStepConstMeta =>
+      const TaskConstMeta(debugName: "learnt_step", argNames: ["walks"]);
+
+  @override
+  (double, double) crateApiRouteLearntUse({required List<YfFill> fills}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_yf_fill(fills, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 171,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_record_f_64_f_64,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiRouteLearntUseConstMeta,
+        argValues: [fills],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteLearntUseConstMeta =>
+      const TaskConstMeta(debugName: "learnt_use", argNames: ["fills"]);
+
+  @override
+  Future<Uint32List> crateApiTransitMakeTimes({
+    required List<String> files,
+    required List<Float64List> shapes,
+    required String to,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(files, serializer);
+          sse_encode_list_list_prim_f_64_strict(shapes, serializer);
+          sse_encode_String(to, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 172,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_32_strict,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiTransitMakeTimesConstMeta,
+        argValues: [files, shapes, to],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiTransitMakeTimesConstMeta => const TaskConstMeta(
+    debugName: "make_times",
+    argNames: ["files", "shapes", "to"],
+  );
+
+  @override
+  String crateApiGuideSentence({required String words, required String key}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(words, serializer);
+          sse_encode_String(key, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 173,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiGuideSentenceConstMeta,
+        argValues: [words, key],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiGuideSentenceConstMeta =>
+      const TaskConstMeta(debugName: "sentence", argNames: ["words", "key"]);
+
+  @override
+  (double, double) crateApiViewYfAntipode({
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 174,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfAntipodeConstMeta,
+        argValues: [lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfAntipodeConstMeta =>
+      const TaskConstMeta(debugName: "yf_antipode", argNames: ["lon", "lat"]);
+
+  @override
+  double crateApiViewYfArea({required List<(double, double)> ring}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_f_64(ring, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 175,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfAreaConstMeta,
+        argValues: [ring],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfAreaConstMeta =>
+      const TaskConstMeta(debugName: "yf_area", argNames: ["ring"]);
+
+  @override
+  YfAvoid crateApiRouteYfAvoidNothing() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 176,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_avoid,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfAvoidNothingConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfAvoidNothingConstMeta =>
+      const TaskConstMeta(debugName: "yf_avoid_nothing", argNames: []);
+
+  @override
+  Future<void> crateApiSearchYfCheckIndex({required String file}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(file, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 177,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiSearchYfCheckIndexConstMeta,
+        argValues: [file],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfCheckIndexConstMeta =>
+      const TaskConstMeta(debugName: "yf_check_index", argNames: ["file"]);
+
+  @override
+  Future<void> crateApiAreaYfCheckMap({
+    required String file,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(file, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 178,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfCheckMapConstMeta,
+        argValues: [file, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfCheckMapConstMeta => const TaskConstMeta(
+    debugName: "yf_check_map",
+    argNames: ["file", "stop"],
+  );
+
+  @override
+  YfClimb crateApiViewYfClimb({required List<YfHeightAt> profile}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_yf_height_at(profile, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 179,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_climb,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfClimbConstMeta,
+        argValues: [profile],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfClimbConstMeta =>
+      const TaskConstMeta(debugName: "yf_climb", argNames: ["profile"]);
+
+  @override
+  PlatformInt64 crateApiHoursYfDateAt({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 180,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiHoursYfDateAtConstMeta,
+        argValues: [lon, lat, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiHoursYfDateAtConstMeta => const TaskConstMeta(
+    debugName: "yf_date_at",
+    argNames: ["lon", "lat", "when"],
+  );
+
+  @override
+  Future<List<YfDayPart>> crateApiVisitsYfDay({required List<YfSeenAt> fixes}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_yf_seen_at(fixes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 181,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_day_part,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiVisitsYfDayConstMeta,
+        argValues: [fixes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiVisitsYfDayConstMeta =>
+      const TaskConstMeta(debugName: "yf_day", argNames: ["fixes"]);
+
+  @override
+  Future<void> crateApiAreaYfDropJob({required String to}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(to, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 182,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiAreaYfDropJobConstMeta,
+        argValues: [to],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfDropJobConstMeta =>
+      const TaskConstMeta(debugName: "yf_drop_job", argNames: ["to"]);
+
+  @override
+  String crateApiFilesYfFileEnd({required YfFileForm form}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_yf_file_form(form, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 183,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfFileEndConstMeta,
+        argValues: [form],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfFileEndConstMeta =>
+      const TaskConstMeta(debugName: "yf_file_end", argNames: ["form"]);
+
+  @override
+  String crateApiFilesYfFileName({required String name}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(name, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 184,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfFileNameConstMeta,
+        argValues: [name],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfFileNameConstMeta =>
+      const TaskConstMeta(debugName: "yf_file_name", argNames: ["name"]);
+
+  @override
+  Future<YfFilter> crateApiSearchYfFilterDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 185,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_filter,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfFilterDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfFilterDefaultConstMeta =>
+      const TaskConstMeta(debugName: "yf_filter_default", argNames: []);
+
+  @override
+  List<YfFlag> crateApiSearchYfFlags() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 186,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_flag,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfFlagsConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfFlagsConstMeta =>
+      const TaskConstMeta(debugName: "yf_flags", argNames: []);
+
+  @override
+  YfHoliday crateApiHoursYfHoliday({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(date, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 187,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_holiday,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiHoursYfHolidayConstMeta,
+        argValues: [lon, lat, date],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiHoursYfHolidayConstMeta => const TaskConstMeta(
+    debugName: "yf_holiday",
+    argNames: ["lon", "lat", "date"],
+  );
+
+  @override
+  double crateApiViewYfHorizon({required double eye}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(eye, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 188,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfHorizonConstMeta,
+        argValues: [eye],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfHorizonConstMeta =>
+      const TaskConstMeta(debugName: "yf_horizon", argNames: ["eye"]);
+
+  @override
+  List<YfKind> crateApiSearchYfKinds({required String language}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(language, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 189,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSearchYfKindsConstMeta,
+        argValues: [language],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSearchYfKindsConstMeta =>
+      const TaskConstMeta(debugName: "yf_kinds", argNames: ["language"]);
+
+  @override
+  List<(double, double)> crateApiSkyYfLineTo({
+    required double lon,
+    required double lat,
+    required double azimuth,
+    required double metres,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_f_64(azimuth, serializer);
+          sse_encode_f_64(metres, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 190,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfLineToConstMeta,
+        argValues: [lon, lat, azimuth, metres],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfLineToConstMeta => const TaskConstMeta(
+    debugName: "yf_line_to",
+    argNames: ["lon", "lat", "azimuth", "metres"],
+  );
+
+  @override
+  Future<PlatformInt64> crateApiPackYfMakeIndex({
+    required String map,
+    YfPlacesLoad? places,
+    required YfShape shape,
+    required String to,
+    required PlatformInt64 made,
+    required YfStop stop,
+    required YfHowFar howFar,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(map, serializer);
+          sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+            places,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            shape,
+            serializer,
+          );
+          sse_encode_String(to, serializer);
+          sse_encode_i_64(made, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+            howFar,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 191,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiPackYfMakeIndexConstMeta,
+        argValues: [map, places, shape, to, made, stop, howFar],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPackYfMakeIndexConstMeta => const TaskConstMeta(
+    debugName: "yf_make_index",
+    argNames: ["map", "places", "shape", "to", "made", "stop", "howFar"],
+  );
+
+  @override
+  Future<YfSizeStep> crateApiAreaYfMapSize({
+    required YfPlanet planet,
+    required YfShape shape,
+    required int deepest,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            planet,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            shape,
+            serializer,
+          );
+          sse_encode_u_8(deepest, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 192,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_size_step,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfMapSizeConstMeta,
+        argValues: [planet, shape, deepest],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfMapSizeConstMeta => const TaskConstMeta(
+    debugName: "yf_map_size",
+    argNames: ["planet", "shape", "deepest"],
+  );
+
+  @override
+  Future<YfMark> crateApiFilesYfMarkDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 193,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_mark,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiFilesYfMarkDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiFilesYfMarkDefaultConstMeta =>
+      const TaskConstMeta(debugName: "yf_mark_default", argNames: []);
+
+  @override
+  (double, double)? crateApiViewYfMiddle({
+    required List<List<(double, double)>> rings,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_list_record_f_64_f_64(rings, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 194,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfMiddleConstMeta,
+        argValues: [rings],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfMiddleConstMeta =>
+      const TaskConstMeta(debugName: "yf_middle", argNames: ["rings"]);
+
+  @override
+  YfMoon crateApiSkyYfMoon({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 195,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_moon,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfMoonConstMeta,
+        argValues: [lon, lat, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfMoonConstMeta => const TaskConstMeta(
+    debugName: "yf_moon",
+    argNames: ["lon", "lat", "when"],
+  );
+
+  @override
+  (PlatformInt64?, PlatformInt64?) crateApiSkyYfMoonDay({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(date, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 196,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfMoonDayConstMeta,
+        argValues: [lon, lat, date],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfMoonDayConstMeta => const TaskConstMeta(
+    debugName: "yf_moon_day",
+    argNames: ["lon", "lat", "date"],
+  );
+
+  @override
+  List<List<(double, double)>> crateApiViewYfMoved({
+    required List<List<(double, double)>> rings,
+    required double lon,
+    required double lat,
+    required double turn,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_list_record_f_64_f_64(rings, serializer);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_f_64(turn, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 197,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfMovedConstMeta,
+        argValues: [rings, lon, lat, turn],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfMovedConstMeta => const TaskConstMeta(
+    debugName: "yf_moved",
+    argNames: ["rings", "lon", "lat", "turn"],
+  );
+
+  @override
+  PlatformInt64 crateApiSkyYfNextMoon({
+    required PlatformInt64 when,
+    required int quarter,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_i_64(when, serializer);
+          sse_encode_u_8(quarter, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 198,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfNextMoonConstMeta,
+        argValues: [when, quarter],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfNextMoonConstMeta => const TaskConstMeta(
+    debugName: "yf_next_moon",
+    argNames: ["when", "quarter"],
+  );
+
+  @override
+  Future<YfPiecesStep> crateApiAreaYfPieces({
+    required YfPlanet planet,
+    required YfShape shape,
+    required int deepest,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+            planet,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            shape,
+            serializer,
+          );
+          sse_encode_u_8(deepest, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 199,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_pieces_step,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiAreaYfPiecesConstMeta,
+        argValues: [planet, shape, deepest],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiAreaYfPiecesConstMeta => const TaskConstMeta(
+    debugName: "yf_pieces",
+    argNames: ["planet", "shape", "deepest"],
+  );
+
+  @override
+  YfPrayerMethod crateApiSkyYfPrayerMethod({
+    required double lon,
+    required double lat,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 200,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_prayer_method,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfPrayerMethodConstMeta,
+        argValues: [lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfPrayerMethodConstMeta => const TaskConstMeta(
+    debugName: "yf_prayer_method",
+    argNames: ["lon", "lat"],
+  );
+
+  @override
+  YfPrayers crateApiSkyYfPrayers({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+    required YfPrayerMethod method,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(date, serializer);
+          sse_encode_box_autoadd_yf_prayer_method(method, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 201,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_prayers,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfPrayersConstMeta,
+        argValues: [lon, lat, date, method],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfPrayersConstMeta => const TaskConstMeta(
+    debugName: "yf_prayers",
+    argNames: ["lon", "lat", "date", "method"],
+  );
+
+  @override
+  double crateApiSkyYfQibla({required double lon, required double lat}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 202,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfQiblaConstMeta,
+        argValues: [lon, lat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfQiblaConstMeta =>
+      const TaskConstMeta(debugName: "yf_qibla", argNames: ["lon", "lat"]);
+
+  @override
+  (double, double)? crateApiCodesYfReadCode({
+    required String text,
+    required double nearLon,
+    required double nearLat,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(text, serializer);
+          sse_encode_f_64(nearLon, serializer);
+          sse_encode_f_64(nearLat, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 203,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiCodesYfReadCodeConstMeta,
+        argValues: [text, nearLon, nearLat],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiCodesYfReadCodeConstMeta => const TaskConstMeta(
+    debugName: "yf_read_code",
+    argNames: ["text", "nearLon", "nearLat"],
+  );
+
+  @override
+  YfLink? crateApiCodesYfReadLink({required String text}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(text, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 204,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_yf_link,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiCodesYfReadLinkConstMeta,
+        argValues: [text],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiCodesYfReadLinkConstMeta =>
+      const TaskConstMeta(debugName: "yf_read_link", argNames: ["text"]);
+
+  @override
+  Future<YfShape> crateApiSkyYfShadeShape({
+    required YfBuildings buildings,
+    required YfAngles sun,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+            buildings,
+            serializer,
+          );
+          sse_encode_box_autoadd_yf_angles(sun, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 205,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfShadeShapeConstMeta,
+        argValues: [buildings, sun],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfShadeShapeConstMeta => const TaskConstMeta(
+    debugName: "yf_shade_shape",
+    argNames: ["buildings", "sun"],
+  );
+
+  @override
+  Future<List<(double, double)>> crateApiViewYfSimplify({
+    required List<(double, double)> line,
+    required double off,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_f_64(line, serializer);
+          sse_encode_f_64(off, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 206,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_record_f_64_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiViewYfSimplifyConstMeta,
+        argValues: [line, off],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiViewYfSimplifyConstMeta =>
+      const TaskConstMeta(debugName: "yf_simplify", argNames: ["line", "off"]);
+
+  @override
+  YfAngles crateApiSkyYfSun({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 207,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_angles,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfSunConstMeta,
+        argValues: [lon, lat, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfSunConstMeta => const TaskConstMeta(
+    debugName: "yf_sun",
+    argNames: ["lon", "lat", "when"],
+  );
+
+  @override
+  YfSunDay crateApiSkyYfSunDay({
+    required double lon,
+    required double lat,
+    required PlatformInt64 date,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(date, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 208,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_sun_day,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfSunDayConstMeta,
+        argValues: [lon, lat, date],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfSunDayConstMeta => const TaskConstMeta(
+    debugName: "yf_sun_day",
+    argNames: ["lon", "lat", "date"],
+  );
+
+  @override
+  Future<List<YfStation>> crateApiSkyYfTimesAround({
+    required YfTimes that,
+    required (double, double) at,
+    required double metres,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_times(that, serializer);
+          sse_encode_box_autoadd_record_f_64_f_64(at, serializer);
+          sse_encode_f_64(metres, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 209,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_station,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfTimesAroundConstMeta,
+        argValues: [that, at, metres],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesAroundConstMeta => const TaskConstMeta(
+    debugName: "yf_times_around",
+    argNames: ["that", "at", "metres"],
+  );
+
+  @override
+  Future<List<YfLeave>> crateApiSkyYfTimesBoard({
+    required YfTimes that,
+    required String stop,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_times(that, serializer);
+          sse_encode_String(stop, serializer);
+          sse_encode_i_64(when, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 210,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_leave,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfTimesBoardConstMeta,
+        argValues: [that, stop, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesBoardConstMeta => const TaskConstMeta(
+    debugName: "yf_times_board",
+    argNames: ["that", "stop", "when"],
+  );
+
+  @override
+  Future<List<YfRuns>> crateApiSkyYfTimesFirstLast({
+    required YfTimes that,
+    required String stop,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_times(that, serializer);
+          sse_encode_String(stop, serializer);
+          sse_encode_i_64(when, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 211,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_runs,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfTimesFirstLastConstMeta,
+        argValues: [that, stop, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesFirstLastConstMeta =>
+      const TaskConstMeta(
+        debugName: "yf_times_first_last",
+        argNames: ["that", "stop", "when"],
+      );
+
+  @override
+  Future<YfTimes> crateApiSkyYfTimesOpen({required List<String> files}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(files, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 212,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_times,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiSkyYfTimesOpenConstMeta,
+        argValues: [files],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesOpenConstMeta =>
+      const TaskConstMeta(debugName: "yf_times_open", argNames: ["files"]);
+
+  @override
+  Future<List<YfRide>> crateApiSkyYfTimesPlan({
+    required YfTimes that,
+    required YfRideAsk ask,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_times(that, serializer);
+          sse_encode_box_autoadd_yf_ride_ask(ask, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 213,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_ride,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfTimesPlanConstMeta,
+        argValues: [that, ask],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesPlanConstMeta => const TaskConstMeta(
+    debugName: "yf_times_plan",
+    argNames: ["that", "ask"],
+  );
+
+  @override
+  Future<List<YfRide>> crateApiSkyYfTimesPlanOn({
+    required YfTimes that,
+    required YfRideAsk ask,
+    required YfRoads roads,
+    required YfStop stop,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_times(that, serializer);
+          sse_encode_box_autoadd_yf_ride_ask(ask, serializer);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+            roads,
+            serializer,
+          );
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+            stop,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 214,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_ride,
+          decodeErrorData: sse_decode_yf_error,
+        ),
+        constMeta: kCrateApiSkyYfTimesPlanOnConstMeta,
+        argValues: [that, ask, roads, stop],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesPlanOnConstMeta => const TaskConstMeta(
+    debugName: "yf_times_plan_on",
+    argNames: ["that", "ask", "roads", "stop"],
+  );
+
+  @override
+  (PlatformInt64, PlatformInt64)? crateApiSkyYfTimesValid({
+    required YfTimes that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_yf_times(that, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 215,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_record_i_64_i_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfTimesValidConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTimesValidConstMeta =>
+      const TaskConstMeta(debugName: "yf_times_valid", argNames: ["that"]);
+
+  @override
+  List<YfLight> crateApiSkyYfTonight({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 216,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_yf_light,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSkyYfTonightConstMeta,
+        argValues: [lon, lat, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSkyYfTonightConstMeta => const TaskConstMeta(
+    debugName: "yf_tonight",
+    argNames: ["lon", "lat", "when"],
+  );
+
+  @override
+  YfTrip crateApiRouteYfTripSimple({
+    required List<(double, double)> stops,
+    required YfBy by,
+    required YfWish wish,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_record_f_64_f_64(stops, serializer);
+          sse_encode_yf_by(by, serializer);
+          sse_encode_yf_wish(wish, serializer);
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 217,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_trip,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRouteYfTripSimpleConstMeta,
+        argValues: [stops, by, wish, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRouteYfTripSimpleConstMeta => const TaskConstMeta(
+    debugName: "yf_trip_simple",
+    argNames: ["stops", "by", "wish", "when"],
+  );
+
+  @override
+  String crateApiCodesYfWriteCode({
+    required double lon,
+    required double lat,
+    required YfForm form,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_yf_form(form, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 218,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiCodesYfWriteCodeConstMeta,
+        argValues: [lon, lat, form],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiCodesYfWriteCodeConstMeta => const TaskConstMeta(
+    debugName: "yf_write_code",
+    argNames: ["lon", "lat", "form"],
+  );
+
+  @override
+  YfZone crateApiCodesYfZone({
+    required double lon,
+    required double lat,
+    required PlatformInt64 when,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(lon, serializer);
+          sse_encode_f_64(lat, serializer);
+          sse_encode_i_64(when, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 219,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_yf_zone,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiCodesYfZoneConstMeta,
+        argValues: [lon, lat, when],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiCodesYfZoneConstMeta => const TaskConstMeta(
+    debugName: "yf_zone",
+    argNames: ["lon", "lat", "when"],
+  );
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfBuildings => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfBuildings => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfCache => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfCache => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfFog => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfFog => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfGuide => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfGuide => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfHeights => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfHeights => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfHours => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfHours => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfHowFar => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfHowFar => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfIndex => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfIndex => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfJob => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfJob => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfLands => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfLands => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfLayer => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfLayer => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfModel => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfModel => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPacking => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPacking => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPieces => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPieces => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPlacesLoad => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPlacesLoad => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfPlanet => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfPlanet => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfReach => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfReach => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfRoads => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfRoads => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfShape => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfShape => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfSkyline => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfSkyline => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfStop => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfStop => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfSums => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfSums => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfTiles => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfTiles => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfWay => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfWay => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_YfWorldPlaces => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_YfWorldPlaces => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces;
+
+  @protected
+  YfBuildings
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfBuildingsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfCache
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfCacheImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfFog
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfGuide
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfGuideImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHeights
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHeightsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHours
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHoursImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHowFar
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHowFarImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfIndex
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfIndexImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfJob
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfJobImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfLands
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLandsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfLayer
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfModel
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfModelImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPacking
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPackingImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPieces
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPlacesLoad
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPlacesLoadImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPlanet
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPlanetImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfReach
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfReachImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfRoads
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfRoadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfShape
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfShapeImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfSkyline
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSkylineImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfStop
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfStopImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfSums
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSumsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfTiles
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfTilesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfWay
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWayImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfWorldPlaces
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWorldPlacesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfFog
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPieces
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfBuildings
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfBuildingsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfCache
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfCacheImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfFog
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfGuide
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfGuideImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHeights
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHeightsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHours
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHoursImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHowFar
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHowFarImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfIndex
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfIndexImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfJob
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfJobImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfLands
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLandsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfLayer
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfModel
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfModelImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPacking
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPackingImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPieces
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPlacesLoad
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPlacesLoadImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPlanet
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPlanetImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfReach
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfReachImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfRoads
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfRoadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfShape
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfShapeImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfSkyline
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSkylineImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfStop
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfStopImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfSums
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSumsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfTiles
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfTilesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfWay
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWayImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfWorldPlaces
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWorldPlacesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfBuildings
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfBuildingsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfCache
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfCacheImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfFog
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfFogImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfGuide
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfGuideImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHeights
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHeightsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHours
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHoursImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfHowFar
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHowFarImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfIndex
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfIndexImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfJob
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfJobImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfLands
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLandsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfLayer
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfModel
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfModelImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPacking
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPackingImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPieces
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPlacesLoad
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPlacesLoadImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfPlanet
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPlanetImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfReach
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfReachImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfRoads
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfRoadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfShape
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfShapeImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfSkyline
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSkylineImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfStop
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfStopImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfSums
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSumsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfTiles
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfTilesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfWay
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWayImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  YfWorldPlaces
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWorldPlacesImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
   @protected
   String dco_decode_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -150,9 +9716,1042 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool dco_decode_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
+  }
+
+  @protected
+  YfJob
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+      raw,
+    );
+  }
+
+  @protected
+  YfPieces
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+      raw,
+    );
+  }
+
+  @protected
+  YfPlacesLoad
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+      raw,
+    );
+  }
+
+  @protected
+  YfShape
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+      raw,
+    );
+  }
+
+  @protected
+  YfSkyline
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+      raw,
+    );
+  }
+
+  @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
+  }
+
+  @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_i_64(raw);
+  }
+
+  @protected
+  (double, double) dco_decode_box_autoadd_record_f_64_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_record_f_64_f_64(raw);
+  }
+
+  @protected
+  (PlatformInt64, PlatformInt64) dco_decode_box_autoadd_record_i_64_i_64(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_record_i_64_i_64(raw);
+  }
+
+  @protected
+  (int, int) dco_decode_box_autoadd_record_u_8_u_8(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_record_u_8_u_8(raw);
+  }
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
+  YfAngles dco_decode_box_autoadd_yf_angles(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_angles(raw);
+  }
+
+  @protected
+  YfAsk dco_decode_box_autoadd_yf_ask(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_ask(raw);
+  }
+
+  @protected
+  YfBeside dco_decode_box_autoadd_yf_beside(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_beside(raw);
+  }
+
+  @protected
+  YfBounds dco_decode_box_autoadd_yf_bounds(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_bounds(raw);
+  }
+
+  @protected
+  YfBy dco_decode_box_autoadd_yf_by(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_by(raw);
+  }
+
+  @protected
+  YfCharging dco_decode_box_autoadd_yf_charging(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_charging(raw);
+  }
+
+  @protected
+  YfFilter dco_decode_box_autoadd_yf_filter(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_filter(raw);
+  }
+
+  @protected
+  YfFix dco_decode_box_autoadd_yf_fix(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_fix(raw);
+  }
+
+  @protected
+  YfGuideWays dco_decode_box_autoadd_yf_guide_ways(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_guide_ways(raw);
+  }
+
+  @protected
+  YfHit dco_decode_box_autoadd_yf_hit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_hit(raw);
+  }
+
+  @protected
+  YfKept dco_decode_box_autoadd_yf_kept(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_kept(raw);
+  }
+
+  @protected
+  YfKnock dco_decode_box_autoadd_yf_knock(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_knock(raw);
+  }
+
+  @protected
+  YfLink dco_decode_box_autoadd_yf_link(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_link(raw);
+  }
+
+  @protected
+  YfModelWish dco_decode_box_autoadd_yf_model_wish(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_model_wish(raw);
+  }
+
+  @protected
+  YfMove dco_decode_box_autoadd_yf_move(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_move(raw);
+  }
+
+  @protected
+  YfOn dco_decode_box_autoadd_yf_on(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_on(raw);
+  }
+
+  @protected
+  YfPlace dco_decode_box_autoadd_yf_place(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_place(raw);
+  }
+
+  @protected
+  YfPrayerMethod dco_decode_box_autoadd_yf_prayer_method(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_prayer_method(raw);
+  }
+
+  @protected
+  YfPrices dco_decode_box_autoadd_yf_prices(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_prices(raw);
+  }
+
+  @protected
+  YfRange dco_decode_box_autoadd_yf_range(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_range(raw);
+  }
+
+  @protected
+  YfRideAsk dco_decode_box_autoadd_yf_ride_ask(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_ride_ask(raw);
+  }
+
+  @protected
+  YfRideVehicle dco_decode_box_autoadd_yf_ride_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_ride_vehicle(raw);
+  }
+
+  @protected
+  YfSay dco_decode_box_autoadd_yf_say(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_say(raw);
+  }
+
+  @protected
+  YfSteep dco_decode_box_autoadd_yf_steep(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_steep(raw);
+  }
+
+  @protected
+  YfTimes dco_decode_box_autoadd_yf_times(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_times(raw);
+  }
+
+  @protected
+  YfTrip dco_decode_box_autoadd_yf_trip(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_trip(raw);
+  }
+
+  @protected
+  YfTurn dco_decode_box_autoadd_yf_turn(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_turn(raw);
+  }
+
+  @protected
+  YfVehicle dco_decode_box_autoadd_yf_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_vehicle(raw);
+  }
+
+  @protected
+  YfVisit dco_decode_box_autoadd_yf_visit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_visit(raw);
+  }
+
+  @protected
+  YfWeather dco_decode_box_autoadd_yf_weather(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_yf_weather(raw);
+  }
+
+  @protected
+  double dco_decode_f_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
+  double dco_decode_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
+  int dco_decode_i_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeI64(raw);
+  }
+
+  @protected
+  List<YfWay>
+  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(
+          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay,
+        )
+        .toList();
+  }
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<bool> dco_decode_list_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_bool).toList();
+  }
+
+  @protected
+  List<List<List<(double, double)>>> dco_decode_list_list_list_record_f_64_f_64(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_list_record_f_64_f_64)
+        .toList();
+  }
+
+  @protected
+  List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_prim_f_64_strict)
+        .toList();
+  }
+
+  @protected
+  List<List<(double, double)>> dco_decode_list_list_record_f_64_f_64(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_record_f_64_f_64)
+        .toList();
+  }
+
+  @protected
+  List<List<YfStep>> dco_decode_list_list_yf_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_list_yf_step).toList();
+  }
+
+  @protected
+  List<YfOn?> dco_decode_list_opt_box_autoadd_yf_on(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_opt_box_autoadd_yf_on)
+        .toList();
+  }
+
+  @protected
+  Float32List dco_decode_list_prim_f_32_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Float32List;
+  }
+
+  @protected
+  List<double> dco_decode_list_prim_f_64_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<double>;
+  }
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Float64List;
+  }
+
+  @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeInt64List(raw);
+  }
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Uint32List;
+  }
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<int>;
+  }
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
+  }
+
+  @protected
+  List<(double, double)> dco_decode_list_record_f_32_f_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_record_f_32_f_32).toList();
+  }
+
+  @protected
+  List<(double, double)> dco_decode_list_record_f_64_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_record_f_64_f_64).toList();
+  }
+
+  @protected
+  List<(double, int, double)> dco_decode_list_record_f_64_u_32_f_64(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_record_f_64_u_32_f_64)
+        .toList();
+  }
+
+  @protected
+  List<(String, String)> dco_decode_list_record_string_string(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_record_string_string).toList();
+  }
+
+  @protected
+  List<YfAlert> dco_decode_list_yf_alert(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_alert).toList();
+  }
+
+  @protected
+  List<YfArrow> dco_decode_list_yf_arrow(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_arrow).toList();
+  }
+
+  @protected
+  List<YfBuilding> dco_decode_list_yf_building(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_building).toList();
+  }
+
+  @protected
+  List<YfChargeStop> dco_decode_list_yf_charge_stop(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_charge_stop).toList();
+  }
+
+  @protected
+  List<YfCharger> dco_decode_list_yf_charger(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_charger).toList();
+  }
+
+  @protected
+  List<YfChip> dco_decode_list_yf_chip(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_chip).toList();
+  }
+
+  @protected
+  List<YfClass> dco_decode_list_yf_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_class).toList();
+  }
+
+  @protected
+  List<YfDayHours> dco_decode_list_yf_day_hours(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_day_hours).toList();
+  }
+
+  @protected
+  List<YfDayPart> dco_decode_list_yf_day_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_day_part).toList();
+  }
+
+  @protected
+  List<YfFileLine> dco_decode_list_yf_file_line(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_file_line).toList();
+  }
+
+  @protected
+  List<YfFill> dco_decode_list_yf_fill(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_fill).toList();
+  }
+
+  @protected
+  List<YfFix> dco_decode_list_yf_fix(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_fix).toList();
+  }
+
+  @protected
+  List<YfFlag> dco_decode_list_yf_flag(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_flag).toList();
+  }
+
+  @protected
+  List<YfHardness> dco_decode_list_yf_hardness(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_hardness).toList();
+  }
+
+  @protected
+  List<YfHeightAt> dco_decode_list_yf_height_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_height_at).toList();
+  }
+
+  @protected
+  List<YfHit> dco_decode_list_yf_hit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_hit).toList();
+  }
+
+  @protected
+  List<YfKind> dco_decode_list_yf_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_kind).toList();
+  }
+
+  @protected
+  List<YfLand> dco_decode_list_yf_land(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_land).toList();
+  }
+
+  @protected
+  List<YfLane> dco_decode_list_yf_lane(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_lane).toList();
+  }
+
+  @protected
+  List<YfLearnt> dco_decode_list_yf_learnt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_learnt).toList();
+  }
+
+  @protected
+  List<YfLeave> dco_decode_list_yf_leave(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_leave).toList();
+  }
+
+  @protected
+  List<YfLeg> dco_decode_list_yf_leg(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_leg).toList();
+  }
+
+  @protected
+  List<YfLight> dco_decode_list_yf_light(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_light).toList();
+  }
+
+  @protected
+  List<YfLineAbout> dco_decode_list_yf_line_about(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_line_about).toList();
+  }
+
+  @protected
+  List<YfMark> dco_decode_list_yf_mark(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_mark).toList();
+  }
+
+  @protected
+  List<YfNear> dco_decode_list_yf_near(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_near).toList();
+  }
+
+  @protected
+  List<YfPart> dco_decode_list_yf_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_part).toList();
+  }
+
+  @protected
+  List<YfPeak> dco_decode_list_yf_peak(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_peak).toList();
+  }
+
+  @protected
+  List<YfPeakSeen> dco_decode_list_yf_peak_seen(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_peak_seen).toList();
+  }
+
+  @protected
+  List<YfPiece> dco_decode_list_yf_piece(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_piece).toList();
+  }
+
+  @protected
+  List<YfPieceAt> dco_decode_list_yf_piece_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_piece_at).toList();
+  }
+
+  @protected
+  List<YfPieceId> dco_decode_list_yf_piece_id(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_piece_id).toList();
+  }
+
+  @protected
+  List<YfRange> dco_decode_list_yf_range(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_range).toList();
+  }
+
+  @protected
+  List<YfReached> dco_decode_list_yf_reached(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_reached).toList();
+  }
+
+  @protected
+  List<YfRide> dco_decode_list_yf_ride(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_ride).toList();
+  }
+
+  @protected
+  List<YfRidePart> dco_decode_list_yf_ride_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_ride_part).toList();
+  }
+
+  @protected
+  List<YfRideStop> dco_decode_list_yf_ride_stop(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_ride_stop).toList();
+  }
+
+  @protected
+  List<YfRideVehicle> dco_decode_list_yf_ride_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_ride_vehicle).toList();
+  }
+
+  @protected
+  List<YfRuns> dco_decode_list_yf_runs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_runs).toList();
+  }
+
+  @protected
+  List<YfSeenAt> dco_decode_list_yf_seen_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_seen_at).toList();
+  }
+
+  @protected
+  List<YfSpan> dco_decode_list_yf_span(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_span).toList();
+  }
+
+  @protected
+  List<YfStation> dco_decode_list_yf_station(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_station).toList();
+  }
+
+  @protected
+  List<YfStep> dco_decode_list_yf_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_step).toList();
+  }
+
+  @protected
+  List<YfStopAt> dco_decode_list_yf_stop_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_stop_at).toList();
+  }
+
+  @protected
+  List<YfYours> dco_decode_list_yf_yours(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_yours).toList();
+  }
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_String(raw);
+  }
+
+  @protected
+  YfJob?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+            raw,
+          );
+  }
+
+  @protected
+  YfPieces?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            raw,
+          );
+  }
+
+  @protected
+  YfPlacesLoad?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+            raw,
+          );
+  }
+
+  @protected
+  YfShape?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+            raw,
+          );
+  }
+
+  @protected
+  YfSkyline?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+            raw,
+          );
+  }
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_bool(raw);
+  }
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
+  }
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
+  }
+
+  @protected
+  (double, double)? dco_decode_opt_box_autoadd_record_f_64_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_record_f_64_f_64(raw);
+  }
+
+  @protected
+  (PlatformInt64, PlatformInt64)? dco_decode_opt_box_autoadd_record_i_64_i_64(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_record_i_64_i_64(raw);
+  }
+
+  @protected
+  (int, int)? dco_decode_opt_box_autoadd_record_u_8_u_8(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_record_u_8_u_8(raw);
+  }
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
+  }
+
+  @protected
+  YfBeside? dco_decode_opt_box_autoadd_yf_beside(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_beside(raw);
+  }
+
+  @protected
+  YfBounds? dco_decode_opt_box_autoadd_yf_bounds(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_bounds(raw);
+  }
+
+  @protected
+  YfBy? dco_decode_opt_box_autoadd_yf_by(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_by(raw);
+  }
+
+  @protected
+  YfHit? dco_decode_opt_box_autoadd_yf_hit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_hit(raw);
+  }
+
+  @protected
+  YfKept? dco_decode_opt_box_autoadd_yf_kept(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_kept(raw);
+  }
+
+  @protected
+  YfKnock? dco_decode_opt_box_autoadd_yf_knock(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_knock(raw);
+  }
+
+  @protected
+  YfLink? dco_decode_opt_box_autoadd_yf_link(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_link(raw);
+  }
+
+  @protected
+  YfMove? dco_decode_opt_box_autoadd_yf_move(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_move(raw);
+  }
+
+  @protected
+  YfOn? dco_decode_opt_box_autoadd_yf_on(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_on(raw);
+  }
+
+  @protected
+  YfPlace? dco_decode_opt_box_autoadd_yf_place(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_place(raw);
+  }
+
+  @protected
+  YfRange? dco_decode_opt_box_autoadd_yf_range(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_range(raw);
+  }
+
+  @protected
+  YfRideVehicle? dco_decode_opt_box_autoadd_yf_ride_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_ride_vehicle(raw);
+  }
+
+  @protected
+  YfSay? dco_decode_opt_box_autoadd_yf_say(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_say(raw);
+  }
+
+  @protected
+  YfSteep? dco_decode_opt_box_autoadd_yf_steep(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_steep(raw);
+  }
+
+  @protected
+  YfTimes? dco_decode_opt_box_autoadd_yf_times(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_times(raw);
+  }
+
+  @protected
+  YfTurn? dco_decode_opt_box_autoadd_yf_turn(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_turn(raw);
+  }
+
+  @protected
+  YfVehicle? dco_decode_opt_box_autoadd_yf_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_vehicle(raw);
+  }
+
+  @protected
+  YfVisit? dco_decode_opt_box_autoadd_yf_visit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_yf_visit(raw);
+  }
+
+  @protected
+  Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_prim_u_8_strict(raw);
+  }
+
+  @protected
+  (bool, bool) dco_decode_record_bool_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_bool(arr[0]), dco_decode_bool(arr[1]));
+  }
+
+  @protected
+  (double, double) dco_decode_record_f_32_f_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_f_32(arr[0]), dco_decode_f_32(arr[1]));
+  }
+
+  @protected
+  (double, double) dco_decode_record_f_64_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_f_64(arr[0]), dco_decode_f_64(arr[1]));
+  }
+
+  @protected
+  (double, int, double) dco_decode_record_f_64_u_32_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3) {
+      throw Exception('Expected 3 elements, got ${arr.length}');
+    }
+    return (
+      dco_decode_f_64(arr[0]),
+      dco_decode_u_32(arr[1]),
+      dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  (PlatformInt64, PlatformInt64) dco_decode_record_i_64_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_i_64(arr[0]), dco_decode_i_64(arr[1]));
+  }
+
+  @protected
+  (PlatformInt64?, PlatformInt64?)
+  dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (
+      dco_decode_opt_box_autoadd_i_64(arr[0]),
+      dco_decode_opt_box_autoadd_i_64(arr[1]),
+    );
+  }
+
+  @protected
+  (String, String) dco_decode_record_string_string(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_String(arr[0]), dco_decode_String(arr[1]));
+  }
+
+  @protected
+  (int, int) dco_decode_record_u_8_u_8(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_u_8(arr[0]), dco_decode_u_8(arr[1]));
+  }
+
+  @protected
+  int dco_decode_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
   }
 
   @protected
@@ -168,6 +10767,2475 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  BigInt dco_decode_usize(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeU64(raw);
+  }
+
+  @protected
+  YfAddress dco_decode_yf_address(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfAddress(
+      house: dco_decode_String(arr[0]),
+      street: dco_decode_String(arr[1]),
+      area: dco_decode_String(arr[2]),
+      city: dco_decode_String(arr[3]),
+      country: dco_decode_String(arr[4]),
+      line: dco_decode_String(arr[5]),
+    );
+  }
+
+  @protected
+  YfAdvice dco_decode_yf_advice(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfAdvice(
+      kind: dco_decode_yf_advice_kind(arr[0]),
+      at: dco_decode_opt_box_autoadd_i_64(arr[1]),
+      minutes: dco_decode_i_64(arr[2]),
+      opens: dco_decode_opt_box_autoadd_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfAdviceKind dco_decode_yf_advice_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfAdviceKind.values[raw as int];
+  }
+
+  @protected
+  YfAlert dco_decode_yf_alert(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfAlert(
+      kind: dco_decode_yf_alert_kind(arr[0]),
+      lon: dco_decode_f_64(arr[1]),
+      lat: dco_decode_f_64(arr[2]),
+      metres: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfAlertKind dco_decode_yf_alert_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfAlertKind.values[raw as int];
+  }
+
+  @protected
+  YfAngles dco_decode_yf_angles(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfAngles(
+      azimuth: dco_decode_f_64(arr[0]),
+      height: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfAnswer dco_decode_yf_answer(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 13)
+      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    return YfAnswer(
+      lead: dco_decode_opt_box_autoadd_yf_hit(arr[0]),
+      kinds: dco_decode_list_yf_kind(arr[1]),
+      near: dco_decode_list_yf_hit(arr[2]),
+      far: dco_decode_list_yf_hit(arr[3]),
+      understood: dco_decode_list_yf_chip(arr[4]),
+      meant: dco_decode_opt_String(arr[5]),
+      fromLon: dco_decode_f_64(arr[6]),
+      fromLat: dco_decode_f_64(arr[7]),
+      cut: dco_decode_bool(arr[8]),
+      action: dco_decode_String(arr[9]),
+      target: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[10]),
+      pages: dco_decode_list_String(arr[11]),
+      link: dco_decode_opt_String(arr[12]),
+    );
+  }
+
+  @protected
+  YfArrow dco_decode_yf_arrow(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfArrow.values[raw as int];
+  }
+
+  @protected
+  YfAsk dco_decode_yf_ask(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return YfAsk(
+      words: dco_decode_String(arr[0]),
+      me: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[1]),
+      view: dco_decode_yf_bounds(arr[2]),
+      when: dco_decode_i_64(arr[3]),
+      language: dco_decode_String(arr[4]),
+      yours: dco_decode_list_yf_yours(arr[5]),
+      only: dco_decode_yf_filter(arr[6]),
+      without: dco_decode_list_String(arr[7]),
+      pages: dco_decode_list_record_string_string(arr[8]),
+      limit: dco_decode_u_32(arr[9]),
+      most: dco_decode_u_32(arr[10]),
+    );
+  }
+
+  @protected
+  YfAvoid dco_decode_yf_avoid(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return YfAvoid(
+      tolls: dco_decode_bool(arr[0]),
+      motorways: dco_decode_bool(arr[1]),
+      ferries: dco_decode_bool(arr[2]),
+      tunnels: dco_decode_bool(arr[3]),
+      unpaved: dco_decode_bool(arr[4]),
+      uTurns: dco_decode_bool(arr[5]),
+      steep: dco_decode_bool(arr[6]),
+    );
+  }
+
+  @protected
+  YfBeside dco_decode_yf_beside(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfBeside(
+      name: dco_decode_String(arr[0]),
+      lon: dco_decode_f_64(arr[1]),
+      lat: dco_decode_f_64(arr[2]),
+      metres: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfBounds dco_decode_yf_bounds(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfBounds(
+      west: dco_decode_f_64(arr[0]),
+      south: dco_decode_f_64(arr[1]),
+      east: dco_decode_f_64(arr[2]),
+      north: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfBuilding dco_decode_yf_building(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfBuilding(
+      ring: dco_decode_list_record_f_64_f_64(arr[0]),
+      base: dco_decode_f_64(arr[1]),
+      height: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfBy dco_decode_yf_by(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfBy.values[raw as int];
+  }
+
+  @protected
+  YfCare dco_decode_yf_care(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfCare.values[raw as int];
+  }
+
+  @protected
+  YfChargeStop dco_decode_yf_charge_stop(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfChargeStop(
+      charger: dco_decode_u_32(arr[0]),
+      metres: dco_decode_f_64(arr[1]),
+      come: dco_decode_f_64(arr[2]),
+      leave: dco_decode_f_64(arr[3]),
+      seconds: dco_decode_f_64(arr[4]),
+      price: dco_decode_opt_box_autoadd_f_64(arr[5]),
+    );
+  }
+
+  @protected
+  YfCharged dco_decode_yf_charged(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfCharged(
+      way:
+          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            arr[0],
+          ),
+      stops: dco_decode_list_yf_charge_stop(arr[1]),
+      arrive: dco_decode_f_64(arr[2]),
+      seconds: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfCharger dco_decode_yf_charger(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfCharger(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      kw: dco_decode_f_64(arr[2]),
+      plugs: dco_decode_list_String(arr[3]),
+      price: dco_decode_opt_box_autoadd_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  YfCharging dco_decode_yf_charging(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfCharging(
+      start: dco_decode_f_64(arr[0]),
+      lowest: dco_decode_f_64(arr[1]),
+      arrive: dco_decode_f_64(arr[2]),
+      mostKw: dco_decode_f_64(arr[3]),
+      weather: dco_decode_yf_weather(arr[4]),
+    );
+  }
+
+  @protected
+  YfChip dco_decode_yf_chip(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfChip(
+      id: dco_decode_String(arr[0]),
+      what: dco_decode_String(arr[1]),
+      text: dco_decode_String(arr[2]),
+      number: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfClass dco_decode_yf_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfClass.values[raw as int];
+  }
+
+  @protected
+  YfClimb dco_decode_yf_climb(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfClimb(up: dco_decode_f_64(arr[0]), down: dco_decode_f_64(arr[1]));
+  }
+
+  @protected
+  YfCost dco_decode_yf_cost(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return YfCost(
+      fuel: dco_decode_opt_box_autoadd_f_64(arr[0]),
+      fuelMoney: dco_decode_opt_box_autoadd_f_64(arr[1]),
+      toll: dco_decode_bool(arr[2]),
+      tollMoney: dco_decode_opt_box_autoadd_f_64(arr[3]),
+      parking: dco_decode_opt_box_autoadd_f_64(arr[4]),
+      sum: dco_decode_f_64(arr[5]),
+      whole: dco_decode_bool(arr[6]),
+    );
+  }
+
+  @protected
+  YfDayHours dco_decode_yf_day_hours(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfDayHours(
+      date: dco_decode_i_64(arr[0]),
+      spans: dco_decode_list_yf_span(arr[1]),
+      holiday: dco_decode_yf_holiday(arr[2]),
+    );
+  }
+
+  @protected
+  YfDayPart dco_decode_yf_day_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfDayPart(
+      visit: dco_decode_opt_box_autoadd_yf_visit(arr[0]),
+      trip: dco_decode_opt_box_autoadd_yf_move(arr[1]),
+    );
+  }
+
+  @protected
+  YfDrawForm dco_decode_yf_draw_form(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfDrawForm.values[raw as int];
+  }
+
+  @protected
+  YfDrawn dco_decode_yf_drawn(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfDrawn(
+      way:
+          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+            arr[0],
+          ),
+      wanted: dco_decode_list_prim_f_64_strict(arr[1]),
+      off: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfError dco_decode_yf_error(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfError(
+      code: dco_decode_String(arr[0]),
+      text: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  YfFileForm dco_decode_yf_file_form(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfFileForm.values[raw as int];
+  }
+
+  @protected
+  YfFileLine dco_decode_yf_file_line(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfFileLine(
+      name: dco_decode_String(arr[0]),
+      text: dco_decode_String(arr[1]),
+      color: dco_decode_String(arr[2]),
+      isPlan: dco_decode_bool(arr[3]),
+      parts: dco_decode_list_list_yf_step(arr[4]),
+    );
+  }
+
+  @protected
+  YfFill dco_decode_yf_fill(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfFill(
+      km: dco_decode_f_64(arr[0]),
+      units: dco_decode_f_64(arr[1]),
+      money: dco_decode_f_64(arr[2]),
+      full: dco_decode_bool(arr[3]),
+    );
+  }
+
+  @protected
+  YfFilter dco_decode_yf_filter(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfFilter(
+      flags: dco_decode_list_String(arr[0]),
+      open: dco_decode_bool(arr[1]),
+      kinds: dco_decode_list_String(arr[2]),
+      shape: dco_decode_opt_String(arr[3]),
+    );
+  }
+
+  @protected
+  YfFix dco_decode_yf_fix(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfFix(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      when: dco_decode_f_64(arr[2]),
+      off: dco_decode_f_64(arr[3]),
+      speed: dco_decode_f_64(arr[4]),
+      heading: dco_decode_f_64(arr[5]),
+    );
+  }
+
+  @protected
+  YfFlag dco_decode_yf_flag(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfFlag(
+      id: dco_decode_String(arr[0]),
+      icon: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  YfForm dco_decode_yf_form(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfForm.values[raw as int];
+  }
+
+  @protected
+  YfFuel dco_decode_yf_fuel(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfFuel.values[raw as int];
+  }
+
+  @protected
+  YfGuideWays dco_decode_yf_guide_ways(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfGuideWays(
+      units: dco_decode_yf_units(arr[0]),
+      level: dco_decode_yf_level(arr[1]),
+      country: dco_decode_String(arr[2]),
+      alerts: dco_decode_bool(arr[3]),
+    );
+  }
+
+  @protected
+  YfHard dco_decode_yf_hard(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHard.values[raw as int];
+  }
+
+  @protected
+  YfHardness dco_decode_yf_hardness(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfHardness(
+      from: dco_decode_f_64(arr[0]),
+      to: dco_decode_f_64(arr[1]),
+      slope: dco_decode_f_64(arr[2]),
+      climb: dco_decode_yf_hard(arr[3]),
+      surface: dco_decode_yf_hard(arr[4]),
+      traffic: dco_decode_yf_hard(arr[5]),
+    );
+  }
+
+  @protected
+  YfHeightAt dco_decode_yf_height_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfHeightAt(
+      along: dco_decode_f_64(arr[0]),
+      height: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfHit dco_decode_yf_hit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfHit(
+      place: dco_decode_yf_place(arr[0]),
+      metres: dco_decode_f_64(arr[1]),
+      more: dco_decode_list_prim_i_64_strict(arr[2]),
+      why: dco_decode_yf_why(arr[3]),
+      beside: dco_decode_opt_box_autoadd_yf_beside(arr[4]),
+    );
+  }
+
+  @protected
+  YfHoliday dco_decode_yf_holiday(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfHoliday.values[raw as int];
+  }
+
+  @protected
+  YfKept dco_decode_yf_kept(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfKept(
+      bytes: dco_decode_list_prim_u_8_strict(arr[0]),
+      when: dco_decode_i_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfKind dco_decode_yf_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfKind(
+      id: dco_decode_String(arr[0]),
+      title: dco_decode_String(arr[1]),
+      icon: dco_decode_String(arr[2]),
+      group: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
+  YfKnock dco_decode_yf_knock(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfKnock.values[raw as int];
+  }
+
+  @protected
+  YfKnown dco_decode_yf_known(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfKnown(
+      known: dco_decode_f_64(arr[0]),
+      all: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfLand dco_decode_yf_land(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfLand(
+      code: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      km2: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfLane dco_decode_yf_lane(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfLane(
+      arrows: dco_decode_list_yf_arrow(arr[0]),
+      good: dco_decode_bool(arr[1]),
+    );
+  }
+
+  @protected
+  YfLearnt dco_decode_yf_learnt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfLearnt(
+      from: dco_decode_record_f_64_f_64(arr[0]),
+      to: dco_decode_record_f_64_f_64(arr[1]),
+      factor: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfLeave dco_decode_yf_leave(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return YfLeave(
+      vehicle: dco_decode_yf_ride_vehicle(arr[0]),
+      sign: dco_decode_String(arr[1]),
+      when: dco_decode_i_64(arr[2]),
+      stop: dco_decode_String(arr[3]),
+      platform: dco_decode_String(arr[4]),
+      about: dco_decode_u_32(arr[5]),
+      first: dco_decode_bool(arr[6]),
+      last: dco_decode_bool(arr[7]),
+    );
+  }
+
+  @protected
+  YfLeg dco_decode_yf_leg(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfLeg(
+      from: dco_decode_u_32(arr[0]),
+      to: dco_decode_u_32(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+      seconds: dco_decode_f_64(arr[3]),
+      silent: dco_decode_bool(arr[4]),
+    );
+  }
+
+  @protected
+  YfLevel dco_decode_yf_level(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLevel.values[raw as int];
+  }
+
+  @protected
+  YfLight dco_decode_yf_light(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfLight(
+      name: dco_decode_String(arr[0]),
+      group: dco_decode_String(arr[1]),
+      sort: dco_decode_yf_light_sort(arr[2]),
+      angles: dco_decode_yf_angles(arr[3]),
+      magnitude: dco_decode_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  YfLightSort dco_decode_yf_light_sort(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfLightSort.values[raw as int];
+  }
+
+  @protected
+  YfLineAbout dco_decode_yf_line_about(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 13)
+      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    return YfLineAbout(
+      name: dco_decode_String(arr[0]),
+      text: dco_decode_String(arr[1]),
+      color: dco_decode_String(arr[2]),
+      isPlan: dco_decode_bool(arr[3]),
+      points: dco_decode_i_64(arr[4]),
+      metres: dco_decode_f_64(arr[5]),
+      up: dco_decode_f_64(arr[6]),
+      down: dco_decode_f_64(arr[7]),
+      lowest: dco_decode_opt_box_autoadd_f_64(arr[8]),
+      highest: dco_decode_opt_box_autoadd_f_64(arr[9]),
+      from: dco_decode_i_64(arr[10]),
+      to: dco_decode_i_64(arr[11]),
+      moving: dco_decode_i_64(arr[12]),
+    );
+  }
+
+  @protected
+  YfLink dco_decode_yf_link(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfLink(
+      what: dco_decode_String(arr[0]),
+      at: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[1]),
+      text: dco_decode_String(arr[2]),
+      id: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfMark dco_decode_yf_mark(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return YfMark(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      name: dco_decode_String(arr[2]),
+      text: dco_decode_String(arr[3]),
+      color: dco_decode_String(arr[4]),
+      sign: dco_decode_String(arr[5]),
+      height: dco_decode_opt_box_autoadd_f_64(arr[6]),
+      when: dco_decode_opt_box_autoadd_i_64(arr[7]),
+      link: dco_decode_String(arr[8]),
+    );
+  }
+
+  @protected
+  YfMatched dco_decode_yf_matched(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfMatched(
+      on_: dco_decode_list_opt_box_autoadd_yf_on(arr[0]),
+      lines: dco_decode_list_list_prim_f_64_strict(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfModelWish dco_decode_yf_model_wish(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfModelWish(
+      side: dco_decode_f_64(arr[0]),
+      plate: dco_decode_f_64(arr[1]),
+      higher: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfMoon dco_decode_yf_moon(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfMoon(
+      angles: dco_decode_yf_angles(arr[0]),
+      lit: dco_decode_f_64(arr[1]),
+      age: dco_decode_f_64(arr[2]),
+      phase: dco_decode_yf_phase(arr[3]),
+      km: dco_decode_f_64(arr[4]),
+      litSide: dco_decode_f_64(arr[5]),
+    );
+  }
+
+  @protected
+  YfMove dco_decode_yf_move(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfMove(
+      from: dco_decode_i_64(arr[0]),
+      to: dco_decode_i_64(arr[1]),
+      line: dco_decode_list_record_f_64_f_64(arr[2]),
+      metres: dco_decode_f_64(arr[3]),
+      by: dco_decode_yf_moved_by(arr[4]),
+      sure: dco_decode_f_64(arr[5]),
+    );
+  }
+
+  @protected
+  YfMovedBy dco_decode_yf_moved_by(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfMovedBy.values[raw as int];
+  }
+
+  @protected
+  YfNear dco_decode_yf_near(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfNear(
+      place: dco_decode_yf_place(arr[0]),
+      metres: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfNow dco_decode_yf_now(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 20)
+      throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
+    return YfNow(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      heading: dco_decode_f_64(arr[2]),
+      gone: dco_decode_f_64(arr[3]),
+      left: dco_decode_f_64(arr[4]),
+      secondsLeft: dco_decode_f_64(arr[5]),
+      arrive: dco_decode_i_64(arr[6]),
+      turn: dco_decode_yf_turn(arr[7]),
+      then: dco_decode_opt_box_autoadd_yf_turn(arr[8]),
+      lanes: dco_decode_list_yf_lane(arr[9]),
+      limit: dco_decode_opt_box_autoadd_u_32(arr[10]),
+      limitIsUsual: dco_decode_bool(arr[11]),
+      speed: dco_decode_f_64(arr[12]),
+      tooFast: dco_decode_bool(arr[13]),
+      ahead: dco_decode_list_yf_alert(arr[14]),
+      say: dco_decode_opt_box_autoadd_yf_say(arr[15]),
+      offWay: dco_decode_bool(arr[16]),
+      guessed: dco_decode_bool(arr[17]),
+      leg: dco_decode_u_32(arr[18]),
+      arrived: dco_decode_bool(arr[19]),
+    );
+  }
+
+  @protected
+  YfOn dco_decode_yf_on(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    return YfOn(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      off: dco_decode_f_64(arr[2]),
+      heading: dco_decode_f_64(arr[3]),
+      kind: dco_decode_yf_street_kind(arr[4]),
+      limit: dco_decode_u_32(arr[5]),
+      bridge: dco_decode_bool(arr[6]),
+      tunnel: dco_decode_bool(arr[7]),
+      from: dco_decode_record_f_64_f_64(arr[8]),
+      to: dco_decode_record_f_64_f_64(arr[9]),
+    );
+  }
+
+  @protected
+  YfOpen dco_decode_yf_open(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfOpen.values[raw as int];
+  }
+
+  @protected
+  YfPart dco_decode_yf_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPart(
+      name: dco_decode_String(arr[0]),
+      from: dco_decode_i_64(arr[1]),
+      size: dco_decode_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfPeak dco_decode_yf_peak(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfPeak(
+      id: dco_decode_i_64(arr[0]),
+      name: dco_decode_String(arr[1]),
+      lon: dco_decode_f_64(arr[2]),
+      lat: dco_decode_f_64(arr[3]),
+      height: dco_decode_f_64(arr[4]),
+      known: dco_decode_f_64(arr[5]),
+    );
+  }
+
+  @protected
+  YfPeakSeen dco_decode_yf_peak_seen(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPeakSeen(
+      peak: dco_decode_yf_peak(arr[0]),
+      angles: dco_decode_yf_angles(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfPhase dco_decode_yf_phase(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfPhase.values[raw as int];
+  }
+
+  @protected
+  YfPiece dco_decode_yf_piece(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 18)
+      throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
+    return YfPiece(
+      from: dco_decode_u_32(arr[0]),
+      to: dco_decode_u_32(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+      seconds: dco_decode_f_64(arr[3]),
+      kind: dco_decode_yf_street_kind(arr[4]),
+      link: dco_decode_bool(arr[5]),
+      surface: dco_decode_yf_surface(arr[6]),
+      limit: dco_decode_u_32(arr[7]),
+      lit: dco_decode_opt_box_autoadd_bool(arr[8]),
+      toll: dco_decode_bool(arr[9]),
+      bridge: dco_decode_bool(arr[10]),
+      tunnel: dco_decode_bool(arr[11]),
+      noise: dco_decode_u_32(arr[12]),
+      traffic: dco_decode_u_32(arr[13]),
+      green: dco_decode_u_32(arr[14]),
+      town: dco_decode_u_32(arr[15]),
+      lanes: dco_decode_u_32(arr[16]),
+      slope: dco_decode_f_64(arr[17]),
+    );
+  }
+
+  @protected
+  YfPieceAt dco_decode_yf_piece_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfPieceAt(
+      z: dco_decode_u_8(arr[0]),
+      x: dco_decode_u_32(arr[1]),
+      y: dco_decode_u_32(arr[2]),
+      bytes: dco_decode_list_prim_u_8_strict(arr[3]),
+    );
+  }
+
+  @protected
+  YfPieceId dco_decode_yf_piece_id(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPieceId(
+      z: dco_decode_u_8(arr[0]),
+      x: dco_decode_u_32(arr[1]),
+      y: dco_decode_u_32(arr[2]),
+    );
+  }
+
+  @protected
+  YfPieceStep dco_decode_yf_piece_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPieceStep(
+      need: dco_decode_list_yf_range(arr[0]),
+      done: dco_decode_bool(arr[1]),
+      at: dco_decode_opt_box_autoadd_yf_range(arr[2]),
+    );
+  }
+
+  @protected
+  YfPiecesStep dco_decode_yf_pieces_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfPiecesStep(
+      need: dco_decode_list_yf_range(arr[0]),
+      pieces:
+          dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+            arr[1],
+          ),
+    );
+  }
+
+  @protected
+  YfPlace dco_decode_yf_place(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 22)
+      throw Exception('unexpected arr length: expect 22 but see ${arr.length}');
+    return YfPlace(
+      id: dco_decode_i_64(arr[0]),
+      name: dco_decode_String(arr[1]),
+      names: dco_decode_list_record_string_string(arr[2]),
+      kind: dco_decode_String(arr[3]),
+      icon: dco_decode_String(arr[4]),
+      group: dco_decode_String(arr[5]),
+      lon: dco_decode_f_64(arr[6]),
+      lat: dco_decode_f_64(arr[7]),
+      known: dco_decode_f_32(arr[8]),
+      flags: dco_decode_list_String(arr[9]),
+      area: dco_decode_String(arr[10]),
+      street: dco_decode_String(arr[11]),
+      house: dco_decode_String(arr[12]),
+      postcode: dco_decode_String(arr[13]),
+      phone: dco_decode_String(arr[14]),
+      website: dco_decode_String(arr[15]),
+      hours: dco_decode_String(arr[16]),
+      brand: dco_decode_String(arr[17]),
+      wikidata: dco_decode_String(arr[18]),
+      more: dco_decode_list_record_string_string(arr[19]),
+      source: dco_decode_String(arr[20]),
+      fromOverture: dco_decode_list_String(arr[21]),
+    );
+  }
+
+  @protected
+  YfPrayerMethod dco_decode_yf_prayer_method(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfPrayerMethod(
+      fajr: dco_decode_f_64(arr[0]),
+      isha: dco_decode_f_64(arr[1]),
+      ishaMinutes: dco_decode_f_64(arr[2]),
+      maghrib: dco_decode_f_64(arr[3]),
+      lateAsr: dco_decode_bool(arr[4]),
+    );
+  }
+
+  @protected
+  YfPrayers dco_decode_yf_prayers(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfPrayers(
+      fajr: dco_decode_opt_box_autoadd_i_64(arr[0]),
+      sunrise: dco_decode_opt_box_autoadd_i_64(arr[1]),
+      dhuhr: dco_decode_opt_box_autoadd_i_64(arr[2]),
+      asr: dco_decode_opt_box_autoadd_i_64(arr[3]),
+      maghrib: dco_decode_opt_box_autoadd_i_64(arr[4]),
+      isha: dco_decode_opt_box_autoadd_i_64(arr[5]),
+    );
+  }
+
+  @protected
+  YfPrices dco_decode_yf_prices(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfPrices(
+      fuel: dco_decode_opt_box_autoadd_f_64(arr[0]),
+      tollKm: dco_decode_opt_box_autoadd_f_64(arr[1]),
+      parking: dco_decode_opt_box_autoadd_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfProgress dco_decode_yf_progress(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfProgress(
+      done: dco_decode_i_64(arr[0]),
+      all: dco_decode_i_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfRange dco_decode_yf_range(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfRange(from: dco_decode_i_64(arr[0]), to: dco_decode_i_64(arr[1]));
+  }
+
+  @protected
+  YfReached dco_decode_yf_reached(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfReached(
+      line: dco_decode_list_prim_f_64_strict(arr[0]),
+      from: dco_decode_f_64(arr[1]),
+      to: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfRide dco_decode_yf_ride(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return YfRide(
+      parts: dco_decode_list_yf_ride_part(arr[0]),
+      leave: dco_decode_i_64(arr[1]),
+      arrive: dco_decode_i_64(arr[2]),
+      changes: dco_decode_u_32(arr[3]),
+      walkMetres: dco_decode_f_64(arr[4]),
+      price: dco_decode_opt_box_autoadd_f_64(arr[5]),
+      currency: dco_decode_String(arr[6]),
+    );
+  }
+
+  @protected
+  YfRideAsk dco_decode_yf_ride_ask(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return YfRideAsk(
+      from: dco_decode_record_f_64_f_64(arr[0]),
+      to: dco_decode_record_f_64_f_64(arr[1]),
+      when: dco_decode_i_64(arr[2]),
+      arriveBy: dco_decode_bool(arr[3]),
+      care: dco_decode_yf_care(arr[4]),
+      firstByBike: dco_decode_bool(arr[5]),
+      lastByBike: dco_decode_bool(arr[6]),
+      without: dco_decode_list_yf_class(arr[7]),
+      wheels: dco_decode_bool(arr[8]),
+    );
+  }
+
+  @protected
+  YfRidePart dco_decode_yf_ride_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return YfRidePart(
+      by: dco_decode_yf_by(arr[0]),
+      leave: dco_decode_i_64(arr[1]),
+      arrive: dco_decode_i_64(arr[2]),
+      metres: dco_decode_f_64(arr[3]),
+      line: dco_decode_list_prim_f_64_strict(arr[4]),
+      vehicle: dco_decode_opt_box_autoadd_yf_ride_vehicle(arr[5]),
+      sign: dco_decode_String(arr[6]),
+      stops: dco_decode_list_yf_ride_stop(arr[7]),
+      about: dco_decode_u_32(arr[8]),
+      last: dco_decode_bool(arr[9]),
+      door: dco_decode_String(arr[10]),
+    );
+  }
+
+  @protected
+  YfRideStop dco_decode_yf_ride_stop(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return YfRideStop(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      platform: dco_decode_String(arr[2]),
+      lon: dco_decode_f_64(arr[3]),
+      lat: dco_decode_f_64(arr[4]),
+      come: dco_decode_i_64(arr[5]),
+      go: dco_decode_i_64(arr[6]),
+    );
+  }
+
+  @protected
+  YfRideVehicle dco_decode_yf_ride_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfRideVehicle(
+      line: dco_decode_String(arr[0]),
+      long: dco_decode_String(arr[1]),
+      colour: dco_decode_opt_box_autoadd_u_32(arr[2]),
+      class_: dco_decode_yf_class(arr[3]),
+      agency: dco_decode_String(arr[4]),
+    );
+  }
+
+  @protected
+  YfRuns dco_decode_yf_runs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfRuns(
+      vehicle: dco_decode_yf_ride_vehicle(arr[0]),
+      sign: dco_decode_String(arr[1]),
+      first: dco_decode_i_64(arr[2]),
+      last: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfSay dco_decode_yf_say(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfSay(
+      text: dco_decode_String(arr[0]),
+      kind: dco_decode_yf_say_kind(arr[1]),
+      knock: dco_decode_opt_box_autoadd_yf_knock(arr[2]),
+    );
+  }
+
+  @protected
+  YfSayKind dco_decode_yf_say_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSayKind.values[raw as int];
+  }
+
+  @protected
+  YfSeenAt dco_decode_yf_seen_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfSeenAt(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      when: dco_decode_f_64(arr[2]),
+      off: dco_decode_f_64(arr[3]),
+      speed: dco_decode_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  YfSizeStep dco_decode_yf_size_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfSizeStep(
+      need: dco_decode_list_yf_range(arr[0]),
+      done: dco_decode_bool(arr[1]),
+      bytes: dco_decode_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfSpan dco_decode_yf_span(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfSpan(
+      from: dco_decode_i_64(arr[0]),
+      to: dco_decode_i_64(arr[1]),
+      open: dco_decode_yf_open(arr[2]),
+      note: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
+  YfStation dco_decode_yf_station(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfStation(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      lon: dco_decode_f_64(arr[2]),
+      lat: dco_decode_f_64(arr[3]),
+      metres: dco_decode_f_64(arr[4]),
+      vehicles: dco_decode_list_yf_ride_vehicle(arr[5]),
+    );
+  }
+
+  @protected
+  YfSteep dco_decode_yf_steep(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfSteep(
+      degrees: dco_decode_f_64(arr[0]),
+      down: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfStep dco_decode_yf_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfStep(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      height: dco_decode_opt_box_autoadd_f_64(arr[2]),
+      when: dco_decode_i_64(arr[3]),
+      heart: dco_decode_u_8(arr[4]),
+    );
+  }
+
+  @protected
+  YfStopAt dco_decode_yf_stop_at(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfStopAt(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  YfStreetKind dco_decode_yf_street_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfStreetKind.values[raw as int];
+  }
+
+  @protected
+  YfSunDay dco_decode_yf_sun_day(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 17)
+      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
+    return YfSunDay(
+      rise: dco_decode_opt_box_autoadd_i_64(arr[0]),
+      set_: dco_decode_opt_box_autoadd_i_64(arr[1]),
+      riseAt: dco_decode_opt_box_autoadd_f_64(arr[2]),
+      setAt: dco_decode_opt_box_autoadd_f_64(arr[3]),
+      noon: dco_decode_i_64(arr[4]),
+      highest: dco_decode_f_64(arr[5]),
+      dawn: dco_decode_opt_box_autoadd_i_64(arr[6]),
+      dusk: dco_decode_opt_box_autoadd_i_64(arr[7]),
+      nightEnds: dco_decode_opt_box_autoadd_i_64(arr[8]),
+      nightBegins: dco_decode_opt_box_autoadd_i_64(arr[9]),
+      goldenMorning: dco_decode_opt_box_autoadd_yf_times(arr[10]),
+      goldenEvening: dco_decode_opt_box_autoadd_yf_times(arr[11]),
+      blueMorning: dco_decode_opt_box_autoadd_yf_times(arr[12]),
+      blueEvening: dco_decode_opt_box_autoadd_yf_times(arr[13]),
+      light: dco_decode_i_64(arr[14]),
+      alwaysUp: dco_decode_bool(arr[15]),
+      alwaysDown: dco_decode_bool(arr[16]),
+    );
+  }
+
+  @protected
+  YfSurface dco_decode_yf_surface(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfSurface.values[raw as int];
+  }
+
+  @protected
+  YfTimes dco_decode_yf_times(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfTimes(from: dco_decode_i_64(arr[0]), to: dco_decode_i_64(arr[1]));
+  }
+
+  @protected
+  YfTrip dco_decode_yf_trip(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 13)
+      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    return YfTrip(
+      stops: dco_decode_list_record_f_64_f_64(arr[0]),
+      silent: dco_decode_list_bool(arr[1]),
+      by: dco_decode_yf_by(arr[2]),
+      wish: dco_decode_yf_wish(arr[3]),
+      avoid: dco_decode_yf_avoid(arr[4]),
+      vehicle: dco_decode_opt_box_autoadd_yf_vehicle(arr[5]),
+      blocked: dco_decode_list_list_record_f_64_f_64(arr[6]),
+      when: dco_decode_i_64(arr[7]),
+      heading: dco_decode_opt_box_autoadd_f_64(arr[8]),
+      most: dco_decode_u_32(arr[9]),
+      visited: dco_decode_list_list_prim_f_64_strict(arr[10]),
+      learnt: dco_decode_list_yf_learnt(arr[11]),
+      steepest: dco_decode_f_64(arr[12]),
+    );
+  }
+
+  @protected
+  YfTurn dco_decode_yf_turn(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfTurn(
+      index: dco_decode_u_32(arr[0]),
+      step: dco_decode_yf_step(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+      seconds: dco_decode_f_64(arr[3]),
+      text: dco_decode_String(arr[4]),
+    );
+  }
+
+  @protected
+  YfUnits dco_decode_yf_units(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfUnits.values[raw as int];
+  }
+
+  @protected
+  YfVehicle dco_decode_yf_vehicle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    return YfVehicle(
+      kind: dco_decode_yf_vehicle_kind(arr[0]),
+      height: dco_decode_f_64(arr[1]),
+      width: dco_decode_f_64(arr[2]),
+      length: dco_decode_f_64(arr[3]),
+      weight: dco_decode_f_64(arr[4]),
+      top: dco_decode_f_64(arr[5]),
+      fuel: dco_decode_yf_fuel(arr[6]),
+      per100: dco_decode_f_64(arr[7]),
+      holds: dco_decode_f_64(arr[8]),
+      plugs: dco_decode_list_String(arr[9]),
+    );
+  }
+
+  @protected
+  YfVehicleKind dco_decode_yf_vehicle_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfVehicleKind.values[raw as int];
+  }
+
+  @protected
+  YfVisit dco_decode_yf_visit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfVisit(
+      lon: dco_decode_f_64(arr[0]),
+      lat: dco_decode_f_64(arr[1]),
+      from: dco_decode_i_64(arr[2]),
+      to: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  YfWayAbout dco_decode_yf_way_about(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 24)
+      throw Exception('unexpected arr length: expect 24 but see ${arr.length}');
+    return YfWayAbout(
+      by: dco_decode_yf_by(arr[0]),
+      wish: dco_decode_yf_wish(arr[1]),
+      metres: dco_decode_f_64(arr[2]),
+      seconds: dco_decode_f_64(arr[3]),
+      climb: dco_decode_f_64(arr[4]),
+      descent: dco_decode_f_64(arr[5]),
+      why: dco_decode_yf_way_why(arr[6]),
+      amount: dco_decode_f_64(arr[7]),
+      shade: dco_decode_opt_box_autoadd_f_64(arr[8]),
+      loud: dco_decode_f_64(arr[9]),
+      turns: dco_decode_u_32(arr[10]),
+      toll: dco_decode_bool(arr[11]),
+      tollMetres: dco_decode_f_64(arr[12]),
+      motorway: dco_decode_bool(arr[13]),
+      ferry: dco_decode_bool(arr[14]),
+      tunnel: dco_decode_bool(arr[15]),
+      unpavedMetres: dco_decode_f_64(arr[16]),
+      steps: dco_decode_bool(arr[17]),
+      signals: dco_decode_u_32(arr[18]),
+      litMetres: dco_decode_f_64(arr[19]),
+      unknownLightMetres: dco_decode_f_64(arr[20]),
+      unknownKerbs: dco_decode_u_32(arr[21]),
+      offStart: dco_decode_f_64(arr[22]),
+      offEnd: dco_decode_f_64(arr[23]),
+    );
+  }
+
+  @protected
+  YfWayWhy dco_decode_yf_way_why(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWayWhy.values[raw as int];
+  }
+
+  @protected
+  YfWeather dco_decode_yf_weather(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return YfWeather(
+      celsius: dco_decode_f_64(arr[0]),
+      wind: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  YfWhy dco_decode_yf_why(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfWhy(
+      words: dco_decode_f_32(arr[0]),
+      near: dco_decode_f_32(arr[1]),
+      known: dco_decode_f_32(arr[2]),
+      you: dco_decode_f_32(arr[3]),
+      now: dco_decode_f_32(arr[4]),
+    );
+  }
+
+  @protected
+  YfWish dco_decode_yf_wish(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return YfWish.values[raw as int];
+  }
+
+  @protected
+  YfYours dco_decode_yf_yours(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return YfYours(
+      id: dco_decode_i_64(arr[0]),
+      name: dco_decode_String(arr[1]),
+      lon: dco_decode_f_64(arr[2]),
+      lat: dco_decode_f_64(arr[3]),
+      weight: dco_decode_f_32(arr[4]),
+    );
+  }
+
+  @protected
+  YfZone dco_decode_yf_zone(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return YfZone(
+      country: dco_decode_String(arr[0]),
+      state: dco_decode_String(arr[1]),
+      zone: dco_decode_String(arr[2]),
+      offset: dco_decode_i_32(arr[3]),
+    );
+  }
+
+  @protected
+  YfBuildings
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfBuildingsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfCache
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfCacheImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfFog
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfFogImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfGuide
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfGuideImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHeights
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHeightsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHours
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHoursImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHowFar
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHowFarImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfIndex
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfIndexImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfJob
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfJobImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfLands
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfLandsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfLayer
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfLayerImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfModel
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfModelImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPacking
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPackingImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPieces
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPlacesLoad
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPlacesLoadImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPlanet
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPlanetImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfReach
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfReachImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfRoads
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfRoadsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfShape
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfShapeImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfSkyline
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfSkylineImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfStop
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfStopImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfSums
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfSumsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfTiles
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfTilesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfWay
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfWayImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfWorldPlaces
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfWorldPlacesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfFog
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfFogImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPieces
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfBuildings
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfBuildingsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfCache
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfCacheImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfFog
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfFogImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfGuide
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfGuideImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHeights
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHeightsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHours
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHoursImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHowFar
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHowFarImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfIndex
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfIndexImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfJob
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfJobImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfLands
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfLandsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfLayer
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfLayerImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfModel
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfModelImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPacking
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPackingImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPieces
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPlacesLoad
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPlacesLoadImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPlanet
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPlanetImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfReach
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfReachImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfRoads
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfRoadsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfShape
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfShapeImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfSkyline
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfSkylineImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfStop
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfStopImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfSums
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfSumsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfTiles
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfTilesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfWay
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfWayImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfWorldPlaces
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfWorldPlacesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfBuildings
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfBuildingsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfCache
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfCacheImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfFog
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfFogImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfGuide
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfGuideImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHeights
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHeightsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHours
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHoursImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfHowFar
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfHowFarImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfIndex
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfIndexImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfJob
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfJobImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfLands
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfLandsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfLayer
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfLayerImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfModel
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfModelImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPacking
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPackingImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPieces
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPiecesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPlacesLoad
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPlacesLoadImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfPlanet
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfPlanetImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfReach
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfReachImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfRoads
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfRoadsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfShape
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfShapeImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfSkyline
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfSkylineImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfStop
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfStopImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfSums
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfSumsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfTiles
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfTilesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfWay
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfWayImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  YfWorldPlaces
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return YfWorldPlacesImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_prim_u_8_strict(deserializer);
@@ -175,10 +13243,1555 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool sse_decode_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint8() != 0;
+  }
+
+  @protected
+  YfJob
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+      deserializer,
+    ));
+  }
+
+  @protected
+  YfPieces
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+      deserializer,
+    ));
+  }
+
+  @protected
+  YfPlacesLoad
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+      deserializer,
+    ));
+  }
+
+  @protected
+  YfShape
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+      deserializer,
+    ));
+  }
+
+  @protected
+  YfSkyline
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+      deserializer,
+    ));
+  }
+
+  @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_bool(deserializer));
+  }
+
+  @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_f_64(deserializer));
+  }
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_i_64(deserializer));
+  }
+
+  @protected
+  (double, double) sse_decode_box_autoadd_record_f_64_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_record_f_64_f_64(deserializer));
+  }
+
+  @protected
+  (PlatformInt64, PlatformInt64) sse_decode_box_autoadd_record_i_64_i_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_record_i_64_i_64(deserializer));
+  }
+
+  @protected
+  (int, int) sse_decode_box_autoadd_record_u_8_u_8(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_record_u_8_u_8(deserializer));
+  }
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_u_32(deserializer));
+  }
+
+  @protected
+  YfAngles sse_decode_box_autoadd_yf_angles(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_angles(deserializer));
+  }
+
+  @protected
+  YfAsk sse_decode_box_autoadd_yf_ask(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_ask(deserializer));
+  }
+
+  @protected
+  YfBeside sse_decode_box_autoadd_yf_beside(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_beside(deserializer));
+  }
+
+  @protected
+  YfBounds sse_decode_box_autoadd_yf_bounds(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_bounds(deserializer));
+  }
+
+  @protected
+  YfBy sse_decode_box_autoadd_yf_by(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_by(deserializer));
+  }
+
+  @protected
+  YfCharging sse_decode_box_autoadd_yf_charging(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_charging(deserializer));
+  }
+
+  @protected
+  YfFilter sse_decode_box_autoadd_yf_filter(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_filter(deserializer));
+  }
+
+  @protected
+  YfFix sse_decode_box_autoadd_yf_fix(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_fix(deserializer));
+  }
+
+  @protected
+  YfGuideWays sse_decode_box_autoadd_yf_guide_ways(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_guide_ways(deserializer));
+  }
+
+  @protected
+  YfHit sse_decode_box_autoadd_yf_hit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_hit(deserializer));
+  }
+
+  @protected
+  YfKept sse_decode_box_autoadd_yf_kept(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_kept(deserializer));
+  }
+
+  @protected
+  YfKnock sse_decode_box_autoadd_yf_knock(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_knock(deserializer));
+  }
+
+  @protected
+  YfLink sse_decode_box_autoadd_yf_link(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_link(deserializer));
+  }
+
+  @protected
+  YfModelWish sse_decode_box_autoadd_yf_model_wish(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_model_wish(deserializer));
+  }
+
+  @protected
+  YfMove sse_decode_box_autoadd_yf_move(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_move(deserializer));
+  }
+
+  @protected
+  YfOn sse_decode_box_autoadd_yf_on(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_on(deserializer));
+  }
+
+  @protected
+  YfPlace sse_decode_box_autoadd_yf_place(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_place(deserializer));
+  }
+
+  @protected
+  YfPrayerMethod sse_decode_box_autoadd_yf_prayer_method(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_prayer_method(deserializer));
+  }
+
+  @protected
+  YfPrices sse_decode_box_autoadd_yf_prices(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_prices(deserializer));
+  }
+
+  @protected
+  YfRange sse_decode_box_autoadd_yf_range(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_range(deserializer));
+  }
+
+  @protected
+  YfRideAsk sse_decode_box_autoadd_yf_ride_ask(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_ride_ask(deserializer));
+  }
+
+  @protected
+  YfRideVehicle sse_decode_box_autoadd_yf_ride_vehicle(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_ride_vehicle(deserializer));
+  }
+
+  @protected
+  YfSay sse_decode_box_autoadd_yf_say(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_say(deserializer));
+  }
+
+  @protected
+  YfSteep sse_decode_box_autoadd_yf_steep(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_steep(deserializer));
+  }
+
+  @protected
+  YfTimes sse_decode_box_autoadd_yf_times(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_times(deserializer));
+  }
+
+  @protected
+  YfTrip sse_decode_box_autoadd_yf_trip(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_trip(deserializer));
+  }
+
+  @protected
+  YfTurn sse_decode_box_autoadd_yf_turn(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_turn(deserializer));
+  }
+
+  @protected
+  YfVehicle sse_decode_box_autoadd_yf_vehicle(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_vehicle(deserializer));
+  }
+
+  @protected
+  YfVisit sse_decode_box_autoadd_yf_visit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_visit(deserializer));
+  }
+
+  @protected
+  YfWeather sse_decode_box_autoadd_yf_weather(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_yf_weather(deserializer));
+  }
+
+  @protected
+  double sse_decode_f_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getFloat32();
+  }
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getFloat64();
+  }
+
+  @protected
+  int sse_decode_i_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getInt32();
+  }
+
+  @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getPlatformInt64();
+  }
+
+  @protected
+  List<YfWay>
+  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfWay>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(
+        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+          deserializer,
+        ),
+      );
+    }
+    return ans_;
+  }
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <String>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<bool> sse_decode_list_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <bool>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_bool(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<List<List<(double, double)>>> sse_decode_list_list_list_record_f_64_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <List<List<(double, double)>>>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_list_record_f_64_f_64(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<Float64List> sse_decode_list_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Float64List>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_prim_f_64_strict(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<List<(double, double)>> sse_decode_list_list_record_f_64_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <List<(double, double)>>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_record_f_64_f_64(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<List<YfStep>> sse_decode_list_list_yf_step(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <List<YfStep>>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_yf_step(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfOn?>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_opt_box_autoadd_yf_on(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat32List(len_);
+  }
+
+  @protected
+  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat64List(len_);
+  }
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat64List(len_);
+  }
+
+  @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getInt64List(len_);
+  }
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint32List(len_);
+  }
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
+  List<(double, double)> sse_decode_list_record_f_32_f_32(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <(double, double)>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_record_f_32_f_32(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<(double, double)> sse_decode_list_record_f_64_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <(double, double)>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_record_f_64_f_64(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<(double, int, double)> sse_decode_list_record_f_64_u_32_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <(double, int, double)>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_record_f_64_u_32_f_64(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<(String, String)> sse_decode_list_record_string_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <(String, String)>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_record_string_string(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfAlert> sse_decode_list_yf_alert(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfAlert>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_alert(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfArrow> sse_decode_list_yf_arrow(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfArrow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_arrow(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfBuilding> sse_decode_list_yf_building(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfBuilding>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_building(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfChargeStop> sse_decode_list_yf_charge_stop(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfChargeStop>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_charge_stop(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfCharger> sse_decode_list_yf_charger(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfCharger>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_charger(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfChip> sse_decode_list_yf_chip(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfChip>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_chip(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfClass> sse_decode_list_yf_class(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfClass>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_class(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfDayHours> sse_decode_list_yf_day_hours(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfDayHours>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_day_hours(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfDayPart> sse_decode_list_yf_day_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfDayPart>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_day_part(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfFileLine> sse_decode_list_yf_file_line(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfFileLine>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_file_line(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfFill> sse_decode_list_yf_fill(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfFill>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_fill(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfFix> sse_decode_list_yf_fix(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfFix>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_fix(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfFlag> sse_decode_list_yf_flag(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfFlag>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_flag(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfHardness> sse_decode_list_yf_hardness(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfHardness>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_hardness(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfHeightAt> sse_decode_list_yf_height_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfHeightAt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_height_at(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfHit> sse_decode_list_yf_hit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfHit>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_hit(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfKind> sse_decode_list_yf_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfKind>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_kind(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLand> sse_decode_list_yf_land(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLand>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_land(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLane> sse_decode_list_yf_lane(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLane>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_lane(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLearnt> sse_decode_list_yf_learnt(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLearnt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_learnt(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLeave> sse_decode_list_yf_leave(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLeave>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_leave(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLeg> sse_decode_list_yf_leg(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLeg>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_leg(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLight> sse_decode_list_yf_light(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLight>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_light(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfLineAbout> sse_decode_list_yf_line_about(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfLineAbout>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_line_about(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfMark> sse_decode_list_yf_mark(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfMark>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_mark(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfNear> sse_decode_list_yf_near(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfNear>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_near(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfPart> sse_decode_list_yf_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfPart>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_part(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfPeak> sse_decode_list_yf_peak(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfPeak>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_peak(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfPeakSeen> sse_decode_list_yf_peak_seen(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfPeakSeen>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_peak_seen(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfPiece> sse_decode_list_yf_piece(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfPiece>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_piece(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfPieceAt> sse_decode_list_yf_piece_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfPieceAt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_piece_at(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfPieceId> sse_decode_list_yf_piece_id(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfPieceId>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_piece_id(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfRange> sse_decode_list_yf_range(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfRange>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_range(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfReached> sse_decode_list_yf_reached(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfReached>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_reached(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfRide> sse_decode_list_yf_ride(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfRide>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_ride(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfRidePart> sse_decode_list_yf_ride_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfRidePart>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_ride_part(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfRideStop> sse_decode_list_yf_ride_stop(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfRideStop>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_ride_stop(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfRideVehicle> sse_decode_list_yf_ride_vehicle(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfRideVehicle>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_ride_vehicle(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfRuns> sse_decode_list_yf_runs(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfRuns>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_runs(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfSeenAt> sse_decode_list_yf_seen_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfSeenAt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_seen_at(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfSpan> sse_decode_list_yf_span(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfSpan>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_span(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfStation> sse_decode_list_yf_station(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfStation>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_station(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfStep> sse_decode_list_yf_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfStep>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_step(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfStopAt> sse_decode_list_yf_stop_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfStopAt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_stop_at(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<YfYours> sse_decode_list_yf_yours(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfYours>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_yours(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfJob?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfPieces?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfPlacesLoad?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfShape?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfSkyline?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_bool(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  (double, double)? sse_decode_opt_box_autoadd_record_f_64_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_record_f_64_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  (PlatformInt64, PlatformInt64)? sse_decode_opt_box_autoadd_record_i_64_i_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_record_i_64_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  (int, int)? sse_decode_opt_box_autoadd_record_u_8_u_8(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_record_u_8_u_8(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_u_32(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfBeside? sse_decode_opt_box_autoadd_yf_beside(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_beside(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfBounds? sse_decode_opt_box_autoadd_yf_bounds(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_bounds(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfBy? sse_decode_opt_box_autoadd_yf_by(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_by(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfHit? sse_decode_opt_box_autoadd_yf_hit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_hit(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfKept? sse_decode_opt_box_autoadd_yf_kept(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_kept(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfKnock? sse_decode_opt_box_autoadd_yf_knock(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_knock(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfLink? sse_decode_opt_box_autoadd_yf_link(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_link(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfMove? sse_decode_opt_box_autoadd_yf_move(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_move(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfOn? sse_decode_opt_box_autoadd_yf_on(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_on(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfPlace? sse_decode_opt_box_autoadd_yf_place(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_place(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfRange? sse_decode_opt_box_autoadd_yf_range(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_range(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfRideVehicle? sse_decode_opt_box_autoadd_yf_ride_vehicle(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_ride_vehicle(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfSay? sse_decode_opt_box_autoadd_yf_say(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_say(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfSteep? sse_decode_opt_box_autoadd_yf_steep(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_steep(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfTimes? sse_decode_opt_box_autoadd_yf_times(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_times(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfTurn? sse_decode_opt_box_autoadd_yf_turn(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_turn(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfVehicle? sse_decode_opt_box_autoadd_yf_vehicle(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_vehicle(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  YfVisit? sse_decode_opt_box_autoadd_yf_visit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_yf_visit(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_prim_u_8_strict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  (bool, bool) sse_decode_record_bool_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_bool(deserializer);
+    var var_field1 = sse_decode_bool(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (double, double) sse_decode_record_f_32_f_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_f_32(deserializer);
+    var var_field1 = sse_decode_f_32(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (double, double) sse_decode_record_f_64_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_f_64(deserializer);
+    var var_field1 = sse_decode_f_64(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (double, int, double) sse_decode_record_f_64_u_32_f_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_f_64(deserializer);
+    var var_field1 = sse_decode_u_32(deserializer);
+    var var_field2 = sse_decode_f_64(deserializer);
+    return (var_field0, var_field1, var_field2);
+  }
+
+  @protected
+  (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_i_64(deserializer);
+    var var_field1 = sse_decode_i_64(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (PlatformInt64?, PlatformInt64?)
+  sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_field1 = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (String, String) sse_decode_record_string_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_String(deserializer);
+    var var_field1 = sse_decode_String(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  (int, int) sse_decode_record_u_8_u_8(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_u_8(deserializer);
+    var var_field1 = sse_decode_u_8(deserializer);
+    return (var_field0, var_field1);
+  }
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint32();
   }
 
   @protected
@@ -193,21 +14806,3215 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  int sse_decode_i_32(SseDeserializer deserializer) {
+  BigInt sse_decode_usize(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getInt32();
+    return deserializer.buffer.getBigUint64();
   }
 
   @protected
-  bool sse_decode_bool(SseDeserializer deserializer) {
+  YfAddress sse_decode_yf_address(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getUint8() != 0;
+    var var_house = sse_decode_String(deserializer);
+    var var_street = sse_decode_String(deserializer);
+    var var_area = sse_decode_String(deserializer);
+    var var_city = sse_decode_String(deserializer);
+    var var_country = sse_decode_String(deserializer);
+    var var_line = sse_decode_String(deserializer);
+    return YfAddress(
+      house: var_house,
+      street: var_street,
+      area: var_area,
+      city: var_city,
+      country: var_country,
+      line: var_line,
+    );
+  }
+
+  @protected
+  YfAdvice sse_decode_yf_advice(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_yf_advice_kind(deserializer);
+    var var_at = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_minutes = sse_decode_i_64(deserializer);
+    var var_opens = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return YfAdvice(
+      kind: var_kind,
+      at: var_at,
+      minutes: var_minutes,
+      opens: var_opens,
+    );
+  }
+
+  @protected
+  YfAdviceKind sse_decode_yf_advice_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfAdviceKind.values[inner];
+  }
+
+  @protected
+  YfAlert sse_decode_yf_alert(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_yf_alert_kind(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    return YfAlert(
+      kind: var_kind,
+      lon: var_lon,
+      lat: var_lat,
+      metres: var_metres,
+    );
+  }
+
+  @protected
+  YfAlertKind sse_decode_yf_alert_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfAlertKind.values[inner];
+  }
+
+  @protected
+  YfAngles sse_decode_yf_angles(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_azimuth = sse_decode_f_64(deserializer);
+    var var_height = sse_decode_f_64(deserializer);
+    return YfAngles(azimuth: var_azimuth, height: var_height);
+  }
+
+  @protected
+  YfAnswer sse_decode_yf_answer(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lead = sse_decode_opt_box_autoadd_yf_hit(deserializer);
+    var var_kinds = sse_decode_list_yf_kind(deserializer);
+    var var_near = sse_decode_list_yf_hit(deserializer);
+    var var_far = sse_decode_list_yf_hit(deserializer);
+    var var_understood = sse_decode_list_yf_chip(deserializer);
+    var var_meant = sse_decode_opt_String(deserializer);
+    var var_fromLon = sse_decode_f_64(deserializer);
+    var var_fromLat = sse_decode_f_64(deserializer);
+    var var_cut = sse_decode_bool(deserializer);
+    var var_action = sse_decode_String(deserializer);
+    var var_target = sse_decode_opt_box_autoadd_record_f_64_f_64(deserializer);
+    var var_pages = sse_decode_list_String(deserializer);
+    var var_link = sse_decode_opt_String(deserializer);
+    return YfAnswer(
+      lead: var_lead,
+      kinds: var_kinds,
+      near: var_near,
+      far: var_far,
+      understood: var_understood,
+      meant: var_meant,
+      fromLon: var_fromLon,
+      fromLat: var_fromLat,
+      cut: var_cut,
+      action: var_action,
+      target: var_target,
+      pages: var_pages,
+      link: var_link,
+    );
+  }
+
+  @protected
+  YfArrow sse_decode_yf_arrow(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfArrow.values[inner];
+  }
+
+  @protected
+  YfAsk sse_decode_yf_ask(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_words = sse_decode_String(deserializer);
+    var var_me = sse_decode_opt_box_autoadd_record_f_64_f_64(deserializer);
+    var var_view = sse_decode_yf_bounds(deserializer);
+    var var_when = sse_decode_i_64(deserializer);
+    var var_language = sse_decode_String(deserializer);
+    var var_yours = sse_decode_list_yf_yours(deserializer);
+    var var_only = sse_decode_yf_filter(deserializer);
+    var var_without = sse_decode_list_String(deserializer);
+    var var_pages = sse_decode_list_record_string_string(deserializer);
+    var var_limit = sse_decode_u_32(deserializer);
+    var var_most = sse_decode_u_32(deserializer);
+    return YfAsk(
+      words: var_words,
+      me: var_me,
+      view: var_view,
+      when: var_when,
+      language: var_language,
+      yours: var_yours,
+      only: var_only,
+      without: var_without,
+      pages: var_pages,
+      limit: var_limit,
+      most: var_most,
+    );
+  }
+
+  @protected
+  YfAvoid sse_decode_yf_avoid(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_tolls = sse_decode_bool(deserializer);
+    var var_motorways = sse_decode_bool(deserializer);
+    var var_ferries = sse_decode_bool(deserializer);
+    var var_tunnels = sse_decode_bool(deserializer);
+    var var_unpaved = sse_decode_bool(deserializer);
+    var var_uTurns = sse_decode_bool(deserializer);
+    var var_steep = sse_decode_bool(deserializer);
+    return YfAvoid(
+      tolls: var_tolls,
+      motorways: var_motorways,
+      ferries: var_ferries,
+      tunnels: var_tunnels,
+      unpaved: var_unpaved,
+      uTurns: var_uTurns,
+      steep: var_steep,
+    );
+  }
+
+  @protected
+  YfBeside sse_decode_yf_beside(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    return YfBeside(
+      name: var_name,
+      lon: var_lon,
+      lat: var_lat,
+      metres: var_metres,
+    );
+  }
+
+  @protected
+  YfBounds sse_decode_yf_bounds(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_west = sse_decode_f_64(deserializer);
+    var var_south = sse_decode_f_64(deserializer);
+    var var_east = sse_decode_f_64(deserializer);
+    var var_north = sse_decode_f_64(deserializer);
+    return YfBounds(
+      west: var_west,
+      south: var_south,
+      east: var_east,
+      north: var_north,
+    );
+  }
+
+  @protected
+  YfBuilding sse_decode_yf_building(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_ring = sse_decode_list_record_f_64_f_64(deserializer);
+    var var_base = sse_decode_f_64(deserializer);
+    var var_height = sse_decode_f_64(deserializer);
+    return YfBuilding(ring: var_ring, base: var_base, height: var_height);
+  }
+
+  @protected
+  YfBy sse_decode_yf_by(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfBy.values[inner];
+  }
+
+  @protected
+  YfCare sse_decode_yf_care(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfCare.values[inner];
+  }
+
+  @protected
+  YfChargeStop sse_decode_yf_charge_stop(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_charger = sse_decode_u_32(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_come = sse_decode_f_64(deserializer);
+    var var_leave = sse_decode_f_64(deserializer);
+    var var_seconds = sse_decode_f_64(deserializer);
+    var var_price = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return YfChargeStop(
+      charger: var_charger,
+      metres: var_metres,
+      come: var_come,
+      leave: var_leave,
+      seconds: var_seconds,
+      price: var_price,
+    );
+  }
+
+  @protected
+  YfCharged sse_decode_yf_charged(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_way =
+        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+          deserializer,
+        );
+    var var_stops = sse_decode_list_yf_charge_stop(deserializer);
+    var var_arrive = sse_decode_f_64(deserializer);
+    var var_seconds = sse_decode_f_64(deserializer);
+    return YfCharged(
+      way: var_way,
+      stops: var_stops,
+      arrive: var_arrive,
+      seconds: var_seconds,
+    );
+  }
+
+  @protected
+  YfCharger sse_decode_yf_charger(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_kw = sse_decode_f_64(deserializer);
+    var var_plugs = sse_decode_list_String(deserializer);
+    var var_price = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return YfCharger(
+      lon: var_lon,
+      lat: var_lat,
+      kw: var_kw,
+      plugs: var_plugs,
+      price: var_price,
+    );
+  }
+
+  @protected
+  YfCharging sse_decode_yf_charging(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_start = sse_decode_f_64(deserializer);
+    var var_lowest = sse_decode_f_64(deserializer);
+    var var_arrive = sse_decode_f_64(deserializer);
+    var var_mostKw = sse_decode_f_64(deserializer);
+    var var_weather = sse_decode_yf_weather(deserializer);
+    return YfCharging(
+      start: var_start,
+      lowest: var_lowest,
+      arrive: var_arrive,
+      mostKw: var_mostKw,
+      weather: var_weather,
+    );
+  }
+
+  @protected
+  YfChip sse_decode_yf_chip(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_what = sse_decode_String(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    var var_number = sse_decode_f_64(deserializer);
+    return YfChip(
+      id: var_id,
+      what: var_what,
+      text: var_text,
+      number: var_number,
+    );
+  }
+
+  @protected
+  YfClass sse_decode_yf_class(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfClass.values[inner];
+  }
+
+  @protected
+  YfClimb sse_decode_yf_climb(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_up = sse_decode_f_64(deserializer);
+    var var_down = sse_decode_f_64(deserializer);
+    return YfClimb(up: var_up, down: var_down);
+  }
+
+  @protected
+  YfCost sse_decode_yf_cost(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fuel = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_fuelMoney = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_toll = sse_decode_bool(deserializer);
+    var var_tollMoney = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_parking = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_sum = sse_decode_f_64(deserializer);
+    var var_whole = sse_decode_bool(deserializer);
+    return YfCost(
+      fuel: var_fuel,
+      fuelMoney: var_fuelMoney,
+      toll: var_toll,
+      tollMoney: var_tollMoney,
+      parking: var_parking,
+      sum: var_sum,
+      whole: var_whole,
+    );
+  }
+
+  @protected
+  YfDayHours sse_decode_yf_day_hours(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_date = sse_decode_i_64(deserializer);
+    var var_spans = sse_decode_list_yf_span(deserializer);
+    var var_holiday = sse_decode_yf_holiday(deserializer);
+    return YfDayHours(date: var_date, spans: var_spans, holiday: var_holiday);
+  }
+
+  @protected
+  YfDayPart sse_decode_yf_day_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_visit = sse_decode_opt_box_autoadd_yf_visit(deserializer);
+    var var_trip = sse_decode_opt_box_autoadd_yf_move(deserializer);
+    return YfDayPart(visit: var_visit, trip: var_trip);
+  }
+
+  @protected
+  YfDrawForm sse_decode_yf_draw_form(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfDrawForm.values[inner];
+  }
+
+  @protected
+  YfDrawn sse_decode_yf_drawn(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_way =
+        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+          deserializer,
+        );
+    var var_wanted = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_off = sse_decode_f_64(deserializer);
+    return YfDrawn(way: var_way, wanted: var_wanted, off: var_off);
+  }
+
+  @protected
+  YfError sse_decode_yf_error(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_code = sse_decode_String(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    return YfError(code: var_code, text: var_text);
+  }
+
+  @protected
+  YfFileForm sse_decode_yf_file_form(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfFileForm.values[inner];
+  }
+
+  @protected
+  YfFileLine sse_decode_yf_file_line(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    var var_color = sse_decode_String(deserializer);
+    var var_isPlan = sse_decode_bool(deserializer);
+    var var_parts = sse_decode_list_list_yf_step(deserializer);
+    return YfFileLine(
+      name: var_name,
+      text: var_text,
+      color: var_color,
+      isPlan: var_isPlan,
+      parts: var_parts,
+    );
+  }
+
+  @protected
+  YfFill sse_decode_yf_fill(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_km = sse_decode_f_64(deserializer);
+    var var_units = sse_decode_f_64(deserializer);
+    var var_money = sse_decode_f_64(deserializer);
+    var var_full = sse_decode_bool(deserializer);
+    return YfFill(
+      km: var_km,
+      units: var_units,
+      money: var_money,
+      full: var_full,
+    );
+  }
+
+  @protected
+  YfFilter sse_decode_yf_filter(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_flags = sse_decode_list_String(deserializer);
+    var var_open = sse_decode_bool(deserializer);
+    var var_kinds = sse_decode_list_String(deserializer);
+    var var_shape = sse_decode_opt_String(deserializer);
+    return YfFilter(
+      flags: var_flags,
+      open: var_open,
+      kinds: var_kinds,
+      shape: var_shape,
+    );
+  }
+
+  @protected
+  YfFix sse_decode_yf_fix(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_when = sse_decode_f_64(deserializer);
+    var var_off = sse_decode_f_64(deserializer);
+    var var_speed = sse_decode_f_64(deserializer);
+    var var_heading = sse_decode_f_64(deserializer);
+    return YfFix(
+      lon: var_lon,
+      lat: var_lat,
+      when: var_when,
+      off: var_off,
+      speed: var_speed,
+      heading: var_heading,
+    );
+  }
+
+  @protected
+  YfFlag sse_decode_yf_flag(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_icon = sse_decode_String(deserializer);
+    return YfFlag(id: var_id, icon: var_icon);
+  }
+
+  @protected
+  YfForm sse_decode_yf_form(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfForm.values[inner];
+  }
+
+  @protected
+  YfFuel sse_decode_yf_fuel(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfFuel.values[inner];
+  }
+
+  @protected
+  YfGuideWays sse_decode_yf_guide_ways(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_units = sse_decode_yf_units(deserializer);
+    var var_level = sse_decode_yf_level(deserializer);
+    var var_country = sse_decode_String(deserializer);
+    var var_alerts = sse_decode_bool(deserializer);
+    return YfGuideWays(
+      units: var_units,
+      level: var_level,
+      country: var_country,
+      alerts: var_alerts,
+    );
+  }
+
+  @protected
+  YfHard sse_decode_yf_hard(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfHard.values[inner];
+  }
+
+  @protected
+  YfHardness sse_decode_yf_hardness(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_f_64(deserializer);
+    var var_to = sse_decode_f_64(deserializer);
+    var var_slope = sse_decode_f_64(deserializer);
+    var var_climb = sse_decode_yf_hard(deserializer);
+    var var_surface = sse_decode_yf_hard(deserializer);
+    var var_traffic = sse_decode_yf_hard(deserializer);
+    return YfHardness(
+      from: var_from,
+      to: var_to,
+      slope: var_slope,
+      climb: var_climb,
+      surface: var_surface,
+      traffic: var_traffic,
+    );
+  }
+
+  @protected
+  YfHeightAt sse_decode_yf_height_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_along = sse_decode_f_64(deserializer);
+    var var_height = sse_decode_f_64(deserializer);
+    return YfHeightAt(along: var_along, height: var_height);
+  }
+
+  @protected
+  YfHit sse_decode_yf_hit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_place = sse_decode_yf_place(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_more = sse_decode_list_prim_i_64_strict(deserializer);
+    var var_why = sse_decode_yf_why(deserializer);
+    var var_beside = sse_decode_opt_box_autoadd_yf_beside(deserializer);
+    return YfHit(
+      place: var_place,
+      metres: var_metres,
+      more: var_more,
+      why: var_why,
+      beside: var_beside,
+    );
+  }
+
+  @protected
+  YfHoliday sse_decode_yf_holiday(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfHoliday.values[inner];
+  }
+
+  @protected
+  YfKept sse_decode_yf_kept(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_bytes = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_when = sse_decode_i_64(deserializer);
+    return YfKept(bytes: var_bytes, when: var_when);
+  }
+
+  @protected
+  YfKind sse_decode_yf_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_icon = sse_decode_String(deserializer);
+    var var_group = sse_decode_String(deserializer);
+    return YfKind(
+      id: var_id,
+      title: var_title,
+      icon: var_icon,
+      group: var_group,
+    );
+  }
+
+  @protected
+  YfKnock sse_decode_yf_knock(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfKnock.values[inner];
+  }
+
+  @protected
+  YfKnown sse_decode_yf_known(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_known = sse_decode_f_64(deserializer);
+    var var_all = sse_decode_f_64(deserializer);
+    return YfKnown(known: var_known, all: var_all);
+  }
+
+  @protected
+  YfLand sse_decode_yf_land(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_code = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_km2 = sse_decode_f_64(deserializer);
+    return YfLand(code: var_code, name: var_name, km2: var_km2);
+  }
+
+  @protected
+  YfLane sse_decode_yf_lane(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_arrows = sse_decode_list_yf_arrow(deserializer);
+    var var_good = sse_decode_bool(deserializer);
+    return YfLane(arrows: var_arrows, good: var_good);
+  }
+
+  @protected
+  YfLearnt sse_decode_yf_learnt(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_record_f_64_f_64(deserializer);
+    var var_to = sse_decode_record_f_64_f_64(deserializer);
+    var var_factor = sse_decode_f_64(deserializer);
+    return YfLearnt(from: var_from, to: var_to, factor: var_factor);
+  }
+
+  @protected
+  YfLeave sse_decode_yf_leave(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_vehicle = sse_decode_yf_ride_vehicle(deserializer);
+    var var_sign = sse_decode_String(deserializer);
+    var var_when = sse_decode_i_64(deserializer);
+    var var_stop = sse_decode_String(deserializer);
+    var var_platform = sse_decode_String(deserializer);
+    var var_about = sse_decode_u_32(deserializer);
+    var var_first = sse_decode_bool(deserializer);
+    var var_last = sse_decode_bool(deserializer);
+    return YfLeave(
+      vehicle: var_vehicle,
+      sign: var_sign,
+      when: var_when,
+      stop: var_stop,
+      platform: var_platform,
+      about: var_about,
+      first: var_first,
+      last: var_last,
+    );
+  }
+
+  @protected
+  YfLeg sse_decode_yf_leg(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_u_32(deserializer);
+    var var_to = sse_decode_u_32(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_seconds = sse_decode_f_64(deserializer);
+    var var_silent = sse_decode_bool(deserializer);
+    return YfLeg(
+      from: var_from,
+      to: var_to,
+      metres: var_metres,
+      seconds: var_seconds,
+      silent: var_silent,
+    );
+  }
+
+  @protected
+  YfLevel sse_decode_yf_level(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfLevel.values[inner];
+  }
+
+  @protected
+  YfLight sse_decode_yf_light(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_group = sse_decode_String(deserializer);
+    var var_sort = sse_decode_yf_light_sort(deserializer);
+    var var_angles = sse_decode_yf_angles(deserializer);
+    var var_magnitude = sse_decode_f_64(deserializer);
+    return YfLight(
+      name: var_name,
+      group: var_group,
+      sort: var_sort,
+      angles: var_angles,
+      magnitude: var_magnitude,
+    );
+  }
+
+  @protected
+  YfLightSort sse_decode_yf_light_sort(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfLightSort.values[inner];
+  }
+
+  @protected
+  YfLineAbout sse_decode_yf_line_about(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    var var_color = sse_decode_String(deserializer);
+    var var_isPlan = sse_decode_bool(deserializer);
+    var var_points = sse_decode_i_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_up = sse_decode_f_64(deserializer);
+    var var_down = sse_decode_f_64(deserializer);
+    var var_lowest = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_highest = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_from = sse_decode_i_64(deserializer);
+    var var_to = sse_decode_i_64(deserializer);
+    var var_moving = sse_decode_i_64(deserializer);
+    return YfLineAbout(
+      name: var_name,
+      text: var_text,
+      color: var_color,
+      isPlan: var_isPlan,
+      points: var_points,
+      metres: var_metres,
+      up: var_up,
+      down: var_down,
+      lowest: var_lowest,
+      highest: var_highest,
+      from: var_from,
+      to: var_to,
+      moving: var_moving,
+    );
+  }
+
+  @protected
+  YfLink sse_decode_yf_link(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_what = sse_decode_String(deserializer);
+    var var_at = sse_decode_opt_box_autoadd_record_f_64_f_64(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    var var_id = sse_decode_i_64(deserializer);
+    return YfLink(what: var_what, at: var_at, text: var_text, id: var_id);
+  }
+
+  @protected
+  YfMark sse_decode_yf_mark(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    var var_color = sse_decode_String(deserializer);
+    var var_sign = sse_decode_String(deserializer);
+    var var_height = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_when = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_link = sse_decode_String(deserializer);
+    return YfMark(
+      lon: var_lon,
+      lat: var_lat,
+      name: var_name,
+      text: var_text,
+      color: var_color,
+      sign: var_sign,
+      height: var_height,
+      when: var_when,
+      link: var_link,
+    );
+  }
+
+  @protected
+  YfMatched sse_decode_yf_matched(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_on_ = sse_decode_list_opt_box_autoadd_yf_on(deserializer);
+    var var_lines = sse_decode_list_list_prim_f_64_strict(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    return YfMatched(on_: var_on_, lines: var_lines, metres: var_metres);
+  }
+
+  @protected
+  YfModelWish sse_decode_yf_model_wish(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_side = sse_decode_f_64(deserializer);
+    var var_plate = sse_decode_f_64(deserializer);
+    var var_higher = sse_decode_f_64(deserializer);
+    return YfModelWish(side: var_side, plate: var_plate, higher: var_higher);
+  }
+
+  @protected
+  YfMoon sse_decode_yf_moon(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_angles = sse_decode_yf_angles(deserializer);
+    var var_lit = sse_decode_f_64(deserializer);
+    var var_age = sse_decode_f_64(deserializer);
+    var var_phase = sse_decode_yf_phase(deserializer);
+    var var_km = sse_decode_f_64(deserializer);
+    var var_litSide = sse_decode_f_64(deserializer);
+    return YfMoon(
+      angles: var_angles,
+      lit: var_lit,
+      age: var_age,
+      phase: var_phase,
+      km: var_km,
+      litSide: var_litSide,
+    );
+  }
+
+  @protected
+  YfMove sse_decode_yf_move(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_i_64(deserializer);
+    var var_to = sse_decode_i_64(deserializer);
+    var var_line = sse_decode_list_record_f_64_f_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_by = sse_decode_yf_moved_by(deserializer);
+    var var_sure = sse_decode_f_64(deserializer);
+    return YfMove(
+      from: var_from,
+      to: var_to,
+      line: var_line,
+      metres: var_metres,
+      by: var_by,
+      sure: var_sure,
+    );
+  }
+
+  @protected
+  YfMovedBy sse_decode_yf_moved_by(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfMovedBy.values[inner];
+  }
+
+  @protected
+  YfNear sse_decode_yf_near(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_place = sse_decode_yf_place(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    return YfNear(place: var_place, metres: var_metres);
+  }
+
+  @protected
+  YfNow sse_decode_yf_now(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_heading = sse_decode_f_64(deserializer);
+    var var_gone = sse_decode_f_64(deserializer);
+    var var_left = sse_decode_f_64(deserializer);
+    var var_secondsLeft = sse_decode_f_64(deserializer);
+    var var_arrive = sse_decode_i_64(deserializer);
+    var var_turn = sse_decode_yf_turn(deserializer);
+    var var_then = sse_decode_opt_box_autoadd_yf_turn(deserializer);
+    var var_lanes = sse_decode_list_yf_lane(deserializer);
+    var var_limit = sse_decode_opt_box_autoadd_u_32(deserializer);
+    var var_limitIsUsual = sse_decode_bool(deserializer);
+    var var_speed = sse_decode_f_64(deserializer);
+    var var_tooFast = sse_decode_bool(deserializer);
+    var var_ahead = sse_decode_list_yf_alert(deserializer);
+    var var_say = sse_decode_opt_box_autoadd_yf_say(deserializer);
+    var var_offWay = sse_decode_bool(deserializer);
+    var var_guessed = sse_decode_bool(deserializer);
+    var var_leg = sse_decode_u_32(deserializer);
+    var var_arrived = sse_decode_bool(deserializer);
+    return YfNow(
+      lon: var_lon,
+      lat: var_lat,
+      heading: var_heading,
+      gone: var_gone,
+      left: var_left,
+      secondsLeft: var_secondsLeft,
+      arrive: var_arrive,
+      turn: var_turn,
+      then: var_then,
+      lanes: var_lanes,
+      limit: var_limit,
+      limitIsUsual: var_limitIsUsual,
+      speed: var_speed,
+      tooFast: var_tooFast,
+      ahead: var_ahead,
+      say: var_say,
+      offWay: var_offWay,
+      guessed: var_guessed,
+      leg: var_leg,
+      arrived: var_arrived,
+    );
+  }
+
+  @protected
+  YfOn sse_decode_yf_on(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_off = sse_decode_f_64(deserializer);
+    var var_heading = sse_decode_f_64(deserializer);
+    var var_kind = sse_decode_yf_street_kind(deserializer);
+    var var_limit = sse_decode_u_32(deserializer);
+    var var_bridge = sse_decode_bool(deserializer);
+    var var_tunnel = sse_decode_bool(deserializer);
+    var var_from = sse_decode_record_f_64_f_64(deserializer);
+    var var_to = sse_decode_record_f_64_f_64(deserializer);
+    return YfOn(
+      lon: var_lon,
+      lat: var_lat,
+      off: var_off,
+      heading: var_heading,
+      kind: var_kind,
+      limit: var_limit,
+      bridge: var_bridge,
+      tunnel: var_tunnel,
+      from: var_from,
+      to: var_to,
+    );
+  }
+
+  @protected
+  YfOpen sse_decode_yf_open(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfOpen.values[inner];
+  }
+
+  @protected
+  YfPart sse_decode_yf_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_from = sse_decode_i_64(deserializer);
+    var var_size = sse_decode_i_64(deserializer);
+    return YfPart(name: var_name, from: var_from, size: var_size);
+  }
+
+  @protected
+  YfPeak sse_decode_yf_peak(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_i_64(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_height = sse_decode_f_64(deserializer);
+    var var_known = sse_decode_f_64(deserializer);
+    return YfPeak(
+      id: var_id,
+      name: var_name,
+      lon: var_lon,
+      lat: var_lat,
+      height: var_height,
+      known: var_known,
+    );
+  }
+
+  @protected
+  YfPeakSeen sse_decode_yf_peak_seen(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_peak = sse_decode_yf_peak(deserializer);
+    var var_angles = sse_decode_yf_angles(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    return YfPeakSeen(peak: var_peak, angles: var_angles, metres: var_metres);
+  }
+
+  @protected
+  YfPhase sse_decode_yf_phase(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfPhase.values[inner];
+  }
+
+  @protected
+  YfPiece sse_decode_yf_piece(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_u_32(deserializer);
+    var var_to = sse_decode_u_32(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_seconds = sse_decode_f_64(deserializer);
+    var var_kind = sse_decode_yf_street_kind(deserializer);
+    var var_link = sse_decode_bool(deserializer);
+    var var_surface = sse_decode_yf_surface(deserializer);
+    var var_limit = sse_decode_u_32(deserializer);
+    var var_lit = sse_decode_opt_box_autoadd_bool(deserializer);
+    var var_toll = sse_decode_bool(deserializer);
+    var var_bridge = sse_decode_bool(deserializer);
+    var var_tunnel = sse_decode_bool(deserializer);
+    var var_noise = sse_decode_u_32(deserializer);
+    var var_traffic = sse_decode_u_32(deserializer);
+    var var_green = sse_decode_u_32(deserializer);
+    var var_town = sse_decode_u_32(deserializer);
+    var var_lanes = sse_decode_u_32(deserializer);
+    var var_slope = sse_decode_f_64(deserializer);
+    return YfPiece(
+      from: var_from,
+      to: var_to,
+      metres: var_metres,
+      seconds: var_seconds,
+      kind: var_kind,
+      link: var_link,
+      surface: var_surface,
+      limit: var_limit,
+      lit: var_lit,
+      toll: var_toll,
+      bridge: var_bridge,
+      tunnel: var_tunnel,
+      noise: var_noise,
+      traffic: var_traffic,
+      green: var_green,
+      town: var_town,
+      lanes: var_lanes,
+      slope: var_slope,
+    );
+  }
+
+  @protected
+  YfPieceAt sse_decode_yf_piece_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_z = sse_decode_u_8(deserializer);
+    var var_x = sse_decode_u_32(deserializer);
+    var var_y = sse_decode_u_32(deserializer);
+    var var_bytes = sse_decode_list_prim_u_8_strict(deserializer);
+    return YfPieceAt(z: var_z, x: var_x, y: var_y, bytes: var_bytes);
+  }
+
+  @protected
+  YfPieceId sse_decode_yf_piece_id(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_z = sse_decode_u_8(deserializer);
+    var var_x = sse_decode_u_32(deserializer);
+    var var_y = sse_decode_u_32(deserializer);
+    return YfPieceId(z: var_z, x: var_x, y: var_y);
+  }
+
+  @protected
+  YfPieceStep sse_decode_yf_piece_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_need = sse_decode_list_yf_range(deserializer);
+    var var_done = sse_decode_bool(deserializer);
+    var var_at = sse_decode_opt_box_autoadd_yf_range(deserializer);
+    return YfPieceStep(need: var_need, done: var_done, at: var_at);
+  }
+
+  @protected
+  YfPiecesStep sse_decode_yf_pieces_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_need = sse_decode_list_yf_range(deserializer);
+    var var_pieces =
+        sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+          deserializer,
+        );
+    return YfPiecesStep(need: var_need, pieces: var_pieces);
+  }
+
+  @protected
+  YfPlace sse_decode_yf_place(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_i_64(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_names = sse_decode_list_record_string_string(deserializer);
+    var var_kind = sse_decode_String(deserializer);
+    var var_icon = sse_decode_String(deserializer);
+    var var_group = sse_decode_String(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_known = sse_decode_f_32(deserializer);
+    var var_flags = sse_decode_list_String(deserializer);
+    var var_area = sse_decode_String(deserializer);
+    var var_street = sse_decode_String(deserializer);
+    var var_house = sse_decode_String(deserializer);
+    var var_postcode = sse_decode_String(deserializer);
+    var var_phone = sse_decode_String(deserializer);
+    var var_website = sse_decode_String(deserializer);
+    var var_hours = sse_decode_String(deserializer);
+    var var_brand = sse_decode_String(deserializer);
+    var var_wikidata = sse_decode_String(deserializer);
+    var var_more = sse_decode_list_record_string_string(deserializer);
+    var var_source = sse_decode_String(deserializer);
+    var var_fromOverture = sse_decode_list_String(deserializer);
+    return YfPlace(
+      id: var_id,
+      name: var_name,
+      names: var_names,
+      kind: var_kind,
+      icon: var_icon,
+      group: var_group,
+      lon: var_lon,
+      lat: var_lat,
+      known: var_known,
+      flags: var_flags,
+      area: var_area,
+      street: var_street,
+      house: var_house,
+      postcode: var_postcode,
+      phone: var_phone,
+      website: var_website,
+      hours: var_hours,
+      brand: var_brand,
+      wikidata: var_wikidata,
+      more: var_more,
+      source: var_source,
+      fromOverture: var_fromOverture,
+    );
+  }
+
+  @protected
+  YfPrayerMethod sse_decode_yf_prayer_method(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fajr = sse_decode_f_64(deserializer);
+    var var_isha = sse_decode_f_64(deserializer);
+    var var_ishaMinutes = sse_decode_f_64(deserializer);
+    var var_maghrib = sse_decode_f_64(deserializer);
+    var var_lateAsr = sse_decode_bool(deserializer);
+    return YfPrayerMethod(
+      fajr: var_fajr,
+      isha: var_isha,
+      ishaMinutes: var_ishaMinutes,
+      maghrib: var_maghrib,
+      lateAsr: var_lateAsr,
+    );
+  }
+
+  @protected
+  YfPrayers sse_decode_yf_prayers(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fajr = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_sunrise = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_dhuhr = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_asr = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_maghrib = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_isha = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return YfPrayers(
+      fajr: var_fajr,
+      sunrise: var_sunrise,
+      dhuhr: var_dhuhr,
+      asr: var_asr,
+      maghrib: var_maghrib,
+      isha: var_isha,
+    );
+  }
+
+  @protected
+  YfPrices sse_decode_yf_prices(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fuel = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_tollKm = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_parking = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return YfPrices(fuel: var_fuel, tollKm: var_tollKm, parking: var_parking);
+  }
+
+  @protected
+  YfProgress sse_decode_yf_progress(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_done = sse_decode_i_64(deserializer);
+    var var_all = sse_decode_i_64(deserializer);
+    return YfProgress(done: var_done, all: var_all);
+  }
+
+  @protected
+  YfRange sse_decode_yf_range(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_i_64(deserializer);
+    var var_to = sse_decode_i_64(deserializer);
+    return YfRange(from: var_from, to: var_to);
+  }
+
+  @protected
+  YfReached sse_decode_yf_reached(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_line = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_from = sse_decode_f_64(deserializer);
+    var var_to = sse_decode_f_64(deserializer);
+    return YfReached(line: var_line, from: var_from, to: var_to);
+  }
+
+  @protected
+  YfRide sse_decode_yf_ride(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_parts = sse_decode_list_yf_ride_part(deserializer);
+    var var_leave = sse_decode_i_64(deserializer);
+    var var_arrive = sse_decode_i_64(deserializer);
+    var var_changes = sse_decode_u_32(deserializer);
+    var var_walkMetres = sse_decode_f_64(deserializer);
+    var var_price = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_currency = sse_decode_String(deserializer);
+    return YfRide(
+      parts: var_parts,
+      leave: var_leave,
+      arrive: var_arrive,
+      changes: var_changes,
+      walkMetres: var_walkMetres,
+      price: var_price,
+      currency: var_currency,
+    );
+  }
+
+  @protected
+  YfRideAsk sse_decode_yf_ride_ask(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_record_f_64_f_64(deserializer);
+    var var_to = sse_decode_record_f_64_f_64(deserializer);
+    var var_when = sse_decode_i_64(deserializer);
+    var var_arriveBy = sse_decode_bool(deserializer);
+    var var_care = sse_decode_yf_care(deserializer);
+    var var_firstByBike = sse_decode_bool(deserializer);
+    var var_lastByBike = sse_decode_bool(deserializer);
+    var var_without = sse_decode_list_yf_class(deserializer);
+    var var_wheels = sse_decode_bool(deserializer);
+    return YfRideAsk(
+      from: var_from,
+      to: var_to,
+      when: var_when,
+      arriveBy: var_arriveBy,
+      care: var_care,
+      firstByBike: var_firstByBike,
+      lastByBike: var_lastByBike,
+      without: var_without,
+      wheels: var_wheels,
+    );
+  }
+
+  @protected
+  YfRidePart sse_decode_yf_ride_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_by = sse_decode_yf_by(deserializer);
+    var var_leave = sse_decode_i_64(deserializer);
+    var var_arrive = sse_decode_i_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_line = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_vehicle = sse_decode_opt_box_autoadd_yf_ride_vehicle(deserializer);
+    var var_sign = sse_decode_String(deserializer);
+    var var_stops = sse_decode_list_yf_ride_stop(deserializer);
+    var var_about = sse_decode_u_32(deserializer);
+    var var_last = sse_decode_bool(deserializer);
+    var var_door = sse_decode_String(deserializer);
+    return YfRidePart(
+      by: var_by,
+      leave: var_leave,
+      arrive: var_arrive,
+      metres: var_metres,
+      line: var_line,
+      vehicle: var_vehicle,
+      sign: var_sign,
+      stops: var_stops,
+      about: var_about,
+      last: var_last,
+      door: var_door,
+    );
+  }
+
+  @protected
+  YfRideStop sse_decode_yf_ride_stop(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_platform = sse_decode_String(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_come = sse_decode_i_64(deserializer);
+    var var_go = sse_decode_i_64(deserializer);
+    return YfRideStop(
+      id: var_id,
+      name: var_name,
+      platform: var_platform,
+      lon: var_lon,
+      lat: var_lat,
+      come: var_come,
+      go: var_go,
+    );
+  }
+
+  @protected
+  YfRideVehicle sse_decode_yf_ride_vehicle(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_line = sse_decode_String(deserializer);
+    var var_long = sse_decode_String(deserializer);
+    var var_colour = sse_decode_opt_box_autoadd_u_32(deserializer);
+    var var_class_ = sse_decode_yf_class(deserializer);
+    var var_agency = sse_decode_String(deserializer);
+    return YfRideVehicle(
+      line: var_line,
+      long: var_long,
+      colour: var_colour,
+      class_: var_class_,
+      agency: var_agency,
+    );
+  }
+
+  @protected
+  YfRuns sse_decode_yf_runs(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_vehicle = sse_decode_yf_ride_vehicle(deserializer);
+    var var_sign = sse_decode_String(deserializer);
+    var var_first = sse_decode_i_64(deserializer);
+    var var_last = sse_decode_i_64(deserializer);
+    return YfRuns(
+      vehicle: var_vehicle,
+      sign: var_sign,
+      first: var_first,
+      last: var_last,
+    );
+  }
+
+  @protected
+  YfSay sse_decode_yf_say(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_text = sse_decode_String(deserializer);
+    var var_kind = sse_decode_yf_say_kind(deserializer);
+    var var_knock = sse_decode_opt_box_autoadd_yf_knock(deserializer);
+    return YfSay(text: var_text, kind: var_kind, knock: var_knock);
+  }
+
+  @protected
+  YfSayKind sse_decode_yf_say_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfSayKind.values[inner];
+  }
+
+  @protected
+  YfSeenAt sse_decode_yf_seen_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_when = sse_decode_f_64(deserializer);
+    var var_off = sse_decode_f_64(deserializer);
+    var var_speed = sse_decode_f_64(deserializer);
+    return YfSeenAt(
+      lon: var_lon,
+      lat: var_lat,
+      when: var_when,
+      off: var_off,
+      speed: var_speed,
+    );
+  }
+
+  @protected
+  YfSizeStep sse_decode_yf_size_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_need = sse_decode_list_yf_range(deserializer);
+    var var_done = sse_decode_bool(deserializer);
+    var var_bytes = sse_decode_i_64(deserializer);
+    return YfSizeStep(need: var_need, done: var_done, bytes: var_bytes);
+  }
+
+  @protected
+  YfSpan sse_decode_yf_span(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_i_64(deserializer);
+    var var_to = sse_decode_i_64(deserializer);
+    var var_open = sse_decode_yf_open(deserializer);
+    var var_note = sse_decode_String(deserializer);
+    return YfSpan(from: var_from, to: var_to, open: var_open, note: var_note);
+  }
+
+  @protected
+  YfStation sse_decode_yf_station(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_vehicles = sse_decode_list_yf_ride_vehicle(deserializer);
+    return YfStation(
+      id: var_id,
+      name: var_name,
+      lon: var_lon,
+      lat: var_lat,
+      metres: var_metres,
+      vehicles: var_vehicles,
+    );
+  }
+
+  @protected
+  YfSteep sse_decode_yf_steep(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_degrees = sse_decode_f_64(deserializer);
+    var var_down = sse_decode_f_64(deserializer);
+    return YfSteep(degrees: var_degrees, down: var_down);
+  }
+
+  @protected
+  YfStep sse_decode_yf_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_height = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_when = sse_decode_i_64(deserializer);
+    var var_heart = sse_decode_u_8(deserializer);
+    return YfStep(
+      lon: var_lon,
+      lat: var_lat,
+      height: var_height,
+      when: var_when,
+      heart: var_heart,
+    );
+  }
+
+  @protected
+  YfStopAt sse_decode_yf_stop_at(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    return YfStopAt(lon: var_lon, lat: var_lat, metres: var_metres);
+  }
+
+  @protected
+  YfStreetKind sse_decode_yf_street_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfStreetKind.values[inner];
+  }
+
+  @protected
+  YfSunDay sse_decode_yf_sun_day(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_rise = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_set_ = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_riseAt = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_setAt = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_noon = sse_decode_i_64(deserializer);
+    var var_highest = sse_decode_f_64(deserializer);
+    var var_dawn = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_dusk = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_nightEnds = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_nightBegins = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_goldenMorning = sse_decode_opt_box_autoadd_yf_times(deserializer);
+    var var_goldenEvening = sse_decode_opt_box_autoadd_yf_times(deserializer);
+    var var_blueMorning = sse_decode_opt_box_autoadd_yf_times(deserializer);
+    var var_blueEvening = sse_decode_opt_box_autoadd_yf_times(deserializer);
+    var var_light = sse_decode_i_64(deserializer);
+    var var_alwaysUp = sse_decode_bool(deserializer);
+    var var_alwaysDown = sse_decode_bool(deserializer);
+    return YfSunDay(
+      rise: var_rise,
+      set_: var_set_,
+      riseAt: var_riseAt,
+      setAt: var_setAt,
+      noon: var_noon,
+      highest: var_highest,
+      dawn: var_dawn,
+      dusk: var_dusk,
+      nightEnds: var_nightEnds,
+      nightBegins: var_nightBegins,
+      goldenMorning: var_goldenMorning,
+      goldenEvening: var_goldenEvening,
+      blueMorning: var_blueMorning,
+      blueEvening: var_blueEvening,
+      light: var_light,
+      alwaysUp: var_alwaysUp,
+      alwaysDown: var_alwaysDown,
+    );
+  }
+
+  @protected
+  YfSurface sse_decode_yf_surface(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfSurface.values[inner];
+  }
+
+  @protected
+  YfTimes sse_decode_yf_times(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_i_64(deserializer);
+    var var_to = sse_decode_i_64(deserializer);
+    return YfTimes(from: var_from, to: var_to);
+  }
+
+  @protected
+  YfTrip sse_decode_yf_trip(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_stops = sse_decode_list_record_f_64_f_64(deserializer);
+    var var_silent = sse_decode_list_bool(deserializer);
+    var var_by = sse_decode_yf_by(deserializer);
+    var var_wish = sse_decode_yf_wish(deserializer);
+    var var_avoid = sse_decode_yf_avoid(deserializer);
+    var var_vehicle = sse_decode_opt_box_autoadd_yf_vehicle(deserializer);
+    var var_blocked = sse_decode_list_list_record_f_64_f_64(deserializer);
+    var var_when = sse_decode_i_64(deserializer);
+    var var_heading = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_most = sse_decode_u_32(deserializer);
+    var var_visited = sse_decode_list_list_prim_f_64_strict(deserializer);
+    var var_learnt = sse_decode_list_yf_learnt(deserializer);
+    var var_steepest = sse_decode_f_64(deserializer);
+    return YfTrip(
+      stops: var_stops,
+      silent: var_silent,
+      by: var_by,
+      wish: var_wish,
+      avoid: var_avoid,
+      vehicle: var_vehicle,
+      blocked: var_blocked,
+      when: var_when,
+      heading: var_heading,
+      most: var_most,
+      visited: var_visited,
+      learnt: var_learnt,
+      steepest: var_steepest,
+    );
+  }
+
+  @protected
+  YfTurn sse_decode_yf_turn(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_index = sse_decode_u_32(deserializer);
+    var var_step = sse_decode_yf_step(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_seconds = sse_decode_f_64(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    return YfTurn(
+      index: var_index,
+      step: var_step,
+      metres: var_metres,
+      seconds: var_seconds,
+      text: var_text,
+    );
+  }
+
+  @protected
+  YfUnits sse_decode_yf_units(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfUnits.values[inner];
+  }
+
+  @protected
+  YfVehicle sse_decode_yf_vehicle(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_yf_vehicle_kind(deserializer);
+    var var_height = sse_decode_f_64(deserializer);
+    var var_width = sse_decode_f_64(deserializer);
+    var var_length = sse_decode_f_64(deserializer);
+    var var_weight = sse_decode_f_64(deserializer);
+    var var_top = sse_decode_f_64(deserializer);
+    var var_fuel = sse_decode_yf_fuel(deserializer);
+    var var_per100 = sse_decode_f_64(deserializer);
+    var var_holds = sse_decode_f_64(deserializer);
+    var var_plugs = sse_decode_list_String(deserializer);
+    return YfVehicle(
+      kind: var_kind,
+      height: var_height,
+      width: var_width,
+      length: var_length,
+      weight: var_weight,
+      top: var_top,
+      fuel: var_fuel,
+      per100: var_per100,
+      holds: var_holds,
+      plugs: var_plugs,
+    );
+  }
+
+  @protected
+  YfVehicleKind sse_decode_yf_vehicle_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfVehicleKind.values[inner];
+  }
+
+  @protected
+  YfVisit sse_decode_yf_visit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_from = sse_decode_i_64(deserializer);
+    var var_to = sse_decode_i_64(deserializer);
+    return YfVisit(lon: var_lon, lat: var_lat, from: var_from, to: var_to);
+  }
+
+  @protected
+  YfWayAbout sse_decode_yf_way_about(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_by = sse_decode_yf_by(deserializer);
+    var var_wish = sse_decode_yf_wish(deserializer);
+    var var_metres = sse_decode_f_64(deserializer);
+    var var_seconds = sse_decode_f_64(deserializer);
+    var var_climb = sse_decode_f_64(deserializer);
+    var var_descent = sse_decode_f_64(deserializer);
+    var var_why = sse_decode_yf_way_why(deserializer);
+    var var_amount = sse_decode_f_64(deserializer);
+    var var_shade = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_loud = sse_decode_f_64(deserializer);
+    var var_turns = sse_decode_u_32(deserializer);
+    var var_toll = sse_decode_bool(deserializer);
+    var var_tollMetres = sse_decode_f_64(deserializer);
+    var var_motorway = sse_decode_bool(deserializer);
+    var var_ferry = sse_decode_bool(deserializer);
+    var var_tunnel = sse_decode_bool(deserializer);
+    var var_unpavedMetres = sse_decode_f_64(deserializer);
+    var var_steps = sse_decode_bool(deserializer);
+    var var_signals = sse_decode_u_32(deserializer);
+    var var_litMetres = sse_decode_f_64(deserializer);
+    var var_unknownLightMetres = sse_decode_f_64(deserializer);
+    var var_unknownKerbs = sse_decode_u_32(deserializer);
+    var var_offStart = sse_decode_f_64(deserializer);
+    var var_offEnd = sse_decode_f_64(deserializer);
+    return YfWayAbout(
+      by: var_by,
+      wish: var_wish,
+      metres: var_metres,
+      seconds: var_seconds,
+      climb: var_climb,
+      descent: var_descent,
+      why: var_why,
+      amount: var_amount,
+      shade: var_shade,
+      loud: var_loud,
+      turns: var_turns,
+      toll: var_toll,
+      tollMetres: var_tollMetres,
+      motorway: var_motorway,
+      ferry: var_ferry,
+      tunnel: var_tunnel,
+      unpavedMetres: var_unpavedMetres,
+      steps: var_steps,
+      signals: var_signals,
+      litMetres: var_litMetres,
+      unknownLightMetres: var_unknownLightMetres,
+      unknownKerbs: var_unknownKerbs,
+      offStart: var_offStart,
+      offEnd: var_offEnd,
+    );
+  }
+
+  @protected
+  YfWayWhy sse_decode_yf_way_why(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfWayWhy.values[inner];
+  }
+
+  @protected
+  YfWeather sse_decode_yf_weather(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_celsius = sse_decode_f_64(deserializer);
+    var var_wind = sse_decode_f_64(deserializer);
+    return YfWeather(celsius: var_celsius, wind: var_wind);
+  }
+
+  @protected
+  YfWhy sse_decode_yf_why(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_words = sse_decode_f_32(deserializer);
+    var var_near = sse_decode_f_32(deserializer);
+    var var_known = sse_decode_f_32(deserializer);
+    var var_you = sse_decode_f_32(deserializer);
+    var var_now = sse_decode_f_32(deserializer);
+    return YfWhy(
+      words: var_words,
+      near: var_near,
+      known: var_known,
+      you: var_you,
+      now: var_now,
+    );
+  }
+
+  @protected
+  YfWish sse_decode_yf_wish(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return YfWish.values[inner];
+  }
+
+  @protected
+  YfYours sse_decode_yf_yours(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_i_64(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_lon = sse_decode_f_64(deserializer);
+    var var_lat = sse_decode_f_64(deserializer);
+    var var_weight = sse_decode_f_32(deserializer);
+    return YfYours(
+      id: var_id,
+      name: var_name,
+      lon: var_lon,
+      lat: var_lat,
+      weight: var_weight,
+    );
+  }
+
+  @protected
+  YfZone sse_decode_yf_zone(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_country = sse_decode_String(deserializer);
+    var var_state = sse_decode_String(deserializer);
+    var var_zone = sse_decode_String(deserializer);
+    var var_offset = sse_decode_i_32(deserializer);
+    return YfZone(
+      country: var_country,
+      state: var_state,
+      zone: var_zone,
+      offset: var_offset,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    YfBuildings self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfBuildingsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    YfCache self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfCacheImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfFogImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    YfGuide self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfGuideImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    YfHeights self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHeightsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    YfHours self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHoursImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    YfHowFar self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHowFarImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    YfIndex self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfIndexImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfJobImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    YfLands self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfLandsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    YfLayer self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfLayerImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    YfModel self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfModelImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    YfPacking self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPackingImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPiecesImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPlacesLoadImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    YfPlanet self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPlanetImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    YfReach self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfReachImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    YfRoads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfRoadsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfShapeImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfSkylineImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    YfStop self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfStopImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    YfSums self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfSumsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    YfTiles self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfTilesImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    YfWay self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfWayImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    YfWorldPlaces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfWorldPlacesImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfFogImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPiecesImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    YfBuildings self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfBuildingsImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    YfCache self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfCacheImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfFogImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    YfGuide self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfGuideImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    YfHeights self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHeightsImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    YfHours self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHoursImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    YfHowFar self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHowFarImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    YfIndex self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfIndexImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfJobImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    YfLands self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfLandsImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    YfLayer self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfLayerImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    YfModel self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfModelImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    YfPacking self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPackingImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPiecesImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPlacesLoadImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    YfPlanet self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPlanetImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    YfReach self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfReachImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    YfRoads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfRoadsImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfShapeImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfSkylineImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    YfStop self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfStopImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    YfSums self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfSumsImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    YfTiles self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfTilesImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    YfWay self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfWayImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    YfWorldPlaces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfWorldPlacesImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    YfBuildings self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfBuildingsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    YfCache self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfCacheImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfFogImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    YfGuide self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfGuideImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    YfHeights self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHeightsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    YfHours self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHoursImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    YfHowFar self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfHowFarImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    YfIndex self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfIndexImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfJobImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    YfLands self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfLandsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    YfLayer self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfLayerImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    YfModel self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfModelImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    YfPacking self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPackingImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPiecesImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPlacesLoadImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    YfPlanet self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfPlanetImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    YfReach self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfReachImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    YfRoads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfRoadsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfShapeImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfSkylineImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    YfStop self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfStopImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    YfSums self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfSumsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    YfTiles self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfTilesImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    YfWay self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfWayImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    YfWorldPlaces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as YfWorldPlacesImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
+  }
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint8(self ? 1 : 0);
+  }
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+      self,
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+      self,
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+      self,
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+      self,
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+      self,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_record_f_64_f_64(
+    (double, double) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_record_f_64_f_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_record_i_64_i_64(
+    (PlatformInt64, PlatformInt64) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_record_i_64_i_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_record_u_8_u_8(
+    (int, int) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_record_u_8_u_8(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_angles(
+    YfAngles self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_angles(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_ask(YfAsk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_ask(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_beside(
+    YfBeside self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_beside(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_bounds(
+    YfBounds self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_bounds(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_by(YfBy self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_by(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_charging(
+    YfCharging self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_charging(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_filter(
+    YfFilter self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_filter(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_fix(YfFix self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_fix(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_guide_ways(
+    YfGuideWays self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_guide_ways(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_hit(YfHit self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_hit(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_kept(YfKept self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_kept(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_knock(YfKnock self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_knock(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_link(YfLink self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_link(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_model_wish(
+    YfModelWish self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_model_wish(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_move(YfMove self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_move(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_on(YfOn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_on(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_place(YfPlace self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_place(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_prayer_method(
+    YfPrayerMethod self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_prayer_method(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_prices(
+    YfPrices self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_prices(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_range(YfRange self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_range(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_ride_ask(
+    YfRideAsk self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_ride_ask(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_ride_vehicle(
+    YfRideVehicle self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_ride_vehicle(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_say(YfSay self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_say(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_steep(YfSteep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_steep(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_times(YfTimes self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_times(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_trip(YfTrip self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_trip(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_turn(YfTurn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_turn(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_vehicle(
+    YfVehicle self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_vehicle(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_visit(YfVisit self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_visit(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_yf_weather(
+    YfWeather self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_weather(self, serializer);
+  }
+
+  @protected
+  void sse_encode_f_32(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putFloat32(self);
+  }
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putFloat64(self);
+  }
+
+  @protected
+  void sse_encode_i_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putInt32(self);
+  }
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putPlatformInt64(self);
+  }
+
+  @protected
+  void
+  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    List<YfWay> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+        item,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_bool(List<bool> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_bool(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_list_record_f_64_f_64(
+    List<List<List<(double, double)>>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_list_record_f_64_f_64(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_prim_f_64_strict(
+    List<Float64List> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_prim_f_64_strict(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_record_f_64_f_64(
+    List<List<(double, double)>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_record_f_64_f_64(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_yf_step(
+    List<List<YfStep>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_yf_step(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_opt_box_autoadd_yf_on(
+    List<YfOn?> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_opt_box_autoadd_yf_on(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_prim_f_32_strict(
+    Float32List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat32List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_f_64_loose(
+    List<double> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat64List(
+      self is Float64List ? self : Float64List.fromList(self),
+    );
+  }
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat64List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putInt64List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+    Uint32List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint32List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(
+    List<int> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
   }
 
   @protected
@@ -218,6 +18025,1021 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
+  }
+
+  @protected
+  void sse_encode_list_record_f_32_f_32(
+    List<(double, double)> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_record_f_32_f_32(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_record_f_64_f_64(
+    List<(double, double)> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_record_f_64_f_64(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_record_f_64_u_32_f_64(
+    List<(double, int, double)> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_record_f_64_u_32_f_64(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_record_string_string(
+    List<(String, String)> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_record_string_string(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_alert(List<YfAlert> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_alert(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_arrow(List<YfArrow> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_arrow(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_building(
+    List<YfBuilding> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_building(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_charge_stop(
+    List<YfChargeStop> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_charge_stop(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_charger(
+    List<YfCharger> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_charger(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_chip(List<YfChip> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_chip(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_class(List<YfClass> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_class(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_day_hours(
+    List<YfDayHours> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_day_hours(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_day_part(
+    List<YfDayPart> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_day_part(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_file_line(
+    List<YfFileLine> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_file_line(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_fill(List<YfFill> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_fill(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_fix(List<YfFix> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_fix(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_flag(List<YfFlag> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_flag(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_hardness(
+    List<YfHardness> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_hardness(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_height_at(
+    List<YfHeightAt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_height_at(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_hit(List<YfHit> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_hit(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_kind(List<YfKind> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_kind(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_land(List<YfLand> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_land(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_lane(List<YfLane> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_lane(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_learnt(
+    List<YfLearnt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_learnt(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_leave(List<YfLeave> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_leave(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_leg(List<YfLeg> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_leg(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_light(List<YfLight> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_light(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_line_about(
+    List<YfLineAbout> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_line_about(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_mark(List<YfMark> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_mark(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_near(List<YfNear> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_near(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_part(List<YfPart> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_part(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_peak(List<YfPeak> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_peak(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_peak_seen(
+    List<YfPeakSeen> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_peak_seen(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_piece(List<YfPiece> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_piece(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_piece_at(
+    List<YfPieceAt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_piece_at(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_piece_id(
+    List<YfPieceId> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_piece_id(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_range(List<YfRange> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_range(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_reached(
+    List<YfReached> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_reached(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_ride(List<YfRide> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_ride(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_ride_part(
+    List<YfRidePart> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_ride_part(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_ride_stop(
+    List<YfRideStop> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_ride_stop(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_ride_vehicle(
+    List<YfRideVehicle> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_ride_vehicle(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_runs(List<YfRuns> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_runs(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_seen_at(
+    List<YfSeenAt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_seen_at(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_span(List<YfSpan> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_span(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_station(
+    List<YfStation> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_station(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_step(List<YfStep> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_step(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_stop_at(
+    List<YfStopAt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_stop_at(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_yf_yours(List<YfYours> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_yours(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_String(self, serializer);
+    }
+  }
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_bool(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_f_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_f_64_f_64(
+    (double, double)? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_record_f_64_f_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_i_64_i_64(
+    (PlatformInt64, PlatformInt64)? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_record_i_64_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_u_8_u_8(
+    (int, int)? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_record_u_8_u_8(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_u_32(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_beside(
+    YfBeside? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_beside(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_bounds(
+    YfBounds? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_bounds(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_by(YfBy? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_by(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_hit(
+    YfHit? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_hit(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_kept(
+    YfKept? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_kept(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_knock(
+    YfKnock? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_knock(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_link(
+    YfLink? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_link(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_move(
+    YfMove? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_move(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_on(YfOn? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_on(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_place(
+    YfPlace? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_place(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_range(
+    YfRange? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_range(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_ride_vehicle(
+    YfRideVehicle? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_ride_vehicle(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_say(
+    YfSay? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_say(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_steep(
+    YfSteep? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_steep(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_times(
+    YfTimes? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_times(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_turn(
+    YfTurn? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_turn(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_vehicle(
+    YfVehicle? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_vehicle(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_visit(
+    YfVisit? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_yf_visit(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_prim_u_8_strict(
+    Uint8List? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_prim_u_8_strict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_record_bool_bool(
+    (bool, bool) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.$1, serializer);
+    sse_encode_bool(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_record_f_32_f_32(
+    (double, double) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_32(self.$1, serializer);
+    sse_encode_f_32(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_record_f_64_f_64(
+    (double, double) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.$1, serializer);
+    sse_encode_f_64(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_record_f_64_u_32_f_64(
+    (double, int, double) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.$1, serializer);
+    sse_encode_u_32(self.$2, serializer);
+    sse_encode_f_64(self.$3, serializer);
+  }
+
+  @protected
+  void sse_encode_record_i_64_i_64(
+    (PlatformInt64, PlatformInt64) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.$1, serializer);
+    sse_encode_i_64(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
+    (PlatformInt64?, PlatformInt64?) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_i_64(self.$1, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_record_string_string(
+    (String, String) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.$1, serializer);
+    sse_encode_String(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_record_u_8_u_8((int, int) self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_8(self.$1, serializer);
+    sse_encode_u_8(self.$2, serializer);
+  }
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint32(self);
   }
 
   @protected
@@ -232,14 +19054,2426 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_i_32(int self, SseSerializer serializer) {
+  void sse_encode_usize(BigInt self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putInt32(self);
+    serializer.buffer.putBigUint64(self);
   }
 
   @protected
-  void sse_encode_bool(bool self, SseSerializer serializer) {
+  void sse_encode_yf_address(YfAddress self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putUint8(self ? 1 : 0);
+    sse_encode_String(self.house, serializer);
+    sse_encode_String(self.street, serializer);
+    sse_encode_String(self.area, serializer);
+    sse_encode_String(self.city, serializer);
+    sse_encode_String(self.country, serializer);
+    sse_encode_String(self.line, serializer);
   }
+
+  @protected
+  void sse_encode_yf_advice(YfAdvice self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_advice_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.at, serializer);
+    sse_encode_i_64(self.minutes, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.opens, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_advice_kind(YfAdviceKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_alert(YfAlert self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_alert_kind(self.kind, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.metres, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_alert_kind(YfAlertKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_angles(YfAngles self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.azimuth, serializer);
+    sse_encode_f_64(self.height, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_answer(YfAnswer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_yf_hit(self.lead, serializer);
+    sse_encode_list_yf_kind(self.kinds, serializer);
+    sse_encode_list_yf_hit(self.near, serializer);
+    sse_encode_list_yf_hit(self.far, serializer);
+    sse_encode_list_yf_chip(self.understood, serializer);
+    sse_encode_opt_String(self.meant, serializer);
+    sse_encode_f_64(self.fromLon, serializer);
+    sse_encode_f_64(self.fromLat, serializer);
+    sse_encode_bool(self.cut, serializer);
+    sse_encode_String(self.action, serializer);
+    sse_encode_opt_box_autoadd_record_f_64_f_64(self.target, serializer);
+    sse_encode_list_String(self.pages, serializer);
+    sse_encode_opt_String(self.link, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_arrow(YfArrow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_ask(YfAsk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.words, serializer);
+    sse_encode_opt_box_autoadd_record_f_64_f_64(self.me, serializer);
+    sse_encode_yf_bounds(self.view, serializer);
+    sse_encode_i_64(self.when, serializer);
+    sse_encode_String(self.language, serializer);
+    sse_encode_list_yf_yours(self.yours, serializer);
+    sse_encode_yf_filter(self.only, serializer);
+    sse_encode_list_String(self.without, serializer);
+    sse_encode_list_record_string_string(self.pages, serializer);
+    sse_encode_u_32(self.limit, serializer);
+    sse_encode_u_32(self.most, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_avoid(YfAvoid self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.tolls, serializer);
+    sse_encode_bool(self.motorways, serializer);
+    sse_encode_bool(self.ferries, serializer);
+    sse_encode_bool(self.tunnels, serializer);
+    sse_encode_bool(self.unpaved, serializer);
+    sse_encode_bool(self.uTurns, serializer);
+    sse_encode_bool(self.steep, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_beside(YfBeside self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.metres, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_bounds(YfBounds self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.west, serializer);
+    sse_encode_f_64(self.south, serializer);
+    sse_encode_f_64(self.east, serializer);
+    sse_encode_f_64(self.north, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_building(YfBuilding self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_record_f_64_f_64(self.ring, serializer);
+    sse_encode_f_64(self.base, serializer);
+    sse_encode_f_64(self.height, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_by(YfBy self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_care(YfCare self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_charge_stop(YfChargeStop self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.charger, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_f_64(self.come, serializer);
+    sse_encode_f_64(self.leave, serializer);
+    sse_encode_f_64(self.seconds, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.price, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_charged(YfCharged self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+      self.way,
+      serializer,
+    );
+    sse_encode_list_yf_charge_stop(self.stops, serializer);
+    sse_encode_f_64(self.arrive, serializer);
+    sse_encode_f_64(self.seconds, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_charger(YfCharger self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.kw, serializer);
+    sse_encode_list_String(self.plugs, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.price, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_charging(YfCharging self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.start, serializer);
+    sse_encode_f_64(self.lowest, serializer);
+    sse_encode_f_64(self.arrive, serializer);
+    sse_encode_f_64(self.mostKw, serializer);
+    sse_encode_yf_weather(self.weather, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_chip(YfChip self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.what, serializer);
+    sse_encode_String(self.text, serializer);
+    sse_encode_f_64(self.number, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_class(YfClass self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_climb(YfClimb self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.up, serializer);
+    sse_encode_f_64(self.down, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_cost(YfCost self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_f_64(self.fuel, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.fuelMoney, serializer);
+    sse_encode_bool(self.toll, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.tollMoney, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.parking, serializer);
+    sse_encode_f_64(self.sum, serializer);
+    sse_encode_bool(self.whole, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_day_hours(YfDayHours self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.date, serializer);
+    sse_encode_list_yf_span(self.spans, serializer);
+    sse_encode_yf_holiday(self.holiday, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_day_part(YfDayPart self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_yf_visit(self.visit, serializer);
+    sse_encode_opt_box_autoadd_yf_move(self.trip, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_draw_form(YfDrawForm self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_drawn(YfDrawn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+      self.way,
+      serializer,
+    );
+    sse_encode_list_prim_f_64_strict(self.wanted, serializer);
+    sse_encode_f_64(self.off, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_error(YfError self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.code, serializer);
+    sse_encode_String(self.text, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_file_form(YfFileForm self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_file_line(YfFileLine self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.text, serializer);
+    sse_encode_String(self.color, serializer);
+    sse_encode_bool(self.isPlan, serializer);
+    sse_encode_list_list_yf_step(self.parts, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_fill(YfFill self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.km, serializer);
+    sse_encode_f_64(self.units, serializer);
+    sse_encode_f_64(self.money, serializer);
+    sse_encode_bool(self.full, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_filter(YfFilter self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_String(self.flags, serializer);
+    sse_encode_bool(self.open, serializer);
+    sse_encode_list_String(self.kinds, serializer);
+    sse_encode_opt_String(self.shape, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_fix(YfFix self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.when, serializer);
+    sse_encode_f_64(self.off, serializer);
+    sse_encode_f_64(self.speed, serializer);
+    sse_encode_f_64(self.heading, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_flag(YfFlag self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.icon, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_form(YfForm self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_fuel(YfFuel self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_guide_ways(YfGuideWays self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_units(self.units, serializer);
+    sse_encode_yf_level(self.level, serializer);
+    sse_encode_String(self.country, serializer);
+    sse_encode_bool(self.alerts, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_hard(YfHard self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_hardness(YfHardness self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.from, serializer);
+    sse_encode_f_64(self.to, serializer);
+    sse_encode_f_64(self.slope, serializer);
+    sse_encode_yf_hard(self.climb, serializer);
+    sse_encode_yf_hard(self.surface, serializer);
+    sse_encode_yf_hard(self.traffic, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_height_at(YfHeightAt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.along, serializer);
+    sse_encode_f_64(self.height, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_hit(YfHit self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_place(self.place, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_list_prim_i_64_strict(self.more, serializer);
+    sse_encode_yf_why(self.why, serializer);
+    sse_encode_opt_box_autoadd_yf_beside(self.beside, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_holiday(YfHoliday self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_kept(YfKept self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.bytes, serializer);
+    sse_encode_i_64(self.when, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_kind(YfKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.icon, serializer);
+    sse_encode_String(self.group, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_knock(YfKnock self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_known(YfKnown self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.known, serializer);
+    sse_encode_f_64(self.all, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_land(YfLand self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.code, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_f_64(self.km2, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_lane(YfLane self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_yf_arrow(self.arrows, serializer);
+    sse_encode_bool(self.good, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_learnt(YfLearnt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_record_f_64_f_64(self.from, serializer);
+    sse_encode_record_f_64_f_64(self.to, serializer);
+    sse_encode_f_64(self.factor, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_leave(YfLeave self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_ride_vehicle(self.vehicle, serializer);
+    sse_encode_String(self.sign, serializer);
+    sse_encode_i_64(self.when, serializer);
+    sse_encode_String(self.stop, serializer);
+    sse_encode_String(self.platform, serializer);
+    sse_encode_u_32(self.about, serializer);
+    sse_encode_bool(self.first, serializer);
+    sse_encode_bool(self.last, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_leg(YfLeg self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.from, serializer);
+    sse_encode_u_32(self.to, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_f_64(self.seconds, serializer);
+    sse_encode_bool(self.silent, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_level(YfLevel self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_light(YfLight self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.group, serializer);
+    sse_encode_yf_light_sort(self.sort, serializer);
+    sse_encode_yf_angles(self.angles, serializer);
+    sse_encode_f_64(self.magnitude, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_light_sort(YfLightSort self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_line_about(YfLineAbout self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.text, serializer);
+    sse_encode_String(self.color, serializer);
+    sse_encode_bool(self.isPlan, serializer);
+    sse_encode_i_64(self.points, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_f_64(self.up, serializer);
+    sse_encode_f_64(self.down, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.lowest, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.highest, serializer);
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.to, serializer);
+    sse_encode_i_64(self.moving, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_link(YfLink self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.what, serializer);
+    sse_encode_opt_box_autoadd_record_f_64_f_64(self.at, serializer);
+    sse_encode_String(self.text, serializer);
+    sse_encode_i_64(self.id, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_mark(YfMark self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.text, serializer);
+    sse_encode_String(self.color, serializer);
+    sse_encode_String(self.sign, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.height, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.when, serializer);
+    sse_encode_String(self.link, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_matched(YfMatched self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_opt_box_autoadd_yf_on(self.on_, serializer);
+    sse_encode_list_list_prim_f_64_strict(self.lines, serializer);
+    sse_encode_f_64(self.metres, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_model_wish(YfModelWish self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.side, serializer);
+    sse_encode_f_64(self.plate, serializer);
+    sse_encode_f_64(self.higher, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_moon(YfMoon self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_angles(self.angles, serializer);
+    sse_encode_f_64(self.lit, serializer);
+    sse_encode_f_64(self.age, serializer);
+    sse_encode_yf_phase(self.phase, serializer);
+    sse_encode_f_64(self.km, serializer);
+    sse_encode_f_64(self.litSide, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_move(YfMove self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.to, serializer);
+    sse_encode_list_record_f_64_f_64(self.line, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_yf_moved_by(self.by, serializer);
+    sse_encode_f_64(self.sure, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_moved_by(YfMovedBy self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_near(YfNear self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_place(self.place, serializer);
+    sse_encode_f_64(self.metres, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_now(YfNow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.heading, serializer);
+    sse_encode_f_64(self.gone, serializer);
+    sse_encode_f_64(self.left, serializer);
+    sse_encode_f_64(self.secondsLeft, serializer);
+    sse_encode_i_64(self.arrive, serializer);
+    sse_encode_yf_turn(self.turn, serializer);
+    sse_encode_opt_box_autoadd_yf_turn(self.then, serializer);
+    sse_encode_list_yf_lane(self.lanes, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.limit, serializer);
+    sse_encode_bool(self.limitIsUsual, serializer);
+    sse_encode_f_64(self.speed, serializer);
+    sse_encode_bool(self.tooFast, serializer);
+    sse_encode_list_yf_alert(self.ahead, serializer);
+    sse_encode_opt_box_autoadd_yf_say(self.say, serializer);
+    sse_encode_bool(self.offWay, serializer);
+    sse_encode_bool(self.guessed, serializer);
+    sse_encode_u_32(self.leg, serializer);
+    sse_encode_bool(self.arrived, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_on(YfOn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.off, serializer);
+    sse_encode_f_64(self.heading, serializer);
+    sse_encode_yf_street_kind(self.kind, serializer);
+    sse_encode_u_32(self.limit, serializer);
+    sse_encode_bool(self.bridge, serializer);
+    sse_encode_bool(self.tunnel, serializer);
+    sse_encode_record_f_64_f_64(self.from, serializer);
+    sse_encode_record_f_64_f_64(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_open(YfOpen self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_part(YfPart self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.size, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_peak(YfPeak self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.height, serializer);
+    sse_encode_f_64(self.known, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_peak_seen(YfPeakSeen self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_peak(self.peak, serializer);
+    sse_encode_yf_angles(self.angles, serializer);
+    sse_encode_f_64(self.metres, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_phase(YfPhase self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_piece(YfPiece self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.from, serializer);
+    sse_encode_u_32(self.to, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_f_64(self.seconds, serializer);
+    sse_encode_yf_street_kind(self.kind, serializer);
+    sse_encode_bool(self.link, serializer);
+    sse_encode_yf_surface(self.surface, serializer);
+    sse_encode_u_32(self.limit, serializer);
+    sse_encode_opt_box_autoadd_bool(self.lit, serializer);
+    sse_encode_bool(self.toll, serializer);
+    sse_encode_bool(self.bridge, serializer);
+    sse_encode_bool(self.tunnel, serializer);
+    sse_encode_u_32(self.noise, serializer);
+    sse_encode_u_32(self.traffic, serializer);
+    sse_encode_u_32(self.green, serializer);
+    sse_encode_u_32(self.town, serializer);
+    sse_encode_u_32(self.lanes, serializer);
+    sse_encode_f_64(self.slope, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_piece_at(YfPieceAt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_8(self.z, serializer);
+    sse_encode_u_32(self.x, serializer);
+    sse_encode_u_32(self.y, serializer);
+    sse_encode_list_prim_u_8_strict(self.bytes, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_piece_id(YfPieceId self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_8(self.z, serializer);
+    sse_encode_u_32(self.x, serializer);
+    sse_encode_u_32(self.y, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_piece_step(YfPieceStep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_yf_range(self.need, serializer);
+    sse_encode_bool(self.done, serializer);
+    sse_encode_opt_box_autoadd_yf_range(self.at, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_pieces_step(YfPiecesStep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_yf_range(self.need, serializer);
+    sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+      self.pieces,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_yf_place(YfPlace self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_list_record_string_string(self.names, serializer);
+    sse_encode_String(self.kind, serializer);
+    sse_encode_String(self.icon, serializer);
+    sse_encode_String(self.group, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_32(self.known, serializer);
+    sse_encode_list_String(self.flags, serializer);
+    sse_encode_String(self.area, serializer);
+    sse_encode_String(self.street, serializer);
+    sse_encode_String(self.house, serializer);
+    sse_encode_String(self.postcode, serializer);
+    sse_encode_String(self.phone, serializer);
+    sse_encode_String(self.website, serializer);
+    sse_encode_String(self.hours, serializer);
+    sse_encode_String(self.brand, serializer);
+    sse_encode_String(self.wikidata, serializer);
+    sse_encode_list_record_string_string(self.more, serializer);
+    sse_encode_String(self.source, serializer);
+    sse_encode_list_String(self.fromOverture, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_prayer_method(
+    YfPrayerMethod self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.fajr, serializer);
+    sse_encode_f_64(self.isha, serializer);
+    sse_encode_f_64(self.ishaMinutes, serializer);
+    sse_encode_f_64(self.maghrib, serializer);
+    sse_encode_bool(self.lateAsr, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_prayers(YfPrayers self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_i_64(self.fajr, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.sunrise, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.dhuhr, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.asr, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.maghrib, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.isha, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_prices(YfPrices self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_f_64(self.fuel, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.tollKm, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.parking, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_progress(YfProgress self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.done, serializer);
+    sse_encode_i_64(self.all, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_range(YfRange self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_reached(YfReached self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_f_64_strict(self.line, serializer);
+    sse_encode_f_64(self.from, serializer);
+    sse_encode_f_64(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_ride(YfRide self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_yf_ride_part(self.parts, serializer);
+    sse_encode_i_64(self.leave, serializer);
+    sse_encode_i_64(self.arrive, serializer);
+    sse_encode_u_32(self.changes, serializer);
+    sse_encode_f_64(self.walkMetres, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.price, serializer);
+    sse_encode_String(self.currency, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_ride_ask(YfRideAsk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_record_f_64_f_64(self.from, serializer);
+    sse_encode_record_f_64_f_64(self.to, serializer);
+    sse_encode_i_64(self.when, serializer);
+    sse_encode_bool(self.arriveBy, serializer);
+    sse_encode_yf_care(self.care, serializer);
+    sse_encode_bool(self.firstByBike, serializer);
+    sse_encode_bool(self.lastByBike, serializer);
+    sse_encode_list_yf_class(self.without, serializer);
+    sse_encode_bool(self.wheels, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_ride_part(YfRidePart self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_by(self.by, serializer);
+    sse_encode_i_64(self.leave, serializer);
+    sse_encode_i_64(self.arrive, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_list_prim_f_64_strict(self.line, serializer);
+    sse_encode_opt_box_autoadd_yf_ride_vehicle(self.vehicle, serializer);
+    sse_encode_String(self.sign, serializer);
+    sse_encode_list_yf_ride_stop(self.stops, serializer);
+    sse_encode_u_32(self.about, serializer);
+    sse_encode_bool(self.last, serializer);
+    sse_encode_String(self.door, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_ride_stop(YfRideStop self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.platform, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_i_64(self.come, serializer);
+    sse_encode_i_64(self.go, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_ride_vehicle(
+    YfRideVehicle self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.line, serializer);
+    sse_encode_String(self.long, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.colour, serializer);
+    sse_encode_yf_class(self.class_, serializer);
+    sse_encode_String(self.agency, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_runs(YfRuns self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_ride_vehicle(self.vehicle, serializer);
+    sse_encode_String(self.sign, serializer);
+    sse_encode_i_64(self.first, serializer);
+    sse_encode_i_64(self.last, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_say(YfSay self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.text, serializer);
+    sse_encode_yf_say_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_yf_knock(self.knock, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_say_kind(YfSayKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_seen_at(YfSeenAt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.when, serializer);
+    sse_encode_f_64(self.off, serializer);
+    sse_encode_f_64(self.speed, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_size_step(YfSizeStep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_yf_range(self.need, serializer);
+    sse_encode_bool(self.done, serializer);
+    sse_encode_i_64(self.bytes, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_span(YfSpan self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.to, serializer);
+    sse_encode_yf_open(self.open, serializer);
+    sse_encode_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_station(YfStation self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_list_yf_ride_vehicle(self.vehicles, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_steep(YfSteep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.degrees, serializer);
+    sse_encode_f_64(self.down, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_step(YfStep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.height, serializer);
+    sse_encode_i_64(self.when, serializer);
+    sse_encode_u_8(self.heart, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_stop_at(YfStopAt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_64(self.metres, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_street_kind(YfStreetKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_sun_day(YfSunDay self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_i_64(self.rise, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.set_, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.riseAt, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.setAt, serializer);
+    sse_encode_i_64(self.noon, serializer);
+    sse_encode_f_64(self.highest, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.dawn, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.dusk, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.nightEnds, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.nightBegins, serializer);
+    sse_encode_opt_box_autoadd_yf_times(self.goldenMorning, serializer);
+    sse_encode_opt_box_autoadd_yf_times(self.goldenEvening, serializer);
+    sse_encode_opt_box_autoadd_yf_times(self.blueMorning, serializer);
+    sse_encode_opt_box_autoadd_yf_times(self.blueEvening, serializer);
+    sse_encode_i_64(self.light, serializer);
+    sse_encode_bool(self.alwaysUp, serializer);
+    sse_encode_bool(self.alwaysDown, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_surface(YfSurface self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_times(YfTimes self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_trip(YfTrip self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_record_f_64_f_64(self.stops, serializer);
+    sse_encode_list_bool(self.silent, serializer);
+    sse_encode_yf_by(self.by, serializer);
+    sse_encode_yf_wish(self.wish, serializer);
+    sse_encode_yf_avoid(self.avoid, serializer);
+    sse_encode_opt_box_autoadd_yf_vehicle(self.vehicle, serializer);
+    sse_encode_list_list_record_f_64_f_64(self.blocked, serializer);
+    sse_encode_i_64(self.when, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.heading, serializer);
+    sse_encode_u_32(self.most, serializer);
+    sse_encode_list_list_prim_f_64_strict(self.visited, serializer);
+    sse_encode_list_yf_learnt(self.learnt, serializer);
+    sse_encode_f_64(self.steepest, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_turn(YfTurn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.index, serializer);
+    sse_encode_yf_step(self.step, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_f_64(self.seconds, serializer);
+    sse_encode_String(self.text, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_units(YfUnits self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_vehicle(YfVehicle self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_vehicle_kind(self.kind, serializer);
+    sse_encode_f_64(self.height, serializer);
+    sse_encode_f_64(self.width, serializer);
+    sse_encode_f_64(self.length, serializer);
+    sse_encode_f_64(self.weight, serializer);
+    sse_encode_f_64(self.top, serializer);
+    sse_encode_yf_fuel(self.fuel, serializer);
+    sse_encode_f_64(self.per100, serializer);
+    sse_encode_f_64(self.holds, serializer);
+    sse_encode_list_String(self.plugs, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_vehicle_kind(
+    YfVehicleKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_visit(YfVisit self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_i_64(self.from, serializer);
+    sse_encode_i_64(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_way_about(YfWayAbout self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_yf_by(self.by, serializer);
+    sse_encode_yf_wish(self.wish, serializer);
+    sse_encode_f_64(self.metres, serializer);
+    sse_encode_f_64(self.seconds, serializer);
+    sse_encode_f_64(self.climb, serializer);
+    sse_encode_f_64(self.descent, serializer);
+    sse_encode_yf_way_why(self.why, serializer);
+    sse_encode_f_64(self.amount, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.shade, serializer);
+    sse_encode_f_64(self.loud, serializer);
+    sse_encode_u_32(self.turns, serializer);
+    sse_encode_bool(self.toll, serializer);
+    sse_encode_f_64(self.tollMetres, serializer);
+    sse_encode_bool(self.motorway, serializer);
+    sse_encode_bool(self.ferry, serializer);
+    sse_encode_bool(self.tunnel, serializer);
+    sse_encode_f_64(self.unpavedMetres, serializer);
+    sse_encode_bool(self.steps, serializer);
+    sse_encode_u_32(self.signals, serializer);
+    sse_encode_f_64(self.litMetres, serializer);
+    sse_encode_f_64(self.unknownLightMetres, serializer);
+    sse_encode_u_32(self.unknownKerbs, serializer);
+    sse_encode_f_64(self.offStart, serializer);
+    sse_encode_f_64(self.offEnd, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_way_why(YfWayWhy self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_weather(YfWeather self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.celsius, serializer);
+    sse_encode_f_64(self.wind, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_why(YfWhy self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_32(self.words, serializer);
+    sse_encode_f_32(self.near, serializer);
+    sse_encode_f_32(self.known, serializer);
+    sse_encode_f_32(self.you, serializer);
+    sse_encode_f_32(self.now, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_wish(YfWish self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_yours(YfYours self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_f_64(self.lon, serializer);
+    sse_encode_f_64(self.lat, serializer);
+    sse_encode_f_32(self.weight, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_zone(YfZone self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.country, serializer);
+    sse_encode_String(self.state, serializer);
+    sse_encode_String(self.zone, serializer);
+    sse_encode_i_32(self.offset, serializer);
+  }
+}
+
+@sealed
+class YfBuildingsImpl extends RustOpaque implements YfBuildings {
+  // Not to be used by end users
+  YfBuildingsImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfBuildingsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfBuildings,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfBuildings,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfBuildingsPtr,
+  );
+
+  int count() => RustLib.instance.api.crateApiSkyYfBuildingsCount(that: this);
+
+  /// How high buildings cover the sky in one direction, in degrees, for eyes `eye` metres above the ground.
+  double covered({
+    required double lon,
+    required double lat,
+    required double azimuth,
+    required double eye,
+  }) => RustLib.instance.api.crateApiSkyYfBuildingsCovered(
+    that: this,
+    lon: lon,
+    lat: lat,
+    azimuth: azimuth,
+    eye: eye,
+  );
+
+  bool inShade({
+    required double lon,
+    required double lat,
+    required YfAngles sun,
+  }) => RustLib.instance.api.crateApiSkyYfBuildingsInShade(
+    that: this,
+    lon: lon,
+    lat: lat,
+    sun: sun,
+  );
+
+  /// The shade as polygons that do not lie over each other: each an outer line, then its holes. 25 ms for 3,000 buildings.
+  Future<List<List<List<(double, double)>>>> shade({required YfAngles sun}) =>
+      RustLib.instance.api.crateApiSkyYfBuildingsShade(that: this, sun: sun);
+
+  /// The same as GeoJSON for the map.
+  Future<String> shadeJson({required YfAngles sun}) => RustLib.instance.api
+      .crateApiSkyYfBuildingsShadeJson(that: this, sun: sun);
+
+  /// The share of a line that lies in the shade, 0 to 1.
+  Future<double> share({
+    required List<(double, double)> line,
+    required YfAngles sun,
+  }) => RustLib.instance.api.crateApiSkyYfBuildingsShare(
+    that: this,
+    line: line,
+    sun: sun,
+  );
+}
+
+@sealed
+class YfCacheImpl extends RustOpaque implements YfCache {
+  // Not to be used by end users
+  YfCacheImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfCacheImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfCache,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfCache,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfCachePtr,
+  );
+
+  PlatformInt64 bytes() =>
+      RustLib.instance.api.crateApiTilesYfCacheBytes(that: this);
+
+  Future<void> clear() =>
+      RustLib.instance.api.crateApiTilesYfCacheClear(that: this);
+
+  Future<YfKept?> get_({required int z, required int x, required int y}) =>
+      RustLib.instance.api.crateApiTilesYfCacheGet(
+        that: this,
+        z: z,
+        x: x,
+        y: y,
+      );
+
+  Future<void> put({
+    required int z,
+    required int x,
+    required int y,
+    required List<int> bytes,
+    required PlatformInt64 when,
+  }) => RustLib.instance.api.crateApiTilesYfCachePut(
+    that: this,
+    z: z,
+    x: x,
+    y: y,
+    bytes: bytes,
+    when: when,
+  );
+}
+
+@sealed
+class YfFogImpl extends RustOpaque implements YfFog {
+  // Not to be used by end users
+  YfFogImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfFogImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfFog,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfFog,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfFogPtr,
+  );
+
+  /// Lifts the fog along a line, `wide` metres to each side.
+  Future<void> clear({
+    required List<(double, double)> line,
+    required double wide,
+  }) => RustLib.instance.api.crateApiVisitsYfFogClear(
+    that: this,
+    line: line,
+    wide: wide,
+  );
+
+  bool has({required double lon, required double lat}) => RustLib.instance.api
+      .crateApiVisitsYfFogHas(that: this, lon: lon, lat: lat);
+
+  /// Adds what another device knows.
+  Future<void> join({required YfFog other}) =>
+      RustLib.instance.api.crateApiVisitsYfFogJoin(that: this, other: other);
+
+  Future<double> km2() =>
+      RustLib.instance.api.crateApiVisitsYfFogKm2(that: this);
+
+  /// The clear parts in the picture, as rings for the map. The app draws the fog with these as holes.
+  Future<List<List<(double, double)>>> rings({
+    required YfBounds bounds,
+    required int zoom,
+  }) => RustLib.instance.api.crateApiVisitsYfFogRings(
+    that: this,
+    bounds: bounds,
+    zoom: zoom,
+  );
+
+  /// The clear parts as a shape, such as for "cafes in streets that I do not know".
+  Future<YfShape> shape({required YfBounds bounds}) =>
+      RustLib.instance.api.crateApiVisitsYfFogShape(that: this, bounds: bounds);
+
+  /// How many metres of these streets are known, and of all.
+  Future<YfKnown> streets({required List<List<(double, double)>> streets}) =>
+      RustLib.instance.api.crateApiVisitsYfFogStreets(
+        that: this,
+        streets: streets,
+      );
+
+  Future<Uint8List> write() =>
+      RustLib.instance.api.crateApiVisitsYfFogWrite(that: this);
+}
+
+@sealed
+class YfGuideImpl extends RustOpaque implements YfGuide {
+  // Not to be used by end users
+  YfGuideImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfGuideImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfGuide,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfGuide,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfGuidePtr,
+  );
+
+  /// A new position. `street` is what matching says of it, when somebody asked.
+  YfNow at({required YfFix fix, YfOn? street}) => RustLib.instance.api
+      .crateApiGuideYfGuideAt(that: this, fix: fix, street: street);
+
+  /// The corners where a landmark would help, as longitude, latitude, and so on.
+  Float64List corners() =>
+      RustLib.instance.api.crateApiGuideYfGuideCorners(that: this);
+
+  /// Named places within 90 m of the corners, for "left after the temple". The good ones are picked here.
+  Future<void> landmarks({required List<YfMark> near}) => RustLib.instance.api
+      .crateApiGuideYfGuideLandmarks(that: this, near: near);
+
+  /// A new way after a wrong turn.
+  void newWay({required YfWay way}) =>
+      RustLib.instance.api.crateApiGuideYfGuideNewWay(that: this, way: way);
+
+  void set_({required YfGuideWays ways}) =>
+      RustLib.instance.api.crateApiGuideYfGuideSet(that: this, ways: ways);
+
+  /// A small text to write down every few seconds.
+  String state() => RustLib.instance.api.crateApiGuideYfGuideState(that: this);
+
+  /// Time went on without a position. Call it each second then: in a tunnel the last speed carries on.
+  YfNow tick({required double when}) =>
+      RustLib.instance.api.crateApiGuideYfGuideTick(that: this, when: when);
+
+  /// Another language during the trip.
+  void words({required String words}) =>
+      RustLib.instance.api.crateApiGuideYfGuideWords(that: this, words: words);
+}
+
+@sealed
+class YfHeightsImpl extends RustOpaque implements YfHeights {
+  // Not to be used by end users
+  YfHeightsImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfHeightsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfHeights,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfHeights,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfHeightsPtr,
+  );
+
+  Future<double?> at({required double lon, required double lat}) => RustLib
+      .instance
+      .api
+      .crateApiViewYfHeightsAt(that: this, lon: lon, lat: lat);
+
+  /// A piece of a city for a 3D printer. `pieces` are vector pieces of the map, each unpacked.
+  Future<YfModel> city({
+    required YfBounds bounds,
+    required List<YfPieceAt> pieces,
+    required YfModelWish wish,
+  }) => RustLib.instance.api.crateApiViewYfHeightsCity(
+    that: this,
+    bounds: bounds,
+    pieces: pieces,
+    wish: wish,
+  );
+
+  /// Contour lines of one piece of the map as a vector piece with the layer `contours`: `ele`, and `main` for each fifth.
+  Future<Uint8List?> contours({
+    required int z,
+    required int x,
+    required int y,
+    required double step,
+  }) => RustLib.instance.api.crateApiViewYfHeightsContours(
+    that: this,
+    z: z,
+    x: x,
+    y: y,
+    step: step,
+  );
+
+  /// A height picture that the app loaded, PNG or WebP with the height in its colours.
+  Future<void> give({
+    required int z,
+    required int x,
+    required int y,
+    required List<int> picture,
+  }) => RustLib.instance.api.crateApiViewYfHeightsGive(
+    that: this,
+    z: z,
+    x: x,
+    y: y,
+    picture: picture,
+  );
+
+  /// Which pieces to load and give before the heights along a line are known.
+  Future<List<YfPieceId>> missing({required List<(double, double)> line}) =>
+      RustLib.instance.api.crateApiViewYfHeightsMissing(that: this, line: line);
+
+  /// The peaks that can be seen, the ones to name first. `apart`: degrees between two names.
+  Future<List<YfPeakSeen>> peaks({
+    required YfSkyline skyline,
+    required List<YfPeak> peaks,
+    required double far,
+    required double apart,
+  }) => RustLib.instance.api.crateApiViewYfHeightsPeaks(
+    that: this,
+    skyline: skyline,
+    peaks: peaks,
+    far: far,
+    apart: apart,
+  );
+
+  /// At most `most` heights along a line, for the drawing of a climb.
+  Future<List<YfHeightAt>> profile({
+    required List<(double, double)> line,
+    required int most,
+  }) => RustLib.instance.api.crateApiViewYfHeightsProfile(
+    that: this,
+    line: line,
+    most: most,
+  );
+
+  /// What of the land the eyes can see from here. Null when no height is known here or it was stopped.
+  Future<YfSkyline?> skyline({
+    required double lon,
+    required double lat,
+    required double eye,
+    required double far,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiViewYfHeightsSkyline(
+    that: this,
+    lon: lon,
+    lat: lat,
+    eye: eye,
+    far: far,
+    stop: stop,
+  );
+
+  /// A PNG that colours ground steeper than 20 degrees.
+  Future<Uint8List?> slopes({required int z, required int x, required int y}) =>
+      RustLib.instance.api.crateApiViewYfHeightsSlopes(
+        that: this,
+        z: z,
+        x: x,
+        y: y,
+      );
+
+  Future<YfSteep?> steep({required double lon, required double lat}) => RustLib
+      .instance
+      .api
+      .crateApiViewYfHeightsSteep(that: this, lon: lon, lat: lat);
+
+  int zoom() => RustLib.instance.api.crateApiViewYfHeightsZoom(that: this);
+}
+
+@sealed
+class YfHoursImpl extends RustOpaque implements YfHours {
+  // Not to be used by end users
+  YfHoursImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfHoursImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfHours,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfHours,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfHoursPtr,
+  );
+
+  /// What to say to somebody who leaves at `leave` and is there at `arrive`.
+  YfAdvice advice({
+    required PlatformInt64 leave,
+    required PlatformInt64 arrive,
+  }) => RustLib.instance.api.crateApiHoursYfHoursAdvice(
+    that: this,
+    leave: leave,
+    arrive: arrive,
+  );
+
+  /// The hours of `many` days from `from` on, days since 1970 by the clock of the place.
+  List<YfDayHours> days({required PlatformInt64 from, required int many}) =>
+      RustLib.instance.api.crateApiHoursYfHoursDays(
+        that: this,
+        from: from,
+        many: many,
+      );
+
+  /// How it is at a moment, Unix seconds.
+  YfNow now({required PlatformInt64 when}) =>
+      RustLib.instance.api.crateApiHoursYfHoursNow(that: this, when: when);
+}
+
+@sealed
+class YfHowFarImpl extends RustOpaque implements YfHowFar {
+  // Not to be used by end users
+  YfHowFarImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfHowFarImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfHowFar,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfHowFar,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfHowFarPtr,
+  );
+
+  /// 0 to 1.
+  double part_() => RustLib.instance.api.crateApiPackYfHowFarPart(that: this);
+}
+
+@sealed
+class YfIndexImpl extends RustOpaque implements YfIndex {
+  // Not to be used by end users
+  YfIndexImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfIndexImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfIndex,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfIndex,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfIndexPtr,
+  );
+
+  /// Where a point is, in words.
+  Future<YfAddress> at({required double lon, required double lat}) => RustLib
+      .instance
+      .api
+      .crateApiSearchYfIndexAt(that: this, lon: lon, lat: lat);
+
+  PlatformInt64 count() =>
+      RustLib.instance.api.crateApiSearchYfIndexCount(that: this);
+
+  /// How many places of these kinds lie inside a shape.
+  Future<PlatformInt64> countInside({
+    required YfFilter only,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiSearchYfIndexCountInside(
+    that: this,
+    only: only,
+    stop: stop,
+  );
+
+  /// Finds what the words mean. A new letter should stop the search before.
+  Future<YfAnswer> find({required YfAsk ask, required YfStop stop}) => RustLib
+      .instance
+      .api
+      .crateApiSearchYfIndexFind(that: this, ask: ask, stop: stop);
+
+  /// The nearest places of some kinds, for the emergency row, Around me, reminders and the 15 minute check.
+  Future<List<YfNear>> near({
+    required double lon,
+    required double lat,
+    required YfFilter only,
+    required double within,
+    required int most,
+    required PlatformInt64 when,
+  }) => RustLib.instance.api.crateApiSearchYfIndexNear(
+    that: this,
+    lon: lon,
+    lat: lat,
+    only: only,
+    within: within,
+    most: most,
+    when: when,
+  );
+
+  /// A place by its number, near where it was.
+  Future<YfPlace?> place({
+    required PlatformInt64 id,
+    required double lon,
+    required double lat,
+  }) => RustLib.instance.api.crateApiSearchYfIndexPlace(
+    that: this,
+    id: id,
+    lon: lon,
+    lat: lat,
+  );
+}
+
+@sealed
+class YfJobImpl extends RustOpaque implements YfJob {
+  // Not to be used by end users
+  YfJobImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfJobImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfJob,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfJob,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfJobPtr,
+  );
+
+  /// When nothing is left: the file gets its name.
+  Future<void> finish() =>
+      RustLib.instance.api.crateApiAreaYfJobFinish(that: this);
+
+  /// The bytes of one whole range. `broken`: they were damaged on the way, load them again.
+  Future<YfProgress> give({
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) => RustLib.instance.api.crateApiAreaYfJobGive(
+    that: this,
+    from: from,
+    bytes: bytes,
+  );
+
+  /// The ranges that are still to be loaded, each at most 4 MB. They may come in any order and side by side.
+  Future<List<YfRange>> left() =>
+      RustLib.instance.api.crateApiAreaYfJobLeft(that: this);
+
+  YfProgress progress() =>
+      RustLib.instance.api.crateApiAreaYfJobProgress(that: this);
+}
+
+@sealed
+class YfLandsImpl extends RustOpaque implements YfLands {
+  // Not to be used by end users
+  YfLandsImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfLandsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfLands,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfLands,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfLandsPtr,
+  );
+
+  /// By their name in a language. With a country its states, else all countries.
+  Future<List<YfLand>> list({required String language, String? country}) =>
+      RustLib.instance.api.crateApiAreaYfLandsList(
+        that: this,
+        language: language,
+        country: country,
+      );
+
+  /// To save it, to draw it and to search in it.
+  Future<YfShape?> shape({required String code}) =>
+      RustLib.instance.api.crateApiAreaYfLandsShape(that: this, code: code);
+}
+
+@sealed
+class YfLayerImpl extends RustOpaque implements YfLayer {
+  // Not to be used by end users
+  YfLayerImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfLayerImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfLayer,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfLayer,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfLayerPtr,
+  );
+
+  /// Everything as GeoJSON for the map. Lines may be `off` metres from the real one, 0 keeps every point.
+  Future<String> forMap({required double off}) =>
+      RustLib.instance.api.crateApiFilesYfLayerForMap(that: this, off: off);
+
+  Future<List<YfLineAbout>> lines() =>
+      RustLib.instance.api.crateApiFilesYfLayerLines(that: this);
+
+  Future<List<YfMark>> marks() =>
+      RustLib.instance.api.crateApiFilesYfLayerMarks(that: this);
+
+  String name() => RustLib.instance.api.crateApiFilesYfLayerName(that: this);
+
+  /// The points of one line, part by part.
+  Future<List<List<YfStep>>> steps({required int line}) =>
+      RustLib.instance.api.crateApiFilesYfLayerSteps(that: this, line: line);
+
+  Future<Uint8List> write({required YfFileForm form}) =>
+      RustLib.instance.api.crateApiFilesYfLayerWrite(that: this, form: form);
+}
+
+@sealed
+class YfModelImpl extends RustOpaque implements YfModel {
+  // Not to be used by end users
+  YfModelImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfModelImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfModel,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfModel,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfModelPtr,
+  );
+
+  PlatformInt64 sides() =>
+      RustLib.instance.api.crateApiViewYfModelSides(that: this);
+
+  Future<Uint8List> stl() =>
+      RustLib.instance.api.crateApiViewYfModelStl(that: this);
+
+  Future<Uint8List> threeMf({required String name}) =>
+      RustLib.instance.api.crateApiViewYfModelThreeMf(that: this, name: name);
+}
+
+@sealed
+class YfPackingImpl extends RustOpaque implements YfPacking {
+  // Not to be used by end users
+  YfPackingImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfPackingImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfPacking,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPacking,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPackingPtr,
+  );
+
+  /// Writes the file and tells its size.
+  Future<PlatformInt64> finish({required YfStop stop}) =>
+      RustLib.instance.api.crateApiRouteYfPackingFinish(that: this, stop: stop);
+
+  /// Takes the bytes of one whole range, in any order.
+  Future<void> give({required PlatformInt64 from, required List<int> bytes}) =>
+      RustLib.instance.api.crateApiRouteYfPackingGive(
+        that: this,
+        from: from,
+        bytes: bytes,
+      );
+
+  /// The ranges that are still missing.
+  Future<List<YfRange>> wants() =>
+      RustLib.instance.api.crateApiRouteYfPackingWants(that: this);
+}
+
+@sealed
+class YfPiecesImpl extends RustOpaque implements YfPieces {
+  // Not to be used by end users
+  YfPiecesImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfPiecesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfPieces,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPieces,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPiecesPtr,
+  );
+
+  /// Where the words of the maker are, for `YfJob::begin`.
+  YfRange aboutAt() =>
+      RustLib.instance.api.crateApiAreaYfPiecesAboutAt(that: this);
+
+  PlatformInt64 bytes() =>
+      RustLib.instance.api.crateApiAreaYfPiecesBytes(that: this);
+
+  PlatformInt64 count() =>
+      RustLib.instance.api.crateApiAreaYfPiecesCount(that: this);
+
+  /// Marks what the region of last month has already.
+  Future<void> markSame({required String oldMap, required YfSums sums}) =>
+      RustLib.instance.api.crateApiAreaYfPiecesMarkSame(
+        that: this,
+        oldMap: oldMap,
+        sums: sums,
+      );
+
+  /// For an update, after `mark_same`: what is still to be loaded.
+  Future<PlatformInt64> toLoad() =>
+      RustLib.instance.api.crateApiAreaYfPiecesToLoad(that: this);
+}
+
+@sealed
+class YfPlacesLoadImpl extends RustOpaque implements YfPlacesLoad {
+  // Not to be used by end users
+  YfPlacesLoadImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfPlacesLoadImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfPlacesLoad,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlacesLoad,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlacesLoadPtr,
+  );
+
+  PlatformInt64 bytes() =>
+      RustLib.instance.api.crateApiPackYfPlacesLoadBytes(that: this);
+
+  PlatformInt64 done() =>
+      RustLib.instance.api.crateApiPackYfPlacesLoadDone(that: this);
+
+  /// Takes one of the ranges, whole.
+  Future<void> give({required PlatformInt64 from, required List<int> bytes}) =>
+      RustLib.instance.api.crateApiPackYfPlacesLoadGive(
+        that: this,
+        from: from,
+        bytes: bytes,
+      );
+
+  /// What is still missing, as places in the whole file `places` (all its parts one after the other).
+  Future<List<YfRange>> left() =>
+      RustLib.instance.api.crateApiPackYfPlacesLoadLeft(that: this);
+}
+
+@sealed
+class YfPlanetImpl extends RustOpaque implements YfPlanet {
+  // Not to be used by end users
+  YfPlanetImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfPlanetImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfPlanet,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlanet,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfPlanetPtr,
+  );
+
+  /// The bytes that begin at `from`.
+  Future<void> give({required PlatformInt64 from, required List<int> bytes}) =>
+      RustLib.instance.api.crateApiTilesYfPlanetGive(
+        that: this,
+        from: from,
+        bytes: bytes,
+      );
+
+  /// Where one piece is, for the map that is seen online.
+  Future<YfPieceStep> piece({required int z, required int x, required int y}) =>
+      RustLib.instance.api.crateApiTilesYfPlanetPiece(
+        that: this,
+        z: z,
+        x: x,
+        y: y,
+      );
+
+  Future<Uint8List> save({required String id}) =>
+      RustLib.instance.api.crateApiTilesYfPlanetSave(that: this, id: id);
+
+  /// Unpacks a piece that was loaded.
+  Future<Uint8List> unpack({required List<int> bytes}) => RustLib.instance.api
+      .crateApiTilesYfPlanetUnpack(that: this, bytes: bytes);
+}
+
+@sealed
+class YfReachImpl extends RustOpaque implements YfReach {
+  // Not to be used by end users
+  YfReachImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfReachImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfReach,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfReach,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfReachPtr,
+  );
+
+  /// What it takes to some places, given as longitude, latitude, and so on. Less than 0 where it is not reached.
+  Float64List at({required List<double> places}) =>
+      RustLib.instance.api.crateApiRouteYfReachAt(that: this, places: places);
+
+  /// The edge of what is reached within a limit, as closed lines: outer ones and holes. 100 steps are fine for a screen.
+  Future<List<Float64List>> edge({required double limit, required int steps}) =>
+      RustLib.instance.api.crateApiRouteYfReachEdge(
+        that: this,
+        limit: limit,
+        steps: steps,
+      );
+
+  /// Metres of all streets that are reached.
+  double metres() =>
+      RustLib.instance.api.crateApiRouteYfReachMetres(that: this);
+
+  Future<List<YfReached>> streets() =>
+      RustLib.instance.api.crateApiRouteYfReachStreets(that: this);
+}
+
+@sealed
+class YfRoadsImpl extends RustOpaque implements YfRoads {
+  // Not to be used by end users
+  YfRoadsImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfRoadsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfRoads,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfRoads,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfRoadsPtr,
+  );
+
+  /// A new way after a wrong turn. `gone` is how many metres of the old way are done, from `YfNow`.
+  Future<YfWay> again({
+    required (double, double) at,
+    required double heading,
+    required YfWay old,
+    required double gone,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsAgain(
+    that: this,
+    at: at,
+    heading: heading,
+    old: old,
+    gone: gone,
+    stop: stop,
+  );
+
+  /// A way with stops to charge, on which the charge never goes under the lowest one.
+  Future<YfCharged> charged({
+    required YfTrip trip,
+    required List<YfCharger> chargers,
+    required YfCharging how,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsCharged(
+    that: this,
+    trip: trip,
+    chargers: chargers,
+    how: how,
+    stop: stop,
+  );
+
+  /// A heart, a star, words or one's own line, turned and scaled until it fits the streets best.
+  Future<YfDrawn> draw({
+    required (double, double) middle,
+    required YfDrawForm form,
+    required String words,
+    required List<double> own,
+    required double metres,
+    required YfBy by,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsDraw(
+    that: this,
+    middle: middle,
+    form: form,
+    words: words,
+    own: own,
+    metres: metres,
+    by: by,
+    stop: stop,
+  );
+
+  /// Lets go of streets that were read, when the system says that memory is short.
+  Future<void> forget() =>
+      RustLib.instance.api.crateApiRouteYfRoadsForget(that: this);
+
+  /// The streets that a track was on. Without `by` it is guessed from the speeds. For guidance the last 12 positions are
+  /// enough, and the last answer goes to `YfGuide.at`.
+  Future<YfMatched> matched({required List<YfFix> track, YfBy? by}) => RustLib
+      .instance
+      .api
+      .crateApiRouteYfRoadsMatched(that: this, track: track, by: by);
+
+  /// The best order of up to 25 stops, as their old numbers. The first one stays, and so do those that are `fixed`. With
+  /// `back` it is a round that ends at the first one.
+  Future<Uint32List> order({
+    required List<(double, double)> stops,
+    required List<bool> fixed,
+    required YfBy by,
+    required bool back,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsOrder(
+    that: this,
+    stops: stops,
+    fixed: fixed,
+    by: by,
+    back: back,
+    stop: stop,
+  );
+
+  /// Every street that the charge or the tank reaches. `units` is what may be used: litres, kilograms or kWh.
+  Future<YfReach> range({
+    required (double, double) from,
+    required YfVehicle vehicle,
+    required double units,
+    required YfWeather weather,
+    required bool thereAndBack,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsRange(
+    that: this,
+    from: from,
+    vehicle: vehicle,
+    units: units,
+    weather: weather,
+    thereAndBack: thereAndBack,
+    stop: stop,
+  );
+
+  /// Every street that is reached within so many seconds.
+  Future<YfReach> reach({
+    required (double, double) from,
+    required YfBy by,
+    required YfWish wish,
+    required double seconds,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsReach(
+    that: this,
+    from: from,
+    by: by,
+    wish: wish,
+    seconds: seconds,
+    stop: stop,
+  );
+
+  /// A round that starts and ends here, another one for each `seed`.
+  Future<YfWay> round({
+    required (double, double) from,
+    required double seconds,
+    required YfBy by,
+    required YfWish wish,
+    required int seed,
+    required List<Float64List> visited,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsRound(
+    that: this,
+    from: from,
+    seconds: seconds,
+    by: by,
+    wish: wish,
+    seed: seed,
+    visited: visited,
+    stop: stop,
+  );
+
+  /// A way as close as the streets allow to a line that was drawn.
+  Future<YfWay> shaped({
+    required List<double> line,
+    required YfBy by,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsShaped(
+    that: this,
+    line: line,
+    by: by,
+    stop: stop,
+  );
+
+  /// The longest straight line that can be walked from about here.
+  Future<YfWay> straight({
+    required (double, double) from,
+    required double most,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsStraight(
+    that: this,
+    from: from,
+    most: most,
+    stop: stop,
+  );
+
+  /// The seconds from each place to each other one, row after row.
+  Future<Float64List> table({
+    required List<(double, double)> stops,
+    required YfBy by,
+    required YfStop stop,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsTable(
+    that: this,
+    stops: stops,
+    by: by,
+    stop: stop,
+  );
+
+  /// Takes names, schools, and the streets of regions without a route file from saved `map.pmtiles` files. Call it after
+  /// `open`, and again when the regions or the language (two letters) change. Without files the map is not used any more.
+  Future<void> useMap({
+    required List<String> files,
+    required String language,
+  }) => RustLib.instance.api.crateApiRouteYfRoadsUseMap(
+    that: this,
+    files: files,
+    language: language,
+  );
+
+  /// Up to three ways, the best first, only when they really differ.
+  Future<List<YfWay>> ways({required YfTrip trip, required YfStop stop}) =>
+      RustLib.instance.api.crateApiRouteYfRoadsWays(
+        that: this,
+        trip: trip,
+        stop: stop,
+      );
+}
+
+@sealed
+class YfShapeImpl extends RustOpaque implements YfShape {
+  // Not to be used by end users
+  YfShapeImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfShapeImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfShape,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfShape,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfShapePtr,
+  );
+
+  /// Null when it is empty.
+  YfBounds? bounds() =>
+      RustLib.instance.api.crateApiAreaYfShapeBounds(that: this);
+
+  bool has({required double lon, required double lat}) => RustLib.instance.api
+      .crateApiAreaYfShapeHas(that: this, lon: lon, lat: lat);
+
+  Future<double> km2() =>
+      RustLib.instance.api.crateApiAreaYfShapeKm2(that: this);
+
+  /// Closed lines around it, to draw it and for the route files.
+  List<List<(double, double)>> rings() =>
+      RustLib.instance.api.crateApiAreaYfShapeRings(that: this);
+
+  /// To keep it in `region.json`, and for `YfFilter::shape`.
+  String toJson() => RustLib.instance.api.crateApiAreaYfShapeToJson(that: this);
+}
+
+@sealed
+class YfSkylineImpl extends RustOpaque implements YfSkyline {
+  // Not to be used by end users
+  YfSkylineImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfSkylineImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfSkyline,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfSkyline,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfSkylinePtr,
+  );
+
+  /// How high the land covers the sky in one direction, in degrees.
+  double covered({required double azimuth}) => RustLib.instance.api
+      .crateApiViewYfSkylineCovered(that: this, azimuth: azimuth);
+
+  /// Degrees above the horizon and metres to that edge, from north over east, all the same step apart.
+  List<(double, double)> edge() =>
+      RustLib.instance.api.crateApiViewYfSkylineEdge(that: this);
+
+  /// How high the eyes are above the sea.
+  double eye() => RustLib.instance.api.crateApiViewYfSkylineEye(that: this);
+}
+
+@sealed
+class YfStopImpl extends RustOpaque implements YfStop {
+  // Not to be used by end users
+  YfStopImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfStopImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfStop,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfStop,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfStopPtr,
+  );
+
+  void stop() => RustLib.instance.api.crateApiStopYfStopStop(that: this);
+
+  bool stopped() => RustLib.instance.api.crateApiStopYfStopStopped(that: this);
+}
+
+@sealed
+class YfSumsImpl extends RustOpaque implements YfSums {
+  // Not to be used by end users
+  YfSumsImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfSumsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfSums,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfSums,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfSumsPtr,
+  );
+
+  Future<void> give({
+    required int part_,
+    required PlatformInt64 from,
+    required List<int> bytes,
+  }) => RustLib.instance.api.crateApiAreaYfSumsGive(
+    that: this,
+    part_: part_,
+    from: from,
+    bytes: bytes,
+  );
+
+  /// The ranges of list `part` that are needed for these pieces. Empty when all is known. The list `part` is about the
+  /// bytes from `from` to `to` of the planet file.
+  Future<List<YfRange>> need({
+    required int part_,
+    required PlatformInt64 from,
+    required PlatformInt64 to,
+    required YfPieces pieces,
+  }) => RustLib.instance.api.crateApiAreaYfSumsNeed(
+    that: this,
+    part_: part_,
+    from: from,
+    to: to,
+    pieces: pieces,
+  );
+}
+
+@sealed
+class YfTilesImpl extends RustOpaque implements YfTiles {
+  // Not to be used by end users
+  YfTilesImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfTilesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfTiles,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfTiles,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfTilesPtr,
+  );
+
+  /// The bytes of a piece, not packed. Null where no region has it.
+  Future<Uint8List?> get_({required int z, required int x, required int y}) =>
+      RustLib.instance.api.crateApiTilesYfTilesGet(
+        that: this,
+        z: z,
+        x: x,
+        y: y,
+      );
+
+  /// When the newest data was made, Unix seconds.
+  PlatformInt64? made() =>
+      RustLib.instance.api.crateApiTilesYfTilesMade(that: this);
+
+  List<String> missing() =>
+      RustLib.instance.api.crateApiTilesYfTilesMissing(that: this);
+
+  /// The lowest and highest zoom, null without files.
+  (int, int)? zoom() =>
+      RustLib.instance.api.crateApiTilesYfTilesZoom(that: this);
+}
+
+@sealed
+class YfWayImpl extends RustOpaque implements YfWay {
+  // Not to be used by end users
+  YfWayImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfWayImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfWay,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfWay,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfWayPtr,
+  );
+
+  YfWayAbout about() =>
+      RustLib.instance.api.crateApiRouteYfWayAbout(that: this);
+
+  List<YfHardness> hardness() =>
+      RustLib.instance.api.crateApiRouteYfWayHardness(that: this);
+
+  /// Metres above the sea at each point of the line. Empty when no height is known.
+  Float32List heights() =>
+      RustLib.instance.api.crateApiRouteYfWayHeights(that: this);
+
+  List<YfLeg> legs() => RustLib.instance.api.crateApiRouteYfWayLegs(that: this);
+
+  Float64List line() => RustLib.instance.api.crateApiRouteYfWayLine(that: this);
+
+  List<YfPiece> pieces() =>
+      RustLib.instance.api.crateApiRouteYfWayPieces(that: this);
+
+  /// Fuel or charge, toll and parking.
+  YfCost price({required YfVehicle vehicle, required YfPrices prices}) =>
+      RustLib.instance.api.crateApiRouteYfWayPrice(
+        that: this,
+        vehicle: vehicle,
+        prices: prices,
+      );
+
+  /// The climb as a picture: height in metres at so many even steps along the way.
+  Float64List profile({required int steps}) =>
+      RustLib.instance.api.crateApiRouteYfWayProfile(that: this, steps: steps);
+
+  /// The way as bytes, to keep it, or to send it to another device.
+  Future<Uint8List> save() =>
+      RustLib.instance.api.crateApiRouteYfWaySave(that: this);
+
+  /// Seconds from the start to each point of the line, for rain on the way and the like.
+  Float64List secondsAlong() =>
+      RustLib.instance.api.crateApiRouteYfWaySecondsAlong(that: this);
+
+  List<YfStep> steps() =>
+      RustLib.instance.api.crateApiRouteYfWaySteps(that: this);
+}
+
+@sealed
+class YfWorldPlacesImpl extends RustOpaque implements YfWorldPlaces {
+  // Not to be used by end users
+  YfWorldPlacesImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  YfWorldPlacesImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_YfWorldPlaces,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfWorldPlaces,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_YfWorldPlacesPtr,
+  );
+
+  /// Bytes of the places inside a shape, to show beside the size of the map.
+  Future<PlatformInt64> bytes({required YfShape shape}) => RustLib.instance.api
+      .crateApiPackYfWorldPlacesBytes(that: this, shape: shape);
+
+  /// When they were made, Unix seconds.
+  PlatformInt64 made() =>
+      RustLib.instance.api.crateApiPackYfWorldPlacesMade(that: this);
 }

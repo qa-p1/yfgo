@@ -4,6 +4,20 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api/about.dart';
+import 'api/area.dart';
+import 'api/codes.dart';
+import 'api/files.dart';
+import 'api/guide.dart';
+import 'api/hours.dart';
+import 'api/pack.dart';
+import 'api/route.dart';
+import 'api/search.dart';
+import 'api/sky.dart';
+import 'api/stop.dart';
+import 'api/tiles.dart';
+import 'api/transit.dart';
+import 'api/view.dart';
+import 'api/visits.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -21,11 +35,1067 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     required super.portManager,
   });
 
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfBuildingsPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfCachePtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfFogPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfGuidePtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfHeightsPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfHoursPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfHowFarPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfIndexPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfJobPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfLandsPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfLayerPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfModelPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfPackingPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfPiecesPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfPlacesLoadPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfPlanetPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfReachPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfRoadsPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfShapePtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfSkylinePtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfStopPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfSumsPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfTilesPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_YfWayPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_YfWorldPlacesPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr;
+
+  @protected
+  YfBuildings
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    dynamic raw,
+  );
+
+  @protected
+  YfCache
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    dynamic raw,
+  );
+
+  @protected
+  YfFog
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  );
+
+  @protected
+  YfGuide
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    dynamic raw,
+  );
+
+  @protected
+  YfHeights
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    dynamic raw,
+  );
+
+  @protected
+  YfHours
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    dynamic raw,
+  );
+
+  @protected
+  YfHowFar
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    dynamic raw,
+  );
+
+  @protected
+  YfIndex
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    dynamic raw,
+  );
+
+  @protected
+  YfJob
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  );
+
+  @protected
+  YfLands
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    dynamic raw,
+  );
+
+  @protected
+  YfLayer
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    dynamic raw,
+  );
+
+  @protected
+  YfModel
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    dynamic raw,
+  );
+
+  @protected
+  YfPacking
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    dynamic raw,
+  );
+
+  @protected
+  YfPieces
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlacesLoad
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlanet
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    dynamic raw,
+  );
+
+  @protected
+  YfReach
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    dynamic raw,
+  );
+
+  @protected
+  YfRoads
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    dynamic raw,
+  );
+
+  @protected
+  YfShape
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  );
+
+  @protected
+  YfSkyline
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  );
+
+  @protected
+  YfStop
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    dynamic raw,
+  );
+
+  @protected
+  YfSums
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    dynamic raw,
+  );
+
+  @protected
+  YfTiles
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  );
+
+  @protected
+  YfWay
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  );
+
+  @protected
+  YfWorldPlaces
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    dynamic raw,
+  );
+
+  @protected
+  YfFog
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  );
+
+  @protected
+  YfPieces
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  );
+
+  @protected
+  YfBuildings
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    dynamic raw,
+  );
+
+  @protected
+  YfCache
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    dynamic raw,
+  );
+
+  @protected
+  YfFog
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  );
+
+  @protected
+  YfGuide
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    dynamic raw,
+  );
+
+  @protected
+  YfHeights
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    dynamic raw,
+  );
+
+  @protected
+  YfHours
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    dynamic raw,
+  );
+
+  @protected
+  YfHowFar
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    dynamic raw,
+  );
+
+  @protected
+  YfIndex
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    dynamic raw,
+  );
+
+  @protected
+  YfJob
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  );
+
+  @protected
+  YfLands
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    dynamic raw,
+  );
+
+  @protected
+  YfLayer
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    dynamic raw,
+  );
+
+  @protected
+  YfModel
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    dynamic raw,
+  );
+
+  @protected
+  YfPacking
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    dynamic raw,
+  );
+
+  @protected
+  YfPieces
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlacesLoad
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlanet
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    dynamic raw,
+  );
+
+  @protected
+  YfReach
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    dynamic raw,
+  );
+
+  @protected
+  YfRoads
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    dynamic raw,
+  );
+
+  @protected
+  YfShape
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  );
+
+  @protected
+  YfSkyline
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  );
+
+  @protected
+  YfStop
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    dynamic raw,
+  );
+
+  @protected
+  YfSums
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    dynamic raw,
+  );
+
+  @protected
+  YfTiles
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  );
+
+  @protected
+  YfWay
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  );
+
+  @protected
+  YfWorldPlaces
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    dynamic raw,
+  );
+
+  @protected
+  YfBuildings
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    dynamic raw,
+  );
+
+  @protected
+  YfCache
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    dynamic raw,
+  );
+
+  @protected
+  YfFog
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    dynamic raw,
+  );
+
+  @protected
+  YfGuide
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    dynamic raw,
+  );
+
+  @protected
+  YfHeights
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    dynamic raw,
+  );
+
+  @protected
+  YfHours
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    dynamic raw,
+  );
+
+  @protected
+  YfHowFar
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    dynamic raw,
+  );
+
+  @protected
+  YfIndex
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    dynamic raw,
+  );
+
+  @protected
+  YfJob
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  );
+
+  @protected
+  YfLands
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    dynamic raw,
+  );
+
+  @protected
+  YfLayer
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    dynamic raw,
+  );
+
+  @protected
+  YfModel
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    dynamic raw,
+  );
+
+  @protected
+  YfPacking
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    dynamic raw,
+  );
+
+  @protected
+  YfPieces
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlacesLoad
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlanet
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    dynamic raw,
+  );
+
+  @protected
+  YfReach
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    dynamic raw,
+  );
+
+  @protected
+  YfRoads
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    dynamic raw,
+  );
+
+  @protected
+  YfShape
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  );
+
+  @protected
+  YfSkyline
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  );
+
+  @protected
+  YfStop
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    dynamic raw,
+  );
+
+  @protected
+  YfSums
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    dynamic raw,
+  );
+
+  @protected
+  YfTiles
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    dynamic raw,
+  );
+
+  @protected
+  YfWay
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  );
+
+  @protected
+  YfWorldPlaces
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    dynamic raw,
+  );
+
   @protected
   String dco_decode_String(dynamic raw);
 
   @protected
+  bool dco_decode_bool(dynamic raw);
+
+  @protected
+  YfJob
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  );
+
+  @protected
+  YfPieces
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlacesLoad
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  );
+
+  @protected
+  YfShape
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  );
+
+  @protected
+  YfSkyline
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  );
+
+  @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  (double, double) dco_decode_box_autoadd_record_f_64_f_64(dynamic raw);
+
+  @protected
+  (PlatformInt64, PlatformInt64) dco_decode_box_autoadd_record_i_64_i_64(
+    dynamic raw,
+  );
+
+  @protected
+  (int, int) dco_decode_box_autoadd_record_u_8_u_8(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  YfAngles dco_decode_box_autoadd_yf_angles(dynamic raw);
+
+  @protected
+  YfAsk dco_decode_box_autoadd_yf_ask(dynamic raw);
+
+  @protected
+  YfBeside dco_decode_box_autoadd_yf_beside(dynamic raw);
+
+  @protected
+  YfBounds dco_decode_box_autoadd_yf_bounds(dynamic raw);
+
+  @protected
+  YfBy dco_decode_box_autoadd_yf_by(dynamic raw);
+
+  @protected
+  YfCharging dco_decode_box_autoadd_yf_charging(dynamic raw);
+
+  @protected
+  YfFilter dco_decode_box_autoadd_yf_filter(dynamic raw);
+
+  @protected
+  YfFix dco_decode_box_autoadd_yf_fix(dynamic raw);
+
+  @protected
+  YfGuideWays dco_decode_box_autoadd_yf_guide_ways(dynamic raw);
+
+  @protected
+  YfHit dco_decode_box_autoadd_yf_hit(dynamic raw);
+
+  @protected
+  YfKept dco_decode_box_autoadd_yf_kept(dynamic raw);
+
+  @protected
+  YfKnock dco_decode_box_autoadd_yf_knock(dynamic raw);
+
+  @protected
+  YfLink dco_decode_box_autoadd_yf_link(dynamic raw);
+
+  @protected
+  YfModelWish dco_decode_box_autoadd_yf_model_wish(dynamic raw);
+
+  @protected
+  YfMove dco_decode_box_autoadd_yf_move(dynamic raw);
+
+  @protected
+  YfOn dco_decode_box_autoadd_yf_on(dynamic raw);
+
+  @protected
+  YfPlace dco_decode_box_autoadd_yf_place(dynamic raw);
+
+  @protected
+  YfPrayerMethod dco_decode_box_autoadd_yf_prayer_method(dynamic raw);
+
+  @protected
+  YfPrices dco_decode_box_autoadd_yf_prices(dynamic raw);
+
+  @protected
+  YfRange dco_decode_box_autoadd_yf_range(dynamic raw);
+
+  @protected
+  YfRideAsk dco_decode_box_autoadd_yf_ride_ask(dynamic raw);
+
+  @protected
+  YfRideVehicle dco_decode_box_autoadd_yf_ride_vehicle(dynamic raw);
+
+  @protected
+  YfSay dco_decode_box_autoadd_yf_say(dynamic raw);
+
+  @protected
+  YfSteep dco_decode_box_autoadd_yf_steep(dynamic raw);
+
+  @protected
+  YfTimes dco_decode_box_autoadd_yf_times(dynamic raw);
+
+  @protected
+  YfTrip dco_decode_box_autoadd_yf_trip(dynamic raw);
+
+  @protected
+  YfTurn dco_decode_box_autoadd_yf_turn(dynamic raw);
+
+  @protected
+  YfVehicle dco_decode_box_autoadd_yf_vehicle(dynamic raw);
+
+  @protected
+  YfVisit dco_decode_box_autoadd_yf_visit(dynamic raw);
+
+  @protected
+  YfWeather dco_decode_box_autoadd_yf_weather(dynamic raw);
+
+  @protected
+  double dco_decode_f_32(dynamic raw);
+
+  @protected
+  double dco_decode_f_64(dynamic raw);
+
+  @protected
+  int dco_decode_i_32(dynamic raw);
+
+  @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  List<YfWay>
+  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    dynamic raw,
+  );
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<bool> dco_decode_list_bool(dynamic raw);
+
+  @protected
+  List<List<List<(double, double)>>> dco_decode_list_list_list_record_f_64_f_64(
+    dynamic raw,
+  );
+
+  @protected
+  List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw);
+
+  @protected
+  List<List<(double, double)>> dco_decode_list_list_record_f_64_f_64(
+    dynamic raw,
+  );
+
+  @protected
+  List<List<YfStep>> dco_decode_list_list_yf_step(dynamic raw);
+
+  @protected
+  List<YfOn?> dco_decode_list_opt_box_autoadd_yf_on(dynamic raw);
+
+  @protected
+  Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
+
+  @protected
+  List<double> dco_decode_list_prim_f_64_loose(dynamic raw);
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
+
+  @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw);
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw);
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<(double, double)> dco_decode_list_record_f_32_f_32(dynamic raw);
+
+  @protected
+  List<(double, double)> dco_decode_list_record_f_64_f_64(dynamic raw);
+
+  @protected
+  List<(double, int, double)> dco_decode_list_record_f_64_u_32_f_64(
+    dynamic raw,
+  );
+
+  @protected
+  List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
+
+  @protected
+  List<YfAlert> dco_decode_list_yf_alert(dynamic raw);
+
+  @protected
+  List<YfArrow> dco_decode_list_yf_arrow(dynamic raw);
+
+  @protected
+  List<YfBuilding> dco_decode_list_yf_building(dynamic raw);
+
+  @protected
+  List<YfChargeStop> dco_decode_list_yf_charge_stop(dynamic raw);
+
+  @protected
+  List<YfCharger> dco_decode_list_yf_charger(dynamic raw);
+
+  @protected
+  List<YfChip> dco_decode_list_yf_chip(dynamic raw);
+
+  @protected
+  List<YfClass> dco_decode_list_yf_class(dynamic raw);
+
+  @protected
+  List<YfDayHours> dco_decode_list_yf_day_hours(dynamic raw);
+
+  @protected
+  List<YfDayPart> dco_decode_list_yf_day_part(dynamic raw);
+
+  @protected
+  List<YfFileLine> dco_decode_list_yf_file_line(dynamic raw);
+
+  @protected
+  List<YfFill> dco_decode_list_yf_fill(dynamic raw);
+
+  @protected
+  List<YfFix> dco_decode_list_yf_fix(dynamic raw);
+
+  @protected
+  List<YfFlag> dco_decode_list_yf_flag(dynamic raw);
+
+  @protected
+  List<YfHardness> dco_decode_list_yf_hardness(dynamic raw);
+
+  @protected
+  List<YfHeightAt> dco_decode_list_yf_height_at(dynamic raw);
+
+  @protected
+  List<YfHit> dco_decode_list_yf_hit(dynamic raw);
+
+  @protected
+  List<YfKind> dco_decode_list_yf_kind(dynamic raw);
+
+  @protected
+  List<YfLand> dco_decode_list_yf_land(dynamic raw);
+
+  @protected
+  List<YfLane> dco_decode_list_yf_lane(dynamic raw);
+
+  @protected
+  List<YfLearnt> dco_decode_list_yf_learnt(dynamic raw);
+
+  @protected
+  List<YfLeave> dco_decode_list_yf_leave(dynamic raw);
+
+  @protected
+  List<YfLeg> dco_decode_list_yf_leg(dynamic raw);
+
+  @protected
+  List<YfLight> dco_decode_list_yf_light(dynamic raw);
+
+  @protected
+  List<YfLineAbout> dco_decode_list_yf_line_about(dynamic raw);
+
+  @protected
+  List<YfMark> dco_decode_list_yf_mark(dynamic raw);
+
+  @protected
+  List<YfNear> dco_decode_list_yf_near(dynamic raw);
+
+  @protected
+  List<YfPart> dco_decode_list_yf_part(dynamic raw);
+
+  @protected
+  List<YfPeak> dco_decode_list_yf_peak(dynamic raw);
+
+  @protected
+  List<YfPeakSeen> dco_decode_list_yf_peak_seen(dynamic raw);
+
+  @protected
+  List<YfPiece> dco_decode_list_yf_piece(dynamic raw);
+
+  @protected
+  List<YfPieceAt> dco_decode_list_yf_piece_at(dynamic raw);
+
+  @protected
+  List<YfPieceId> dco_decode_list_yf_piece_id(dynamic raw);
+
+  @protected
+  List<YfRange> dco_decode_list_yf_range(dynamic raw);
+
+  @protected
+  List<YfReached> dco_decode_list_yf_reached(dynamic raw);
+
+  @protected
+  List<YfRide> dco_decode_list_yf_ride(dynamic raw);
+
+  @protected
+  List<YfRidePart> dco_decode_list_yf_ride_part(dynamic raw);
+
+  @protected
+  List<YfRideStop> dco_decode_list_yf_ride_stop(dynamic raw);
+
+  @protected
+  List<YfRideVehicle> dco_decode_list_yf_ride_vehicle(dynamic raw);
+
+  @protected
+  List<YfRuns> dco_decode_list_yf_runs(dynamic raw);
+
+  @protected
+  List<YfSeenAt> dco_decode_list_yf_seen_at(dynamic raw);
+
+  @protected
+  List<YfSpan> dco_decode_list_yf_span(dynamic raw);
+
+  @protected
+  List<YfStation> dco_decode_list_yf_station(dynamic raw);
+
+  @protected
+  List<YfStep> dco_decode_list_yf_step(dynamic raw);
+
+  @protected
+  List<YfStopAt> dco_decode_list_yf_stop_at(dynamic raw);
+
+  @protected
+  List<YfYours> dco_decode_list_yf_yours(dynamic raw);
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  YfJob?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    dynamic raw,
+  );
+
+  @protected
+  YfPieces?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    dynamic raw,
+  );
+
+  @protected
+  YfPlacesLoad?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    dynamic raw,
+  );
+
+  @protected
+  YfShape?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    dynamic raw,
+  );
+
+  @protected
+  YfSkyline?
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    dynamic raw,
+  );
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  (double, double)? dco_decode_opt_box_autoadd_record_f_64_f_64(dynamic raw);
+
+  @protected
+  (PlatformInt64, PlatformInt64)? dco_decode_opt_box_autoadd_record_i_64_i_64(
+    dynamic raw,
+  );
+
+  @protected
+  (int, int)? dco_decode_opt_box_autoadd_record_u_8_u_8(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  YfBeside? dco_decode_opt_box_autoadd_yf_beside(dynamic raw);
+
+  @protected
+  YfBounds? dco_decode_opt_box_autoadd_yf_bounds(dynamic raw);
+
+  @protected
+  YfBy? dco_decode_opt_box_autoadd_yf_by(dynamic raw);
+
+  @protected
+  YfHit? dco_decode_opt_box_autoadd_yf_hit(dynamic raw);
+
+  @protected
+  YfKept? dco_decode_opt_box_autoadd_yf_kept(dynamic raw);
+
+  @protected
+  YfKnock? dco_decode_opt_box_autoadd_yf_knock(dynamic raw);
+
+  @protected
+  YfLink? dco_decode_opt_box_autoadd_yf_link(dynamic raw);
+
+  @protected
+  YfMove? dco_decode_opt_box_autoadd_yf_move(dynamic raw);
+
+  @protected
+  YfOn? dco_decode_opt_box_autoadd_yf_on(dynamic raw);
+
+  @protected
+  YfPlace? dco_decode_opt_box_autoadd_yf_place(dynamic raw);
+
+  @protected
+  YfRange? dco_decode_opt_box_autoadd_yf_range(dynamic raw);
+
+  @protected
+  YfRideVehicle? dco_decode_opt_box_autoadd_yf_ride_vehicle(dynamic raw);
+
+  @protected
+  YfSay? dco_decode_opt_box_autoadd_yf_say(dynamic raw);
+
+  @protected
+  YfSteep? dco_decode_opt_box_autoadd_yf_steep(dynamic raw);
+
+  @protected
+  YfTimes? dco_decode_opt_box_autoadd_yf_times(dynamic raw);
+
+  @protected
+  YfTurn? dco_decode_opt_box_autoadd_yf_turn(dynamic raw);
+
+  @protected
+  YfVehicle? dco_decode_opt_box_autoadd_yf_vehicle(dynamic raw);
+
+  @protected
+  YfVisit? dco_decode_opt_box_autoadd_yf_visit(dynamic raw);
+
+  @protected
+  Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  (bool, bool) dco_decode_record_bool_bool(dynamic raw);
+
+  @protected
+  (double, double) dco_decode_record_f_32_f_32(dynamic raw);
+
+  @protected
+  (double, double) dco_decode_record_f_64_f_64(dynamic raw);
+
+  @protected
+  (double, int, double) dco_decode_record_f_64_u_32_f_64(dynamic raw);
+
+  @protected
+  (PlatformInt64, PlatformInt64) dco_decode_record_i_64_i_64(dynamic raw);
+
+  @protected
+  (PlatformInt64?, PlatformInt64?)
+  dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  (String, String) dco_decode_record_string_string(dynamic raw);
+
+  @protected
+  (int, int) dco_decode_record_u_8_u_8(dynamic raw);
+
+  @protected
+  int dco_decode_u_32(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -34,10 +1104,1356 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void dco_decode_unit(dynamic raw);
 
   @protected
+  BigInt dco_decode_usize(dynamic raw);
+
+  @protected
+  YfAddress dco_decode_yf_address(dynamic raw);
+
+  @protected
+  YfAdvice dco_decode_yf_advice(dynamic raw);
+
+  @protected
+  YfAdviceKind dco_decode_yf_advice_kind(dynamic raw);
+
+  @protected
+  YfAlert dco_decode_yf_alert(dynamic raw);
+
+  @protected
+  YfAlertKind dco_decode_yf_alert_kind(dynamic raw);
+
+  @protected
+  YfAngles dco_decode_yf_angles(dynamic raw);
+
+  @protected
+  YfAnswer dco_decode_yf_answer(dynamic raw);
+
+  @protected
+  YfArrow dco_decode_yf_arrow(dynamic raw);
+
+  @protected
+  YfAsk dco_decode_yf_ask(dynamic raw);
+
+  @protected
+  YfAvoid dco_decode_yf_avoid(dynamic raw);
+
+  @protected
+  YfBeside dco_decode_yf_beside(dynamic raw);
+
+  @protected
+  YfBounds dco_decode_yf_bounds(dynamic raw);
+
+  @protected
+  YfBuilding dco_decode_yf_building(dynamic raw);
+
+  @protected
+  YfBy dco_decode_yf_by(dynamic raw);
+
+  @protected
+  YfCare dco_decode_yf_care(dynamic raw);
+
+  @protected
+  YfChargeStop dco_decode_yf_charge_stop(dynamic raw);
+
+  @protected
+  YfCharged dco_decode_yf_charged(dynamic raw);
+
+  @protected
+  YfCharger dco_decode_yf_charger(dynamic raw);
+
+  @protected
+  YfCharging dco_decode_yf_charging(dynamic raw);
+
+  @protected
+  YfChip dco_decode_yf_chip(dynamic raw);
+
+  @protected
+  YfClass dco_decode_yf_class(dynamic raw);
+
+  @protected
+  YfClimb dco_decode_yf_climb(dynamic raw);
+
+  @protected
+  YfCost dco_decode_yf_cost(dynamic raw);
+
+  @protected
+  YfDayHours dco_decode_yf_day_hours(dynamic raw);
+
+  @protected
+  YfDayPart dco_decode_yf_day_part(dynamic raw);
+
+  @protected
+  YfDrawForm dco_decode_yf_draw_form(dynamic raw);
+
+  @protected
+  YfDrawn dco_decode_yf_drawn(dynamic raw);
+
+  @protected
+  YfError dco_decode_yf_error(dynamic raw);
+
+  @protected
+  YfFileForm dco_decode_yf_file_form(dynamic raw);
+
+  @protected
+  YfFileLine dco_decode_yf_file_line(dynamic raw);
+
+  @protected
+  YfFill dco_decode_yf_fill(dynamic raw);
+
+  @protected
+  YfFilter dco_decode_yf_filter(dynamic raw);
+
+  @protected
+  YfFix dco_decode_yf_fix(dynamic raw);
+
+  @protected
+  YfFlag dco_decode_yf_flag(dynamic raw);
+
+  @protected
+  YfForm dco_decode_yf_form(dynamic raw);
+
+  @protected
+  YfFuel dco_decode_yf_fuel(dynamic raw);
+
+  @protected
+  YfGuideWays dco_decode_yf_guide_ways(dynamic raw);
+
+  @protected
+  YfHard dco_decode_yf_hard(dynamic raw);
+
+  @protected
+  YfHardness dco_decode_yf_hardness(dynamic raw);
+
+  @protected
+  YfHeightAt dco_decode_yf_height_at(dynamic raw);
+
+  @protected
+  YfHit dco_decode_yf_hit(dynamic raw);
+
+  @protected
+  YfHoliday dco_decode_yf_holiday(dynamic raw);
+
+  @protected
+  YfKept dco_decode_yf_kept(dynamic raw);
+
+  @protected
+  YfKind dco_decode_yf_kind(dynamic raw);
+
+  @protected
+  YfKnock dco_decode_yf_knock(dynamic raw);
+
+  @protected
+  YfKnown dco_decode_yf_known(dynamic raw);
+
+  @protected
+  YfLand dco_decode_yf_land(dynamic raw);
+
+  @protected
+  YfLane dco_decode_yf_lane(dynamic raw);
+
+  @protected
+  YfLearnt dco_decode_yf_learnt(dynamic raw);
+
+  @protected
+  YfLeave dco_decode_yf_leave(dynamic raw);
+
+  @protected
+  YfLeg dco_decode_yf_leg(dynamic raw);
+
+  @protected
+  YfLevel dco_decode_yf_level(dynamic raw);
+
+  @protected
+  YfLight dco_decode_yf_light(dynamic raw);
+
+  @protected
+  YfLightSort dco_decode_yf_light_sort(dynamic raw);
+
+  @protected
+  YfLineAbout dco_decode_yf_line_about(dynamic raw);
+
+  @protected
+  YfLink dco_decode_yf_link(dynamic raw);
+
+  @protected
+  YfMark dco_decode_yf_mark(dynamic raw);
+
+  @protected
+  YfMatched dco_decode_yf_matched(dynamic raw);
+
+  @protected
+  YfModelWish dco_decode_yf_model_wish(dynamic raw);
+
+  @protected
+  YfMoon dco_decode_yf_moon(dynamic raw);
+
+  @protected
+  YfMove dco_decode_yf_move(dynamic raw);
+
+  @protected
+  YfMovedBy dco_decode_yf_moved_by(dynamic raw);
+
+  @protected
+  YfNear dco_decode_yf_near(dynamic raw);
+
+  @protected
+  YfNow dco_decode_yf_now(dynamic raw);
+
+  @protected
+  YfOn dco_decode_yf_on(dynamic raw);
+
+  @protected
+  YfOpen dco_decode_yf_open(dynamic raw);
+
+  @protected
+  YfPart dco_decode_yf_part(dynamic raw);
+
+  @protected
+  YfPeak dco_decode_yf_peak(dynamic raw);
+
+  @protected
+  YfPeakSeen dco_decode_yf_peak_seen(dynamic raw);
+
+  @protected
+  YfPhase dco_decode_yf_phase(dynamic raw);
+
+  @protected
+  YfPiece dco_decode_yf_piece(dynamic raw);
+
+  @protected
+  YfPieceAt dco_decode_yf_piece_at(dynamic raw);
+
+  @protected
+  YfPieceId dco_decode_yf_piece_id(dynamic raw);
+
+  @protected
+  YfPieceStep dco_decode_yf_piece_step(dynamic raw);
+
+  @protected
+  YfPiecesStep dco_decode_yf_pieces_step(dynamic raw);
+
+  @protected
+  YfPlace dco_decode_yf_place(dynamic raw);
+
+  @protected
+  YfPrayerMethod dco_decode_yf_prayer_method(dynamic raw);
+
+  @protected
+  YfPrayers dco_decode_yf_prayers(dynamic raw);
+
+  @protected
+  YfPrices dco_decode_yf_prices(dynamic raw);
+
+  @protected
+  YfProgress dco_decode_yf_progress(dynamic raw);
+
+  @protected
+  YfRange dco_decode_yf_range(dynamic raw);
+
+  @protected
+  YfReached dco_decode_yf_reached(dynamic raw);
+
+  @protected
+  YfRide dco_decode_yf_ride(dynamic raw);
+
+  @protected
+  YfRideAsk dco_decode_yf_ride_ask(dynamic raw);
+
+  @protected
+  YfRidePart dco_decode_yf_ride_part(dynamic raw);
+
+  @protected
+  YfRideStop dco_decode_yf_ride_stop(dynamic raw);
+
+  @protected
+  YfRideVehicle dco_decode_yf_ride_vehicle(dynamic raw);
+
+  @protected
+  YfRuns dco_decode_yf_runs(dynamic raw);
+
+  @protected
+  YfSay dco_decode_yf_say(dynamic raw);
+
+  @protected
+  YfSayKind dco_decode_yf_say_kind(dynamic raw);
+
+  @protected
+  YfSeenAt dco_decode_yf_seen_at(dynamic raw);
+
+  @protected
+  YfSizeStep dco_decode_yf_size_step(dynamic raw);
+
+  @protected
+  YfSpan dco_decode_yf_span(dynamic raw);
+
+  @protected
+  YfStation dco_decode_yf_station(dynamic raw);
+
+  @protected
+  YfSteep dco_decode_yf_steep(dynamic raw);
+
+  @protected
+  YfStep dco_decode_yf_step(dynamic raw);
+
+  @protected
+  YfStopAt dco_decode_yf_stop_at(dynamic raw);
+
+  @protected
+  YfStreetKind dco_decode_yf_street_kind(dynamic raw);
+
+  @protected
+  YfSunDay dco_decode_yf_sun_day(dynamic raw);
+
+  @protected
+  YfSurface dco_decode_yf_surface(dynamic raw);
+
+  @protected
+  YfTimes dco_decode_yf_times(dynamic raw);
+
+  @protected
+  YfTrip dco_decode_yf_trip(dynamic raw);
+
+  @protected
+  YfTurn dco_decode_yf_turn(dynamic raw);
+
+  @protected
+  YfUnits dco_decode_yf_units(dynamic raw);
+
+  @protected
+  YfVehicle dco_decode_yf_vehicle(dynamic raw);
+
+  @protected
+  YfVehicleKind dco_decode_yf_vehicle_kind(dynamic raw);
+
+  @protected
+  YfVisit dco_decode_yf_visit(dynamic raw);
+
+  @protected
+  YfWayAbout dco_decode_yf_way_about(dynamic raw);
+
+  @protected
+  YfWayWhy dco_decode_yf_way_why(dynamic raw);
+
+  @protected
+  YfWeather dco_decode_yf_weather(dynamic raw);
+
+  @protected
+  YfWhy dco_decode_yf_why(dynamic raw);
+
+  @protected
+  YfWish dco_decode_yf_wish(dynamic raw);
+
+  @protected
+  YfYours dco_decode_yf_yours(dynamic raw);
+
+  @protected
+  YfZone dco_decode_yf_zone(dynamic raw);
+
+  @protected
+  YfBuildings
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfCache
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfFog
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfGuide
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHeights
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHours
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHowFar
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfIndex
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfJob
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfLands
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfLayer
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfModel
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPacking
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPieces
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlacesLoad
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlanet
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfReach
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfRoads
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfShape
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSkyline
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfStop
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSums
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfTiles
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfWay
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfWorldPlaces
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfFog
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPieces
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfBuildings
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfCache
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfFog
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfGuide
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHeights
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHours
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHowFar
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfIndex
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfJob
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfLands
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfLayer
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfModel
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPacking
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPieces
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlacesLoad
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlanet
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfReach
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfRoads
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfShape
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSkyline
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfStop
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSums
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfTiles
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfWay
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfWorldPlaces
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfBuildings
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfCache
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfFog
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfGuide
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHeights
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHours
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHowFar
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfIndex
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfJob
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfLands
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfLayer
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfModel
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPacking
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPieces
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlacesLoad
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlanet
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfReach
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfRoads
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfShape
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSkyline
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfStop
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSums
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfTiles
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfWay
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfWorldPlaces
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  YfJob
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPieces
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlacesLoad
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfShape
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSkyline
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  (double, double) sse_decode_box_autoadd_record_f_64_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (PlatformInt64, PlatformInt64) sse_decode_box_autoadd_record_i_64_i_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (int, int) sse_decode_box_autoadd_record_u_8_u_8(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  YfAngles sse_decode_box_autoadd_yf_angles(SseDeserializer deserializer);
+
+  @protected
+  YfAsk sse_decode_box_autoadd_yf_ask(SseDeserializer deserializer);
+
+  @protected
+  YfBeside sse_decode_box_autoadd_yf_beside(SseDeserializer deserializer);
+
+  @protected
+  YfBounds sse_decode_box_autoadd_yf_bounds(SseDeserializer deserializer);
+
+  @protected
+  YfBy sse_decode_box_autoadd_yf_by(SseDeserializer deserializer);
+
+  @protected
+  YfCharging sse_decode_box_autoadd_yf_charging(SseDeserializer deserializer);
+
+  @protected
+  YfFilter sse_decode_box_autoadd_yf_filter(SseDeserializer deserializer);
+
+  @protected
+  YfFix sse_decode_box_autoadd_yf_fix(SseDeserializer deserializer);
+
+  @protected
+  YfGuideWays sse_decode_box_autoadd_yf_guide_ways(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfHit sse_decode_box_autoadd_yf_hit(SseDeserializer deserializer);
+
+  @protected
+  YfKept sse_decode_box_autoadd_yf_kept(SseDeserializer deserializer);
+
+  @protected
+  YfKnock sse_decode_box_autoadd_yf_knock(SseDeserializer deserializer);
+
+  @protected
+  YfLink sse_decode_box_autoadd_yf_link(SseDeserializer deserializer);
+
+  @protected
+  YfModelWish sse_decode_box_autoadd_yf_model_wish(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfMove sse_decode_box_autoadd_yf_move(SseDeserializer deserializer);
+
+  @protected
+  YfOn sse_decode_box_autoadd_yf_on(SseDeserializer deserializer);
+
+  @protected
+  YfPlace sse_decode_box_autoadd_yf_place(SseDeserializer deserializer);
+
+  @protected
+  YfPrayerMethod sse_decode_box_autoadd_yf_prayer_method(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPrices sse_decode_box_autoadd_yf_prices(SseDeserializer deserializer);
+
+  @protected
+  YfRange sse_decode_box_autoadd_yf_range(SseDeserializer deserializer);
+
+  @protected
+  YfRideAsk sse_decode_box_autoadd_yf_ride_ask(SseDeserializer deserializer);
+
+  @protected
+  YfRideVehicle sse_decode_box_autoadd_yf_ride_vehicle(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSay sse_decode_box_autoadd_yf_say(SseDeserializer deserializer);
+
+  @protected
+  YfSteep sse_decode_box_autoadd_yf_steep(SseDeserializer deserializer);
+
+  @protected
+  YfTimes sse_decode_box_autoadd_yf_times(SseDeserializer deserializer);
+
+  @protected
+  YfTrip sse_decode_box_autoadd_yf_trip(SseDeserializer deserializer);
+
+  @protected
+  YfTurn sse_decode_box_autoadd_yf_turn(SseDeserializer deserializer);
+
+  @protected
+  YfVehicle sse_decode_box_autoadd_yf_vehicle(SseDeserializer deserializer);
+
+  @protected
+  YfVisit sse_decode_box_autoadd_yf_visit(SseDeserializer deserializer);
+
+  @protected
+  YfWeather sse_decode_box_autoadd_yf_weather(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_f_32(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_i_32(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  List<YfWay>
+  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<bool> sse_decode_list_bool(SseDeserializer deserializer);
+
+  @protected
+  List<List<List<(double, double)>>> sse_decode_list_list_list_record_f_64_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<Float64List> sse_decode_list_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<List<(double, double)>> sse_decode_list_list_record_f_64_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<List<YfStep>> sse_decode_list_list_yf_step(SseDeserializer deserializer);
+
+  @protected
+  List<YfOn?> sse_decode_list_opt_box_autoadd_yf_on(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
+
+  @protected
+  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer);
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
+
+  @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer);
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer);
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<(double, double)> sse_decode_list_record_f_32_f_32(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<(double, double)> sse_decode_list_record_f_64_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<(double, int, double)> sse_decode_list_record_f_64_u_32_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<(String, String)> sse_decode_list_record_string_string(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<YfAlert> sse_decode_list_yf_alert(SseDeserializer deserializer);
+
+  @protected
+  List<YfArrow> sse_decode_list_yf_arrow(SseDeserializer deserializer);
+
+  @protected
+  List<YfBuilding> sse_decode_list_yf_building(SseDeserializer deserializer);
+
+  @protected
+  List<YfChargeStop> sse_decode_list_yf_charge_stop(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<YfCharger> sse_decode_list_yf_charger(SseDeserializer deserializer);
+
+  @protected
+  List<YfChip> sse_decode_list_yf_chip(SseDeserializer deserializer);
+
+  @protected
+  List<YfClass> sse_decode_list_yf_class(SseDeserializer deserializer);
+
+  @protected
+  List<YfDayHours> sse_decode_list_yf_day_hours(SseDeserializer deserializer);
+
+  @protected
+  List<YfDayPart> sse_decode_list_yf_day_part(SseDeserializer deserializer);
+
+  @protected
+  List<YfFileLine> sse_decode_list_yf_file_line(SseDeserializer deserializer);
+
+  @protected
+  List<YfFill> sse_decode_list_yf_fill(SseDeserializer deserializer);
+
+  @protected
+  List<YfFix> sse_decode_list_yf_fix(SseDeserializer deserializer);
+
+  @protected
+  List<YfFlag> sse_decode_list_yf_flag(SseDeserializer deserializer);
+
+  @protected
+  List<YfHardness> sse_decode_list_yf_hardness(SseDeserializer deserializer);
+
+  @protected
+  List<YfHeightAt> sse_decode_list_yf_height_at(SseDeserializer deserializer);
+
+  @protected
+  List<YfHit> sse_decode_list_yf_hit(SseDeserializer deserializer);
+
+  @protected
+  List<YfKind> sse_decode_list_yf_kind(SseDeserializer deserializer);
+
+  @protected
+  List<YfLand> sse_decode_list_yf_land(SseDeserializer deserializer);
+
+  @protected
+  List<YfLane> sse_decode_list_yf_lane(SseDeserializer deserializer);
+
+  @protected
+  List<YfLearnt> sse_decode_list_yf_learnt(SseDeserializer deserializer);
+
+  @protected
+  List<YfLeave> sse_decode_list_yf_leave(SseDeserializer deserializer);
+
+  @protected
+  List<YfLeg> sse_decode_list_yf_leg(SseDeserializer deserializer);
+
+  @protected
+  List<YfLight> sse_decode_list_yf_light(SseDeserializer deserializer);
+
+  @protected
+  List<YfLineAbout> sse_decode_list_yf_line_about(SseDeserializer deserializer);
+
+  @protected
+  List<YfMark> sse_decode_list_yf_mark(SseDeserializer deserializer);
+
+  @protected
+  List<YfNear> sse_decode_list_yf_near(SseDeserializer deserializer);
+
+  @protected
+  List<YfPart> sse_decode_list_yf_part(SseDeserializer deserializer);
+
+  @protected
+  List<YfPeak> sse_decode_list_yf_peak(SseDeserializer deserializer);
+
+  @protected
+  List<YfPeakSeen> sse_decode_list_yf_peak_seen(SseDeserializer deserializer);
+
+  @protected
+  List<YfPiece> sse_decode_list_yf_piece(SseDeserializer deserializer);
+
+  @protected
+  List<YfPieceAt> sse_decode_list_yf_piece_at(SseDeserializer deserializer);
+
+  @protected
+  List<YfPieceId> sse_decode_list_yf_piece_id(SseDeserializer deserializer);
+
+  @protected
+  List<YfRange> sse_decode_list_yf_range(SseDeserializer deserializer);
+
+  @protected
+  List<YfReached> sse_decode_list_yf_reached(SseDeserializer deserializer);
+
+  @protected
+  List<YfRide> sse_decode_list_yf_ride(SseDeserializer deserializer);
+
+  @protected
+  List<YfRidePart> sse_decode_list_yf_ride_part(SseDeserializer deserializer);
+
+  @protected
+  List<YfRideStop> sse_decode_list_yf_ride_stop(SseDeserializer deserializer);
+
+  @protected
+  List<YfRideVehicle> sse_decode_list_yf_ride_vehicle(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<YfRuns> sse_decode_list_yf_runs(SseDeserializer deserializer);
+
+  @protected
+  List<YfSeenAt> sse_decode_list_yf_seen_at(SseDeserializer deserializer);
+
+  @protected
+  List<YfSpan> sse_decode_list_yf_span(SseDeserializer deserializer);
+
+  @protected
+  List<YfStation> sse_decode_list_yf_station(SseDeserializer deserializer);
+
+  @protected
+  List<YfStep> sse_decode_list_yf_step(SseDeserializer deserializer);
+
+  @protected
+  List<YfStopAt> sse_decode_list_yf_stop_at(SseDeserializer deserializer);
+
+  @protected
+  List<YfYours> sse_decode_list_yf_yours(SseDeserializer deserializer);
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  YfJob?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPieces?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfPlacesLoad?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfShape?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSkyline?
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  (double, double)? sse_decode_opt_box_autoadd_record_f_64_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (PlatformInt64, PlatformInt64)? sse_decode_opt_box_autoadd_record_i_64_i_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (int, int)? sse_decode_opt_box_autoadd_record_u_8_u_8(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  YfBeside? sse_decode_opt_box_autoadd_yf_beside(SseDeserializer deserializer);
+
+  @protected
+  YfBounds? sse_decode_opt_box_autoadd_yf_bounds(SseDeserializer deserializer);
+
+  @protected
+  YfBy? sse_decode_opt_box_autoadd_yf_by(SseDeserializer deserializer);
+
+  @protected
+  YfHit? sse_decode_opt_box_autoadd_yf_hit(SseDeserializer deserializer);
+
+  @protected
+  YfKept? sse_decode_opt_box_autoadd_yf_kept(SseDeserializer deserializer);
+
+  @protected
+  YfKnock? sse_decode_opt_box_autoadd_yf_knock(SseDeserializer deserializer);
+
+  @protected
+  YfLink? sse_decode_opt_box_autoadd_yf_link(SseDeserializer deserializer);
+
+  @protected
+  YfMove? sse_decode_opt_box_autoadd_yf_move(SseDeserializer deserializer);
+
+  @protected
+  YfOn? sse_decode_opt_box_autoadd_yf_on(SseDeserializer deserializer);
+
+  @protected
+  YfPlace? sse_decode_opt_box_autoadd_yf_place(SseDeserializer deserializer);
+
+  @protected
+  YfRange? sse_decode_opt_box_autoadd_yf_range(SseDeserializer deserializer);
+
+  @protected
+  YfRideVehicle? sse_decode_opt_box_autoadd_yf_ride_vehicle(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfSay? sse_decode_opt_box_autoadd_yf_say(SseDeserializer deserializer);
+
+  @protected
+  YfSteep? sse_decode_opt_box_autoadd_yf_steep(SseDeserializer deserializer);
+
+  @protected
+  YfTimes? sse_decode_opt_box_autoadd_yf_times(SseDeserializer deserializer);
+
+  @protected
+  YfTurn? sse_decode_opt_box_autoadd_yf_turn(SseDeserializer deserializer);
+
+  @protected
+  YfVehicle? sse_decode_opt_box_autoadd_yf_vehicle(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  YfVisit? sse_decode_opt_box_autoadd_yf_visit(SseDeserializer deserializer);
+
+  @protected
+  Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  (bool, bool) sse_decode_record_bool_bool(SseDeserializer deserializer);
+
+  @protected
+  (double, double) sse_decode_record_f_32_f_32(SseDeserializer deserializer);
+
+  @protected
+  (double, double) sse_decode_record_f_64_f_64(SseDeserializer deserializer);
+
+  @protected
+  (double, int, double) sse_decode_record_f_64_u_32_f_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (PlatformInt64?, PlatformInt64?)
+  sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (String, String) sse_decode_record_string_string(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (int, int) sse_decode_record_u_8_u_8(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -46,13 +2462,1179 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_decode_unit(SseDeserializer deserializer);
 
   @protected
-  int sse_decode_i_32(SseDeserializer deserializer);
+  BigInt sse_decode_usize(SseDeserializer deserializer);
 
   @protected
-  bool sse_decode_bool(SseDeserializer deserializer);
+  YfAddress sse_decode_yf_address(SseDeserializer deserializer);
+
+  @protected
+  YfAdvice sse_decode_yf_advice(SseDeserializer deserializer);
+
+  @protected
+  YfAdviceKind sse_decode_yf_advice_kind(SseDeserializer deserializer);
+
+  @protected
+  YfAlert sse_decode_yf_alert(SseDeserializer deserializer);
+
+  @protected
+  YfAlertKind sse_decode_yf_alert_kind(SseDeserializer deserializer);
+
+  @protected
+  YfAngles sse_decode_yf_angles(SseDeserializer deserializer);
+
+  @protected
+  YfAnswer sse_decode_yf_answer(SseDeserializer deserializer);
+
+  @protected
+  YfArrow sse_decode_yf_arrow(SseDeserializer deserializer);
+
+  @protected
+  YfAsk sse_decode_yf_ask(SseDeserializer deserializer);
+
+  @protected
+  YfAvoid sse_decode_yf_avoid(SseDeserializer deserializer);
+
+  @protected
+  YfBeside sse_decode_yf_beside(SseDeserializer deserializer);
+
+  @protected
+  YfBounds sse_decode_yf_bounds(SseDeserializer deserializer);
+
+  @protected
+  YfBuilding sse_decode_yf_building(SseDeserializer deserializer);
+
+  @protected
+  YfBy sse_decode_yf_by(SseDeserializer deserializer);
+
+  @protected
+  YfCare sse_decode_yf_care(SseDeserializer deserializer);
+
+  @protected
+  YfChargeStop sse_decode_yf_charge_stop(SseDeserializer deserializer);
+
+  @protected
+  YfCharged sse_decode_yf_charged(SseDeserializer deserializer);
+
+  @protected
+  YfCharger sse_decode_yf_charger(SseDeserializer deserializer);
+
+  @protected
+  YfCharging sse_decode_yf_charging(SseDeserializer deserializer);
+
+  @protected
+  YfChip sse_decode_yf_chip(SseDeserializer deserializer);
+
+  @protected
+  YfClass sse_decode_yf_class(SseDeserializer deserializer);
+
+  @protected
+  YfClimb sse_decode_yf_climb(SseDeserializer deserializer);
+
+  @protected
+  YfCost sse_decode_yf_cost(SseDeserializer deserializer);
+
+  @protected
+  YfDayHours sse_decode_yf_day_hours(SseDeserializer deserializer);
+
+  @protected
+  YfDayPart sse_decode_yf_day_part(SseDeserializer deserializer);
+
+  @protected
+  YfDrawForm sse_decode_yf_draw_form(SseDeserializer deserializer);
+
+  @protected
+  YfDrawn sse_decode_yf_drawn(SseDeserializer deserializer);
+
+  @protected
+  YfError sse_decode_yf_error(SseDeserializer deserializer);
+
+  @protected
+  YfFileForm sse_decode_yf_file_form(SseDeserializer deserializer);
+
+  @protected
+  YfFileLine sse_decode_yf_file_line(SseDeserializer deserializer);
+
+  @protected
+  YfFill sse_decode_yf_fill(SseDeserializer deserializer);
+
+  @protected
+  YfFilter sse_decode_yf_filter(SseDeserializer deserializer);
+
+  @protected
+  YfFix sse_decode_yf_fix(SseDeserializer deserializer);
+
+  @protected
+  YfFlag sse_decode_yf_flag(SseDeserializer deserializer);
+
+  @protected
+  YfForm sse_decode_yf_form(SseDeserializer deserializer);
+
+  @protected
+  YfFuel sse_decode_yf_fuel(SseDeserializer deserializer);
+
+  @protected
+  YfGuideWays sse_decode_yf_guide_ways(SseDeserializer deserializer);
+
+  @protected
+  YfHard sse_decode_yf_hard(SseDeserializer deserializer);
+
+  @protected
+  YfHardness sse_decode_yf_hardness(SseDeserializer deserializer);
+
+  @protected
+  YfHeightAt sse_decode_yf_height_at(SseDeserializer deserializer);
+
+  @protected
+  YfHit sse_decode_yf_hit(SseDeserializer deserializer);
+
+  @protected
+  YfHoliday sse_decode_yf_holiday(SseDeserializer deserializer);
+
+  @protected
+  YfKept sse_decode_yf_kept(SseDeserializer deserializer);
+
+  @protected
+  YfKind sse_decode_yf_kind(SseDeserializer deserializer);
+
+  @protected
+  YfKnock sse_decode_yf_knock(SseDeserializer deserializer);
+
+  @protected
+  YfKnown sse_decode_yf_known(SseDeserializer deserializer);
+
+  @protected
+  YfLand sse_decode_yf_land(SseDeserializer deserializer);
+
+  @protected
+  YfLane sse_decode_yf_lane(SseDeserializer deserializer);
+
+  @protected
+  YfLearnt sse_decode_yf_learnt(SseDeserializer deserializer);
+
+  @protected
+  YfLeave sse_decode_yf_leave(SseDeserializer deserializer);
+
+  @protected
+  YfLeg sse_decode_yf_leg(SseDeserializer deserializer);
+
+  @protected
+  YfLevel sse_decode_yf_level(SseDeserializer deserializer);
+
+  @protected
+  YfLight sse_decode_yf_light(SseDeserializer deserializer);
+
+  @protected
+  YfLightSort sse_decode_yf_light_sort(SseDeserializer deserializer);
+
+  @protected
+  YfLineAbout sse_decode_yf_line_about(SseDeserializer deserializer);
+
+  @protected
+  YfLink sse_decode_yf_link(SseDeserializer deserializer);
+
+  @protected
+  YfMark sse_decode_yf_mark(SseDeserializer deserializer);
+
+  @protected
+  YfMatched sse_decode_yf_matched(SseDeserializer deserializer);
+
+  @protected
+  YfModelWish sse_decode_yf_model_wish(SseDeserializer deserializer);
+
+  @protected
+  YfMoon sse_decode_yf_moon(SseDeserializer deserializer);
+
+  @protected
+  YfMove sse_decode_yf_move(SseDeserializer deserializer);
+
+  @protected
+  YfMovedBy sse_decode_yf_moved_by(SseDeserializer deserializer);
+
+  @protected
+  YfNear sse_decode_yf_near(SseDeserializer deserializer);
+
+  @protected
+  YfNow sse_decode_yf_now(SseDeserializer deserializer);
+
+  @protected
+  YfOn sse_decode_yf_on(SseDeserializer deserializer);
+
+  @protected
+  YfOpen sse_decode_yf_open(SseDeserializer deserializer);
+
+  @protected
+  YfPart sse_decode_yf_part(SseDeserializer deserializer);
+
+  @protected
+  YfPeak sse_decode_yf_peak(SseDeserializer deserializer);
+
+  @protected
+  YfPeakSeen sse_decode_yf_peak_seen(SseDeserializer deserializer);
+
+  @protected
+  YfPhase sse_decode_yf_phase(SseDeserializer deserializer);
+
+  @protected
+  YfPiece sse_decode_yf_piece(SseDeserializer deserializer);
+
+  @protected
+  YfPieceAt sse_decode_yf_piece_at(SseDeserializer deserializer);
+
+  @protected
+  YfPieceId sse_decode_yf_piece_id(SseDeserializer deserializer);
+
+  @protected
+  YfPieceStep sse_decode_yf_piece_step(SseDeserializer deserializer);
+
+  @protected
+  YfPiecesStep sse_decode_yf_pieces_step(SseDeserializer deserializer);
+
+  @protected
+  YfPlace sse_decode_yf_place(SseDeserializer deserializer);
+
+  @protected
+  YfPrayerMethod sse_decode_yf_prayer_method(SseDeserializer deserializer);
+
+  @protected
+  YfPrayers sse_decode_yf_prayers(SseDeserializer deserializer);
+
+  @protected
+  YfPrices sse_decode_yf_prices(SseDeserializer deserializer);
+
+  @protected
+  YfProgress sse_decode_yf_progress(SseDeserializer deserializer);
+
+  @protected
+  YfRange sse_decode_yf_range(SseDeserializer deserializer);
+
+  @protected
+  YfReached sse_decode_yf_reached(SseDeserializer deserializer);
+
+  @protected
+  YfRide sse_decode_yf_ride(SseDeserializer deserializer);
+
+  @protected
+  YfRideAsk sse_decode_yf_ride_ask(SseDeserializer deserializer);
+
+  @protected
+  YfRidePart sse_decode_yf_ride_part(SseDeserializer deserializer);
+
+  @protected
+  YfRideStop sse_decode_yf_ride_stop(SseDeserializer deserializer);
+
+  @protected
+  YfRideVehicle sse_decode_yf_ride_vehicle(SseDeserializer deserializer);
+
+  @protected
+  YfRuns sse_decode_yf_runs(SseDeserializer deserializer);
+
+  @protected
+  YfSay sse_decode_yf_say(SseDeserializer deserializer);
+
+  @protected
+  YfSayKind sse_decode_yf_say_kind(SseDeserializer deserializer);
+
+  @protected
+  YfSeenAt sse_decode_yf_seen_at(SseDeserializer deserializer);
+
+  @protected
+  YfSizeStep sse_decode_yf_size_step(SseDeserializer deserializer);
+
+  @protected
+  YfSpan sse_decode_yf_span(SseDeserializer deserializer);
+
+  @protected
+  YfStation sse_decode_yf_station(SseDeserializer deserializer);
+
+  @protected
+  YfSteep sse_decode_yf_steep(SseDeserializer deserializer);
+
+  @protected
+  YfStep sse_decode_yf_step(SseDeserializer deserializer);
+
+  @protected
+  YfStopAt sse_decode_yf_stop_at(SseDeserializer deserializer);
+
+  @protected
+  YfStreetKind sse_decode_yf_street_kind(SseDeserializer deserializer);
+
+  @protected
+  YfSunDay sse_decode_yf_sun_day(SseDeserializer deserializer);
+
+  @protected
+  YfSurface sse_decode_yf_surface(SseDeserializer deserializer);
+
+  @protected
+  YfTimes sse_decode_yf_times(SseDeserializer deserializer);
+
+  @protected
+  YfTrip sse_decode_yf_trip(SseDeserializer deserializer);
+
+  @protected
+  YfTurn sse_decode_yf_turn(SseDeserializer deserializer);
+
+  @protected
+  YfUnits sse_decode_yf_units(SseDeserializer deserializer);
+
+  @protected
+  YfVehicle sse_decode_yf_vehicle(SseDeserializer deserializer);
+
+  @protected
+  YfVehicleKind sse_decode_yf_vehicle_kind(SseDeserializer deserializer);
+
+  @protected
+  YfVisit sse_decode_yf_visit(SseDeserializer deserializer);
+
+  @protected
+  YfWayAbout sse_decode_yf_way_about(SseDeserializer deserializer);
+
+  @protected
+  YfWayWhy sse_decode_yf_way_why(SseDeserializer deserializer);
+
+  @protected
+  YfWeather sse_decode_yf_weather(SseDeserializer deserializer);
+
+  @protected
+  YfWhy sse_decode_yf_why(SseDeserializer deserializer);
+
+  @protected
+  YfWish sse_decode_yf_wish(SseDeserializer deserializer);
+
+  @protected
+  YfYours sse_decode_yf_yours(SseDeserializer deserializer);
+
+  @protected
+  YfZone sse_decode_yf_zone(SseDeserializer deserializer);
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    YfBuildings self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    YfCache self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    YfGuide self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    YfHeights self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    YfHours self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    YfHowFar self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    YfIndex self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    YfLands self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    YfLayer self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    YfModel self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    YfPacking self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    YfPlanet self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    YfReach self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    YfRoads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    YfStop self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    YfSums self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    YfTiles self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    YfWay self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    YfWorldPlaces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    YfBuildings self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    YfCache self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    YfGuide self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    YfHeights self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    YfHours self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    YfHowFar self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    YfIndex self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    YfLands self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    YfLayer self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    YfModel self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    YfPacking self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    YfPlanet self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    YfReach self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    YfRoads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    YfStop self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    YfSums self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    YfTiles self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    YfWay self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    YfWorldPlaces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    YfBuildings self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    YfCache self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    YfFog self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    YfGuide self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    YfHeights self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    YfHours self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    YfHowFar self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    YfIndex self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    YfLands self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    YfLayer self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    YfModel self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    YfPacking self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    YfPlanet self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    YfReach self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    YfRoads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    YfStop self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    YfSums self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    YfTiles self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    YfWay self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    YfWorldPlaces self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_record_f_64_f_64(
+    (double, double) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_record_i_64_i_64(
+    (PlatformInt64, PlatformInt64) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_record_u_8_u_8(
+    (int, int) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_angles(
+    YfAngles self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_ask(YfAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_beside(
+    YfBeside self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_bounds(
+    YfBounds self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_by(YfBy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_charging(
+    YfCharging self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_filter(
+    YfFilter self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_fix(YfFix self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_guide_ways(
+    YfGuideWays self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_hit(YfHit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_kept(YfKept self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_knock(YfKnock self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_link(YfLink self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_model_wish(
+    YfModelWish self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_move(YfMove self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_on(YfOn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_place(YfPlace self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_prayer_method(
+    YfPrayerMethod self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_prices(
+    YfPrices self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_range(YfRange self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_ride_ask(
+    YfRideAsk self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_ride_vehicle(
+    YfRideVehicle self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_say(YfSay self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_steep(YfSteep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_times(YfTimes self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_trip(YfTrip self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_turn(YfTurn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_vehicle(
+    YfVehicle self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_yf_visit(YfVisit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_yf_weather(
+    YfWeather self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_f_32(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_i_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void
+  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    List<YfWay> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_list_list_record_f_64_f_64(
+    List<List<List<(double, double)>>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_prim_f_64_strict(
+    List<Float64List> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_record_f_64_f_64(
+    List<List<(double, double)>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_yf_step(
+    List<List<YfStep>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_opt_box_autoadd_yf_on(
+    List<YfOn?> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_32_strict(
+    Float32List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_loose(
+    List<double> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+    Uint32List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -61,16 +3643,792 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_record_f_32_f_32(
+    List<(double, double)> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_record_f_64_f_64(
+    List<(double, double)> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_record_f_64_u_32_f_64(
+    List<(double, int, double)> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_record_string_string(
+    List<(String, String)> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_alert(List<YfAlert> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_arrow(List<YfArrow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_building(
+    List<YfBuilding> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_charge_stop(
+    List<YfChargeStop> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_charger(
+    List<YfCharger> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_chip(List<YfChip> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_class(List<YfClass> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_day_hours(
+    List<YfDayHours> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_day_part(
+    List<YfDayPart> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_file_line(
+    List<YfFileLine> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_fill(List<YfFill> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_fix(List<YfFix> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_flag(List<YfFlag> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_hardness(
+    List<YfHardness> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_height_at(
+    List<YfHeightAt> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_hit(List<YfHit> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_kind(List<YfKind> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_land(List<YfLand> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_lane(List<YfLane> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_learnt(List<YfLearnt> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_leave(List<YfLeave> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_leg(List<YfLeg> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_light(List<YfLight> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_line_about(
+    List<YfLineAbout> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_mark(List<YfMark> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_near(List<YfNear> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_part(List<YfPart> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_peak(List<YfPeak> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_peak_seen(
+    List<YfPeakSeen> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_piece(List<YfPiece> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_piece_at(
+    List<YfPieceAt> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_piece_id(
+    List<YfPieceId> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_range(List<YfRange> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_reached(
+    List<YfReached> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_ride(List<YfRide> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_ride_part(
+    List<YfRidePart> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_ride_stop(
+    List<YfRideStop> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_ride_vehicle(
+    List<YfRideVehicle> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_runs(List<YfRuns> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_seen_at(
+    List<YfSeenAt> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_span(List<YfSpan> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_station(
+    List<YfStation> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_step(List<YfStep> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_yf_stop_at(
+    List<YfStopAt> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_yf_yours(List<YfYours> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    YfJob? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    YfPieces? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    YfPlacesLoad? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    YfShape? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    YfSkyline? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_f_64_f_64(
+    (double, double)? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_i_64_i_64(
+    (PlatformInt64, PlatformInt64)? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_u_8_u_8(
+    (int, int)? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_beside(
+    YfBeside? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_bounds(
+    YfBounds? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_by(YfBy? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_hit(YfHit? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_kept(
+    YfKept? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_knock(
+    YfKnock? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_link(
+    YfLink? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_move(
+    YfMove? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_on(YfOn? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_place(
+    YfPlace? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_range(
+    YfRange? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_ride_vehicle(
+    YfRideVehicle? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_say(YfSay? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_steep(
+    YfSteep? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_times(
+    YfTimes? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_turn(
+    YfTurn? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_vehicle(
+    YfVehicle? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_yf_visit(
+    YfVisit? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_prim_u_8_strict(
+    Uint8List? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_bool_bool((bool, bool) self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_record_f_32_f_32(
+    (double, double) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_f_64_f_64(
+    (double, double) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_f_64_u_32_f_64(
+    (double, int, double) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_i_64_i_64(
+    (PlatformInt64, PlatformInt64) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
+    (PlatformInt64?, PlatformInt64?) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_string_string(
+    (String, String) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_u_8_u_8((int, int) self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer);
+
+  @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
 
   @protected
-  void sse_encode_i_32(int self, SseSerializer serializer);
+  void sse_encode_usize(BigInt self, SseSerializer serializer);
 
   @protected
-  void sse_encode_bool(bool self, SseSerializer serializer);
+  void sse_encode_yf_address(YfAddress self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_advice(YfAdvice self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_advice_kind(YfAdviceKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_alert(YfAlert self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_alert_kind(YfAlertKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_angles(YfAngles self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_answer(YfAnswer self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_arrow(YfArrow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_ask(YfAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_avoid(YfAvoid self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_beside(YfBeside self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_bounds(YfBounds self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_building(YfBuilding self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_by(YfBy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_care(YfCare self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_charge_stop(YfChargeStop self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_charged(YfCharged self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_charger(YfCharger self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_charging(YfCharging self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_chip(YfChip self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_class(YfClass self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_climb(YfClimb self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_cost(YfCost self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_day_hours(YfDayHours self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_day_part(YfDayPart self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_draw_form(YfDrawForm self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_drawn(YfDrawn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_error(YfError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_file_form(YfFileForm self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_file_line(YfFileLine self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_fill(YfFill self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_filter(YfFilter self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_fix(YfFix self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_flag(YfFlag self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_form(YfForm self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_fuel(YfFuel self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_guide_ways(YfGuideWays self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_hard(YfHard self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_hardness(YfHardness self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_height_at(YfHeightAt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_hit(YfHit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_holiday(YfHoliday self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_kept(YfKept self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_kind(YfKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_knock(YfKnock self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_known(YfKnown self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_land(YfLand self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_lane(YfLane self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_learnt(YfLearnt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_leave(YfLeave self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_leg(YfLeg self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_level(YfLevel self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_light(YfLight self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_light_sort(YfLightSort self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_line_about(YfLineAbout self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_link(YfLink self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_mark(YfMark self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_matched(YfMatched self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_model_wish(YfModelWish self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_moon(YfMoon self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_move(YfMove self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_moved_by(YfMovedBy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_near(YfNear self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_now(YfNow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_on(YfOn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_open(YfOpen self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_part(YfPart self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_peak(YfPeak self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_peak_seen(YfPeakSeen self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_phase(YfPhase self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_piece(YfPiece self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_piece_at(YfPieceAt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_piece_id(YfPieceId self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_piece_step(YfPieceStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_pieces_step(YfPiecesStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_place(YfPlace self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_prayer_method(
+    YfPrayerMethod self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_yf_prayers(YfPrayers self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_prices(YfPrices self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_progress(YfProgress self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_range(YfRange self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_reached(YfReached self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_ride(YfRide self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_ride_ask(YfRideAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_ride_part(YfRidePart self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_ride_stop(YfRideStop self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_ride_vehicle(YfRideVehicle self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_runs(YfRuns self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_say(YfSay self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_say_kind(YfSayKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_seen_at(YfSeenAt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_size_step(YfSizeStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_span(YfSpan self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_station(YfStation self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_steep(YfSteep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_step(YfStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_stop_at(YfStopAt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_street_kind(YfStreetKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_sun_day(YfSunDay self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_surface(YfSurface self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_times(YfTimes self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_trip(YfTrip self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_turn(YfTurn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_units(YfUnits self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_vehicle(YfVehicle self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_vehicle_kind(YfVehicleKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_visit(YfVisit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_way_about(YfWayAbout self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_way_why(YfWayWhy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_weather(YfWeather self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_why(YfWhy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_wish(YfWish self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_yours(YfYours self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_zone(YfZone self, SseSerializer serializer);
 }
 
 // Section: wire_class
@@ -86,4 +4444,854 @@ class RustLibWire implements BaseWire {
   /// The symbols are looked up in [dynamicLibrary].
   RustLibWire(ffi.DynamicLibrary dynamicLibrary)
     : _lookup = dynamicLibrary.lookup;
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildings =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfBuildingsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCache =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfCachePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFog =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfFogPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuide =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfGuidePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeights =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHeightsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHours =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHoursPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFar =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfHowFarPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndex =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfIndexPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJob =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfJobPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLands =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLandsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayer =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfLayerPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModel =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfModelPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPacking =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPackingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPieces =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPiecesPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoad =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlacesLoadPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanet =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfPlanetPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReach =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfReachPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoads =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfRoadsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShape =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfShapePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkyline =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSkylinePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStopPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSums =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfSumsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTiles =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfTilesPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWay =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWayPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_yfgo_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlaces =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfWorldPlacesPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 }

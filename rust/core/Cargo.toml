@@ -17,6 +17,11 @@ opening-hours = { version = "2.1.6", default-features = false }
 chrono = { version = "0.4.46", default-features = false }
 chrono-tz = { version = "0.10", default-features = false }
 opening-hours-syntax = { version = "2.1.6", default-features = false }
+i_overlay = "9.5.0"
+compact-calendar = "2.1.6"
+png = "0.18.1"
+image-webp = "0.2.5"
+earcut = "0.4.13"
 
 [lints.clippy]
 unwrap_used = "deny"

@@ -258,6 +258,7 @@ impl File {
         let mut s = Street {
             name: p.name.clone(),
             names: p.names.clone(),
+            area: p.area.clone(),
             ..Street::default()
         };
         let mut step = |at: &mut usize| -> Option<Point> {
@@ -837,6 +838,7 @@ pub(crate) mod tests {
             name: "Janpath".into(),
             names: vec![("hi".into(), "जनपथ".into())],
             lines: vec![vec![(77.2196, 28.6320), (77.2190, 28.6200), (77.2185, 28.6060)]],
+            area: "Connaught Place".into(),
             houses: vec![("12".into(), (77.2193, 28.6259)), ("12A".into(), (77.2194, 28.6262))],
         };
         let f = index("streets", &some_places(500, 6), std::slice::from_ref(&s));

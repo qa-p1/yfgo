@@ -58,3 +58,22 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
   picture and keeps its place as one number.
 - A search page that opens at half height is hidden by the keyboard. It opens fully.
 - Holding the map also counts as a tap when the finger leaves. Ignore the tap after a hold.
+
+## Search and map data, 24 December 2026
+
+- The pieces of the open planet map hold no opening hours and no phone numbers. The planet file of OpenStreetMap has them, so the
+  world files are made from it. It is on `https://osm-planet-us-west-2.s3.dualstack.us-west-2.amazonaws.com/`, 96 GB, and serves byte ranges, so the
+  program reads it in parts and never stores it.
+- Protomaps ids of places are the OpenStreetMap id with the type in the bits above 44.
+- Borders of countries and states are from Overture divisions, which come from OpenStreetMap: ODbL, so the app must name
+  OpenStreetMap, as it does anyway. Made small, they are 3.3 MB in `assets/borders.zst`.
+- Time zones and countries of a point come from data of OpenStreetMap too, ODbL.
+- Sounds of Chinese signs are from the kMandarin list of Unicode's Unihan. Bright stars are from the Hipparcos list, and the
+  paths of the planets from the short formulas of JPL.
+- Packages added to the core, each MIT or Apache-2.0: `opening-hours`, `opening-hours-syntax` and `compact-calendar` for hours,
+  `chrono` and `chrono-tz` for clocks of other places, `i_overlay` to join shades and clean crossing lines, `png` and `image-webp`
+  for height pictures, `earcut` to fill roofs of models.
+- Packages of `rust/world` only, not in the app: `ureq`, `parquet`, `arrow-array` and `bytes`, all MIT or Apache-2.0.
+- The holidays of the hours package miss most feasts that follow the moon, so `holidays.rs` has its own list for about 60
+  countries.
+- Mapterhorn, Protomaps, brouter.de and QRank could not be reached from the machine where the core was made.

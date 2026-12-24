@@ -1,9 +1,15 @@
 pub mod about;
 pub mod area;
 pub mod codes;
+pub mod files;
 pub mod guide;
+pub mod hours;
+pub mod pack;
 pub mod route;
 pub mod search;
+pub mod sky;
 pub mod stop;
 pub mod tiles;
 pub mod transit;
+pub mod view;
+pub mod visits;

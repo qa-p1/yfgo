@@ -11,5 +11,5 @@ pub mod words;
 pub use build::{Builder, Street};
 pub use find::{Address, Answer, Ask, Filter, Hit, Index, Yours};
 pub use kinds::{kinds, Kind};
-pub use place::{Place, PlaceId};
+pub use place::{osm_id, other_id, Place, PlaceId};
 pub use rank::Why;

@@ -2,19 +2,27 @@
 //! Points are `(lon, lat)` in degrees, distances in metres, times in seconds, moments in Unix seconds.
 pub mod area;
 pub mod codes;
+pub mod files;
 pub mod geo;
 pub mod guide;
+pub mod heights;
+pub mod holidays;
 pub mod hours;
+pub mod make;
 #[path = "match/mod.rs"]
 pub mod matching;
 pub mod mvt;
+pub mod pack;
 pub mod route;
 pub mod search;
+pub mod sky;
 #[cfg(test)]
 mod testing;
 pub mod tiles;
 pub mod transit;
 pub mod types;
+pub mod view;
+pub mod visits;
 pub mod zones;
 
 pub use tiles::Tiles;
