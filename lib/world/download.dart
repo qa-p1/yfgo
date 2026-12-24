@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -341,6 +342,39 @@ class Downloads extends Notifier<List<Loading>> {
     await ref.read(regionsProvider.notifier).again();
     await RegionMaker.tidy(n);
     return n;
+  }
+
+  /// Moves a region to another folder: a memory card, a disk. The old one stays until the new one is whole.
+  Future<void> move(Region r, Directory to, void Function(double) tell) async {
+    if (r.folder.parent.path == to.path) return;
+    for (final o in [...ref.read(regionsProvider)]) {
+      if (o.uses.contains(r.id) && o.parts.containsKey(Part.map)) await own(o);
+    }
+    final whole = await own(r), folder = Directory('${to.path}/${r.id}');
+    await folder.create(recursive: true);
+    var done = 0;
+    for (final p in whole.parts.keys) {
+      final from = File(whole.file(p)), out = File('${folder.path}/${from.path.split('/').last}').openWrite();
+      try {
+        await out.addStream(
+          from.openRead().map((b) {
+            tell((done += b.length) / math.max(1, whole.size));
+            return b;
+          }),
+        );
+        await out.flush();
+      } finally {
+        await out.close();
+      }
+    }
+    await Folder.write(File('${folder.path}/region.json'), utf8.encode(jsonEncode(whole.toJson())));
+    await File('${whole.folder.path}/region.json').delete();
+    await ref.read(regionsProvider.notifier).again();
+    try {
+      await whole.folder.delete(recursive: true);
+    } on Object catch (e) {
+      Log.warn('offline', e);
+    }
   }
 
   Future<void> rename(Region r, String name) async {

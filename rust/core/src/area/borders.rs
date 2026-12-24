@@ -126,6 +126,35 @@ impl Lands {
         self.sorted(language, "")
     }
 
+    /// Countries and states whose name, or a word of it, begins with these letters: the best first, large before small.
+    pub fn find(&self, words: &str, language: &str, most: usize) -> Vec<&Land> {
+        use crate::search::words::plain;
+        let q = plain(words);
+        if q.is_empty() {
+            return vec![];
+        }
+        let fits = |name: &str| {
+            let n = plain(name);
+            match () {
+                _ if n == q => Some(0),
+                _ if n.starts_with(&q) => Some(1),
+                _ if n.split(' ').any(|w| w.starts_with(&q)) => Some(2),
+                _ => None,
+            }
+        };
+        let mut out: Vec<(i32, &Land)> = self
+            .list
+            .iter()
+            .filter_map(|l| {
+                let f = [fits(l.name_in(language)), fits(l.name_in("en"))];
+                // A country before a state that fits as well.
+                Some((f.into_iter().flatten().min()? * 2 + !l.country.is_empty() as i32, l))
+            })
+            .collect();
+        out.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.km2().total_cmp(&a.1.km2())));
+        out.into_iter().take(most).map(|l| l.1).collect()
+    }
+
     pub fn states(&self, country: &str, language: &str) -> Vec<&Land> {
         if country.is_empty() {
             return vec![];
@@ -147,6 +176,18 @@ mod tests {
     fn all() -> Lands {
         let p = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/borders.zst");
         Lands::read(&std::fs::read(p).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn names_are_found_by_their_beginning() {
+        let l = all();
+        let first = |w: &str, lang: &str| l.find(w, lang, 5).first().map(|l| l.code.clone()).unwrap_or_default();
+        assert_eq!(first("himach", "en"), "IN-HP");
+        assert_eq!(first("Nepal", "en"), "NP");
+        assert_eq!(first("GEORGIA", "en"), "GE", "the country before the state");
+        assert_eq!(first("भारत", "hi"), "IN");
+        assert_eq!(first("pradesh", "en").split('-').next(), Some("IN"));
+        assert!(l.find("xyzzy", "en", 5).is_empty() && l.find(" ", "en", 5).is_empty());
     }
 
     #[test]
