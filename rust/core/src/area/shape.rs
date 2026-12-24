@@ -82,6 +82,39 @@ impl Shape {
         }
     }
 
+    /// Closed lines around it, for parts that only know lines, such as the route files. A circle has 96 corners, a band is
+    /// a row of circles and boxes.
+    pub fn rings(&self) -> Vec<Vec<Point>> {
+        let circle = |at: Point, r: f64| (0..32).map(|i| go(at, i as f64 * 11.25, r)).collect::<Vec<_>>();
+        match self {
+            Shape::Line { points } => vec![points.clone()],
+            Shape::Borders { rings } => rings.clone(),
+            Shape::Circle { at, metres } => {
+                vec![(0..96)
+                    .map(|i| go(*at, i as f64 * 3.75, metres / (PI / 96.0).cos()))
+                    .collect()]
+            }
+            Shape::Band { line, metres: m, stops } => {
+                let mut out: Vec<Vec<Point>> = line
+                    .windows(2)
+                    .filter(|w| w[0] != w[1])
+                    .map(|w| {
+                        let b = bearing(w[0], w[1]);
+                        [(w[0], -90.0), (w[1], -90.0), (w[1], 90.0), (w[0], 90.0)]
+                            .iter()
+                            .map(|(p, t)| go(*p, b + t, *m))
+                            .collect()
+                    })
+                    .collect();
+                out.extend(line.iter().map(|&p| circle(p, *m)));
+                out.extend(stops.iter().map(|s| circle(s.0, s.1.max(*m))));
+                out
+            }
+            Shape::List { shapes } => shapes.iter().flat_map(Shape::rings).collect(),
+            Shape::Shallow { shape, .. } => shape.rings(),
+        }
+    }
+
     /// The box around it, `west` more than `east` where it goes over 180 degrees.
     pub fn bounds(&self) -> Option<crate::Bounds> {
         let (mut x, mut y) = ((f64::MAX, f64::MIN), (f64::MAX, f64::MIN));
@@ -533,6 +566,38 @@ mod tests {
         assert!((0.95..1.05).contains(&share), "{share}");
         let b = fiji.bounds().unwrap();
         assert!((b.west - 178.0).abs() < 1e-6 && (b.east + 179.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn the_lines_around_a_shape_hold_all_of_it() {
+        let mut r = Dice(5);
+        let way = vec![(77.0, 28.0), (77.3, 28.2), (77.3, 28.5)];
+        for s in [
+            Shape::Circle {
+                at: (77.2, 28.6),
+                metres: 9_000.0,
+            },
+            Shape::Band {
+                line: way,
+                metres: 3_000.0,
+                stops: vec![((77.3, 28.5), 9_000.0)],
+            },
+        ] {
+            let l: Vec<Shape> = s.rings().into_iter().map(|points| Shape::Line { points }).collect();
+            for _ in 0..500 {
+                let p = (r.between(76.8, 77.6), r.between(27.8, 28.8));
+                if s.has(p) {
+                    // A corner of a circle of 32 sides may cut off a little.
+                    assert!(
+                        l.iter().any(|l| l.has(p))
+                            || !s.has(go(p, 0.0, 60.0))
+                            || !s.has(go(p, 90.0, 60.0))
+                            || !s.has(go(p, 180.0, 60.0))
+                            || !s.has(go(p, 270.0, 60.0))
+                    );
+                }
+            }
+        }
     }
 
     #[test]

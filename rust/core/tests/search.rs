@@ -420,3 +420,218 @@ fn it_never_leads_with_another_country_for_words_that_are_here() {
         );
     }
 }
+
+const GATE: Point = (77.2295, 28.6129);
+
+#[test]
+fn codes_and_links_open_the_same_place() {
+    use yfgo_core::codes::{write, Form};
+    let mut l = vec![
+        "28.6129, 77.2295".to_owned(),
+        "https://www.google.com/maps/place/India+Gate/@28.61,77.2,17z/data=!3d28.6129!4d77.2295".into(),
+    ];
+    l.extend(Form::ALL.iter().map(|f| write(GATE, *f)));
+    for t in l {
+        let a = find(&t);
+        assert!(
+            a.near.len() == 1 && metres(a.near[0].place.at, GATE) < 12.0,
+            "{t} {}",
+            show(&a)
+        );
+        assert_eq!(a.understood[0].what, "point");
+        assert!(
+            a.near[0].place.area.contains("New Delhi"),
+            "{t} {}",
+            a.near[0].place.area
+        );
+    }
+    assert_eq!(
+        find("https://maps.app.goo.gl/abc").link.as_deref(),
+        Some("https://maps.app.goo.gl/abc")
+    );
+    assert_eq!(names(&find("geo:0,0?q=India+Gate"))[0], "India Gate");
+}
+
+#[test]
+fn coffee_near_khan_market_ranks_from_there() {
+    for w in [
+        "coffee near khan market",
+        "khan market ke paas coffee",
+        "खान मार्केट के पास कॉफी",
+    ] {
+        let a = find(w);
+        assert!(
+            metres(a.from, (77.2265, 28.6001)) < 400.0,
+            "{w} {:?} {}",
+            a.from,
+            show(&a)
+        );
+        assert!(
+            a.near.len() > 3
+                && a.near[..3]
+                    .iter()
+                    .all(|h| h.metres < 1_000.0 && matches!(kind(&h.place), "cafe" | "tea")),
+            "{w} {}",
+            show(&a)
+        );
+        assert!(
+            a.understood.iter().any(|c| c.what == "near" && c.text == "Khan Market"),
+            "{:?}",
+            a.understood
+        );
+    }
+}
+
+#[test]
+fn cafes_within_five_minutes_of_a_metro() {
+    let a = find("cafes within 5 minutes walk of a metro");
+    assert!(a.near.len() > 5, "{}", show(&a));
+    for h in &a.near {
+        let b = h.beside.as_ref().unwrap();
+        assert!(b.metres <= 320.0 && (metres(b.at, h.place.at) - b.metres).abs() < 1.0);
+        assert!(matches!(kind(&h.place), "cafe" | "tea"));
+    }
+    let what: Vec<_> = a.understood.iter().map(|c| c.what).collect();
+    assert_eq!(what, ["kind", "near", "within"]);
+    // Taken away one by one, there are more and more of them.
+    let without = Ask {
+        without: vec!["near".into()],
+        ..ask("cafes within 5 minutes walk of a metro")
+    };
+    let b = index().find(&without, &Stop::new());
+    assert!(
+        b.near.iter().all(|h| h.metres <= 330.0) && b.understood.len() == 2,
+        "{}",
+        show(&b)
+    );
+    let without = Ask {
+        without: vec!["near".into(), "within".into()],
+        ..ask("cafes within 5 minutes walk of a metro")
+    };
+    assert!(index().find(&without, &Stop::new()).near.len() >= b.near.len());
+}
+
+#[test]
+fn open_now_keeps_only_what_is_known_to_be_open() {
+    let a = find("starbucks open now");
+    assert_eq!(a.near.len(), 1, "{}", show(&a));
+    assert!(a.near[0].more.len() < 8 && a.near[0].place.hours == "Mo-Su 08:00-23:00");
+    assert!(find("starbucks open at 11:30 pm").near.is_empty());
+}
+
+#[test]
+fn on_the_way_home() {
+    let home = Yours {
+        name: "home".into(),
+        at: (77.2466, 28.5905),
+        weight: 1.0,
+        id: 0,
+    };
+    let a = index().find(
+        &Ask {
+            yours: vec![home.clone()],
+            ..ask("pharmacy on my way home")
+        },
+        &Stop::new(),
+    );
+    assert_eq!(a.target, Some(home.at));
+    let band = yfgo_core::area::Shape::Band {
+        line: vec![ME, home.at],
+        metres: 1_210.0,
+        stops: vec![],
+    };
+    assert!(
+        !a.near.is_empty()
+            && a.near
+                .iter()
+                .all(|h| kind(&h.place) == "pharmacy" && band.has(h.place.at))
+    );
+    let a = index().find(
+        &Ask {
+            yours: vec![home],
+            ..ask("home")
+        },
+        &Stop::new(),
+    );
+    assert_eq!((a.action, names(&a)[0].as_str()), ("home", "home"));
+    assert_eq!(find("where did I park").action, "parked");
+}
+
+#[test]
+fn pages_of_the_app_are_found_too() {
+    let pages = vec![
+        ("offline".to_owned(), "Offline maps, download, save area".to_owned()),
+        ("measure".to_owned(), "Measure, distance".to_owned()),
+    ];
+    let of = |w: &str| {
+        index()
+            .find(
+                &Ask {
+                    pages: pages.clone(),
+                    ..ask(w)
+                },
+                &Stop::new(),
+            )
+            .pages
+    };
+    assert_eq!(of("offline maps"), ["offline"]);
+    assert_eq!(of("measure"), ["measure"]);
+    assert!(of("khan market").is_empty());
+}
+
+#[test]
+fn addresses_as_people_write_them() {
+    for (t, want) in [
+        ("12 janpath", "12 Janpath"),
+        ("Janpath 12", "12 Janpath"),
+        (
+            "Shop 5, 2nd floor, 12 Janpath, Connaught Place, New Delhi 110001",
+            "12 Janpath",
+        ),
+        ("Shop no 12, 2nd floor, opposite Wenger's", "Wenger's"),
+        ("Flat 3, near Jantar Mantar", "Jantar Mantar"),
+        ("Wenger's, Connaught Place, New Delhi", "Wenger's"),
+    ] {
+        let a = find(t);
+        assert!(
+            names(&a).first().is_some_and(|n| n.starts_with(want)),
+            "{t}\n{}",
+            show(&a)
+        );
+    }
+}
+
+#[test]
+fn in_another_city() {
+    let a = find("fort in jaipur");
+    assert!(
+        a.near.len() == 3 && metres(a.from, (75.787, 26.912)) < 100.0,
+        "{}",
+        show(&a)
+    );
+    // What cannot be found is searched as it is written.
+    let a = find("coffee near xyzzyqwerty");
+    assert!(a.understood.is_empty());
+}
+
+#[test]
+fn a_name_that_sounds_like_a_sentence_is_a_name() {
+    let l = [
+        Place::new("Food in the City", "restaurant", ME),
+        Place::new("Bar at the Top", "bar", ME),
+        Place::new("Open House", "cafe", ME),
+    ];
+    let d = std::env::temp_dir().join(format!("yfgo-names-{}.yfs", std::process::id()));
+    let mut b = yfgo_core::search::Builder::new(&d).unwrap();
+    l.iter().for_each(|p| b.put(p).unwrap());
+    b.finish(0, &Stop::new()).unwrap();
+    let i = yfgo_core::search::Index::open(&[d]).unwrap();
+    for p in &l {
+        let a = i.find(&ask(&p.name), &Stop::new());
+        assert!(
+            a.understood.is_empty() && a.near[0].place.name == p.name,
+            "{}",
+            show(&a)
+        );
+    }
+}

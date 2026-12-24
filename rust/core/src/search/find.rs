@@ -51,6 +51,10 @@ pub struct Ask {
     pub limit: Duration,
     /// How many rows.
     pub most: usize,
+    /// The chips that were taken away, by their `id`.
+    pub without: Vec<String>,
+    /// Pages, tools and settings of the app: what the app calls it, and the words for it with commas between.
+    pub pages: Vec<(String, String)>,
 }
 
 impl Default for Ask {
@@ -70,6 +74,8 @@ impl Default for Ask {
             only: Filter::default(),
             limit: Duration::from_millis(400),
             most: 20,
+            without: vec![],
+            pages: vec![],
         }
     }
 }
@@ -92,6 +98,15 @@ pub struct Hit {
     /// The other branches of a chain, near first.
     pub more: Vec<PlaceId>,
     pub why: Why,
+    /// "Cafes near a metro": the metro that it is near.
+    pub beside: Option<Beside>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Beside {
+    pub name: String,
+    pub at: Point,
+    pub metres: f64,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -111,6 +126,14 @@ pub struct Answer {
     pub from: Point,
     /// It ended at the time limit, so there may be more.
     pub cut: bool,
+    /// What the words ask the app itself to do: `home`, `work`, `parked`, or nothing.
+    pub action: &'static str,
+    /// With an `along` chip: where the way leads. The app works out the way and asks again with a band around it.
+    pub target: Option<Point>,
+    /// A link that needs opening once to see where it leads.
+    pub link: Option<String>,
+    /// Pages of the app that the words mean, by the names in [`Ask::pages`].
+    pub pages: Vec<String>,
 }
 
 /// Where a point is, in words. What is not known is empty.
@@ -180,7 +203,7 @@ const BEGIN: usize = 1_000;
 const WIDE: usize = 4_000;
 
 /// Kinds that people also mean with a kind.
-fn family(k: Kind) -> Vec<Kind> {
+pub(crate) fn family(k: Kind) -> Vec<Kind> {
     let also: &[&str] = match kinds().about(k).id.as_str() {
         "tea" => &["cafe"],
         "cafe" => &["tea"],
@@ -672,6 +695,7 @@ impl Index {
                     why,
                     more: vec![],
                     place,
+                    beside: None,
                 },
             );
         }
@@ -733,6 +757,7 @@ impl Index {
             metres: c.metres,
             more: more.into_iter().map(|(_, f, i)| self.files[f].id(i)).collect(),
             why: c.why,
+            beside: None,
         })
     }
 
@@ -832,6 +857,37 @@ impl Index {
             }
         }
         out
+    }
+
+    /// How many places the filter lets through, inside its shape.
+    pub fn count(&self, only: &Filter, stop: &Stop) -> usize {
+        let mut n = 0;
+        for (k, f) in self.files.iter().enumerate() {
+            let ranges = match &only.shape {
+                Some(s) => f.inside(s),
+                None => std::iter::once(0..f.len()).collect(),
+            };
+            for (step, i) in ranges.into_iter().flatten().enumerate() {
+                if step % 256 == 255 && stop.stopped() {
+                    return n;
+                }
+                let h = f.hot(i);
+                // The first file counts where two have the same area.
+                if h.flags & flag::WEAK > 0 || !self.allowed(only, &h) {
+                    continue;
+                }
+                let twin = || k > 0 && self.files[..k].iter().any(|o| !o.areas_near(h.at, 5_000.0).is_empty());
+                n += !twin() as usize;
+            }
+        }
+        n
+    }
+
+    /// A place by its number alone. Looks at all of them, some milliseconds for a country.
+    pub fn by_id(&self, id: PlaceId) -> Option<Place> {
+        self.files
+            .iter()
+            .find_map(|f| (0..f.len()).find(|&i| f.id(i) == id).and_then(|i| f.place(i)))
     }
 
     /// One place by its number, near where it was. For saved places after an update.
