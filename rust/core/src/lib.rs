@@ -4,6 +4,7 @@ pub mod guide;
 #[path = "match/mod.rs"]
 pub mod matching;
 pub mod route;
+pub mod transit;
 pub mod types;
 
 pub use types::*;

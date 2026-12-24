@@ -80,6 +80,8 @@ pub struct Extra {
     pub learnt: Vec<Learnt>,
     /// The steepest climb in percent for wheels, 0 for the usual 8.
     pub steepest: f32,
+    /// For metro, bus and train.
+    pub ride: crate::transit::RideWish,
 }
 
 /// The streets of all saved regions, and everything that can be asked about them.
