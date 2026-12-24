@@ -4,15 +4,19 @@ pub mod bits;
 pub mod charge;
 pub mod cost;
 pub mod facts;
+pub mod far;
 pub mod file;
 pub mod find;
 pub mod finish;
+pub mod learn;
+pub mod limits;
 pub mod map;
 pub mod net;
 pub mod order;
 pub mod pack;
 pub mod plain;
 pub mod reach;
+pub mod shady;
 pub mod tags;
 pub mod walk;
 
@@ -22,6 +26,8 @@ pub use cost::{price, Avoid, Cost, Fuel, Learnt, Prices, Share, Sign, SignKind, 
 pub use cost::{Vehicle, VehicleKind, Wish};
 pub use facts::{Kind, Surface};
 pub use finish::{Act, Arrow, Found, Has, Lane, Leg, Names, Piece, Step, StreetFacts, Thing, Why};
+pub use learn::learnt;
+pub use limits::{Known, Limited, Limits};
 pub use map::FromMap;
 pub use pack::{pack_routes, Bytes, Packing, Part};
 pub use plain::{MapStreet, MapStreets};

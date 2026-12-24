@@ -10,7 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'route.dart';
 import 'stop.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 /// Makes the `times.yft` of a region from published timetables (GTFS files on this device). With `shapes`, closed lines of
 /// longitude and latitude, only lines that stop inside are kept. Tells which files could not be read, by their number.
@@ -27,6 +27,9 @@ abstract class YfTimes implements RustOpaqueInterface {
 
   /// The first and the last one of the day for each line and direction.
   Future<List<YfRuns>> firstLast({required String stop, required PlatformInt64 when});
+
+  /// The lines of some kinds with their stations, for the map of the metro.
+  Future<List<YfNetLine>> network({required List<YfClass> classes});
 
   /// Opens `times.yft` files.
   static Future<YfTimes> open({required List<String> files}) =>
@@ -95,6 +98,49 @@ class YfLeave {
           about == other.about &&
           first == other.first &&
           last == other.last;
+}
+
+/// A line of the network with its stations in order. A branch is a line of its own.
+class YfNetLine {
+  final YfRideVehicle vehicle;
+  final Float64List line;
+  final List<YfNetStop> stops;
+
+  const YfNetLine({required this.vehicle, required this.line, required this.stops});
+
+  @override
+  int get hashCode => vehicle.hashCode ^ line.hashCode ^ stops.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfNetLine &&
+          runtimeType == other.runtimeType &&
+          vehicle == other.vehicle &&
+          line == other.line &&
+          stops == other.stops;
+}
+
+class YfNetStop {
+  final String id;
+  final String name;
+  final double lon;
+  final double lat;
+
+  const YfNetStop({required this.id, required this.name, required this.lon, required this.lat});
+
+  @override
+  int get hashCode => id.hashCode ^ name.hashCode ^ lon.hashCode ^ lat.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfNetStop &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          name == other.name &&
+          lon == other.lon &&
+          lat == other.lat;
 }
 
 class YfRide {

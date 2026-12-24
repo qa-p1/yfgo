@@ -160,6 +160,8 @@ pub struct YfTurn {
     pub seconds: f64,
     /// "Turn left onto Janpath", in the language of the voice.
     pub text: String,
+    /// What stands at the corner, empty when there is nothing good.
+    pub landmark: String,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -228,6 +230,7 @@ fn turn(t: guide::Turn) -> YfTurn {
         metres: t.metres,
         seconds: t.seconds,
         text: t.text,
+        landmark: t.landmark.map(|l| l.name).unwrap_or_default(),
     }
 }
 

@@ -658,7 +658,7 @@ impl Times {
         }
     }
 
-    fn vehicle(&self, line: u32) -> Vehicle {
+    pub(super) fn vehicle(&self, line: u32) -> Vehicle {
         let l = &self.feed.lines[line as usize];
         Vehicle {
             line: if l.short.is_empty() {

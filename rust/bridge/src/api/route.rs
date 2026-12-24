@@ -486,6 +486,8 @@ pub struct YfTrip {
     pub learnt: Vec<YfLearnt>,
     /// The steepest climb in percent for wheels, 0 for the usual 8.
     pub steepest: f64,
+    /// Places that are open at that hour, as longitude, latitude and so on: lit ways go past them.
+    pub open: Vec<f64>,
 }
 
 impl YfTrip {
@@ -505,6 +507,7 @@ impl YfTrip {
             visited: vec![],
             learnt: vec![],
             steepest: 0.0,
+            open: vec![],
         }
     }
 }
@@ -543,6 +546,7 @@ impl From<&YfTrip> for route::Trip {
                     })
                     .collect(),
                 steepest: t.steepest as f32,
+                lively: (!t.open.is_empty()).then(|| route::shady::lively(&points(&t.open))),
                 ..Default::default()
             },
         }
@@ -734,6 +738,63 @@ pub struct YfCost {
     pub whole: bool,
 }
 
+/// What stands on a way. `value` is the limit in metres or tonnes for the last four.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum YfThingKind {
+    Camera,
+    Bump,
+    School,
+    Zebra,
+    Railway,
+    MaxHeight,
+    MaxWidth,
+    MaxLength,
+    MaxWeight,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct YfThing {
+    pub kind: YfThingKind,
+    pub value: f64,
+    /// From the start.
+    pub metres: f64,
+    pub lon: f64,
+    pub lat: f64,
+}
+
+impl YfThing {
+    fn of(t: &route::Thing) -> Self {
+        use route::SignKind as S;
+        let (kind, value) = match t.kind {
+            S::Camera => (YfThingKind::Camera, 0.0),
+            S::Bump => (YfThingKind::Bump, 0.0),
+            S::School => (YfThingKind::School, 0.0),
+            S::Zebra => (YfThingKind::Zebra, 0.0),
+            S::Railway => (YfThingKind::Railway, 0.0),
+            S::MaxHeight(v) => (YfThingKind::MaxHeight, v),
+            S::MaxWidth(v) => (YfThingKind::MaxWidth, v),
+            S::MaxLength(v) => (YfThingKind::MaxLength, v),
+            S::MaxWeight(v) => (YfThingKind::MaxWeight, v),
+        };
+        Self {
+            kind,
+            value: value as f64,
+            metres: t.metres,
+            lon: t.at.0,
+            lat: t.at.1,
+        }
+    }
+}
+
+/// The shade on both sides of a part of a way, from 0 to 1.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct YfShadySides {
+    pub from: u32,
+    pub to: u32,
+    pub left: f64,
+    pub right: f64,
+}
+
 /// A way that was found. It stays in Rust; ask for the parts that a page shows.
 #[frb(opaque)]
 #[derive(Clone)]
@@ -896,6 +957,31 @@ impl YfWay {
             sum: c.sum,
             whole: c.whole,
         }
+    }
+
+    /// Cameras, bumps, schools, crossings and limits on the way.
+    #[frb(sync)]
+    pub fn things(&self) -> Vec<YfThing> {
+        self.inner.things.iter().map(YfThing::of).collect()
+    }
+
+    /// How long its streets really took. `metres` that were done and the moments in Unix seconds, in their order.
+    pub fn learnt(&self, metres: Vec<f64>, when: Vec<f64>) -> Vec<YfLearnt> {
+        let drive: Vec<(f64, f64)> = metres.into_iter().zip(when).collect();
+        route::learnt(&self.inner, &drive)
+            .into_iter()
+            .map(|l| YfLearnt {
+                from: l.from,
+                to: l.to,
+                factor: l.factor as f64,
+            })
+            .collect()
+    }
+
+    /// The answer of an open router (Valhalla) as ways, for where no streets are saved. `silent` as in `YfTrip`.
+    pub fn from_router(text: String, by: YfBy, wish: YfWish, silent: Vec<bool>) -> Result<Vec<YfWay>, YfError> {
+        let l = route::far::read(&text, by.into(), wish.into(), &silent)?;
+        Ok(l.into_iter().map(Into::into).collect())
     }
 
     /// The way as bytes, to keep it, or to send it to another device.
@@ -1128,6 +1214,11 @@ pub enum YfDrawForm {
 #[frb(opaque)]
 pub struct YfRoads {
     pub(crate) inner: Mutex<Roads>,
+    /// The saved map, for the buildings of shady ways.
+    map: Mutex<Option<Arc<yfgo_core::Tiles>>>,
+    /// The buildings of the last question, and the stops it was for.
+    shade: Mutex<Option<(Vec<Point>, Arc<yfgo_core::sky::Buildings>)>>,
+    limits: Mutex<Vec<PathBuf>>,
 }
 
 impl YfRoads {
@@ -1136,16 +1227,86 @@ impl YfRoads {
         let files: Vec<PathBuf> = files.into_iter().map(PathBuf::from).collect();
         Ok(Self {
             inner: Mutex::new(Roads::open(&files)?),
+            map: Mutex::default(),
+            shade: Mutex::default(),
+            limits: Mutex::default(),
         })
+    }
+
+    /// Says where the `limits.yfl` files are: lanes, towns on signs, and how high and heavy a vehicle may be. Call it before
+    /// `use_map`. Without them these are not known.
+    pub fn use_limits(&self, files: Vec<String>) {
+        *hold(&self.limits) = files.into_iter().map(PathBuf::from).collect();
+    }
+
+    /// Whether limits of height, width, length and weight are known here.
+    #[frb(sync)]
+    pub fn knows_limits(&self) -> bool {
+        !hold(&self.limits).is_empty()
+    }
+
+    fn buildings(&self, stops: &[Point]) -> Option<Arc<yfgo_core::sky::Buildings>> {
+        if let Some((old, b)) = hold(&self.shade).as_ref() {
+            if old == stops {
+                return Some(b.clone());
+            }
+        }
+        let map = hold(&self.map).clone()?;
+        let b = Arc::new(route::shady::buildings(&map, stops)?);
+        *hold(&self.shade) = Some((stops.to_vec(), b.clone()));
+        Some(b)
+    }
+
+    /// The question as the core has it, with the shade of the hour when somebody wants it.
+    fn trip(&self, trip: &YfTrip) -> route::Trip {
+        let mut t: route::Trip = trip.into();
+        if trip.wish == YfWish::Shade {
+            t.extra.shade = self.buildings(&trip.stops).map(route::shady::share);
+        }
+        t
+    }
+
+    /// The shade on the left and on the right for each part of a way between two turns. Empty without buildings.
+    pub fn shady_sides(&self, way: &YfWay, when: i64) -> Vec<YfShadySides> {
+        let ends: Vec<Point> = {
+            let l = &way.inner.legs;
+            let at = |i: u32| way.inner.line.get(i as usize).copied();
+            let first = l.first().and_then(|l| at(l.from));
+            first.into_iter().chain(l.iter().filter_map(|l| at(l.to))).collect()
+        };
+        let Some(b) = self.buildings(&ends) else {
+            return vec![];
+        };
+        route::shady::sides(&way.inner, &b, when)
+            .into_iter()
+            .map(|s| YfShadySides {
+                from: s.from,
+                to: s.to,
+                left: s.left,
+                right: s.right,
+            })
+            .collect()
     }
 
     /// Takes names, schools, and the streets of regions without a route file from saved `map.pmtiles` files. Call it after
     /// `open`, and again when the regions or the language (two letters) change. Without files the map is not used any more.
     pub fn use_map(&self, files: Vec<String>, language: String) -> Result<(), YfError> {
         let files: Vec<PathBuf> = files.into_iter().map(PathBuf::from).collect();
-        let map = Arc::new(route::FromMap::new(yfgo_core::Tiles::open(&files)?, &language));
+        let tiles = yfgo_core::Tiles::open(&files)?;
+        *hold(&self.map) = Some(Arc::new(yfgo_core::Tiles::open(&files)?));
+        *hold(&self.shade) = None;
+        let map = Arc::new(route::FromMap::new(tiles, &language));
+        let limits = route::Limits::open(&hold(&self.limits));
         let mut r = hold(&self.inner);
-        r.know(Some(map.clone()), Some(map.clone()));
+        if limits.is_empty() {
+            r.know(Some(map.clone()), Some(map.clone()));
+        } else {
+            let known = Arc::new(route::Known {
+                map: map.clone(),
+                limits,
+            });
+            r.know(Some(known.clone()), Some(known));
+        }
         r.use_map(map);
         Ok(())
     }
@@ -1157,7 +1318,8 @@ impl YfRoads {
 
     /// Up to three ways, the best first, only when they really differ.
     pub fn ways(&self, trip: YfTrip, stop: &YfStop) -> Result<Vec<YfWay>, YfError> {
-        let l = hold(&self.inner).ways(&(&trip).into(), &stop.inner)?;
+        let trip = self.trip(&trip);
+        let l = hold(&self.inner).ways(&trip, &stop.inner)?;
         Ok(l.into_iter().map(Into::into).collect())
     }
 
@@ -1327,7 +1489,7 @@ impl YfRoads {
             most_kw: how.most_kw as f32,
             weather: how.weather.into(),
         };
-        let (f, p) = hold(&self.inner).charged(&(&trip).into(), &chargers, &how, &stop.inner)?;
+        let (f, p) = hold(&self.inner).charged(&self.trip(&trip), &chargers, &how, &stop.inner)?;
         let one = |s: &charge::ChargeStop| YfChargeStop {
             charger: s.charger as u32,
             metres: s.metres,
@@ -1432,4 +1594,35 @@ impl YfPacking {
         let p = hold(&self.inner).take().ok_or_else(gone)?;
         Ok(p.finish(&stop.inner)? as i64)
     }
+}
+
+/// The squares of the world file with limits that shapes touch. Shapes are closed lines of longitude, latitude.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct YfLimitCell {
+    pub cell: u32,
+    pub from: i64,
+    pub to: i64,
+}
+
+/// Which bytes of the world file `limits` a region needs. `list` is `limits.list`.
+pub fn limit_cells(list: Vec<u8>, shapes: Vec<Vec<f64>>) -> Result<Vec<YfLimitCell>, YfError> {
+    let mut wanted = std::collections::BTreeSet::new();
+    for s in &shapes {
+        let shape = yfgo_core::area::Shape::Line { points: points(s) };
+        wanted.extend(yfgo_core::pack::cells::cells(&shape));
+    }
+    Ok(route::limits::read_list(&list)?
+        .into_iter()
+        .filter(|c| wanted.contains(&c.0))
+        .map(|c| YfLimitCell {
+            cell: c.0,
+            from: c.1.start as i64,
+            to: c.1.end as i64,
+        })
+        .collect())
+}
+
+/// Writes `limits.yfl` from the squares as they came.
+pub fn write_limits(cells: Vec<(u32, Vec<u8>)>, to: String) -> Result<(), YfError> {
+    Ok(route::limits::write_region(&cells, Path::new(&to))?)
 }
