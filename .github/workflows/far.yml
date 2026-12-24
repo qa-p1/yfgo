@@ -2,6 +2,9 @@
 name: far
 
 on:
+  # A workflow that is not on main yet cannot be started by hand, so a change of the measuring starts it too.
+  push:
+    paths: [tool/speed_far.dart, .github/workflows/far.yml]
   workflow_dispatch:
     inputs:
       release: { description: "World files to measure", default: "world-202612" }
@@ -26,7 +29,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - run: cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
       - run: flutter pub get
-      - run: flutter test --dart-define=WORLD=${{ inputs.release }} tool/speed_far.dart
+      - run: flutter test --dart-define=WORLD=${{ inputs.release || 'world-202612' }} tool/speed_far.dart
       - run: cat build/far/numbers.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: 'far-${{ matrix.os }}', path: build/far }
