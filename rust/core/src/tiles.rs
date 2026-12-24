@@ -423,6 +423,7 @@ mod tests {
         assert!(t.get(15, 0, 0).is_none() && t.get(3, 99, 0).is_none() && t.get(31, 0, 0).is_none());
     }
 
+    #[allow(clippy::type_complexity)]
     fn map(path: &Path, made: i64, pieces: &[((u8, u32, u32), &[u8])]) {
         let about = format!("{{\"yfgo:made\":{made}}}");
         let mut w = Writer::new(path, (0, 15), [77.0, 28.0, 78.0, 29.0], 1, Pack::Plain, &about).unwrap();

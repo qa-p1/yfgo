@@ -2,11 +2,14 @@
 //! Points are `(lon, lat)` in degrees, distances in metres, times in seconds, moments in Unix seconds.
 pub mod area;
 pub mod geo;
+pub mod hours;
 pub mod mvt;
+pub mod search;
 #[cfg(test)]
 mod testing;
 pub mod tiles;
 pub mod types;
+pub mod zones;
 
 pub use tiles::Tiles;
 pub use types::*;
