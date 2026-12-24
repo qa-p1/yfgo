@@ -1,0 +1,83 @@
+{
+ "language": "nl",
+ "name": "Nederlands",
+ "point": ",",
+ "words": {
+  "start": "ga naar het {direction}",
+  "start_on": "ga naar het {direction} op {street}",
+  "north": "noorden",
+  "north_east": "noordoosten",
+  "east": "oosten",
+  "south_east": "zuidoosten",
+  "south": "zuiden",
+  "south_west": "zuidwesten",
+  "west": "westen",
+  "north_west": "noordwesten",
+  "left": "sla linksaf",
+  "right": "sla rechtsaf",
+  "slight_left": "houd schuin links aan",
+  "slight_right": "houd schuin rechts aan",
+  "sharp_left": "sla scherp linksaf",
+  "sharp_right": "sla scherp rechtsaf",
+  "u_turn": "keer om",
+  "keep_left": "houd links aan",
+  "keep_right": "houd rechts aan",
+  "exit_left": "neem de afslag links",
+  "exit_right": "neem de afslag rechts",
+  "merge": "voeg in op de hoofdweg",
+  "straight": "ga rechtdoor",
+  "roundabout": "neem op de rotonde afslag {n}",
+  "ferry": "neem de veerboot",
+  "stairs_up": "ga de trap op",
+  "stairs_down": "ga de trap af",
+  "onto": "{act} naar {street}",
+  "toward": "{act} richting {place}",
+  "after": "{act} na {place}",
+  "at": "{act} bij {place}",
+  "before": "{act} voor {place}",
+  "in": "over {distance}, {act}",
+  "then": "{act}, daarna {next}",
+  "go_on": "ga verder",
+  "stop": "je bent bij je tussenstop",
+  "stop_left": "je bent bij je tussenstop, aan de linkerkant",
+  "stop_right": "je bent bij je tussenstop, aan de rechterkant",
+  "arrive": "je bent er",
+  "arrive_left": "je bent er, het is aan de linkerkant",
+  "arrive_right": "je bent er, het is aan de rechterkant",
+  "arrive_soon": "over {distance} ben je er",
+  "stop_soon": "over {distance} ben je bij je tussenstop",
+  "new_way": "nieuwe route zoeken",
+  "turn_around": "keer om als het kan",
+  "lost": "nu geen positie",
+  "found": "positie weer gevonden",
+  "camera": "flitspaal vooruit",
+  "camera_limit": "flitspaal vooruit, de limiet is {n}",
+  "bump": "verkeersdrempel vooruit",
+  "school": "school vooruit",
+  "railway": "spoorwegovergang vooruit",
+  "bend_left": "scherpe bocht naar links",
+  "bend_right": "scherpe bocht naar rechts",
+  "zebra": "hier steken mensen over",
+  "limit": "de limiet is {n}",
+  "slow_down": "rijd langzamer"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n} meter"
+  },
+  "kilometre": {
+   "other": "{n} kilometer"
+  },
+  "yard": {
+   "other": "{n} yard"
+  },
+  "foot": {
+   "one": "{n} voet",
+   "other": "{n} voet"
+  },
+  "mile": {
+   "one": "{n} mijl",
+   "other": "{n} mijl"
+  }
+ }
+}

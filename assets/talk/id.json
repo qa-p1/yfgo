@@ -1,0 +1,81 @@
+{
+ "language": "id",
+ "name": "Bahasa Indonesia",
+ "point": ",",
+ "words": {
+  "start": "pergi ke arah {direction}",
+  "start_on": "pergi ke arah {direction} di {street}",
+  "north": "utara",
+  "north_east": "timur laut",
+  "east": "timur",
+  "south_east": "tenggara",
+  "south": "selatan",
+  "south_west": "barat daya",
+  "west": "barat",
+  "north_west": "barat laut",
+  "left": "belok kiri",
+  "right": "belok kanan",
+  "slight_left": "serong kiri",
+  "slight_right": "serong kanan",
+  "sharp_left": "belok tajam ke kiri",
+  "sharp_right": "belok tajam ke kanan",
+  "u_turn": "putar balik",
+  "keep_left": "tetap di kiri",
+  "keep_right": "tetap di kanan",
+  "exit_left": "ambil jalan keluar di kiri",
+  "exit_right": "ambil jalan keluar di kanan",
+  "merge": "bergabung ke jalan utama",
+  "straight": "jalan terus",
+  "roundabout": "di bundaran, ambil jalan keluar {n}",
+  "ferry": "naik feri",
+  "stairs_up": "naik tangga",
+  "stairs_down": "turun tangga",
+  "onto": "{act} ke {street}",
+  "toward": "{act} ke arah {place}",
+  "after": "{act} setelah {place}",
+  "at": "{act} di {place}",
+  "before": "{act} sebelum {place}",
+  "in": "dalam {distance}, {act}",
+  "then": "{act}, lalu {next}",
+  "go_on": "jalan terus saja",
+  "stop": "Anda sampai di persinggahan",
+  "stop_left": "Anda sampai di persinggahan, di sebelah kiri",
+  "stop_right": "Anda sampai di persinggahan, di sebelah kanan",
+  "arrive": "Anda sudah sampai",
+  "arrive_left": "Anda sudah sampai, tempatnya di sebelah kiri",
+  "arrive_right": "Anda sudah sampai, tempatnya di sebelah kanan",
+  "arrive_soon": "dalam {distance} Anda sampai",
+  "stop_soon": "dalam {distance} Anda sampai di persinggahan",
+  "new_way": "mencari jalan baru",
+  "turn_around": "putar balik jika memungkinkan",
+  "lost": "posisi belum ditemukan",
+  "found": "posisi ditemukan lagi",
+  "camera": "ada kamera kecepatan di depan",
+  "camera_limit": "ada kamera kecepatan di depan, batasnya {n}",
+  "bump": "ada polisi tidur di depan",
+  "school": "ada sekolah di depan",
+  "railway": "ada perlintasan kereta di depan",
+  "bend_left": "tikungan tajam ke kiri",
+  "bend_right": "tikungan tajam ke kanan",
+  "zebra": "orang menyeberang di sini",
+  "limit": "batas kecepatan {n}",
+  "slow_down": "kurangi kecepatan"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n} meter"
+  },
+  "kilometre": {
+   "other": "{n} kilometer"
+  },
+  "yard": {
+   "other": "{n} yard"
+  },
+  "foot": {
+   "other": "{n} kaki"
+  },
+  "mile": {
+   "other": "{n} mil"
+  }
+ }
+}

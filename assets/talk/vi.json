@@ -1,0 +1,81 @@
+{
+ "language": "vi",
+ "name": "Tiếng Việt",
+ "point": ",",
+ "words": {
+  "start": "đi về hướng {direction}",
+  "start_on": "đi về hướng {direction} trên {street}",
+  "north": "bắc",
+  "north_east": "đông bắc",
+  "east": "đông",
+  "south_east": "đông nam",
+  "south": "nam",
+  "south_west": "tây nam",
+  "west": "tây",
+  "north_west": "tây bắc",
+  "left": "rẽ trái",
+  "right": "rẽ phải",
+  "slight_left": "chếch sang trái",
+  "slight_right": "chếch sang phải",
+  "sharp_left": "rẽ gắt sang trái",
+  "sharp_right": "rẽ gắt sang phải",
+  "u_turn": "quay đầu",
+  "keep_left": "đi bên trái",
+  "keep_right": "đi bên phải",
+  "exit_left": "đi theo lối ra bên trái",
+  "exit_right": "đi theo lối ra bên phải",
+  "merge": "nhập vào đường chính",
+  "straight": "đi thẳng",
+  "roundabout": "tại vòng xuyến, đi theo lối ra thứ {n}",
+  "ferry": "đi phà",
+  "stairs_up": "đi lên cầu thang",
+  "stairs_down": "đi xuống cầu thang",
+  "onto": "{act} vào {street}",
+  "toward": "{act} về phía {place}",
+  "after": "{act} sau {place}",
+  "at": "{act} tại {place}",
+  "before": "{act} trước {place}",
+  "in": "sau {distance}, {act}",
+  "then": "{act}, rồi {next}",
+  "go_on": "tiếp tục đi",
+  "stop": "bạn đã đến điểm dừng",
+  "stop_left": "bạn đã đến điểm dừng, ở bên trái",
+  "stop_right": "bạn đã đến điểm dừng, ở bên phải",
+  "arrive": "bạn đã đến nơi",
+  "arrive_left": "bạn đã đến nơi, ở bên trái",
+  "arrive_right": "bạn đã đến nơi, ở bên phải",
+  "arrive_soon": "sau {distance} bạn sẽ đến nơi",
+  "stop_soon": "sau {distance} là điểm dừng của bạn",
+  "new_way": "đang tìm đường mới",
+  "turn_around": "quay lại khi có thể",
+  "lost": "hiện không có vị trí",
+  "found": "đã tìm lại được vị trí",
+  "camera": "phía trước có camera tốc độ",
+  "camera_limit": "phía trước có camera tốc độ, giới hạn là {n}",
+  "bump": "phía trước có gờ giảm tốc",
+  "school": "phía trước có trường học",
+  "railway": "phía trước có đường sắt cắt ngang",
+  "bend_left": "khúc cua gắt sang trái",
+  "bend_right": "khúc cua gắt sang phải",
+  "zebra": "có người qua đường ở đây",
+  "limit": "giới hạn là {n}",
+  "slow_down": "đi chậm lại"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n} mét"
+  },
+  "kilometre": {
+   "other": "{n} ki lô mét"
+  },
+  "yard": {
+   "other": "{n} yard"
+  },
+  "foot": {
+   "other": "{n} foot"
+  },
+  "mile": {
+   "other": "{n} dặm"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "language": "ja",
+ "name": "日本語",
+ "point": ".",
+ "words": {
+  "start": "{direction}へ進んでください",
+  "start_on": "{street}を{direction}へ進んでください",
+  "north": "北",
+  "north_east": "北東",
+  "east": "東",
+  "south_east": "南東",
+  "south": "南",
+  "south_west": "南西",
+  "west": "西",
+  "north_west": "北西",
+  "left": "左に曲がってください",
+  "right": "右に曲がってください",
+  "slight_left": "斜め左に進んでください",
+  "slight_right": "斜め右に進んでください",
+  "sharp_left": "大きく左に曲がってください",
+  "sharp_right": "大きく右に曲がってください",
+  "u_turn": "Uターンしてください",
+  "keep_left": "左側を進んでください",
+  "keep_right": "右側を進んでください",
+  "exit_left": "左の出口に進んでください",
+  "exit_right": "右の出口に進んでください",
+  "merge": "本線に合流してください",
+  "straight": "まっすぐ進んでください",
+  "roundabout": "ロータリーで{n}番目の出口を出てください",
+  "ferry": "フェリーに乗ってください",
+  "stairs_up": "階段を上ってください",
+  "stairs_down": "階段を下りてください",
+  "onto": "{act}。{street}です",
+  "toward": "{place}方面へ、{act}",
+  "after": "{place}を過ぎたら、{act}",
+  "at": "{place}のところで、{act}",
+  "before": "{place}の手前で、{act}",
+  "in": "{distance}先、{act}",
+  "then": "{act}。その後、{next}",
+  "go_on": "そのまま進んでください",
+  "stop": "経由地に着きました",
+  "stop_left": "経由地に着きました。左側です",
+  "stop_right": "経由地に着きました。右側です",
+  "arrive": "目的地に着きました",
+  "arrive_left": "目的地に着きました。左側です",
+  "arrive_right": "目的地に着きました。右側です",
+  "arrive_soon": "{distance}先、目的地です",
+  "stop_soon": "{distance}先、経由地です",
+  "new_way": "新しい道を探しています",
+  "turn_around": "できるところで引き返してください",
+  "lost": "現在地がわかりません",
+  "found": "現在地が見つかりました",
+  "camera": "この先、速度カメラがあります",
+  "camera_limit": "この先、速度カメラがあります。制限速度は{n}です",
+  "bump": "この先、段差があります",
+  "school": "この先、学校があります",
+  "railway": "この先、踏切があります",
+  "bend_left": "この先、左に急カーブです",
+  "bend_right": "この先、右に急カーブです",
+  "zebra": "ここは人が横断します",
+  "limit": "制限速度は{n}です",
+  "slow_down": "速度を落としてください"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n}メートル"
+  },
+  "kilometre": {
+   "other": "{n}キロメートル"
+  },
+  "yard": {
+   "other": "{n}ヤード"
+  },
+  "foot": {
+   "other": "{n}フィート"
+  },
+  "mile": {
+   "other": "{n}マイル"
+  }
+ }
+}

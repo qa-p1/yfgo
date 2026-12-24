@@ -1,0 +1,86 @@
+{
+ "language": "es",
+ "name": "Español",
+ "point": ",",
+ "words": {
+  "start": "ve hacia el {direction}",
+  "start_on": "ve hacia el {direction} por {street}",
+  "north": "norte",
+  "north_east": "noreste",
+  "east": "este",
+  "south_east": "sureste",
+  "south": "sur",
+  "south_west": "suroeste",
+  "west": "oeste",
+  "north_west": "noroeste",
+  "left": "gira a la izquierda",
+  "right": "gira a la derecha",
+  "slight_left": "gira ligeramente a la izquierda",
+  "slight_right": "gira ligeramente a la derecha",
+  "sharp_left": "gira cerrado a la izquierda",
+  "sharp_right": "gira cerrado a la derecha",
+  "u_turn": "da la vuelta",
+  "keep_left": "mantente a la izquierda",
+  "keep_right": "mantente a la derecha",
+  "exit_left": "toma la salida de la izquierda",
+  "exit_right": "toma la salida de la derecha",
+  "merge": "incorpórate a la vía principal",
+  "straight": "sigue recto",
+  "roundabout": "en la rotonda, toma la salida {n}",
+  "ferry": "toma el ferri",
+  "stairs_up": "sube las escaleras",
+  "stairs_down": "baja las escaleras",
+  "onto": "{act} por {street}",
+  "toward": "{act} hacia {place}",
+  "after": "{act} después de {place}",
+  "at": "{act} en {place}",
+  "before": "{act} antes de {place}",
+  "in": "en {distance}, {act}",
+  "then": "{act}, luego {next}",
+  "go_on": "continúa",
+  "stop": "has llegado a tu parada",
+  "stop_left": "has llegado a tu parada, a la izquierda",
+  "stop_right": "has llegado a tu parada, a la derecha",
+  "arrive": "has llegado",
+  "arrive_left": "has llegado, está a la izquierda",
+  "arrive_right": "has llegado, está a la derecha",
+  "arrive_soon": "en {distance} habrás llegado",
+  "stop_soon": "en {distance} llegas a tu parada",
+  "new_way": "buscando una ruta nueva",
+  "turn_around": "da la vuelta cuando puedas",
+  "lost": "sin posición por ahora",
+  "found": "posición encontrada de nuevo",
+  "camera": "radar más adelante",
+  "camera_limit": "radar más adelante, el límite es {n}",
+  "bump": "badén más adelante",
+  "school": "colegio más adelante",
+  "railway": "paso a nivel más adelante",
+  "bend_left": "curva cerrada a la izquierda",
+  "bend_right": "curva cerrada a la derecha",
+  "zebra": "aquí cruza gente",
+  "limit": "el límite es {n}",
+  "slow_down": "reduce la velocidad"
+ },
+ "distances": {
+  "metre": {
+   "one": "{n} metro",
+   "other": "{n} metros"
+  },
+  "kilometre": {
+   "one": "{n} kilómetro",
+   "other": "{n} kilómetros"
+  },
+  "yard": {
+   "one": "{n} yarda",
+   "other": "{n} yardas"
+  },
+  "foot": {
+   "one": "{n} pie",
+   "other": "{n} pies"
+  },
+  "mile": {
+   "one": "{n} milla",
+   "other": "{n} millas"
+  }
+ }
+}

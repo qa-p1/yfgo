@@ -1,0 +1,86 @@
+{
+ "language": "pt",
+ "name": "Português",
+ "point": ",",
+ "words": {
+  "start": "siga para {direction}",
+  "start_on": "siga para {direction} pela {street}",
+  "north": "norte",
+  "north_east": "nordeste",
+  "east": "leste",
+  "south_east": "sudeste",
+  "south": "sul",
+  "south_west": "sudoeste",
+  "west": "oeste",
+  "north_west": "noroeste",
+  "left": "vire à esquerda",
+  "right": "vire à direita",
+  "slight_left": "vire ligeiramente à esquerda",
+  "slight_right": "vire ligeiramente à direita",
+  "sharp_left": "vire acentuadamente à esquerda",
+  "sharp_right": "vire acentuadamente à direita",
+  "u_turn": "faça o retorno",
+  "keep_left": "mantenha-se à esquerda",
+  "keep_right": "mantenha-se à direita",
+  "exit_left": "pegue a saída à esquerda",
+  "exit_right": "pegue a saída à direita",
+  "merge": "entre na via principal",
+  "straight": "siga em frente",
+  "roundabout": "na rotatória, pegue a saída {n}",
+  "ferry": "pegue a balsa",
+  "stairs_up": "suba as escadas",
+  "stairs_down": "desça as escadas",
+  "onto": "{act}, {street}",
+  "toward": "{act} em direção a {place}",
+  "after": "{act} depois de {place}",
+  "at": "{act} em {place}",
+  "before": "{act} antes de {place}",
+  "in": "em {distance}, {act}",
+  "then": "{act}, depois {next}",
+  "go_on": "continue",
+  "stop": "você chegou à sua parada",
+  "stop_left": "você chegou à sua parada, à esquerda",
+  "stop_right": "você chegou à sua parada, à direita",
+  "arrive": "você chegou",
+  "arrive_left": "você chegou, fica à esquerda",
+  "arrive_right": "você chegou, fica à direita",
+  "arrive_soon": "em {distance} você chega",
+  "stop_soon": "em {distance} você chega à sua parada",
+  "new_way": "procurando um novo caminho",
+  "turn_around": "dê a volta quando puder",
+  "lost": "sem posição no momento",
+  "found": "posição encontrada de novo",
+  "camera": "radar à frente",
+  "camera_limit": "radar à frente, o limite é {n}",
+  "bump": "lombada à frente",
+  "school": "escola à frente",
+  "railway": "passagem de nível à frente",
+  "bend_left": "curva fechada à esquerda",
+  "bend_right": "curva fechada à direita",
+  "zebra": "pedestres atravessam aqui",
+  "limit": "o limite é {n}",
+  "slow_down": "reduza a velocidade"
+ },
+ "distances": {
+  "metre": {
+   "one": "{n} metro",
+   "other": "{n} metros"
+  },
+  "kilometre": {
+   "one": "{n} quilômetro",
+   "other": "{n} quilômetros"
+  },
+  "yard": {
+   "one": "{n} jarda",
+   "other": "{n} jardas"
+  },
+  "foot": {
+   "one": "{n} pé",
+   "other": "{n} pés"
+  },
+  "mile": {
+   "one": "{n} milha",
+   "other": "{n} milhas"
+  }
+ }
+}

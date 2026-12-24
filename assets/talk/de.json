@@ -1,0 +1,86 @@
+{
+ "language": "de",
+ "name": "Deutsch",
+ "point": ",",
+ "words": {
+  "start": "nach {direction} starten",
+  "start_on": "auf {street} nach {direction} starten",
+  "north": "Norden",
+  "north_east": "Nordosten",
+  "east": "Osten",
+  "south_east": "Südosten",
+  "south": "Süden",
+  "south_west": "Südwesten",
+  "west": "Westen",
+  "north_west": "Nordwesten",
+  "left": "links abbiegen",
+  "right": "rechts abbiegen",
+  "slight_left": "leicht links abbiegen",
+  "slight_right": "leicht rechts abbiegen",
+  "sharp_left": "scharf links abbiegen",
+  "sharp_right": "scharf rechts abbiegen",
+  "u_turn": "wenden",
+  "keep_left": "links halten",
+  "keep_right": "rechts halten",
+  "exit_left": "die Ausfahrt links nehmen",
+  "exit_right": "die Ausfahrt rechts nehmen",
+  "merge": "auf die Hauptstraße einfädeln",
+  "straight": "geradeaus weiter",
+  "roundabout": "im Kreisverkehr Ausfahrt {n} nehmen",
+  "ferry": "die Fähre nehmen",
+  "stairs_up": "die Treppe hinaufgehen",
+  "stairs_down": "die Treppe hinuntergehen",
+  "onto": "{act} auf {street}",
+  "toward": "{act} Richtung {place}",
+  "after": "nach {place} {act}",
+  "at": "bei {place} {act}",
+  "before": "vor {place} {act}",
+  "in": "in {distance} {act}",
+  "then": "{act}, dann {next}",
+  "go_on": "weiter geradeaus",
+  "stop": "Zwischenstopp erreicht",
+  "stop_left": "Zwischenstopp erreicht, er liegt links",
+  "stop_right": "Zwischenstopp erreicht, er liegt rechts",
+  "arrive": "Ziel erreicht",
+  "arrive_left": "Ziel erreicht, es liegt links",
+  "arrive_right": "Ziel erreicht, es liegt rechts",
+  "arrive_soon": "in {distance} ist das Ziel erreicht",
+  "stop_soon": "in {distance} kommt der Zwischenstopp",
+  "new_way": "ein neuer Weg wird gesucht",
+  "turn_around": "bei Gelegenheit wenden",
+  "lost": "gerade kein Standort",
+  "found": "Standort wieder gefunden",
+  "camera": "Blitzer voraus",
+  "camera_limit": "Blitzer voraus, erlaubt sind {n}",
+  "bump": "Bodenschwelle voraus",
+  "school": "Schule voraus",
+  "railway": "Bahnübergang voraus",
+  "bend_left": "scharfe Kurve nach links",
+  "bend_right": "scharfe Kurve nach rechts",
+  "zebra": "hier queren Fußgänger",
+  "limit": "erlaubt sind {n}",
+  "slow_down": "langsamer fahren"
+ },
+ "distances": {
+  "metre": {
+   "one": "{n} Meter",
+   "other": "{n} Metern"
+  },
+  "kilometre": {
+   "one": "{n} Kilometer",
+   "other": "{n} Kilometern"
+  },
+  "yard": {
+   "one": "{n} Yard",
+   "other": "{n} Yards"
+  },
+  "foot": {
+   "one": "{n} Fuß",
+   "other": "{n} Fuß"
+  },
+  "mile": {
+   "one": "{n} Meile",
+   "other": "{n} Meilen"
+  }
+ }
+}

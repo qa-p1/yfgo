@@ -1,0 +1,86 @@
+{
+ "language": "en",
+ "name": "English",
+ "point": ".",
+ "words": {
+  "start": "go {direction}",
+  "start_on": "go {direction} on {street}",
+  "north": "north",
+  "north_east": "north east",
+  "east": "east",
+  "south_east": "south east",
+  "south": "south",
+  "south_west": "south west",
+  "west": "west",
+  "north_west": "north west",
+  "left": "turn left",
+  "right": "turn right",
+  "slight_left": "bear left",
+  "slight_right": "bear right",
+  "sharp_left": "turn sharp left",
+  "sharp_right": "turn sharp right",
+  "u_turn": "make a U-turn",
+  "keep_left": "keep left",
+  "keep_right": "keep right",
+  "exit_left": "take the exit on the left",
+  "exit_right": "take the exit on the right",
+  "merge": "merge onto the main road",
+  "straight": "go straight on",
+  "roundabout": "at the roundabout, take exit {n}",
+  "ferry": "take the ferry",
+  "stairs_up": "go up the stairs",
+  "stairs_down": "go down the stairs",
+  "onto": "{act} onto {street}",
+  "toward": "{act} toward {place}",
+  "after": "{act} after {place}",
+  "at": "{act} at {place}",
+  "before": "{act} before {place}",
+  "in": "in {distance}, {act}",
+  "then": "{act}, then {next}",
+  "go_on": "keep going",
+  "stop": "you have reached your stop",
+  "stop_left": "you have reached your stop, on the left",
+  "stop_right": "you have reached your stop, on the right",
+  "arrive": "you have arrived",
+  "arrive_left": "you have arrived, it is on the left",
+  "arrive_right": "you have arrived, it is on the right",
+  "arrive_soon": "in {distance} you are there",
+  "stop_soon": "in {distance} you reach your stop",
+  "new_way": "looking for a new way",
+  "turn_around": "turn around when you can",
+  "lost": "no position right now",
+  "found": "position found again",
+  "camera": "speed camera ahead",
+  "camera_limit": "speed camera ahead, the limit is {n}",
+  "bump": "speed bump ahead",
+  "school": "school ahead",
+  "railway": "railway crossing ahead",
+  "bend_left": "sharp bend to the left",
+  "bend_right": "sharp bend to the right",
+  "zebra": "people cross here",
+  "limit": "the limit is {n}",
+  "slow_down": "slow down"
+ },
+ "distances": {
+  "metre": {
+   "one": "{n} metre",
+   "other": "{n} metres"
+  },
+  "kilometre": {
+   "one": "{n} kilometre",
+   "other": "{n} kilometres"
+  },
+  "yard": {
+   "one": "{n} yard",
+   "other": "{n} yards"
+  },
+  "foot": {
+   "one": "{n} foot",
+   "other": "{n} feet"
+  },
+  "mile": {
+   "one": "{n} mile",
+   "other": "{n} miles"
+  }
+ }
+}

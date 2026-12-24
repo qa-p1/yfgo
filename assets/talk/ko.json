@@ -1,0 +1,81 @@
+{
+ "language": "ko",
+ "name": "한국어",
+ "point": ".",
+ "words": {
+  "start": "{direction}쪽으로 가세요",
+  "start_on": "{street}에서 {direction}쪽으로 가세요",
+  "north": "북",
+  "north_east": "북동",
+  "east": "동",
+  "south_east": "남동",
+  "south": "남",
+  "south_west": "남서",
+  "west": "서",
+  "north_west": "북서",
+  "left": "좌회전하세요",
+  "right": "우회전하세요",
+  "slight_left": "왼쪽 방향으로 가세요",
+  "slight_right": "오른쪽 방향으로 가세요",
+  "sharp_left": "급하게 좌회전하세요",
+  "sharp_right": "급하게 우회전하세요",
+  "u_turn": "유턴하세요",
+  "keep_left": "왼쪽 차로로 가세요",
+  "keep_right": "오른쪽 차로로 가세요",
+  "exit_left": "왼쪽 출구로 나가세요",
+  "exit_right": "오른쪽 출구로 나가세요",
+  "merge": "본선에 합류하세요",
+  "straight": "직진하세요",
+  "roundabout": "회전교차로에서 {n}번째 출구로 나가세요",
+  "ferry": "배를 타세요",
+  "stairs_up": "계단을 올라가세요",
+  "stairs_down": "계단을 내려가세요",
+  "onto": "{act}, {street}입니다",
+  "toward": "{place} 방면으로 {act}",
+  "after": "{place} 지나서 {act}",
+  "at": "{place} 앞에서 {act}",
+  "before": "{place} 가기 전에 {act}",
+  "in": "{distance} 앞에서 {act}",
+  "then": "{act}, 그다음 {next}",
+  "go_on": "계속 가세요",
+  "stop": "경유지에 도착했습니다",
+  "stop_left": "경유지에 도착했습니다. 왼쪽에 있습니다",
+  "stop_right": "경유지에 도착했습니다. 오른쪽에 있습니다",
+  "arrive": "목적지에 도착했습니다",
+  "arrive_left": "목적지에 도착했습니다. 왼쪽에 있습니다",
+  "arrive_right": "목적지에 도착했습니다. 오른쪽에 있습니다",
+  "arrive_soon": "{distance} 앞이 목적지입니다",
+  "stop_soon": "{distance} 앞이 경유지입니다",
+  "new_way": "새 길을 찾고 있습니다",
+  "turn_around": "가능할 때 돌아가세요",
+  "lost": "지금은 위치를 알 수 없습니다",
+  "found": "위치를 다시 찾았습니다",
+  "camera": "앞에 과속 단속 카메라가 있습니다",
+  "camera_limit": "앞에 과속 단속 카메라가 있습니다. 제한 속도는 {n}입니다",
+  "bump": "앞에 과속 방지턱이 있습니다",
+  "school": "앞에 학교가 있습니다",
+  "railway": "앞에 철도 건널목이 있습니다",
+  "bend_left": "왼쪽으로 급한 굽은 길입니다",
+  "bend_right": "오른쪽으로 급한 굽은 길입니다",
+  "zebra": "여기는 사람들이 건너는 곳입니다",
+  "limit": "제한 속도는 {n}입니다",
+  "slow_down": "속도를 줄이세요"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n}미터"
+  },
+  "kilometre": {
+   "other": "{n}킬로미터"
+  },
+  "yard": {
+   "other": "{n}야드"
+  },
+  "foot": {
+   "other": "{n}피트"
+  },
+  "mile": {
+   "other": "{n}마일"
+  }
+ }
+}

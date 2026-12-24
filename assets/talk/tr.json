@@ -1,0 +1,81 @@
+{
+ "language": "tr",
+ "name": "Türkçe",
+ "point": ",",
+ "words": {
+  "start": "{direction} yönüne gidin",
+  "start_on": "{street} üzerinde {direction} yönüne gidin",
+  "north": "kuzey",
+  "north_east": "kuzeydoğu",
+  "east": "doğu",
+  "south_east": "güneydoğu",
+  "south": "güney",
+  "south_west": "güneybatı",
+  "west": "batı",
+  "north_west": "kuzeybatı",
+  "left": "sola dönün",
+  "right": "sağa dönün",
+  "slight_left": "hafif sola dönün",
+  "slight_right": "hafif sağa dönün",
+  "sharp_left": "keskin sola dönün",
+  "sharp_right": "keskin sağa dönün",
+  "u_turn": "U dönüşü yapın",
+  "keep_left": "solda kalın",
+  "keep_right": "sağda kalın",
+  "exit_left": "soldaki çıkışa girin",
+  "exit_right": "sağdaki çıkışa girin",
+  "merge": "ana yola katılın",
+  "straight": "düz devam edin",
+  "roundabout": "döner kavşakta {n}. çıkıştan çıkın",
+  "ferry": "feribota binin",
+  "stairs_up": "merdivenlerden çıkın",
+  "stairs_down": "merdivenlerden inin",
+  "onto": "{act}, {street}",
+  "toward": "{place} yönünde {act}",
+  "after": "{place} sonrasında {act}",
+  "at": "{place} yanında {act}",
+  "before": "{place} öncesinde {act}",
+  "in": "{distance} sonra {act}",
+  "then": "{act}, ardından {next}",
+  "go_on": "devam edin",
+  "stop": "durağınıza vardınız",
+  "stop_left": "durağınıza vardınız, sol tarafta",
+  "stop_right": "durağınıza vardınız, sağ tarafta",
+  "arrive": "vardınız",
+  "arrive_left": "vardınız, hedef sol tarafta",
+  "arrive_right": "vardınız, hedef sağ tarafta",
+  "arrive_soon": "{distance} sonra varmış olacaksınız",
+  "stop_soon": "{distance} sonra durağınızdasınız",
+  "new_way": "yeni yol aranıyor",
+  "turn_around": "uygun olunca geri dönün",
+  "lost": "şu anda konum yok",
+  "found": "konum yeniden bulundu",
+  "camera": "ileride hız kamerası var",
+  "camera_limit": "ileride hız kamerası var, sınır {n}",
+  "bump": "ileride hız tümseği var",
+  "school": "ileride okul var",
+  "railway": "ileride hemzemin geçit var",
+  "bend_left": "sola keskin viraj",
+  "bend_right": "sağa keskin viraj",
+  "zebra": "burada yayalar karşıya geçer",
+  "limit": "hız sınırı {n}",
+  "slow_down": "yavaşlayın"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n} metre"
+  },
+  "kilometre": {
+   "other": "{n} kilometre"
+  },
+  "yard": {
+   "other": "{n} yarda"
+  },
+  "foot": {
+   "other": "{n} fit"
+  },
+  "mile": {
+   "other": "{n} mil"
+  }
+ }
+}

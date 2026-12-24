@@ -1,0 +1,81 @@
+{
+ "language": "zh",
+ "name": "中文",
+ "point": ".",
+ "words": {
+  "start": "向{direction}走",
+  "start_on": "沿{street}向{direction}走",
+  "north": "北",
+  "north_east": "东北",
+  "east": "东",
+  "south_east": "东南",
+  "south": "南",
+  "south_west": "西南",
+  "west": "西",
+  "north_west": "西北",
+  "left": "左转",
+  "right": "右转",
+  "slight_left": "稍向左转",
+  "slight_right": "稍向右转",
+  "sharp_left": "向左急转",
+  "sharp_right": "向右急转",
+  "u_turn": "掉头",
+  "keep_left": "靠左行驶",
+  "keep_right": "靠右行驶",
+  "exit_left": "从左侧出口驶出",
+  "exit_right": "从右侧出口驶出",
+  "merge": "并入主路",
+  "straight": "直行",
+  "roundabout": "在环岛从第{n}个出口驶出",
+  "ferry": "乘坐渡轮",
+  "stairs_up": "上楼梯",
+  "stairs_down": "下楼梯",
+  "onto": "{act}，进入{street}",
+  "toward": "{act}，前往{place}",
+  "after": "过了{place}后{act}",
+  "at": "在{place}处{act}",
+  "before": "到{place}之前{act}",
+  "in": "{distance}后{act}",
+  "then": "{act}，然后{next}",
+  "go_on": "继续前行",
+  "stop": "您已到达途经点",
+  "stop_left": "您已到达途经点，在左侧",
+  "stop_right": "您已到达途经点，在右侧",
+  "arrive": "您已到达目的地",
+  "arrive_left": "您已到达目的地，在左侧",
+  "arrive_right": "您已到达目的地，在右侧",
+  "arrive_soon": "{distance}后到达目的地",
+  "stop_soon": "{distance}后到达途经点",
+  "new_way": "正在寻找新路线",
+  "turn_around": "请在方便时掉头",
+  "lost": "暂时没有定位",
+  "found": "已重新定位",
+  "camera": "前方有测速摄像头",
+  "camera_limit": "前方有测速摄像头，限速{n}",
+  "bump": "前方有减速带",
+  "school": "前方有学校",
+  "railway": "前方有铁路道口",
+  "bend_left": "前方向左急弯",
+  "bend_right": "前方向右急弯",
+  "zebra": "此处有行人过马路",
+  "limit": "限速{n}",
+  "slow_down": "请减速"
+ },
+ "distances": {
+  "metre": {
+   "other": "{n}米"
+  },
+  "kilometre": {
+   "other": "{n}公里"
+  },
+  "yard": {
+   "other": "{n}码"
+  },
+  "foot": {
+   "other": "{n}英尺"
+  },
+  "mile": {
+   "other": "{n}英里"
+  }
+ }
+}

@@ -10,3 +10,23 @@ What was done for driving on the Rust side. The service, the voices and the page
   12 m beside it have tests of their own.
 - **Not done:** tracks that were recorded on a real phone. There are none here.
 - **The kind of travel** is guessed from the speeds. `matched_as` takes it when it is known.
+
+## D1: Guidance (Rust)
+
+- **Where:** `rust/core/src/guide/`, words in `assets/talk/<language>.json`, 26 languages (Korean is one more than the 25 of R1).
+- **Tests:** `cargo test -p yfgo-core guide` gives 18 passed. 28 drives through real streets of Delhi by car, motorbike, bicycle and on
+  foot, with made up errors of 3 m: every turn is told before it, none more than three times, never two sentences within two
+  seconds. One drive is checked word by word with the second of each. A wrong turn is seen within 6 s, a killed app goes on with the
+  same words, a tunnel of 2 km keeps within 90 m of the true place.
+- **Not done:** recorded drives, and lanes at 40 real corners. There are no recordings and no lanes here. Lanes are read from text
+  in the form of `turn:lanes` and tested with that.
+- **The words were written by the same hand for all languages** and not read by people who speak them. Tests prove that no sentence
+  and no gap in one is missing, not that it sounds right. A new language is one new file.
+- **Use it like this:** `Guide::new(way, &talk)`, `set(Ways { units, level, country, alerts })`, `landmarks(...)`, then `at(fix)` for each
+  position and `tick(when)` each second when none comes. When `off_way` is true, ask `Roads::again_at` and give it to `new_way`.
+  Write `state()` down every few seconds and the way once; `resume` goes on from them.
+- **Better on parallel streets:** give the street that matching found to `at_with`. A street beside the way is then noticed after 3
+  positions, though it is only 12 m away.
+- **Limits without a sign** come from a small list of 47 countries in `laws.rs`, the general numbers for cars, written from
+  memory and not checked against a source here. They are marked `limit_is_usual`. Camera warnings are off in Switzerland, Cyprus, Germany,
+  France and North Macedonia. Somebody should check both lists before the release.
