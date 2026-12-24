@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +14,7 @@ import 'home_page.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final parts = ref.watch(partsProvider);
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: Platform.environment['YFGO_ROUTE'] ?? '/', // for pictures and tests
     routes: [
       ShellRoute(
         builder: (context, state, child) => AppShell(at: state.uri.path, child: child),

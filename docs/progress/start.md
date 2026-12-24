@@ -1,0 +1,44 @@
+# How the app is put together
+
+For whoever writes the next page. `docs/architecture.md` has the plan, this page the names as they are in the code.
+
+## A page
+
+- A folder has `routes.dart` with one `PartOfApp`: its `routes` (made with `yfRoute`), its `entries` (what search, "All tools",
+  "Everything it does" and Ctrl K find, with the numbers of `docs/features.md`), `start` (listeners for the whole life of the app)
+  and `over` (small things over the map on the start page). `lib/parts.dart` lists all folders.
+- `yfRoute('/path', (context, state) => Page())` lies over the one map. `context.push('/path', extra: …)`, back with
+  `Navigator.maybePop`. Only `/`, `/around`, `/saved`, `/trips`, `/you` have the bottom bar.
+- A page is `MapPage(head: Column[PageTop(w('Title')), …], children: [blocks], rest: SheetRest.half, bottom: YfPrimaryButton(…),
+  onMap: …)`. It is the sheet on a phone and the side panel in a wide window. Never use another sheet, `Scaffold` or full page.
+- What a page draws on the map it takes away in `dispose`: `map.wipe(['dots'])`.
+- Feature folders do not import each other (`dart run tool/check_imports.dart`). They go through `core/`, `map/`, `world/`, the doors
+  `Search`, `Place`, `Directions`, and by route name. What two folders need goes into `core/`.
+- Cards for the start page and the first chip: `homeCards` and `nextChip` in `lib/home_page.dart`, overridden in `lib/app.dart`.
+
+## State and data
+
+- `Setting('part.name', usual)` next to where it is used. `ref.watch(setting(x))`, `ref.read(settingsProvider.notifier).put(x, v)`.
+- `core/db/db.dart`: rows of JSON per `Table`, with undo for 30 days. `rowsProvider(Table.x)`, `Db.put`, `Db.remove`, `Db.undo`.
+- `Spot` (`core/spot.dart`) is a place as pages hand it on. `engineProvider` gives `Engine{tiles, index, roads}`: regions first.
+- `meProvider` is where the person is. `ref.read(meProvider.notifier).need(this, Need.guide)` keeps the sensor awake, see the file.
+- `Latest` runs one question at a time and stops the one before. Errors are `AppFailure`. `Clock.now()` instead of `DateTime.now()`.
+- Internet only through `YfClient` (`core/net/client.dart`) with a `Why`. A new host is a line in `assets/sources.json`.
+- `w('English words {n}', {'n': 3})` and `wn(n, 'one', 'many')` for every word on screen. English is the key. `Amounts` for distances,
+  times, money.
+
+## The map
+
+`ref.read(mapProvider)` is `MapHands`: `fly`, `fit`, `glide`, `put(overlay, geojson)`, `line`, `shape`, `mark(pins)`, `wipe`,
+`addLayers`/`removeLayers`, `thingsAt`, `onTap` (return true to keep the tap), `follow`, `picture`. Overlays are made in `style.dart` and
+stay when the look changes. A layer with tiles of its own registers `MapTiles.give('name', …)` and uses `yfgo://name/{z}/{x}/{y}`.
+
+## Trying it
+
+- `flutter build linux --debug`, then `tool/try.sh OUT.png 390x844 6` runs it on the test region without a screen and takes a picture.
+  `CLICKS="195,690;wait:1;type:cafe;shot:/tmp/x.png;drag:195,650,195,200"` does things first. `YFGO_ROUTE=/directions` opens a page.
+  `YFGO_FAKE=1` is set by it. Look at the picture beside `prototype/screens/`.
+- Widget tests: `test/app.dart` has `pumpApp(tester, size:, route:, extra:)`, `settle`, `until`. The core, index and streets are real, the
+  map is a plain field. `box.read(mapProvider).drawn` has what is on the map.
+- After a change in `rust/bridge/src/api`: `flutter_rust_bridge_codegen generate`, then `cargo build -p rust_lib_yfgo` for the tests.
+  A `Yf…` name must be used once only across all api files.

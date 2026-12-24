@@ -63,6 +63,9 @@ Look lookNow(WidgetRef ref, bool dark) {
 class YfMap extends ConsumerStatefulWidget {
   const YfMap({super.key, this.hands, this.look, this.still = false, this.gestures = true});
 
+  /// Widget tests have no engine for the map: they see a plain field in its place, and [MapHands] keeps what is drawn.
+  static bool plain = false;
+
   /// Another map than the one of the app: for comparing, tabs and pictures.
   final MapHands? hands;
   final Look? look;
@@ -119,6 +122,7 @@ class _YfMapState extends ConsumerState<YfMap> {
   @override
   Widget build(BuildContext context) {
     final p = context.yf;
+    if (YfMap.plain) return ColoredBox(color: colourOf(lookNow(ref, p.isDark).land));
     final names = ref.watch(setting(namesSetting));
     final wish = StyleWish(
       look: widget.look ?? lookNow(ref, p.isDark),
