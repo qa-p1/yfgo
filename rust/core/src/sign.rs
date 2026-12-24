@@ -2,7 +2,6 @@
 use crate::{Error, Result};
 use p256::ecdsa::signature::Signer;
 use p256::ecdsa::{Signature, SigningKey};
-use p256::elliptic_curve::sec1::ToEncodedPoint;
 
 /// The two halves of the public key (32 bytes each) of a secret of 32 random bytes.
 pub fn public(secret: &[u8]) -> Result<(Vec<u8>, Vec<u8>)> {

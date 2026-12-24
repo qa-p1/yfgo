@@ -48,7 +48,9 @@ BestTime bestTime(
   bool Function(int when)? inShade,
   int next = 30,
 }) {
-  final list = <GoodHour>[], start = now ~/ 3600 * 3600;
+  final list = <GoodHour>[], zone = OpenHours.zone(at.$1, at.$2, now);
+  // Whole hours by the clock of the place.
+  final start = (now + zone) ~/ 3600 * 3600 - zone;
   int? sunset;
   for (var i = 0; i < next; i++) {
     final from = start + i * 3600, mid = from + 1800;

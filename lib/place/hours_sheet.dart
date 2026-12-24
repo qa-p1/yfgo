@@ -26,16 +26,26 @@ String _spans(YfDayHours d, Amounts a, int zone) {
 
 int _zone(YfPlace p) => OpenHours.zone(p.lon, p.lat, Clock.unix);
 
+/// The days, with the usual hours on those that are perhaps a holiday.
+List<YfDayHours> _days(YfPlace p, YfHours h, int from, int many) {
+  final usual = OpenHours.usual(p.hours, p.lon, p.lat);
+  return [
+    for (final d in h.days(from: from, many: many))
+      d.holiday == YfHoliday.maybe && usual != null
+          ? YfDayHours(
+              date: d.date,
+              spans: usual.days(from: d.date, many: 1).first.spans,
+              holiday: d.holiday,
+            )
+          : d,
+  ];
+}
+
 /// "09:00 to 13:00, 14:00 to 18:00": also the break at noon is seen.
 String? todaysHours(YfPlace p, Amounts a) {
   final h = OpenHours.of(p.hours, p.lon, p.lat);
   if (h == null) return null;
-  final d = h
-      .days(
-        from: yfDateAt(lon: p.lon, lat: p.lat, when: Clock.unix),
-        many: 1,
-      )
-      .first;
+  final d = _days(p, h, yfDateAt(lon: p.lon, lat: p.lat, when: Clock.unix), 1).first;
   return w('Today {hours}', {'hours': _spans(d, a, _zone(p))});
 }
 
@@ -76,7 +86,7 @@ void showHours(BuildContext context, Spot s) {
             Text(w('Hours of {place}', {'place': s.title}), style: YfType.heading.copyWith(color: ink)),
             if (h == null) Text(p.hours, style: YfType.body.copyWith(color: ink)),
             if (h != null)
-              for (final (i, d) in h.days(from: today, many: 7).indexed)
+              for (final (i, d) in _days(p, h, today, 7).indexed)
                 MergeSemantics(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

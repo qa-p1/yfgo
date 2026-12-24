@@ -73,8 +73,9 @@ class PlainRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final row = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 52),
+    final row = Container(
+      constraints: const BoxConstraints(minHeight: 54),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         spacing: YfSpace.m,
         children: [

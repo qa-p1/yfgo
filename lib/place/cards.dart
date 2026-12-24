@@ -205,6 +205,8 @@ class BestTimeCard extends ConsumerWidget {
     if (!outside && !const {'museum', 'gallery', 'market'}.contains(kind.id)) return const SizedBox.shrink();
     final a = ref.watch(amountsProvider), at = spot.at, z = OpenHours.zone(at.$1, at.$2, Clock.unix);
     final hours = hoursOf(spot.about?.hours ?? '', at);
+    // Nobody is sent to a closed museum: without hours only the light outside can say something.
+    if (hours == null && !outside) return const SizedBox.shrink();
     final weather = ref.watch(weatherProvider(weatherAt(at))).value;
     final shade = ref.watch(shadeProvider(at)).value;
     final b = bestTime(
@@ -737,7 +739,7 @@ final similarProvider = FutureProvider.autoDispose.family<List<Similar>, (Spot, 
       .toList();
   // What is alike is worth some hundred metres more.
   if (!point) fine.sort((a, b) => (a.metres - same(a.place) * 250).compareTo(b.metres - same(b.place) * 250));
-  final best = fine.take(4).toList();
+  final names = <String>{}, best = fine.where((n) => names.add(n.place.name)).take(4).toList();
   if (best.isEmpty) return const [];
   List<double>? t;
   try {

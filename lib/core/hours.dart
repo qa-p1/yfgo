@@ -24,13 +24,31 @@ abstract final class OpenHours {
     }
   }
 
+  /// The same hours without what they say of holidays. For days that may be a holiday or not: the moon decides it, or the state.
+  static YfHours? usual(String text, double lon, double lat) {
+    final plain = text
+        .split(';')
+        .where((r) => !RegExp(r'^\s*(?:PH|SH)\b').hasMatch(r))
+        .join(';')
+        .replaceAll(RegExp(r',\s*PH\b|\bPH\s*,\s*'), '');
+    return plain.trim().isEmpty ? null : of(plain, lon, lat);
+  }
+
+  /// How it is at a moment. On a day that is perhaps a holiday the usual hours are given, with `holiday` set to maybe.
+  static YfOpenNow? at(String text, double lon, double lat, int when) {
+    final h = of(text, lon, lat), n = h?.now(when: when);
+    if (n == null || n.holiday != YfHoliday.maybe) return n;
+    final u = usual(text, lon, lat)?.now(when: when);
+    return u == null ? n : YfOpenNow(open: u.open, until: u.until, note: u.note, holiday: YfHoliday.maybe);
+  }
+
   static int zone(double lon, double lat, int when) => yfZone(lon: lon, lat: lat, when: when).offset;
 
   /// "Open until 18:30", "Closed, opens at 09:00", null when the hours are not known. [when] is now, or the time of arrival.
   static OpenSays? say(String text, double lon, double lat, Amounts a, {int? when}) {
-    final h = of(text, lon, lat);
-    if (h == null) return null;
-    final at = when ?? Clock.unix, n = h.now(when: at), until = n.until;
+    final at = when ?? Clock.unix, n = OpenHours.at(text, lon, lat, at);
+    if (n == null) return null;
+    final until = n.until;
     final z = zone(lon, lat, at);
     String hour(int t) {
       final day = (t + z) ~/ 86400 - (at + z) ~/ 86400;
@@ -39,14 +57,15 @@ abstract final class OpenHours {
       return '${day == 1 ? w('tomorrow') : weekday(((t + z) ~/ 86400 + 3) % 7)} $clock';
     }
 
-    final feast = n.holiday == YfHoliday.maybe || (n.holiday == YfHoliday.yes && n.open == YfOpen.maybe);
+    final feast = n.holiday == YfHoliday.maybe;
+    String more(String s) => feast ? '$s, ${w('perhaps a holiday')}' : s;
     switch (n.open) {
       case YfOpen.yes:
-        if (until == null || until - at > 30 * 3600) return OpenSays(w('Open'), w('all day'), true);
+        if (until == null || until - at > 30 * 3600) return OpenSays(w('Open'), more(w('all day')), true, maybe: feast);
         final soon = until - at <= 45 * 60;
         return OpenSays(
           soon ? w('Closes soon') : w('Open'),
-          soon ? w('at {t}', {'t': hour(until)}) : w('until {t}', {'t': hour(until)}),
+          more(soon ? w('at {t}', {'t': hour(until)}) : w('until {t}', {'t': hour(until)})),
           true,
           soon: soon,
           maybe: feast,
@@ -69,12 +88,10 @@ abstract final class OpenHours {
 }
 
 /// Known to be closed at a moment, now when none is given.
-bool closedNow(YfPlace p, {int? when}) =>
-    OpenHours.of(p.hours, p.lon, p.lat)?.now(when: when ?? Clock.unix).open == YfOpen.no;
+bool closedNow(YfPlace p, {int? when}) => OpenHours.at(p.hours, p.lon, p.lat, when ?? Clock.unix)?.open == YfOpen.no;
 
 /// Known to be open at a moment.
-bool openNow(YfPlace p, {int? when}) =>
-    OpenHours.of(p.hours, p.lon, p.lat)?.now(when: when ?? Clock.unix).open == YfOpen.yes;
+bool openNow(YfPlace p, {int? when}) => OpenHours.at(p.hours, p.lon, p.lat, when ?? Clock.unix)?.open == YfOpen.yes;
 
 /// [first] in the colour of yes or no, then [rest].
 class OpenSays {

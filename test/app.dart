@@ -69,6 +69,7 @@ Future<ProviderContainer> pumpApp(
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
   final box = ProviderContainer(
+    retry: (_, _) => null, // as in main.dart: nothing asks again by itself
     overrides: [...appOverrides, amountsProvider.overrideWithValue(const Amounts()), ...overrides],
   );
   addTearDown(box.dispose);
@@ -97,6 +98,15 @@ Future<void> until(WidgetTester tester, Finder what) async {
     await tester.pump(const Duration(milliseconds: 20));
   }
   fail('Did not come: $what');
+}
+
+/// Waits for something to be true, two seconds at most.
+Future<void> untilTrue(WidgetTester tester, bool Function() what) async {
+  for (var i = 0; i < 100 && !what(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  expect(what(), isTrue);
 }
 
 bool _read = false;
