@@ -7,6 +7,8 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'stop.dart';
+
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `from`
 
 /// A point as a code. Empty where the form does not reach: DIGIPIN is for India, UTM and MGRS end near the poles.
@@ -23,6 +25,14 @@ YfLink? yfReadLink({required String text}) => RustLib.instance.api.crateApiCodes
 
 YfZone yfZone({required double lon, required double lat, required PlatformInt64 when}) =>
     RustLib.instance.api.crateApiCodesYfZone(lon: lon, lat: lat, when: when);
+
+/// The public half of a key of 32 random bytes, for signing reviews: x and y.
+(Uint8List, Uint8List) yfPublicKey({required List<int> secret}) =>
+    RustLib.instance.api.crateApiCodesYfPublicKey(secret: secret);
+
+/// Signs bytes with ES256: 64 bytes, as a JWT has them.
+Uint8List yfSign({required List<int> secret, required List<int> words}) =>
+    RustLib.instance.api.crateApiCodesYfSign(secret: secret, words: words);
 
 enum YfForm { degrees, seconds, minutes, utm, mgrs, plus, geohash, digipin }
 

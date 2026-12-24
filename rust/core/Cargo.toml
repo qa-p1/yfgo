@@ -6,6 +6,7 @@ license.workspace = true
 description = "All thinking about map data: areas, tiles, search, routes, matching, geometry, sun, codes. No network, no clock."
 
 [dependencies]
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 flate2 = "1"
 memmap2 = "0.9"
 zstd = "0.14"

@@ -854,6 +854,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   (PlatformInt64, PlatformInt64) dco_decode_record_i_64_i_64(dynamic raw);
 
   @protected
+  (Uint8List, Uint8List) dco_decode_record_list_prim_u_8_strict_list_prim_u_8_strict(dynamic raw);
+
+  @protected
   (PlatformInt64?, PlatformInt64?) dco_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
@@ -2105,6 +2108,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (PlatformInt64, PlatformInt64) sse_decode_record_i_64_i_64(SseDeserializer deserializer);
+
+  @protected
+  (Uint8List, Uint8List) sse_decode_record_list_prim_u_8_strict_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
   (PlatformInt64?, PlatformInt64?) sse_decode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(
@@ -3457,6 +3463,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_record_i_64_i_64((PlatformInt64, PlatformInt64) self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_record_list_prim_u_8_strict_list_prim_u_8_strict(
+    (Uint8List, Uint8List) self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_record_opt_box_autoadd_i_64_opt_box_autoadd_i_64(

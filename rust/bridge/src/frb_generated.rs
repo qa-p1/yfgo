@@ -52,7 +52,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 964742308;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1411892368;
 
 // Section: executor
 
@@ -8268,6 +8268,31 @@ fn wire__crate__api__sky__yf_prayers_impl(
         },
     )
 }
+fn wire__crate__api__codes__yf_public_key_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "yf_public_key",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_secret = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, crate::api::stop::YfError>((move || {
+                let output_ok = crate::api::codes::yf_public_key(api_secret)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__sky__yf_qibla_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -8386,6 +8411,32 @@ fn wire__crate__api__sky__yf_shade_shape_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__api__codes__yf_sign_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "yf_sign",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_secret = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_words = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, crate::api::stop::YfError>((move || {
+                let output_ok = crate::api::codes::yf_sign(api_secret, api_words)?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -10325,6 +10376,15 @@ impl SseDecode for (i64, i64) {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <i64>::sse_decode(deserializer);
         let mut var_field1 = <i64>::sse_decode(deserializer);
+        return (var_field0, var_field1);
+    }
+}
+
+impl SseDecode for (Vec<u8>, Vec<u8>) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_field0 = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_field1 = <Vec<u8>>::sse_decode(deserializer);
         return (var_field0, var_field1);
     }
 }
@@ -12723,8 +12783,8 @@ fn pde_ffi_dispatcher_primary_impl(
         201 => wire__crate__api__area__yf_map_size_impl(port, ptr, rust_vec_len, data_len),
         202 => wire__crate__api__files__yf_mark_default_impl(port, ptr, rust_vec_len, data_len),
         208 => wire__crate__api__area__yf_pieces_impl(port, ptr, rust_vec_len, data_len),
-        214 => wire__crate__api__sky__yf_shade_shape_impl(port, ptr, rust_vec_len, data_len),
-        215 => wire__crate__api__view__yf_simplify_impl(port, ptr, rust_vec_len, data_len),
+        215 => wire__crate__api__sky__yf_shade_shape_impl(port, ptr, rust_vec_len, data_len),
+        217 => wire__crate__api__view__yf_simplify_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -12827,15 +12887,17 @@ fn pde_ffi_dispatcher_sync_impl(
         207 => wire__crate__api__sky__yf_next_moon_impl(ptr, rust_vec_len, data_len),
         209 => wire__crate__api__sky__yf_prayer_method_impl(ptr, rust_vec_len, data_len),
         210 => wire__crate__api__sky__yf_prayers_impl(ptr, rust_vec_len, data_len),
-        211 => wire__crate__api__sky__yf_qibla_impl(ptr, rust_vec_len, data_len),
-        212 => wire__crate__api__codes__yf_read_code_impl(ptr, rust_vec_len, data_len),
-        213 => wire__crate__api__codes__yf_read_link_impl(ptr, rust_vec_len, data_len),
-        216 => wire__crate__api__sky__yf_sun_impl(ptr, rust_vec_len, data_len),
-        217 => wire__crate__api__sky__yf_sun_day_impl(ptr, rust_vec_len, data_len),
-        218 => wire__crate__api__sky__yf_tonight_impl(ptr, rust_vec_len, data_len),
-        219 => wire__crate__api__route__yf_trip_simple_impl(ptr, rust_vec_len, data_len),
-        220 => wire__crate__api__codes__yf_write_code_impl(ptr, rust_vec_len, data_len),
-        221 => wire__crate__api__codes__yf_zone_impl(ptr, rust_vec_len, data_len),
+        211 => wire__crate__api__codes__yf_public_key_impl(ptr, rust_vec_len, data_len),
+        212 => wire__crate__api__sky__yf_qibla_impl(ptr, rust_vec_len, data_len),
+        213 => wire__crate__api__codes__yf_read_code_impl(ptr, rust_vec_len, data_len),
+        214 => wire__crate__api__codes__yf_read_link_impl(ptr, rust_vec_len, data_len),
+        216 => wire__crate__api__codes__yf_sign_impl(ptr, rust_vec_len, data_len),
+        218 => wire__crate__api__sky__yf_sun_impl(ptr, rust_vec_len, data_len),
+        219 => wire__crate__api__sky__yf_sun_day_impl(ptr, rust_vec_len, data_len),
+        220 => wire__crate__api__sky__yf_tonight_impl(ptr, rust_vec_len, data_len),
+        221 => wire__crate__api__route__yf_trip_simple_impl(ptr, rust_vec_len, data_len),
+        222 => wire__crate__api__codes__yf_write_code_impl(ptr, rust_vec_len, data_len),
+        223 => wire__crate__api__codes__yf_zone_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -17101,6 +17163,14 @@ impl SseEncode for (i64, i64) {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i64>::sse_encode(self.0, serializer);
         <i64>::sse_encode(self.1, serializer);
+    }
+}
+
+impl SseEncode for (Vec<u8>, Vec<u8>) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.0, serializer);
+        <Vec<u8>>::sse_encode(self.1, serializer);
     }
 }
 

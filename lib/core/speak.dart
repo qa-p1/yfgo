@@ -1,0 +1,74 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+
+import 'log.dart';
+import 'words/words.dart';
+
+/// Reads something aloud with the voice of the system, made on the device. Guidance has its own voice.
+abstract final class Speak {
+  static FlutterTts? _tts;
+  static Process? _process;
+
+  /// What is read now, null when it is quiet.
+  static final ValueNotifier<String?> now = ValueNotifier(null);
+
+  /// Whether this device has a voice: on Linux only when a speech program is there.
+  static Future<bool> can() async {
+    if (!Platform.isLinux) return true;
+    return (await _linux()) != null;
+  }
+
+  static Future<String?> _linux() async {
+    for (final p in const ['spd-say', 'espeak-ng', 'espeak']) {
+      try {
+        if ((await Process.run('which', [p])).exitCode == 0) return p;
+      } on Object {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  static Future<void> say(String text, {String? language}) async {
+    await stop();
+    now.value = text;
+    final l = language ?? Words.language;
+    try {
+      if (Platform.isLinux) {
+        final p = await _linux();
+        if (p == null) {
+          now.value = null;
+          return;
+        }
+        final run = _process = await Process.start(p, [
+          if (p == 'spd-say') ...['-w', '-l', l] else ...['-v', l],
+          text,
+        ]);
+        unawaited(run.exitCode.then((_) => now.value == text ? now.value = null : null));
+        return;
+      }
+      final t = _tts ??= FlutterTts()
+        ..setCompletionHandler(() => now.value = null)
+        ..setCancelHandler(() => now.value = null)
+        ..setErrorHandler((e) {
+          Log.say('voice', 'failed');
+          now.value = null;
+        });
+      await t.setLanguage(l);
+      await t.speak(text);
+    } on Object catch (e) {
+      Log.warn('voice', e);
+      now.value = null;
+    }
+  }
+
+  static Future<void> stop() async {
+    now.value = null;
+    _process?.kill();
+    _process = null;
+    await _tts?.stop();
+  }
+}

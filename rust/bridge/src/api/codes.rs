@@ -1,4 +1,5 @@
 //! Codes for a point, links of other map apps, and the country and clock of any place.
+use crate::api::stop::YfError;
 use flutter_rust_bridge::frb;
 use yfgo_core::codes::{self, Form, Link};
 
@@ -94,4 +95,16 @@ pub fn yf_zone(lon: f64, lat: f64, when: i64) -> YfZone {
         zone: yfgo_core::zones::zone(at).into(),
         offset: yfgo_core::zones::offset(at, when),
     }
+}
+
+/// The public half of a key of 32 random bytes, for signing reviews: x and y.
+#[frb(sync)]
+pub fn yf_public_key(secret: Vec<u8>) -> Result<(Vec<u8>, Vec<u8>), YfError> {
+    Ok(yfgo_core::sign::public(&secret)?)
+}
+
+/// Signs bytes with ES256: 64 bytes, as a JWT has them.
+#[frb(sync)]
+pub fn yf_sign(secret: Vec<u8>, words: Vec<u8>) -> Result<Vec<u8>, YfError> {
+    Ok(yfgo_core::sign::sign(&secret, &words)?)
 }

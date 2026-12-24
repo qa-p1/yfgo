@@ -15,6 +15,7 @@ pub mod mvt;
 pub mod pack;
 pub mod route;
 pub mod search;
+pub mod sign;
 pub mod sky;
 #[cfg(test)]
 mod testing;
