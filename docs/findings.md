@@ -95,3 +95,7 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
 - `camera` 0.12.2 (BSD-3) is for the dash recorder and for the arrows in the picture of the camera.
 - The open router for places without a saved region is the Valhalla of FOSSGIS, `valhalla1.openstreetmap.de`. It could not be asked from the
   machine where the app was made. Its answers in the tests are written by hand after its documentation.
+- Piper voices no longer speak with `sherpa_onnx` 2: it lost the part that turned letters into sounds, and answers with an empty sound. So
+  the natural voice is Supertonic 3 (model OpenRAIL-M, code MIT, 129 MB): one model, ten voices, 17 of the 26 languages of guidance. On
+  four cores of a computer a sentence of 3 seconds is made in 0.6 seconds. With three steps a listening model could not read back what it
+  said, with five it could, so it takes five. Where it is late or makes nothing, the voice of the system speaks.

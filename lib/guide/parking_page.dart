@@ -61,10 +61,16 @@ Future<List<ParkSpot>> parkingNear(Engine e, Point to, YfStop stop, {double with
     most: 24,
     when: Clock.unix,
   );
-  final l = [
-    for (final n in near ?? const <YfNear>[])
-      if (!ParkSpot(n.place, 0).closed) n,
-  ];
+  final l = <YfNear>[];
+  for (final n in near ?? const <YfNear>[]) {
+    // Many garages are on the map twice: as a building and as its entry.
+    final twice = l.any(
+      (x) =>
+          x.place.name == n.place.name &&
+          metresBetween((x.place.lon, x.place.lat), (n.place.lon, n.place.lat)) < (n.place.name.isEmpty ? 25 : 120),
+    );
+    if (!twice && !ParkSpot(n.place, 0).closed) l.add(n);
+  }
   if (l.isEmpty) return const [];
   var walks = [for (final n in l) n.metres * 1.3 / 1.35];
   final roads = e.roads;

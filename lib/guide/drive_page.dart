@@ -115,14 +115,17 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
               ),
             ),
           ),
-          ValueListenableBuilder(
-            valueListenable: _sheet.rest,
-            builder: (context, r, _) => _Round(
-              icon: r == SheetRest.low ? Ph.caretUp : Ph.caretDown,
-              label: r == SheetRest.low ? w('More') : w('Less'),
-              onTap: () => _sheet.go(r == SheetRest.low ? SheetRest.half : SheetRest.low),
+          if (side)
+            const SizedBox.square(dimension: 54)
+          else
+            ValueListenableBuilder(
+              valueListenable: _sheet.rest,
+              builder: (context, r, _) => _Round(
+                icon: r == SheetRest.low ? Ph.caretUp : Ph.caretDown,
+                label: r == SheetRest.low ? w('More') : w('Less'),
+                onTap: () => _sheet.go(r == SheetRest.low ? SheetRest.half : SheetRest.low),
+              ),
             ),
-          ),
         ],
       ),
       children: [

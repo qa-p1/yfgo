@@ -23,7 +23,7 @@ class VoicePage extends ConsumerStatefulWidget {
 
 class _VoicePageState extends ConsumerState<VoicePage> {
   StreamSubscription<double>? _load;
-  String _loading = '';
+  bool _loading = false;
   double _far = 0;
   AppFailure? _failure;
 
@@ -65,27 +65,25 @@ class _VoicePageState extends ConsumerState<VoicePage> {
     'th': 'อีก 200 เมตร เลี้ยวซ้าย',
   };
 
-  void _get(NaturalVoice v) {
+  void _get() {
     setState(() {
-      _loading = v.id;
+      _loading = true;
       _far = 0;
       _failure = null;
     });
-    _load = v.model
+    _load = naturalModel
         .load(ref.read(clientProvider))
         .listen(
           (x) => setState(() => _far = x),
           onError: (Object e) => setState(() {
             _failure = AppFailure.of(e);
-            _loading = '';
+            _loading = false;
           }),
           onDone: () {
             if (!mounted) return;
-            setState(() => _loading = '');
-            if (v.model.here) {
-              ref.read(settingsProvider.notifier).put(naturalSetting, v.id);
-              _try();
-            }
+            setState(() => _loading = false);
+            ref.read(voiceProvider).forget();
+            if (naturalModel.here) _try();
           },
           cancelOnError: true,
         );
@@ -96,11 +94,7 @@ class _VoicePageState extends ConsumerState<VoicePage> {
     final p = context.yf, s = ref.read(settingsProvider.notifier), all = ref.watch(settingsProvider);
     final speaker = ref.watch(setting(speakerSetting)), level = ref.watch(setting(levelSetting));
     final language = talkLanguage(all), m = ref.watch(amountsProvider);
-    final voices = [
-      for (final v in naturalVoices)
-        if (v.language == language) v,
-    ];
-    final now = ref.read(voiceProvider).natural;
+    final speaks = naturalLanguages.contains(language), here = naturalModel.here;
     return MapPage(
       head: PageTop(
         w('Voice'),
@@ -124,66 +118,73 @@ class _VoicePageState extends ConsumerState<VoicePage> {
               trailing: speaker == id ? Icon(Ph.check, color: p.accentText, size: 20) : const SizedBox.shrink(),
               onTap: () {
                 s.put(speakerSetting, id);
-                if (id == 'system' || (id == 'natural' && now != null)) _try();
+                if (id == 'system' || (id == 'natural' && here && speaks)) _try();
               },
             ),
         ]),
         if (speaker == 'natural') ...[
-          if (voices.isEmpty)
+          if (!speaks)
             Text(
               w('There is no natural voice for this language yet. The one of the system speaks.'),
               style: YfType.body.copyWith(color: p.inkSoft),
             )
-          else
+          else ...[
             YfCard.rows([
-              for (final v in voices)
-                YfRow(
-                  icon: Ph.userSound,
-                  title: v.name,
-                  detail: v.model.here
-                      ? w('On this device')
-                      : _loading == v.id
-                      ? w('{n}% loaded', {'n': (_far * 100).round()})
-                      : w('Load {size} once', {'size': m.bytes(v.bytes)}),
-                  trailing: v.model.here
-                      ? Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (now?.id == v.id) Icon(Ph.check, color: p.accentText, size: 20),
-                            YfIconButton(
-                              icon: Ph.trash,
-                              label: w('Remove {name}', {'name': v.name}),
-                              onTap: () => v.model.remove().then((_) => mounted ? setState(() {}) : null),
-                            ),
-                          ],
-                        )
-                      : _loading == v.id
-                      ? YfIconButton(
-                          icon: Ph.pause,
-                          label: w('Stop loading'),
-                          onTap: () {
-                            _load?.cancel();
-                            setState(() => _loading = '');
-                          },
-                        )
-                      : Icon(Ph.downloadSimple, size: 20, color: p.accentText),
-                  onTap: () {
-                    if (v.model.here) {
-                      s.put(naturalSetting, v.id);
-                      _try();
-                      setState(() {});
-                    } else if (_loading.isEmpty) {
-                      _get(v);
-                    }
-                  },
-                ),
+              YfRow(
+                icon: Ph.userSound,
+                title: w('Ten voices, 17 languages'),
+                detail: here
+                    ? w('On this device')
+                    : _loading
+                    ? w('{n}% loaded', {'n': (_far * 100).round()})
+                    : _failure != null
+                    ? _failure!.say
+                    : w('Load {size} once', {'size': m.bytes(naturalModel.bytes)}),
+                trailing: here
+                    ? YfIconButton(
+                        icon: Ph.trash,
+                        label: w('Remove the natural voice'),
+                        onTap: () async {
+                          ref.read(voiceProvider).forget();
+                          await naturalModel.remove();
+                          if (mounted) setState(() {});
+                        },
+                      )
+                    : _loading
+                    ? YfIconButton(
+                        icon: Ph.pause,
+                        label: w('Stop loading'),
+                        onTap: () {
+                          _load?.cancel();
+                          setState(() => _loading = false);
+                        },
+                      )
+                    : Icon(Ph.downloadSimple, size: 20, color: p.accentText),
+                onTap: here
+                    ? _try
+                    : _loading
+                    ? null
+                    : _get,
+              ),
             ]),
-          if (_failure case final f?) Text(f.say, style: YfType.body.copyWith(color: p.warn)),
-          if (now == null && voices.isNotEmpty)
-            Text(
-              w('Until one is loaded the voice of the system speaks.'),
-              style: YfType.caption.copyWith(color: p.inkSoft),
-            ),
+            if (here) ...[
+              YfChips<int>(
+                value: ref.watch(setting(naturalSetting)),
+                choices: [
+                  for (var i = 0; i < naturalCount; i++) YfChoice(i, w('Voice {n}', {'n': i + 1})),
+                ],
+                onChanged: (x) {
+                  s.put(naturalSetting, x);
+                  _try();
+                },
+              ),
+              Text(w('Voices 1 to 5 are higher, 6 to 10 lower.'), style: YfType.caption.copyWith(color: p.inkSoft)),
+            ] else
+              Text(
+                w('Until it is loaded the voice of the system speaks.'),
+                style: YfType.caption.copyWith(color: p.inkSoft),
+              ),
+          ],
         ],
         YfSection(w('How much')),
         YfChips<String>(

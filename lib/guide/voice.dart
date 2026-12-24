@@ -5,7 +5,6 @@ import 'dart:typed_data';
 
 import 'package:audio_session/audio_session.dart' as session;
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
@@ -31,8 +30,8 @@ const musicSetting = Setting('guide.music', false);
 /// Empty: the language of the app.
 const voiceLanguage = Setting('guide.language', '');
 
-/// The id of the natural voice. Empty: the first of the language that is on the device.
-const naturalSetting = Setting('guide.natural', '');
+/// Which of the ten natural voices.
+const naturalSetting = Setting('guide.natural', 0);
 
 /// The languages that have all sentences of guidance, in `assets/talk/`.
 const talkLanguages = [
@@ -67,26 +66,21 @@ class Voice {
 
   T _get<T extends Object>(Setting<T> s) => ref.read(settingsProvider.notifier).get(s);
 
-  /// The natural voice that is on the device for the language of the voice, null without one.
-  NaturalVoice? get natural {
-    final l = talkLanguage(ref.read(settingsProvider)), own = _get(naturalSetting);
-    final here = naturalVoices.where((v) => v.language == l && v.model.here);
-    return here.where((v) => v.id == own).firstOrNull ?? here.firstOrNull;
-  }
+  /// Whether the natural voice is on the device and speaks the language of the voice.
+  bool get natural => naturalLanguages.contains(talkLanguage(ref.read(settingsProvider))) && naturalModel.here;
 
   /// Gets everything ready, so that the first turn is not late.
   Future<void> warm() async {
     if (kept != null) return;
-    if (_get(speakerSetting) == 'natural') {
-      final v = natural;
-      if (v != null) unawaited(_open(v).ready.catchError((Object e) => Log.warn('voice', e)));
+    if (_get(speakerSetting) == 'natural' && natural) {
+      unawaited((_natural ??= NaturalSpeaker()).ready.catchError((Object e) => Log.warn('voice', e)));
     }
   }
 
-  NaturalSpeaker _open(NaturalVoice v) {
-    if (_natural?.voice.id == v.id) return _natural!;
+  /// The model was removed or loaded: the next sentence looks again.
+  void forget() {
     _natural?.close();
-    return _natural = NaturalSpeaker(v);
+    _natural = null;
   }
 
   Future<void> say(YfSay s) async {
@@ -101,16 +95,16 @@ class Voice {
   Future<void> words(String text) async {
     if (kept != null) return kept!.add(text);
     final run = ++_run;
-    if (_get(speakerSetting) == 'natural') {
-      final v = natural;
-      if (v != null) {
-        try {
-          final w = await _open(v).say(text);
-          if (run == _run) await _play(w, 'said');
-          return;
-        } on Object catch (e) {
-          Log.warn('voice', e);
-        }
+    if (_get(speakerSetting) == 'natural' && natural) {
+      try {
+        final w = await (_natural ??= NaturalSpeaker()).say(
+          text,
+          talkLanguage(ref.read(settingsProvider)),
+          _get(naturalSetting),
+        );
+        if (run != _run || await _play(w, 'said')) return;
+      } on Object catch (e) {
+        Log.warn('voice', e);
       }
     }
     if (run == _run) await _system(text);
@@ -156,7 +150,8 @@ class Voice {
     ),
   );
 
-  Future<void> _play(Uint8List wav, String name) async {
+  /// Whether it plays.
+  Future<bool> _play(Uint8List wav, String name) async {
     try {
       final p = _player ??= AudioPlayer();
       if (Platform.isAndroid || Platform.isIOS) await p.setAudioContext(_beside);
@@ -164,8 +159,10 @@ class Voice {
       await p.stop();
       await f.writeAsBytes(wav, flush: true);
       await p.play(DeviceFileSource(f.path));
+      return true;
     } on Object catch (e) {
       Log.warn('voice', e);
+      return false;
     }
   }
 
@@ -198,22 +195,23 @@ class Voice {
   }
 }
 
-/// A natural voice in an isolate of its own, so that no frame waits for it.
+/// The natural voice in an isolate of its own, so that no frame waits for it.
 class NaturalSpeaker {
-  NaturalSpeaker(this.voice) {
+  NaturalSpeaker() {
     _start();
   }
-  final NaturalVoice voice;
   final Completer<SendPort> _to = Completer();
   Isolate? _isolate;
   final _from = ReceivePort();
   final Map<int, Completer<Uint8List>> _open = {};
   int _id = 0;
 
+  /// Sentences that were made before: "Now turn left" comes again and again.
+  final Map<(String, String, int), Uint8List> _made = {};
+
   Future<void> get ready => _to.future.then((_) {});
 
   Future<void> _start() async {
-    final m = voice.model;
     _from.listen((x) {
       switch (x) {
         case final SendPort p:
@@ -227,24 +225,23 @@ class NaturalSpeaker {
       }
     });
     try {
-      final data = m.file('phontab');
-      _isolate = await Isolate.spawn(_work, (
-        _from.sendPort,
-        m.file('.onnx'),
-        m.file('tokens.txt'),
-        File(data).parent.path,
-      ));
+      final f = File(naturalModel.file('tts.json')).parent.path;
+      _isolate = await Isolate.spawn(_work, (_from.sendPort, f));
     } on Object catch (e) {
       if (!_to.isCompleted) _to.completeError(e);
     }
   }
 
-  /// The sentence as a sound file.
-  Future<Uint8List> say(String text) async {
-    final p = await _to.future, id = _id++;
-    final c = _open[id] = Completer<Uint8List>();
-    p.send((id, text));
-    return c.future.timeout(const Duration(seconds: 8));
+  /// The sentence as a sound file. Late is worth nothing on the road: after five seconds it is a failure.
+  Future<Uint8List> say(String text, String language, int voice) async {
+    final key = (text, language, voice);
+    if (_made[key] case final w?) return w;
+    final id = _id++, c = _open[id] = Completer<Uint8List>();
+    final p = await _to.future.timeout(const Duration(seconds: 8));
+    p.send((id, text, language, voice));
+    final w = await c.future.timeout(const Duration(seconds: 5));
+    if (_made.length > 40) _made.remove(_made.keys.first);
+    return _made[key] = w;
   }
 
   void close() {
@@ -252,15 +249,23 @@ class NaturalSpeaker {
     _from.close();
   }
 
-  static void _work((SendPort, String, String, String) x) {
-    final (back, model, tokens, data) = x;
+  static void _work((SendPort, String) x) {
+    final (back, f) = x;
     final sherpa.OfflineTts tts;
     try {
       sherpa.initBindings();
       tts = sherpa.OfflineTts(
         sherpa.OfflineTtsConfig(
           model: sherpa.OfflineTtsModelConfig(
-            vits: sherpa.OfflineTtsVitsModelConfig(model: model, tokens: tokens, dataDir: data),
+            supertonic: sherpa.OfflineTtsSupertonicModelConfig(
+              durationPredictor: '$f/duration_predictor.int8.onnx',
+              textEncoder: '$f/text_encoder.int8.onnx',
+              vectorEstimator: '$f/vector_estimator.int8.onnx',
+              vocoder: '$f/vocoder.int8.onnx',
+              ttsJson: '$f/tts.json',
+              unicodeIndexer: '$f/unicode_indexer.bin',
+              voiceStyle: '$f/voice.bin',
+            ),
             numThreads: 2,
             debug: false,
           ),
@@ -273,9 +278,13 @@ class NaturalSpeaker {
     final port = ReceivePort();
     back.send(port.sendPort);
     port.listen((m) {
-      final (id, text) = m as (int, String);
+      final (id, text, language, voice) = m as (int, String, String, int);
       try {
-        final a = tts.generate(text: text);
+        final a = tts.generateWithConfig(
+          text: text,
+          config: sherpa.OfflineTtsGenerationConfig(sid: voice, extra: {'lang': language}),
+        );
+        if (a.samples.length < a.sampleRate ~/ 5) throw StateError('no sound');
         final s = Int16List(a.samples.length);
         for (var i = 0; i < s.length; i++) {
           s[i] = (a.samples[i] * 32000).round().clamp(-32768, 32767);
@@ -287,7 +296,3 @@ class NaturalSpeaker {
     });
   }
 }
-
-/// For tests of the page of voices.
-@visibleForTesting
-bool isRiff(Uint8List b) => b.length > 44 && b[0] == 0x52 && b[1] == 0x49;

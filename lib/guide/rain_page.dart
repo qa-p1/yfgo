@@ -38,11 +38,12 @@ class RainAt {
 /// The seconds after which one is at a point, by the turns: they know the slow and the quick parts.
 double secondsAt(Way way, double metres) {
   final s = way.steps;
-  var sum = 0.0;
   for (var i = 0; i < s.length; i++) {
-    final from = s[i].metres, to = i + 1 < s.length ? s[i + 1].metres : way.metres;
-    if (metres < to) return sum + s[i].seconds * (to <= from ? 1 : (metres - from) / (to - from)).clamp(0, 1);
-    sum += s[i].seconds;
+    final last = i + 1 >= s.length;
+    final from = s[i].metres, to = last ? way.metres : s[i + 1].metres;
+    if (metres >= to) continue;
+    final a = s[i].seconds, b = last ? way.seconds : s[i + 1].seconds;
+    return a + (b - a) * (to <= from ? 1 : (metres - from) / (to - from)).clamp(0, 1);
   }
   return way.seconds;
 }

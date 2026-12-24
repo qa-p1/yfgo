@@ -72,9 +72,14 @@ class Forecast {
 /// The forecast of a place. Only its place to 10 km leaves the device.
 final weatherProvider = FutureProvider.autoDispose.family<Forecast, Point>((ref, near) async {
   final link = ref.keepAlive();
-  final f = await askWeather(ref.read(clientProvider), near);
-  ref.onCancel(() => Future<void>.delayed(const Duration(minutes: 20), link.close));
-  return f;
+  try {
+    final f = await askWeather(ref.read(clientProvider), near);
+    ref.onCancel(() => Future<void>.delayed(const Duration(minutes: 20), link.close));
+    return f;
+  } on Object {
+    link.close(); // a failure is not kept: who asks again gets an answer
+    rethrow;
+  }
 }, retry: (_, _) => null);
 
 /// The key for [weatherProvider]: all places of the same 10 km share one answer.
