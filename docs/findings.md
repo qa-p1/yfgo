@@ -77,3 +77,11 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
 - The holidays of the hours package miss most feasts that follow the moon, so `holidays.rs` has its own list for about 60
   countries.
 - Mapterhorn, Protomaps, brouter.de and QRank could not be reached from the machine where the core was made.
+
+## Builds, 24 December 2026
+
+- `health` and `permission_handler` ask for `compileSdk` 37. Gradle calls it "37.0", and cargokit read only whole numbers, so one line
+  of `rust_builder/cargokit/gradle/plugin.gradle` is ours now.
+- `maplibre-native` needs macOS 14.3, so yfgo starts there and not at macOS 13.
+- `device_info_plus` needs the kit of iOS 26.1. The Mac machines have it, but it is not their usual one, so `build.yml` chooses the newest
+  Xcode 26.
