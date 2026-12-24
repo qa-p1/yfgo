@@ -110,3 +110,6 @@ const _limeDark = YfPalette(
   warn: Color(0xFFFFB770),
   warnSoft: Color(0xFF452C13),
 );
+
+/// A code is black on white in every look, or no gate can read it.
+const codePaper = Color(0xFFFFFFFF), codeInk = Color(0xFF000000);

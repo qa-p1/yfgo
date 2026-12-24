@@ -27,6 +27,7 @@ final guidePart = PartOfApp(
     CarGone.take(ref);
     Speak.chosen = ref.read(voiceProvider).words;
     Speak.tick = ref.read(voiceProvider).tick;
+    Speak.ring = ref.read(voiceProvider).ring;
     Speak.room = () => ref.read(guideProvider.notifier).room;
   },
   routes: [
