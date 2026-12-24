@@ -34,6 +34,10 @@ final directionsPart = PartOfApp(
       final x = state.extra;
       return switch (x) {
         (final YfWay way, final String title) => WayPage(way: Way(way), title: title),
+        (final YfWay way, final String title, final String from) => WayPage(
+          way: Way(way, from: from),
+          title: title,
+        ),
         _ => const AskTarget(),
       };
     }),

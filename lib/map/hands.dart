@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 
 import '../core/log.dart';
+import '../core/sheet/covered.dart';
 import '../core/spot.dart';
 import 'geo.dart';
 import 'style.dart';
@@ -173,10 +174,25 @@ class MapHands extends ChangeNotifier {
   static int _time(Point a, Point b) => metresBetween(a, b) > 80000 ? 0 : 620;
 
   bool still = false;
+  int _flight = 0;
+
+  /// A sheet that is still on its way covers another part of the map than it will: a flight waits until it rests, half a
+  /// second at most.
+  Future<void> _calm() async {
+    var last = Covered.now.value;
+    for (var i = 0, same = 0; i < 30 && same < 2; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 16));
+      same = Covered.now.value == last ? same + 1 : 0;
+      last = Covered.now.value;
+    }
+  }
 
   Future<void> _go(ml.CameraUpdate to, int time) async {
+    if (_map == null) return;
+    final mine = ++_flight;
+    if (time > 0) await _calm();
     final m = _map;
-    if (m == null) return;
+    if (m == null || mine != _flight) return; // a newer one counts
     try {
       if (time == 0 || still) {
         await m.moveCamera(to);

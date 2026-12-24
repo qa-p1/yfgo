@@ -4,7 +4,6 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
-import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/bridge/api/guide.dart';
@@ -18,8 +17,10 @@ import '../core/location.dart';
 import '../core/log.dart';
 import '../core/point.dart';
 import '../core/rust.dart';
+import '../core/running.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
+import '../core/steps.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../world/landmarks.dart';
@@ -161,6 +162,7 @@ class GuideNow extends Notifier<GuideView?> {
 
   void _begin(YfGuide g) {
     _guide = g;
+    if (state?.way.travel == Travel.walk) ref.read(stepLearnerProvider).start();
     _clock?.cancel();
     _clock = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     unawaited(_landmarks());
@@ -376,7 +378,7 @@ class GuideNow extends Notifier<GuideView?> {
     if (v.way.about.by.motor && _get(noticeParked)) {
       ref.read(parkedProvider.notifier).here(ref.read(meProvider).at ?? v.going.to.at, byItself: true);
     }
-    unawaited(_stopForeground());
+    unawaited(Running.off(this));
     unawaited(_forgetFiles());
   }
 
@@ -399,6 +401,7 @@ class GuideNow extends Notifier<GuideView?> {
 
   Future<void> _end({bool keepFiles = false}) async {
     _run++;
+    ref.read(stepLearnerProvider).stop();
     _guide = null;
     _clock?.cancel();
     _track.clear();
@@ -408,8 +411,17 @@ class GuideNow extends Notifier<GuideView?> {
     _told = '';
     ref.read(meProvider.notifier).done(this);
     unawaited(ref.read(voiceProvider).stop());
-    await _stopForeground();
+    await Running.off(this);
     if (!keepFiles) await _forgetFiles();
+  }
+
+  /// Seconds until the next turn has to be said, for stories that want to be told in between.
+  double get room {
+    final v = state, n = v?.now;
+    if (v == null || _guide == null) return double.infinity;
+    if (n == null || n.offWay) return 0;
+    final speed = v.way.about.by.motor ? 12.0 : 1.5;
+    return (n.turn.metres - (v.way.about.by.motor ? 400 : 45)) / speed;
   }
 
   /// The last sentence once more, or the turn that comes next.
@@ -495,48 +507,22 @@ class GuideNow extends Notifier<GuideView?> {
 
   // The line of the system: Android keeps an app with it alive, and it stands on the lock screen and on a watch.
 
-  static bool get _hasService => Platform.isAndroid;
-
-  Future<void> _foreground() async {
-    if (!_hasService) return;
-    FlutterForegroundTask.init(
-      androidNotificationOptions: AndroidNotificationOptions(
-        channelId: 'guide',
-        channelName: w('Guidance'),
-        channelDescription: w('The next turn, also with the screen off'),
-        onlyAlertOnce: true,
-        visibility: NotificationVisibility.VISIBILITY_PUBLIC,
-      ),
-      iosNotificationOptions: const IOSNotificationOptions(showNotification: false),
-      foregroundTaskOptions: ForegroundTaskOptions(
-        eventAction: ForegroundTaskEventAction.nothing(),
-        allowWakeLock: true,
-      ),
-    );
-    final r = await FlutterForegroundTask.startService(
-      serviceId: 41,
-      serviceTypes: const [ForegroundServiceTypes.location],
-      notificationTitle: w('On the way to {place}', {'place': state?.going.to.title ?? ''}),
-      notificationText: w('yfgo tells you each turn'),
-    );
-    if (r is ServiceRequestFailure) Log.warn('guide', r.error);
-  }
+  Future<void> _foreground() => Running.on(
+    this,
+    title: w('On the way to {place}', {'place': state?.going.to.title ?? ''}),
+    text: w('yfgo tells you each turn'),
+  );
 
   Future<void> _tell(YfNow n) async {
-    if (!_hasService) return;
     final m = ref.read(amountsProvider);
     final title = '${m.way(n.turn.metres)}, ${n.turn.text}';
     if (title == _told) return;
     _told = title;
-    await FlutterForegroundTask.updateService(
-      notificationTitle: title,
-      notificationText: w('There at {time}, {way} left', {'time': m.hour(state?.arrive ?? 0), 'way': m.way(n.left)}),
+    await Running.say(
+      this,
+      title: title,
+      text: w('There at {time}, {way} left', {'time': m.hour(state?.arrive ?? 0), 'way': m.way(n.left)}),
     );
-  }
-
-  Future<void> _stopForeground() async {
-    if (!_hasService) return;
-    if (await FlutterForegroundTask.isRunningService) await FlutterForegroundTask.stopService();
   }
 
   // Jams, with the person's own key.

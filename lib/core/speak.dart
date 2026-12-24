@@ -15,6 +15,18 @@ abstract final class Speak {
   /// What is read now, null when it is quiet.
   static final ValueNotifier<String?> now = ValueNotifier(null);
 
+  /// The voice that the person chose for guidance, for what yfgo tells by itself: stories, names, a stop. Set by guidance.
+  static Future<void> Function(String text)? chosen;
+
+  /// Seconds until guidance has to say something. Whoever wants to tell a story looks first whether there is room.
+  static double Function() room = () => double.infinity;
+
+  /// A short tick from a side: -1 is left, 1 is right.
+  static Future<void> Function(double side)? tick;
+
+  /// Says something with the chosen voice, else with the one of the system.
+  static Future<void> tell(String text) => (chosen ?? say)(text);
+
   /// Whether this device has a voice: on Linux only when a speech program is there.
   static Future<bool> can() async {
     if (!Platform.isLinux) return true;

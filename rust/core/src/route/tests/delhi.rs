@@ -323,7 +323,7 @@ fn a_surprise_goes_where_the_person_never_was() {
     let (mut new, mut old) = (0.0, 0.0);
     for seed in 1..4 {
         let f = r
-            .round_with(HERE, 2400.0, By::Walk, Wish::NewStreets, seed, &extra, &s)
+            .round_with(HERE, 2400.0, By::Walk, Wish::NewStreets, 0, seed, &extra, &s)
             .unwrap();
         new += walk::new_share(&f, &known);
         old += walk::new_share(&r.round(HERE, 2400.0, By::Walk, seed).unwrap(), &known);

@@ -51,6 +51,10 @@ pub struct YfTrackStep {
     pub when: i64,
     /// Beats in a minute, 0 when it is not known.
     pub heart: u8,
+    /// Turns of the pedals in a minute, 0 when it is not known.
+    pub cadence: u8,
+    /// Watts, 0 when it is not known.
+    pub power: u16,
 }
 
 pub struct YfFileLine {
@@ -87,6 +91,8 @@ fn step(s: &Step) -> YfTrackStep {
         height: Some(s.height as f64).filter(|h| h.is_finite()),
         when: s.when,
         heart: s.heart,
+        cadence: s.cadence,
+        power: s.power,
     }
 }
 
@@ -148,6 +154,8 @@ impl YfLayer {
                                         height: s.height.map_or(f32::NAN, |h| h as f32),
                                         when: s.when,
                                         heart: s.heart,
+                                        cadence: s.cadence,
+                                        power: s.power,
                                     })
                                     .collect()
                             })

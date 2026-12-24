@@ -14,6 +14,8 @@ fn sample() -> Layer {
                     height: (215.0 + i as f32 * 0.2).round(),
                     when: if timed { t0 + i as i64 * 5 } else { 0 },
                     heart: if timed { 90 + (i % 50) as u8 } else { 0 },
+                    cadence: if timed { 60 + (i % 40) as u8 } else { 0 },
+                    power: if timed { 100 + (i % 700) as u16 } else { 0 },
                 }
             })
             .collect()
@@ -73,7 +75,10 @@ fn same_line(a: &Line, b: &Line, times: bool) {
             "{p:?} {q:?}"
         );
         if times {
-            assert_eq!((p.when, p.heart), (q.when, q.heart));
+            assert_eq!(
+                (p.when, p.heart, p.cadence, p.power),
+                (q.when, q.heart, q.cadence, q.power)
+            );
         }
     }
 }
@@ -327,6 +332,8 @@ fn the_numbers_of_a_line() {
         height: h,
         when: t,
         heart: 0,
+        cadence: 0,
+        power: 0,
     };
     let l = Line {
         parts: vec![vec![

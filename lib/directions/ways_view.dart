@@ -5,6 +5,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/route.dart';
 import '../core/garage.dart';
 import '../core/settings.dart';
+import '../core/steps.dart';
 import '../core/words/amounts.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
@@ -25,7 +26,7 @@ class TravelRow extends StatelessWidget {
     final p = context.yf;
     return Consumer(
       builder: (context, ref, _) {
-        final m = ref.watch(amountsProvider);
+        final m = ref.watch(amountsProvider), foot = ref.watch(onFootProvider);
         return Row(
           spacing: 6,
           children: [
@@ -33,7 +34,10 @@ class TravelRow extends StatelessWidget {
               Expanded(
                 child: () {
                   final f = trip.found[t] ?? const Found(busy: true), on = trip.travel == t, s = f.seconds;
-                  final text = s != null ? m.time(s) : (f.busy ? '' : w('none'));
+                  final way = f.ways.firstOrNull;
+                  final text = s != null
+                      ? (t == Travel.walk && way != null ? foot.long(way.metres, s) : m.time(s))
+                      : (f.busy ? '' : w('none'));
                   return YfPress(
                     onTap: () => onTap(t),
                     selected: on,
@@ -198,14 +202,21 @@ class WayCard extends ConsumerWidget {
     final v = ref.watch(vehicleProvider(a.by));
     final cost = motor ? way.core.price(vehicle: v.core, prices: ref.watch(pricesProvider(v.fuel))) : null;
     final price = costWords(a, cost, v, ref.watch(moneyProvider), m);
+    final foot = ref.watch(onFootProvider);
     final more = [
+      if (way.travel == Travel.walk && !foot.plain) m.time(a.seconds),
       if (a.climb >= 15) w('{height} up', {'height': m.height(a.climb)}),
       if (!motor && way.from.isEmpty) breathShort(breath(a)),
     ];
     return ChoiceCard(
       on: on,
       onTap: onTap,
-      lead: BigTime(a.seconds),
+      lead: way.travel == Travel.walk && !foot.plain
+          ? SizedBox(
+              width: 92,
+              child: Text(foot.long(a.metres, a.seconds), style: YfType.strong.copyWith(color: p.ink)),
+            )
+          : BigTime(a.seconds),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 2,
@@ -224,6 +235,21 @@ class WayCard extends ConsumerWidget {
           ),
           if (name == null) Text(wayWhy(a, m), style: YfType.caption.copyWith(color: p.inkSoft)),
           if (more.isNotEmpty) Text(large(more.join(', ')), style: YfType.caption.copyWith(color: p.inkSoft)),
+          // What the map does not know is said, and not hidden behind a promise.
+          if (on && (a.by == YfBy.wheels || a.wish == YfWish.noSteps) && a.unknownKerbs > 0)
+            Text(
+              wn(
+                a.unknownKerbs,
+                'At {n} crossing nobody wrote down how high the kerb is',
+                'At {n} crossings nobody wrote down how high the kerbs are',
+              ),
+              style: YfType.caption.copyWith(color: p.inkSoft),
+            ),
+          if (on && a.wish == YfWish.lit && a.unknownLightMetres > 60)
+            Text(
+              w('For {way} of it nobody wrote down whether there is light', {'way': m.way(a.unknownLightMetres)}),
+              style: YfType.caption.copyWith(color: p.inkSoft),
+            ),
         ],
       ),
     );

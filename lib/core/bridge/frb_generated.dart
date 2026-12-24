@@ -549,6 +549,7 @@ abstract class RustLibApi extends BaseApi {
     required double seconds,
     required YfBy by,
     required YfWish wish,
+    required PlatformInt64 when,
     required int seed,
     required List<Float64List> visited,
     required YfStop stop,
@@ -4136,6 +4137,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required double seconds,
     required YfBy by,
     required YfWish wish,
+    required PlatformInt64 when,
     required int seed,
     required List<Float64List> visited,
     required YfStop stop,
@@ -4149,6 +4151,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_f_64(seconds, serializer);
           sse_encode_yf_by(by, serializer);
           sse_encode_yf_wish(wish, serializer);
+          sse_encode_i_64(when, serializer);
           sse_encode_u_32(seed, serializer);
           sse_encode_list_list_prim_f_64_strict(visited, serializer);
           sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYfStop(stop, serializer);
@@ -4159,7 +4162,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_yf_error,
         ),
         constMeta: kCrateApiRouteYfRoadsRoundConstMeta,
-        argValues: [that, from, seconds, by, wish, seed, visited, stop],
+        argValues: [that, from, seconds, by, wish, when, seed, visited, stop],
         apiImpl: this,
       ),
     );
@@ -4167,7 +4170,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiRouteYfRoadsRoundConstMeta => const TaskConstMeta(
     debugName: "YfRoads_round",
-    argNames: ["that", "from", "seconds", "by", "wish", "seed", "visited", "stop"],
+    argNames: ["that", "from", "seconds", "by", "wish", "when", "seed", "visited", "stop"],
   );
 
   @override
@@ -8653,6 +8656,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  int dco_decode_u_16(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
   int dco_decode_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -10009,13 +10018,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfTrackStep dco_decode_yf_track_step(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5) throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 7) throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
     return YfTrackStep(
       lon: dco_decode_f_64(arr[0]),
       lat: dco_decode_f_64(arr[1]),
       height: dco_decode_opt_box_autoadd_f_64(arr[2]),
       when: dco_decode_i_64(arr[3]),
       heart: dco_decode_u_8(arr[4]),
+      cadence: dco_decode_u_8(arr[5]),
+      power: dco_decode_u_16(arr[6]),
     );
   }
 
@@ -12490,6 +12501,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  int sse_decode_u_16(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint16();
+  }
+
+  @protected
   int sse_decode_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint32();
@@ -13943,7 +13960,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_height = sse_decode_opt_box_autoadd_f_64(deserializer);
     var var_when = sse_decode_i_64(deserializer);
     var var_heart = sse_decode_u_8(deserializer);
-    return YfTrackStep(lon: var_lon, lat: var_lat, height: var_height, when: var_when, heart: var_heart);
+    var var_cadence = sse_decode_u_8(deserializer);
+    var var_power = sse_decode_u_16(deserializer);
+    return YfTrackStep(
+      lon: var_lon,
+      lat: var_lat,
+      height: var_height,
+      when: var_when,
+      heart: var_heart,
+      cadence: var_cadence,
+      power: var_power,
+    );
   }
 
   @protected
@@ -16315,6 +16342,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_u_16(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint16(self);
+  }
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint32(self);
@@ -17389,6 +17422,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_f_64(self.height, serializer);
     sse_encode_i_64(self.when, serializer);
     sse_encode_u_8(self.heart, serializer);
+    sse_encode_u_8(self.cadence, serializer);
+    sse_encode_u_16(self.power, serializer);
   }
 
   @protected
@@ -18276,6 +18311,7 @@ class YfRoadsImpl extends RustOpaque implements YfRoads {
     required double seconds,
     required YfBy by,
     required YfWish wish,
+    required PlatformInt64 when,
     required int seed,
     required List<Float64List> visited,
     required YfStop stop,
@@ -18285,6 +18321,7 @@ class YfRoadsImpl extends RustOpaque implements YfRoads {
     seconds: seconds,
     by: by,
     wish: wish,
+    when: when,
     seed: seed,
     visited: visited,
     stop: stop,

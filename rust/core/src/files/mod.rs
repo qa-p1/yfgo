@@ -43,6 +43,10 @@ pub struct Step {
     pub when: i64,
     /// Beats in a minute, 0 when it is not known.
     pub heart: u8,
+    /// Turns of the pedals in a minute, 0 when it is not known.
+    pub cadence: u8,
+    /// Watts, 0 when it is not known.
+    pub power: u16,
 }
 
 impl Step {

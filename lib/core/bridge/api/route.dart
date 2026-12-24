@@ -136,6 +136,7 @@ abstract class YfRoads implements RustOpaqueInterface {
     required double seconds,
     required YfBy by,
     required YfWish wish,
+    required PlatformInt64 when,
     required int seed,
     required List<Float64List> visited,
     required YfStop stop,

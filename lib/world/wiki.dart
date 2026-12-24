@@ -93,6 +93,28 @@ class Wiki {
     return (links, v is Map && v['value'] is String ? v['value'] as String : null);
   }
 
+  /// Articles about places around a point: title and place. Asked for a square of about a kilometre and not for the exact place.
+  Future<List<(String, Point)>> articles(String language, Point at) async {
+    final lat = (at.$2 * 100).round() / 100, lon = (at.$1 * 100).round() / 100;
+    final a = await client.get(
+      _api('$language.wikipedia.org', {
+        'action': 'query',
+        'list': 'geosearch',
+        'gscoord': '$lat|$lon',
+        'gsradius': '2000',
+        'gslimit': '200',
+      }),
+      why: Why.story,
+      keep: _month,
+    );
+    final l = _in(a.status == 200 ? a.json : null, 'query')?['geosearch'];
+    return [
+      for (final x in l is List ? l : const [])
+        if (x is Map && x['lat'] is num && x['lon'] is num && x['title'] is String)
+          (x['title'] as String, ((x['lon'] as num).toDouble(), (x['lat'] as num).toDouble())),
+    ];
+  }
+
   Future<Story?> summary(String language, String title) async {
     final a = await client.get(
       Uri.parse(
@@ -227,7 +249,7 @@ String plainText(String html) => html
     .trim();
 
 /// For the files of a region: the story of an item as JSON in each of [languages] that has one, and its picture.
-Future<Map<String, Object?>?> storyOf(YfClient client, String q, Set<String> languages) async {
+Future<Map<String, Object?>?> storyOf(YfClient client, String q, Set<String> languages, {bool photos = true}) async {
   final wiki = Wiki(client);
   final (links, photo) = await wiki.item(q, languages.toList());
   final out = <String, Object?>{'q': q};
@@ -236,7 +258,7 @@ Future<Map<String, Object?>?> storyOf(YfClient client, String q, Set<String> lan
     final s = t == null ? null : await wiki.summary(l, t);
     if (s != null) out[l] = s.toJson();
   }
-  if (photo != null)
+  if (photo != null && photos)
     out['photos'] = [
       for (final p in await wiki.files([photo])) p.toJson(),
     ];

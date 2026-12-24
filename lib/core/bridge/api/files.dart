@@ -220,10 +220,31 @@ class YfTrackStep {
   /// Beats in a minute, 0 when it is not known.
   final int heart;
 
-  const YfTrackStep({required this.lon, required this.lat, this.height, required this.when, required this.heart});
+  /// Turns of the pedals in a minute, 0 when it is not known.
+  final int cadence;
+
+  /// Watts, 0 when it is not known.
+  final int power;
+
+  const YfTrackStep({
+    required this.lon,
+    required this.lat,
+    this.height,
+    required this.when,
+    required this.heart,
+    required this.cadence,
+    required this.power,
+  });
 
   @override
-  int get hashCode => lon.hashCode ^ lat.hashCode ^ height.hashCode ^ when.hashCode ^ heart.hashCode;
+  int get hashCode =>
+      lon.hashCode ^
+      lat.hashCode ^
+      height.hashCode ^
+      when.hashCode ^
+      heart.hashCode ^
+      cadence.hashCode ^
+      power.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -234,5 +255,7 @@ class YfTrackStep {
           lat == other.lat &&
           height == other.height &&
           when == other.when &&
-          heart == other.heart;
+          heart == other.heart &&
+          cadence == other.cadence &&
+          power == other.power;
 }

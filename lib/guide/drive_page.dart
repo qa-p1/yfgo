@@ -14,11 +14,13 @@ import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/spot.dart';
+import '../core/steps.dart';
 import '../core/ui/turns.dart';
 import '../core/words/words.dart';
 import '../map/chrome.dart';
 import '../map/on_map.dart';
 import '../search/search.dart';
+import '../world/tales.dart';
 import '../world/ways.dart';
 import 'guide_map.dart';
 import 'guide_service.dart';
@@ -62,6 +64,7 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
   }
 
   Future<void> _stop() async {
+    if (ref.read(talesProvider).on) ref.read(talesProvider.notifier).tell(false);
     await ref.read(guideProvider.notifier).stop();
     if (mounted) Navigator.of(context).maybePop();
   }
@@ -80,6 +83,8 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
   Widget build(BuildContext context) {
     final v = ref.watch(guideProvider), m = ref.watch(amountsProvider), p = context.yf;
     ref.listen(guideProvider, (_, v) => show(v));
+    final foot = ref.watch(onFootProvider), walk = v?.way.travel == Travel.walk;
+    final tale = ref.watch(talesProvider.select((t) => t.on ? t.now : null));
     final size = MediaQuery.sizeOf(context), side = MapPage.atSide(size);
     if (v == null) return MapPage(controller: _sheet, head: PageTop(w('Guidance')), children: const []);
     if (v.arrived) return _Arrived(view: v, onDone: _stop);
@@ -105,7 +110,7 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
                   Text(m.hour(v.arrive), style: YfType.headline.copyWith(color: p.ink)),
                   Text(
                     [
-                      m.time(v.secondsLeft),
+                      walk ? foot.long(v.left, v.secondsLeft) : m.time(v.secondsLeft),
                       m.way(v.left),
                       if (v.jam > 90) w('{time} jam', {'time': m.time(v.jam)}),
                     ].join(', '),
@@ -130,6 +135,22 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
       ),
       children: [
         _Actions(view: v, onStop: () => _addStop(v), onWhole: whole),
+        if (tale != null)
+          YfCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6,
+              children: [
+                Text(tale.spot.title, style: YfType.strong.copyWith(color: p.ink)),
+                Text(tale.text, style: YfType.body.copyWith(color: p.ink)),
+                if (tale.from.isNotEmpty)
+                  Text(
+                    w('{name}, CC BY-SA 4.0', {'name': tale.from}),
+                    style: YfType.caption.copyWith(color: p.inkSoft),
+                  ),
+              ],
+            ),
+          ),
         if (v.stopsLeft.isNotEmpty)
           YfCard.rows([
             for (final (i, s) in v.stopsLeft.indexed)
@@ -269,11 +290,19 @@ class _Actions extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = context.yf, motor = view.way.about.by.motor;
+    final p = context.yf, motor = view.way.about.by.motor, tales = ref.watch(talesProvider.select((t) => t.on));
     final speaker = ref.watch(setting(speakerSetting)), level = ref.watch(setting(levelSetting));
     final quiet = speaker == 'silent' || level == 'nothing';
     final all = [
       (quiet ? Ph.speakerSlash : Ph.speakerHigh, w('Voice'), () => context.push('/guide/voice')),
+      if (!motor && hasPage(ref, '/walk/guide'))
+        (
+          tales ? PhFill.headphones : Ph.headphones,
+          tales ? w('Stories on') : w('Stories'),
+          () => ref.read(talesProvider.notifier).tell(!tales),
+        ),
+      if (view.way.travel == Travel.walk && (Platform.isAndroid || Platform.isIOS))
+        (Ph.camera, w('Camera'), () => context.push('/guide/camera')),
       (Ph.plus, w('Add a stop'), onStop),
       (Ph.mapTrifold, w('Whole way'), onWhole),
       if (motor)
