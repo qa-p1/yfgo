@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'folder.dart';
 
@@ -9,6 +10,16 @@ abstract final class Fake {
 
   /// Where the test region and the answers are.
   static String get from => Platform.environment['YFGO_FAKE_FROM'] ?? 'test';
+
+  /// The recorded answer of an address: `data/answers/api.transitous.org_api_v1_plan.json`. Null when there is none.
+  static Future<Uint8List?> answer(Uri uri) async {
+    final name = '${uri.host}${uri.path}'.replaceAll(RegExp(r'[^A-Za-z0-9.-]+'), '_');
+    for (final end in ['.json', '', '.txt', '.png']) {
+      final f = File('$from/data/answers/$name$end');
+      if (await f.exists()) return f.readAsBytes();
+    }
+    return null;
+  }
 
   /// Puts the test region among the saved ones when there is none.
   static Future<void> open() async {

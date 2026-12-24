@@ -22,8 +22,8 @@ Version: $v
 Section: utils
 Priority: optional
 Architecture: amd64
-Depends: libgtk-3-0 | libgtk-3-0t64, libvulkan1, libstdc++6
-Recommends: mesa-vulkan-drivers, geoclue-2.0, speech-dispatcher
+Depends: libgtk-3-0 | libgtk-3-0t64, libvulkan1, libstdc++6, libgstreamer1.0-0, libgstreamer-plugins-base1.0-0
+Recommends: gstreamer1.0-plugins-good, mesa-vulkan-drivers, geoclue-2.0, speech-dispatcher
 Installed-Size: $(du -sk $deb/opt | cut -f1)
 Maintainer: The yfgo project <noreply@github.com>
 Homepage: https://github.com/qa-p1/yfgo

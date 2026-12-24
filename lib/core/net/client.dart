@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../clock.dart';
 import '../errors.dart';
+import '../fake.dart';
 import '../folder.dart';
 import '../log.dart';
 import '../settings.dart';
@@ -23,6 +24,7 @@ enum Why {
   story('The story of a place'),
   review('Reviews'),
   weather('Weather and air'),
+  way('Your way'),
   transit('Metro and bus times'),
   warning('Warnings'),
   layer('A layer you switched on'),
@@ -189,6 +191,12 @@ class YfClient {
     if (offline()) throw OnlyOffline();
     if (uri.scheme != 'https' && !_local(uri.host)) throw AppFailure('net', w('This address is not safe to ask.'));
     final host = uri.host;
+    if (Fake.on && !_local(host)) {
+      final b = await Fake.answer(uri);
+      if (b == null) throw AppFailure('net', w('No connection. What is saved still works.'));
+      _note(host, why, b.length, false);
+      return Answer(200, b, from: Clock.unix);
+    }
     await _turn(host);
     HttpClientRequest? request;
     try {

@@ -1,0 +1,191 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'clock.dart';
+import 'errors.dart';
+import 'net/client.dart';
+import 'point.dart';
+
+/// The weather of one hour. What is null is not known.
+class WeatherHour {
+  const WeatherHour({
+    required this.when,
+    this.heat,
+    this.feels,
+    this.rain,
+    this.chance,
+    this.wind,
+    this.gust,
+    this.windFrom,
+    this.uv,
+    this.code,
+    this.clouds,
+    this.air,
+  });
+
+  /// Its start, Unix seconds.
+  final int when;
+
+  /// Degrees Celsius.
+  final double? heat, feels;
+
+  /// Millimetres in the hour, and how likely it is in percent.
+  final double? rain, chance;
+
+  /// Metres a second, and the direction it comes from.
+  final double? wind, gust, windFrom;
+  final double? uv;
+
+  /// Of the World Meteorological Organization: 0 clear, 61 rain, 95 thunder.
+  final int? code;
+  final double? clouds;
+
+  /// The European index of the air: up to 20 is good, over 100 is very bad.
+  final double? air;
+
+  bool get wet => (rain ?? 0) >= 0.2;
+}
+
+class Forecast {
+  const Forecast(this.hours, {this.from = '', this.asked = 0});
+  final List<WeatherHour> hours;
+
+  /// Who said it, for the credit.
+  final String from;
+
+  /// When it was asked, Unix seconds.
+  final int asked;
+
+  /// The hour of a moment, null when it is too far ahead or gone.
+  WeatherHour? at(int when) {
+    for (final h in hours) {
+      if (when >= h.when && when < h.when + 3600) return h;
+    }
+    return null;
+  }
+
+  WeatherHour? get now => at(Clock.unix);
+}
+
+/// The forecast of a place. Only its place to 10 km leaves the device.
+final weatherProvider = FutureProvider.autoDispose.family<Forecast, Point>((ref, near) async {
+  final link = ref.keepAlive();
+  final f = await askWeather(ref.read(clientProvider), near);
+  ref.onCancel(() => Future<void>.delayed(const Duration(minutes: 20), link.close));
+  return f;
+}, retry: (_, _) => null);
+
+/// The key for [weatherProvider]: all places of the same 10 km share one answer.
+Point weatherAt(Point p) => rounded(p.$1, p.$2);
+
+Future<Forecast> askWeather(YfClient client, Point near) async {
+  final (lon, lat) = rounded(near.$1, near.$2);
+  try {
+    final a = await client.get(
+      Uri.https('api.open-meteo.com', '/v1/forecast', {
+        'latitude': '$lat',
+        'longitude': '$lon',
+        'hourly':
+            'temperature_2m,apparent_temperature,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m,'
+            'wind_direction_10m,uv_index,weather_code,cloud_cover',
+        'wind_speed_unit': 'ms',
+        'timeformat': 'unixtime',
+        'timezone': 'UTC',
+        'forecast_days': '3',
+      }),
+      why: Why.weather,
+      keep: const Duration(minutes: 40),
+    );
+    if (a.status != 200) throw const AppFailure('net', '');
+    // The air is a second question. Without it the rest is still good.
+    Map<int, double> air = const {};
+    try {
+      final q = await client.get(
+        Uri.https('air-quality-api.open-meteo.com', '/v1/air-quality', {
+          'latitude': '$lat',
+          'longitude': '$lon',
+          'hourly': 'european_aqi',
+          'timeformat': 'unixtime',
+          'timezone': 'UTC',
+          'forecast_days': '3',
+        }),
+        why: Why.weather,
+        keep: const Duration(hours: 2),
+      );
+      air = readAir(q.json);
+    } on Object {
+      air = const {};
+    }
+    return readOpenMeteo(a.json, air, a.from ?? Clock.unix);
+  } on OnlyOffline {
+    rethrow;
+  } on Object {
+    final a = await client.get(
+      Uri.https('api.met.no', '/weatherapi/locationforecast/2.0/compact', {'lat': '$lat', 'lon': '$lon'}),
+      why: Why.weather,
+      keep: const Duration(minutes: 60),
+    );
+    return readMetNo(a.json, a.from ?? Clock.unix);
+  }
+}
+
+double? _n(Object? v) => (v as num?)?.toDouble();
+
+Map<int, double> readAir(Object? json) {
+  final h = ((json as Map)['hourly'] as Map).cast<String, Object?>();
+  final t = (h['time']! as List).cast<num>(), v = h['european_aqi']! as List;
+  return {
+    for (final (i, w) in t.indexed)
+      if (i < v.length && v[i] != null) w.toInt(): (v[i] as num).toDouble(),
+  };
+}
+
+Forecast readOpenMeteo(Object? json, Map<int, double> air, int asked) {
+  final h = ((json as Map)['hourly'] as Map).cast<String, Object?>();
+  final t = (h['time']! as List).cast<num>();
+  Object? v(String k, int i) {
+    final l = h[k] as List?;
+    return l == null || i >= l.length ? null : l[i];
+  }
+
+  return Forecast(
+    [
+      for (final (i, w) in t.indexed)
+        WeatherHour(
+          when: w.toInt(),
+          heat: _n(v('temperature_2m', i)),
+          feels: _n(v('apparent_temperature', i)),
+          rain: _n(v('precipitation', i)),
+          chance: _n(v('precipitation_probability', i)),
+          wind: _n(v('wind_speed_10m', i)),
+          gust: _n(v('wind_gusts_10m', i)),
+          windFrom: _n(v('wind_direction_10m', i)),
+          uv: _n(v('uv_index', i)),
+          code: (v('weather_code', i) as num?)?.toInt(),
+          clouds: _n(v('cloud_cover', i)),
+          air: air[w.toInt()],
+        ),
+    ],
+    from: 'Open-Meteo',
+    asked: asked,
+  );
+}
+
+Forecast readMetNo(Object? json, int asked) {
+  final l = (((json as Map)['properties'] as Map)['timeseries'] as List).cast<Map>();
+  return Forecast(
+    [
+      for (final x in l)
+        if (((x['data'] as Map)['next_1_hours'] as Map?) case final Map next)
+          WeatherHour(
+            when: DateTime.parse(x['time'] as String).millisecondsSinceEpoch ~/ 1000,
+            heat: _n(((x['data'] as Map)['instant'] as Map)['details']['air_temperature']),
+            wind: _n(((x['data'] as Map)['instant'] as Map)['details']['wind_speed']),
+            windFrom: _n(((x['data'] as Map)['instant'] as Map)['details']['wind_from_direction']),
+            clouds: _n(((x['data'] as Map)['instant'] as Map)['details']['cloud_area_fraction']),
+            rain: _n((next['details'] as Map?)?['precipitation_amount']),
+          ),
+    ],
+    from: 'MET Norway',
+    asked: asked,
+  );
+}

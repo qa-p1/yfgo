@@ -270,6 +270,18 @@
   "atOnce": 4
  },
  {
+  "name": "Valhalla by FOSSGIS",
+  "hosts": [
+   "valhalla1.openstreetmap.de"
+  ],
+  "what": "Ways where you have saved no region",
+  "licence": "ODbL 1.0 (data)",
+  "link": "https://valhalla.openstreetmap.de",
+  "credit": "FOSSGIS, Valhalla",
+  "gap": 1000,
+  "atOnce": 1
+ },
+ {
   "name": "Transitous",
   "hosts": [
    "api.transitous.org"

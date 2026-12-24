@@ -85,3 +85,13 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
 - `maplibre-native` needs macOS 14.3, so yfgo starts there and not at macOS 13.
 - `device_info_plus` needs the kit of iOS 26.1. The Mac machines have it, but it is not their usual one, so `build.yml` chooses the newest
   Xcode 26.
+
+## Packages for the ways, 24 December 2026
+
+- `audioplayers` 6.8.1 (MIT) plays the natural voices and the sounds: `sherpa_onnx` makes the voice but does not play it. On Linux it needs
+  GStreamer.
+- `flutter_local_notifications` 23.2.0 (BSD-3) and `timezone` 0.11.2 (BSD-2) say when it is time to leave while yfgo is closed.
+- `wakelock_plus` 1.8.0 (BSD-3) keeps the screen on in guidance. 1.8.2 does not go together with `geolocator` 14.2.0.
+- `camera` 0.12.2 (BSD-3) is for the dash recorder and for the arrows in the picture of the camera.
+- The open router for places without a saved region is the Valhalla of FOSSGIS, `valhalla1.openstreetmap.de`. It could not be asked from the
+  machine where the app was made. Its answers in the tests are written by hand after its documentation.
