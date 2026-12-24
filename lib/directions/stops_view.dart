@@ -75,9 +75,8 @@ class StopsPage extends ConsumerStatefulWidget {
   ConsumerState<StopsPage> createState() => _StopsPageState();
 }
 
-class _StopsPageState extends ConsumerState<StopsPage> {
+class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
   final _latest = Latest();
-  late final _map = ref.read(mapProvider);
   List<TripStop> _stops = [];
   bool _back = false, _busy = false;
   double? _now, _saved;
@@ -101,7 +100,7 @@ class _StopsPageState extends ConsumerState<StopsPage> {
   @override
   void dispose() {
     _latest.stop();
-    _map.wipe(['route', 'pins', 'alts']);
+    map.wipe(['route', 'pins', 'alts']);
     super.dispose();
   }
 
@@ -142,8 +141,8 @@ class _StopsPageState extends ConsumerState<StopsPage> {
         _now = way.first.seconds;
         _busy = false;
       });
-      drawWays(_map, context.yf, way: _way, stops: [for (final s in _stops) s.spot]);
-      _map.fit(_way!.line);
+      drawWays(map, context.yf, way: _way, stops: [for (final s in _stops) s.spot]);
+      map.fit(_way!.line);
     } on AppFailure catch (e) {
       if (e.stopped || !mounted) return;
       setState(() {

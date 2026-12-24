@@ -142,20 +142,19 @@ class FarePage extends ConsumerStatefulWidget {
   ConsumerState<FarePage> createState() => _FarePageState();
 }
 
-class _FarePageState extends ConsumerState<FarePage> {
+class _FarePageState extends ConsumerState<FarePage> with OnMap {
   bool _watching = false;
   double _ridden = 0, _more = 0;
   Point? _last;
   int _asked = 0;
   final _latest = Latest();
-  late final MapHands _map = ref.read(mapProvider);
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _map
+      map
         ..put('route', collection([lineOf(widget.way.line)]))
         ..mark([Pin(widget.way.line.last, icon: 'flag')])
         ..fit(widget.way.line);
@@ -165,7 +164,7 @@ class _FarePageState extends ConsumerState<FarePage> {
   @override
   void dispose() {
     _latest.stop();
-    _map.wipe(['route', 'alts', 'pins']);
+    map.wipe(['route', 'alts', 'pins']);
     super.dispose();
   }
 
@@ -182,7 +181,7 @@ class _FarePageState extends ConsumerState<FarePage> {
       me.need(this, Need.move);
     } else {
       me.done(this);
-      _map.put('alts', collection(const []));
+      map.put('alts', collection(const []));
     }
   }
 

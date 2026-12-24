@@ -259,7 +259,7 @@ class RideCard extends ConsumerWidget {
                 : '${m.hour(r.leave)} ${w('to')} ${m.hour(r.arrive)}',
             style: YfType.strong.copyWith(color: p.ink),
           ),
-          Text(facts.join(', '), style: YfType.caption.copyWith(color: p.inkSoft)),
+          Text(large(facts.join(', ')), style: YfType.caption.copyWith(color: p.inkSoft)),
           if (r.cancelled)
             Text(w('One part is cancelled'), style: YfType.caption.weight(620).copyWith(color: p.warn))
           else if (first != null && first.late >= 60)
@@ -299,7 +299,7 @@ class SideBySide extends ConsumerWidget {
         facts.addAll([
           costWords(way.about, c, v, money, m),
           if (way.about.climb >= 1) w('{height} up', {'height': m.height(way.about.climb)}),
-          if (way.from.isEmpty) breathWords(breath(way.about)),
+          if (way.from.isEmpty) breathShort(breath(way.about)),
         ]);
       } else {
         facts.addAll([
@@ -313,7 +313,7 @@ class SideBySide extends ConsumerWidget {
         YfRow(
           icon: travelIcon(t),
           title: '${travelName(t)}, ${m.time(f!.seconds!)}',
-          detail: facts.where((x) => x.isNotEmpty).join(', '),
+          detail: large(facts.where((x) => x.isNotEmpty).join(', ')),
           onTap: t == trip.travel ? null : () => onTap(t),
           trailing: t == trip.travel ? Icon(Ph.check, size: 18, color: p.accent, semanticLabel: w('chosen')) : null,
         ),

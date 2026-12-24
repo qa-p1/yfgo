@@ -9,7 +9,6 @@ import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
-import '../map/hands.dart';
 import '../map/yf_map.dart';
 import '../world/ways.dart';
 import 'heights_card.dart';
@@ -26,8 +25,7 @@ class WayPage extends ConsumerStatefulWidget {
   ConsumerState<WayPage> createState() => _WayPageState();
 }
 
-class _WayPageState extends ConsumerState<WayPage> {
-  late final MapHands _map = ref.read(mapProvider);
+class _WayPageState extends ConsumerState<WayPage> with OnMap {
 
   bool get _round => metresBetween(widget.way.line.first, widget.way.line.last) < 60;
   Spot get _end => Spot(
@@ -38,8 +36,8 @@ class _WayPageState extends ConsumerState<WayPage> {
 
   void _draw() {
     if (!mounted) return;
-    drawWays(_map, context.yf, way: widget.way, to: _end);
-    _map.fit(widget.way.line);
+    drawWays(map, context.yf, way: widget.way, to: _end);
+    map.fit(widget.way.line);
   }
 
   @override
@@ -50,7 +48,7 @@ class _WayPageState extends ConsumerState<WayPage> {
 
   @override
   void dispose() {
-    _map.wipe(['route', 'alts', 'dots', 'pins', 'lines']);
+    map.wipe(['route', 'alts', 'dots', 'pins', 'lines']);
     super.dispose();
   }
 

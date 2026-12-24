@@ -17,6 +17,9 @@ String wn(num n, String one, String many, [Map<String, Object> parts = const {}]
   return Words._fill(forms[Words.form(Words.language, n).clamp(0, forms.length - 1)], all);
 }
 
+/// The first letter large, for a line that is put together from parts.
+String large(String s) => s.isEmpty ? s : s.substring(0, 1).toUpperCase() + s.substring(1);
+
 abstract final class Words {
   static const languages = {
     'en': 'English', 'hi': 'हिन्दी', 'pa': 'ਪੰਜਾਬੀ', 'bn': 'বাংলা', 'ta': 'தமிழ்', 'te': 'తెలుగు', 'mr': 'मराठी', //

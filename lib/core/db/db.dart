@@ -111,12 +111,23 @@ class Db extends GeneratedDatabase {
       _row(r),
   ];
 
-  Stream<List<Row>> watch(Table t) async* {
-    yield await all(t);
-    await for (final c in changes) {
-      if (c == t) yield await all(t);
+  /// All rows now and after each change. A change that comes while the rows are read is not missed.
+  Stream<List<Row>> watch(Table t) => Stream.multi((to) {
+    var run = 0;
+    Future<void> read() async {
+      final mine = ++run;
+      try {
+        final l = await all(t);
+        if (mine == run && !to.isClosed) to.add(l);
+      } on Object catch (e, at) {
+        if (mine == run && !to.isClosed) to.addError(e, at);
+      }
     }
-  }
+
+    final heard = changes.where((c) => c == t).listen((_) => read());
+    to.onCancel = heard.cancel;
+    read();
+  });
 
   Future<Row?> one(Table t, String id) async {
     final l = await customSelect('SELECT * FROM ${t.name} WHERE id = ?', variables: [Variable(id)]).get();

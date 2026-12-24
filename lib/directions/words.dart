@@ -71,3 +71,10 @@ String breathWords(int b) => switch (b) {
   1 => w('Some traffic beside you'),
   _ => w('Much traffic to breathe'),
 };
+
+/// The same in short, for a list of facts.
+String breathShort(int b) => switch (b) {
+  0 => w('good air'),
+  1 => w('some traffic air'),
+  _ => w('much traffic air'),
+};

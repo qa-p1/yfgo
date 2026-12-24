@@ -60,16 +60,18 @@ class FailureCard extends StatelessWidget {
 
 /// From and to, the kinds of travel with their times, up to three ways with one reason each, and the steps.
 class DirectionsPage extends ConsumerStatefulWidget {
-  const DirectionsPage({super.key, required this.ask});
+  const DirectionsPage({super.key, required this.ask, this.then});
   final DirectionsAsk ask;
+
+  /// A page that opens over this one as soon as there is a way: the stops or the fare.
+  final String? then;
   @override
   ConsumerState<DirectionsPage> createState() => _DirectionsPageState();
 }
 
-class _DirectionsPageState extends ConsumerState<DirectionsPage> {
+class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
   static int _pages = 0;
   late final TripKey _key = TripKey(++_pages, widget.ask);
-  late final MapHands _map = ref.read(mapProvider);
   StreamSubscription<MapTap>? _taps;
   Object? _drawn;
   bool _gone = false;
@@ -79,14 +81,14 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
   @override
   void initState() {
     super.initState();
-    _map.onTap = _tap;
+    map.onTap = _tap;
   }
 
   @override
   void dispose() {
     _taps?.cancel();
-    if (_map.onTap == _tap) _map.onTap = null;
-    if (!_gone) _map.wipe(['route', 'alts', 'dots', 'pins', 'lines', 'area']);
+    if (map.onTap == _tap) map.onTap = null;
+    if (!_gone) map.wipe(['route', 'alts', 'dots', 'pins', 'lines', 'area']);
     super.dispose();
   }
 
@@ -109,7 +111,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
     final fit = v.pulled == null && (way != null || ride != null) && (_drawn as dynamic)?.$1 != way || _drawn == null;
     _drawn = now;
     drawWays(
-      _map,
+      map,
       context.yf,
       way: way,
       ride: ride,
@@ -121,14 +123,14 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
       ],
     );
     if (v.pulled != null || !fit) return;
-    _map.follow.value = Follow.off;
+    map.follow.value = Follow.off;
     if (way != null) {
-      _map.fit([...way.line, v.to.at]);
+      map.fit([...way.line, v.to.at]);
     } else if (ride != null) {
-      _map.fit([for (final x in ride.parts) ...x.line, v.to.at]);
+      map.fit([for (final x in ride.parts) ...x.line, v.to.at]);
     } else {
       final from = _trip.start;
-      _map.fit([?from, v.to.at]);
+      map.fit([?from, v.to.at]);
     }
   }
 
@@ -158,7 +160,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
   void _again() {
     _gone = false;
     _drawn = null;
-    _map.onTap = _tap;
+    map.onTap = _tap;
     setState(() {});
   }
 
@@ -183,6 +185,11 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
         _asked = true;
         _start(v);
       }
+      if (widget.then case final page? when !_asked && !now.busy && v.way != null) {
+        _asked = true;
+        final Object extra = page == '/directions/fare' ? (v.way!, v.to.title, _trip.start!) : _key;
+        context.push(page, extra: extra).then((_) => mounted ? _again() : null);
+      }
     });
     final advice = ref.watch(adviceProvider(_key)).value;
     final leave = seconds == null ? null : _trip.leaving(seconds);
@@ -194,7 +201,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
         : ref.watch(shadySidesProvider((v.way!, leave ?? 0))).value;
     return MapPage(
       onMap: PullLine(
-        map: _map,
+        map: map,
         way: v.way,
         onGrab: (at) => _trip.grab(at),
         onPull: (at) => _trip.pull(at),
@@ -325,7 +332,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> {
         if (v.way case final way?) ...[HeightsCard(way: way), StepsCard(way: way, shade: shade ?? const [])],
         if (v.ride case final ride?)
           YfCard(
-            child: RideSteps(ride, to: v.to.title, onSee: (x) => _map.fit(x.line)),
+            child: RideSteps(ride, to: v.to.title, onSee: (x) => map.fit(x.line)),
           ),
         SideBySide(trip: v, onTap: (t) => _trip.travel(t)),
         TaxiCard(trip: v, from: _trip.start),

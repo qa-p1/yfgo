@@ -21,7 +21,7 @@ class HeightsCard extends ConsumerStatefulWidget {
   ConsumerState<HeightsCard> createState() => _HeightsCardState();
 }
 
-class _HeightsCardState extends ConsumerState<HeightsCard> {
+class _HeightsCardState extends ConsumerState<HeightsCard> with OnMap {
   static const points = 80;
   late List<double> _profile = _heights();
   double _at = 0;
@@ -44,10 +44,9 @@ class _HeightsCardState extends ConsumerState<HeightsCard> {
     }
   }
 
-  late final _map = ref.read(mapProvider);
   @override
   void dispose() {
-    _map.wipe(['dots', 'lines']);
+    map.wipe(['dots', 'lines']);
     super.dispose();
   }
 
@@ -57,7 +56,7 @@ class _HeightsCardState extends ConsumerState<HeightsCard> {
       _slid = true;
     });
     final (p, _) = widget.way.at(v * widget.way.along.last);
-    _map.put(
+    map.put(
       'dots',
       collection([
         pointAt(p, {'r': 9}),
@@ -67,9 +66,9 @@ class _HeightsCardState extends ConsumerState<HeightsCard> {
 
   void _paint(int what) {
     setState(() => _colours = what);
-    if (what == 0) return _map.wipe(['lines']);
+    if (what == 0) return map.wipe(['lines']);
     final way = widget.way;
-    _map.put(
+    map.put(
       'lines',
       collection([
         for (final h in way.core.hardness())

@@ -127,14 +127,13 @@ class FilePage extends ConsumerStatefulWidget {
   ConsumerState<FilePage> createState() => _FilePageState();
 }
 
-class _FilePageState extends ConsumerState<FilePage> {
+class _FilePageState extends ConsumerState<FilePage> with OnMap {
   YfLayer? _layer;
   List<YfLineAbout> _lines = const [];
   List<YfMark> _marks = const [];
   AppFailure? _failure;
   bool _busy = false;
   final _latest = Latest();
-  late final MapHands _map = ref.read(mapProvider);
 
   @override
   void initState() {
@@ -145,7 +144,7 @@ class _FilePageState extends ConsumerState<FilePage> {
   @override
   void dispose() {
     _latest.stop();
-    _map.wipe(['lines', 'pins']);
+    map.wipe(['lines', 'pins']);
     super.dispose();
   }
 
@@ -162,7 +161,7 @@ class _FilePageState extends ConsumerState<FilePage> {
         _lines = lines;
         _marks = marks;
       });
-      _map
+      map
         ..put(
           'lines',
           collection([

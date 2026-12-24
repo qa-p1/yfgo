@@ -1,0 +1,34 @@
+{
+  "from": {"name": "START", "lat": 28.6315, "lon": 77.2167},
+  "to": {"name": "END", "lat": 28.6507, "lon": 77.2334},
+  "direct": [],
+  "itineraries": [
+    {
+      "duration": 1500, "startTime": "2026-12-24T10:02:00Z", "endTime": "2026-12-24T10:27:00Z", "transfers": 0,
+      "fareTransfers": [{"effectiveFareLegProducts": [[[{"name": "Token", "amount": 21, "currency": "INR"}]]]}],
+      "legs": [
+        {"mode": "WALK", "from": {"name": "START", "lat": 28.6315, "lon": 77.2167}, "to": {"name": "Rajiv Chowk", "lat": 28.6328, "lon": 77.2197, "departure": "2026-12-24T10:08:00Z"},
+         "duration": 360, "startTime": "2026-12-24T10:02:00Z", "endTime": "2026-12-24T10:08:00Z", "distance": 380, "realTime": false,
+         "legGeometry": {"points": "", "precision": 6, "length": 0}},
+        {"mode": "SUBWAY", "routeShortName": "Yellow", "displayName": "Yellow", "routeLongName": "Samaypur Badli to Millennium City Centre", "routeColor": "FFC20E", "agencyName": "Delhi Metro Rail Corporation",
+         "headsign": "Samaypur Badli", "realTime": true,
+         "from": {"name": "Rajiv Chowk", "stopId": "in-DMRC_49", "lat": 28.6328, "lon": 77.2197, "departure": "2026-12-24T10:10:00Z", "scheduledDeparture": "2026-12-24T10:08:00Z", "track": "2"},
+         "to": {"name": "Chandni Chowk", "stopId": "in-DMRC_57", "lat": 28.6580, "lon": 77.2302, "arrival": "2026-12-24T10:16:00Z", "scheduledArrival": "2026-12-24T10:14:00Z"},
+         "intermediateStops": [{"name": "New Delhi", "stopId": "in-DMRC_50", "lat": 28.6431, "lon": 77.2221, "arrival": "2026-12-24T10:12:00Z", "departure": "2026-12-24T10:12:30Z"}],
+         "startTime": "2026-12-24T10:10:00Z", "endTime": "2026-12-24T10:16:00Z", "scheduledStartTime": "2026-12-24T10:08:00Z", "scheduledEndTime": "2026-12-24T10:14:00Z",
+         "alerts": [{"headerText": "The lift at gate 3 does not run", "descriptionText": ""}]},
+        {"mode": "WALK", "from": {"name": "Chandni Chowk", "lat": 28.6580, "lon": 77.2302, "arrival": "2026-12-24T10:16:00Z"}, "to": {"name": "END", "lat": 28.6507, "lon": 77.2334},
+         "duration": 660, "startTime": "2026-12-24T10:16:00Z", "endTime": "2026-12-24T10:27:00Z", "distance": 860, "realTime": false}
+      ]
+    },
+    {
+      "duration": 1920, "startTime": "2026-12-24T10:00:00Z", "endTime": "2026-12-24T10:32:00Z", "transfers": 0,
+      "legs": [
+        {"mode": "BUS", "routeShortName": "RL-77", "displayName": "RL-77", "agencyName": "DTC", "headsign": "Red Fort", "realTime": false,
+         "from": {"name": "Regal", "stopId": "a", "lat": 28.6310, "lon": 77.2165, "departure": "2026-12-24T10:00:00Z", "scheduledDeparture": "2026-12-24T10:00:00Z"},
+         "to": {"name": "Red Fort", "stopId": "b", "lat": 28.6507, "lon": 77.2334, "arrival": "2026-12-24T10:32:00Z", "scheduledArrival": "2026-12-24T10:32:00Z"},
+         "startTime": "2026-12-24T10:00:00Z", "endTime": "2026-12-24T10:32:00Z", "distance": 4200}
+      ]
+    }
+  ]
+}
