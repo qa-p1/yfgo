@@ -1,0 +1,1035 @@
+//! Finding: first what is near, then by the dictionary what is anywhere, then in order. The rules are in `docs/spec.md`.
+use crate::area::shape::Shape;
+use crate::hours::{Hours, Open};
+use crate::search::index::{File, Hot, Posting};
+use crate::search::kinds::{kinds, languages_at, Kind};
+use crate::search::place::{flag, Place, PlaceId};
+use crate::search::rank::{hour_fits, nearness, Query, Why, FAMOUS, FAR, LEAST, NOISE};
+use crate::search::words::plain;
+use crate::{metres, nearest_on, Bounds, Error, Point, Result, Stop};
+use std::collections::{HashMap, HashSet};
+use std::ops::Range;
+use std::path::PathBuf;
+use std::time::{Duration, Instant};
+
+/// A place that is the person's own: saved, visited or searched before.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Yours {
+    pub id: PlaceId,
+    /// The person's own word for it, such as "mum". Empty when it has none.
+    pub name: String,
+    pub at: Point,
+    /// 0 to 1. Newer and more often is more.
+    pub weight: f32,
+}
+
+/// What the results must be. Everything is allowed when it is empty.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Filter {
+    /// Bits of `assets/kinds.json`, see [`crate::search::kinds::Kinds::flag`]. All of them must be there.
+    pub flags: u32,
+    /// Only what is known to be open at `Ask::when`.
+    pub open: bool,
+    pub kinds: Vec<Kind>,
+    /// Only inside this.
+    pub shape: Option<Shape>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Ask {
+    pub words: String,
+    pub me: Option<Point>,
+    /// What the map shows.
+    pub view: Bounds,
+    /// When the person would be there, Unix seconds.
+    pub when: i64,
+    /// Of the app: `en`.
+    pub language: String,
+    pub yours: Vec<Yours>,
+    pub only: Filter,
+    /// How long it may take before it answers with the best so far.
+    pub limit: Duration,
+    /// How many rows.
+    pub most: usize,
+    /// The chips that were taken away, by their `id`.
+    pub without: Vec<String>,
+    /// Pages, tools and settings of the app: what the app calls it, and the words for it with commas between.
+    pub pages: Vec<(String, String)>,
+}
+
+impl Default for Ask {
+    fn default() -> Self {
+        Self {
+            words: String::new(),
+            me: None,
+            view: Bounds {
+                west: -180.0,
+                south: -85.0,
+                east: 180.0,
+                north: 85.0,
+            },
+            when: 0,
+            language: "en".into(),
+            yours: vec![],
+            only: Filter::default(),
+            limit: Duration::from_millis(400),
+            most: 20,
+            without: vec![],
+            pages: vec![],
+        }
+    }
+}
+
+impl Ask {
+    /// Where to rank from: the person while they are on the screen, else the middle of the map.
+    pub fn from(&self) -> Point {
+        match self.me {
+            Some(me) if self.view.has(me) => me,
+            _ => self.view.middle(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Hit {
+    pub place: Place,
+    /// From where the search ranks.
+    pub metres: f64,
+    /// The other branches of a chain, near first.
+    pub more: Vec<PlaceId>,
+    pub why: Why,
+    /// "Cafes near a metro": the metro that it is near.
+    pub beside: Option<Beside>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Beside {
+    pub name: String,
+    pub at: Point,
+    pub metres: f64,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Answer {
+    /// Somewhere far away that is meant all the same: "paris". It stands above everything.
+    pub lead: Option<Hit>,
+    /// Kinds that the words may mean. Each is one row that opens to all of them.
+    pub kinds: Vec<Kind>,
+    pub near: Vec<Hit>,
+    /// The closed row "Somewhere else".
+    pub far: Vec<Hit>,
+    /// What was understood of a sentence.
+    pub understood: Vec<crate::search::ask::Chip>,
+    /// A spelling that would find something, when nothing was found.
+    pub meant: Option<String>,
+    /// Where it ranked from. Another place than the person's when the words named one.
+    pub from: Point,
+    /// It ended at the time limit, so there may be more.
+    pub cut: bool,
+    /// What the words ask the app itself to do: `home`, `work`, `parked`, or nothing.
+    pub action: &'static str,
+    /// With an `along` chip: where the way leads. The app works out the way and asks again with a band around it.
+    pub target: Option<Point>,
+    /// A link that needs opening once to see where it leads.
+    pub link: Option<String>,
+    /// Pages of the app that the words mean, by the names in [`Ask::pages`].
+    pub pages: Vec<String>,
+}
+
+/// Where a point is, in words. What is not known is empty.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Address {
+    pub house: String,
+    pub street: String,
+    /// The quarter.
+    pub area: String,
+    pub city: String,
+    /// Two letters.
+    pub country: String,
+    /// Metres to the street, and 0 without one.
+    pub metres: f64,
+}
+
+impl Address {
+    /// In one line, as people there write it: "12 Janpath, Connaught Place, New Delhi", "Hauptstraße 5, Berlin".
+    pub fn line(&self) -> String {
+        const NUMBER_AFTER: [&str; 33] = [
+            "DE", "AT", "CH", "NL", "BE", "IT", "ES", "PT", "PL", "CZ", "SK", "HU", "SI", "HR", "RS", "BA", "ME", "MK",
+            "BG", "RO", "GR", "TR", "RU", "UA", "BY", "SE", "NO", "DK", "FI", "IS", "BR", "AR", "ID",
+        ];
+        let street = match (self.house.is_empty(), self.street.is_empty()) {
+            (true, _) => self.street.clone(),
+            (_, true) => self.house.clone(),
+            _ if NUMBER_AFTER.contains(&self.country.as_str()) => format!("{} {}", self.street, self.house),
+            _ => format!("{} {}", self.house, self.street),
+        };
+        let mut l: Vec<&str> = vec![];
+        for p in [street.as_str(), &self.area, &self.city] {
+            if !p.is_empty() && !l.contains(&p) {
+                l.push(p);
+            }
+        }
+        l.join(", ")
+    }
+}
+
+/// All indexes together: the regions, and the small world of the app.
+pub struct Index {
+    files: Vec<File>,
+}
+
+/// A place on its way through the ranking.
+struct Cand {
+    file: usize,
+    i: u32,
+    hot: Hot,
+    metres: f64,
+    /// Exactly the name that was typed.
+    exact: bool,
+    why: Why,
+    score: f32,
+}
+
+/// Metres or a share of the reach, then the file and the place in it.
+type Spot = (f64, usize, u32);
+/// A row: the one that is shown, and the others of its chain.
+type Row = (Cand, Vec<Spot>);
+
+/// So many places around are compared letter by letter.
+const AROUND: usize = 40_000;
+/// So many words may begin with what is typed.
+const BEGIN: usize = 1_000;
+/// So many of the wide search are compared.
+const WIDE: usize = 4_000;
+
+/// Kinds that people also mean with a kind.
+pub(crate) fn family(k: Kind) -> Vec<Kind> {
+    let also: &[&str] = match kinds().about(k).id.as_str() {
+        "tea" => &["cafe"],
+        "cafe" => &["tea"],
+        "restaurant" => &["fast_food"],
+        "park" => &["garden"],
+        "market" => &["mall"],
+        "hospital" => &["clinic"],
+        "doctor" => &["clinic"],
+        "sight" => &["monument", "fort", "ruins", "viewpoint", "museum"],
+        "monument" => &["fort", "ruins"],
+        "supermarket" => &["convenience"],
+        "hotel" => &["guest_house", "hostel"],
+        "train" => &["metro"],
+        "worship" => &["temple", "mosque", "church", "gurdwara", "synagogue"],
+        "city" => &["town"],
+        _ => &[],
+    };
+    std::iter::once(k)
+        .chain(also.iter().filter_map(|a| kinds().named(a)))
+        .collect()
+}
+
+/// The place as one string, so that the same one from two files is seen.
+fn same_place(a: &Hot, a_key: &str, b: &Hot, b_key: &str) -> bool {
+    let first = |k: &str| k.split('\n').next().unwrap_or("").to_owned();
+    let area = kinds().about(a.kind).group == "area" && kinds().about(b.kind).group == "area";
+    metres(a.at, b.at) < if area { 30_000.0 } else { 1_500.0 } && first(a_key) == first(b_key) && !a_key.is_empty()
+}
+
+impl Index {
+    /// Opens the indexes, the most wanted first: of a place that two of them have, the first one is shown. One that is
+    /// broken is left out, so that it does not take search away from the others.
+    pub fn open(files: &[PathBuf]) -> Result<Self> {
+        let mut list = vec![];
+        let mut first = None;
+        for f in files {
+            match File::open(f) {
+                Ok(f) => list.push(f),
+                Err(e) => {
+                    log::warn!("a search index was left out: {}", e.code());
+                    first.get_or_insert(e);
+                }
+            }
+        }
+        match first {
+            Some(e) if list.is_empty() => Err(e),
+            _ => Ok(Self { files: list }),
+        }
+    }
+
+    pub fn files(&self) -> &[File] {
+        &self.files
+    }
+
+    /// How many places there are in all of them.
+    pub fn len(&self) -> usize {
+        self.files.iter().map(|f| f.len() as usize).sum()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.files.iter().all(File::is_empty)
+    }
+
+    /// Finds what the words mean. A sentence is understood first, and what was understood is in `understood`.
+    pub fn find(&self, ask: &Ask, stop: &Stop) -> Answer {
+        crate::search::ask::find(self, ask, stop)
+    }
+
+    /// Finds names and kinds, without reading the words as a sentence.
+    pub(crate) fn names(&self, words: &str, ask: &Ask, from: Point, stop: &Stop) -> Answer {
+        let end = Instant::now().checked_add(ask.limit);
+        let late = || stop.stopped() || end.is_some_and(|e| Instant::now() >= e);
+        let q = Query::new(words);
+        let mut answer = Answer {
+            from,
+            ..Answer::default()
+        };
+        if q.is_empty() {
+            return answer;
+        }
+        let near_by = languages_at(from);
+        let mut languages: Vec<&str> = vec![ask.language.split(['-', '_']).next().unwrap_or("en"), "en"];
+        languages.extend(near_by);
+        let is_kind = kinds().by_word(&q.text, &languages);
+        if q.text.chars().count() > 1 || !q.text.is_ascii() {
+            answer.kinds = kinds().starting(&q.text, &languages);
+            // Offices and gates are no row that anybody wants while typing.
+            answer
+                .kinds
+                .retain(|k| kinds().about(*k).group != "noise" || Some(*k) == is_kind);
+            answer.kinds.truncate(3);
+            if let Some(k) = is_kind.filter(|k| !answer.kinds.contains(k)) {
+                answer.kinds.insert(0, k);
+            }
+        }
+        let mut wanted: Vec<Kind> = is_kind.map(family).unwrap_or_default();
+        wanted.truncate(8);
+
+        let mut found: Vec<Cand> = vec![];
+        for (n, file) in self.files.iter().enumerate() {
+            // Words of two letters begin thousands of others: look at everything around instead. Longer ones are found
+            // quicker in the dictionary, also with wrong letters.
+            let many = q
+                .words()
+                .last()
+                .is_some_and(|w| q.is_open() && file.beginning(w.0, BEGIN).len() == BEGIN);
+            if many || !wanted.is_empty() {
+                self.around(n, file, &q, ask, from, &wanted, many, &late, &mut found);
+            }
+            if late() {
+                break;
+            }
+            self.wide(n, file, &q, ask, from, &wanted, &late, &mut found);
+        }
+        answer.cut = late();
+        if stop.stopped() {
+            return answer;
+        }
+        self.order(&mut answer, found, &q, ask, from, is_kind.is_some(), stop);
+        self.own(&mut answer, &q, ask, from);
+        if answer.near.is_empty() && answer.far.is_empty() && answer.lead.is_none() {
+            answer.meant = self.spelling(&q);
+        }
+        answer
+    }
+
+    fn allowed(&self, only: &Filter, hot: &Hot) -> bool {
+        hot.flags & only.flags == only.flags
+            && (only.kinds.is_empty() || only.kinds.contains(&hot.kind))
+            && only.shape.as_ref().is_none_or(|s| s.has(hot.at))
+    }
+
+    fn cand(&self, file: usize, i: u32, q: &Query, ask: &Ask, from: Point, wanted: &[Kind]) -> Option<Cand> {
+        let f = &self.files[file];
+        let hot = f.hot(i);
+        if !self.allowed(&ask.only, &hot) {
+            return None;
+        }
+        let key = f.key(i);
+        let mut words = q.fit(key);
+        let exact = words >= 1.0 || words > 0.98 && q.is_name(key);
+        // Weak ones are kept for those who type their name.
+        if hot.flags & flag::WEAK > 0 && words < 0.9 {
+            return None;
+        }
+        let d = metres(from, hot.at);
+        // "park" asks for parks, and only here. Hotels with that name come after them.
+        let asked = wanted.iter().position(|k| *k == hot.kind).filter(|_| d <= FAR);
+        match asked {
+            Some(0) => words = words.max(0.95),
+            Some(_) => words = words.max(0.86),
+            None => {}
+        }
+        if words < LEAST {
+            return None;
+        }
+        let why = Why {
+            words,
+            near: nearness(d, hot.kind, if asked.is_some() { 0.0 } else { hot.known }),
+            known: hot.known,
+            you: 0.0,
+            now: 0.0,
+        };
+        let mut score = why.score();
+        if asked.is_none() && kinds().about(hot.kind).group == "noise" {
+            score -= NOISE;
+        }
+        Some(Cand {
+            file,
+            i,
+            hot,
+            metres: d,
+            exact,
+            why,
+            score,
+        })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn around(
+        &self,
+        n: usize,
+        file: &File,
+        q: &Query,
+        ask: &Ask,
+        from: Point,
+        wanted: &[Kind],
+        names: bool,
+        late: &dyn Fn() -> bool,
+        found: &mut Vec<Cand>,
+    ) {
+        let mut seen = 0usize;
+        let mut good = 0;
+        file.rings(from, 60_000.0, &mut |_, ranges| {
+            for i in ranges.iter().cloned().flatten() {
+                seen += 1;
+                if seen.is_multiple_of(256) && late() || seen > AROUND {
+                    return false;
+                }
+                if names || wanted.contains(&file.hot(i).kind) {
+                    if let Some(c) = self.cand(n, i, q, ask, from, wanted) {
+                        good += 1;
+                        found.push(c);
+                    }
+                }
+            }
+            // Rings further out hold nothing better once there are plenty of them.
+            good < 1_500
+        });
+    }
+
+    /// Finds the words in the dictionary, and with them places that are not around.
+    #[allow(clippy::too_many_arguments)]
+    fn wide(
+        &self,
+        n: usize,
+        file: &File,
+        q: &Query,
+        ask: &Ask,
+        from: Point,
+        wanted: &[Kind],
+        late: &dyn Fn() -> bool,
+        found: &mut Vec<Cand>,
+    ) {
+        let have: HashSet<u32> = found.iter().filter(|c| c.file == n).map(|c| c.i).collect();
+        for q in std::iter::once(q).chain(q.latin()) {
+            if late() {
+                return;
+            }
+            let last = q.words().count().saturating_sub(1);
+            // The lists of each word: exactly it, words that begin with it, that sound like it, that are nearly it.
+            let mut lists: Vec<(Vec<Posting>, usize)> = q
+                .words()
+                .enumerate()
+                .map(|(k, (w, sound, wrong))| {
+                    let open = k == last && q.is_open();
+                    let mut l: Vec<Posting> = file.word(w).into_iter().collect();
+                    let letters = w.chars().count();
+                    if open {
+                        l.extend(
+                            file.beginning(w, if letters > 1 { BEGIN } else { 200 })
+                                .into_iter()
+                                .map(|b| b.1),
+                        );
+                    }
+                    if sound.len() > 1 && !w.bytes().any(|b| b.is_ascii_digit()) {
+                        l.extend(file.sounding(sound, 60).into_iter().map(|b| b.1));
+                    }
+                    if wrong > 0 && w.is_ascii() {
+                        l.extend({
+                            let mut near = file.nearly(w, wrong, open && letters > 3, 3_000);
+                            near.sort_by_key(|n| n.1);
+                            near.into_iter().take(400).map(|b| b.2)
+                        });
+                    }
+                    let mut seen = HashSet::new();
+                    l.retain(|p| seen.insert(*p));
+                    let many = l.iter().map(|p| file.many(*p)).sum();
+                    (l, many)
+                })
+                .collect();
+            // "mcdonalds" typed as two words, or the other way round.
+            if last == 1 {
+                let joined: String = q.words().map(|w| w.0).collect();
+                if let Some(p) = file.word(&joined) {
+                    lists.iter_mut().for_each(|l| {
+                        l.0.push(p);
+                        l.1 += file.many(p);
+                    });
+                }
+            }
+            lists.sort_by_key(|l| l.1);
+            if lists.len() > 3 {
+                // One word of many may be wrong altogether: leave out the one that nobody has.
+                lists.retain(|l| l.1 > 0);
+            }
+            let Some((rarest, many)) = lists.first() else { continue };
+            // The best so far by nearness and fame, before their names are compared.
+            let mut best: Vec<(f32, u32)> = vec![];
+            let mut steps = 0u32;
+            let put = |i: u32, best: &mut Vec<(f32, u32)>| {
+                let h = file.hot(i);
+                let s = nearness(metres(from, h.at), h.kind, h.known) * 0.22 + h.known * 0.3;
+                best.push((s, i));
+                if best.len() >= WIDE * 4 {
+                    best.select_nth_unstable_by(WIDE, |a, b| b.0.total_cmp(&a.0));
+                    best.truncate(WIDE);
+                }
+            };
+            let others: Option<Vec<u32>> = lists.get(1).filter(|_| *many > WIDE).map(|(l, m)| {
+                let mut o = Vec::with_capacity((*m).min(1_000_000));
+                for p in l {
+                    file.each(*p, None, &mut |i| {
+                        o.push(i);
+                        o.len() < 1_500_000
+                    });
+                }
+                o.sort_unstable();
+                o
+            });
+            // A word that very many places have: the best known ones, and those within some hours.
+            let near: Option<Vec<Range<u32>>> = (*many > 100_000 && others.is_none()).then(|| {
+                file.inside(&Shape::Circle {
+                    at: from,
+                    metres: 60_000.0,
+                })
+            });
+            for p in rarest {
+                if near.is_some() {
+                    file.best(*p).into_iter().for_each(|i| put(i, &mut best));
+                }
+                file.each(*p, near.as_deref(), &mut |i| {
+                    steps += 1;
+                    if others.as_ref().is_none_or(|o| o.binary_search(&i).is_ok()) {
+                        put(i, &mut best);
+                    }
+                    !(steps.is_multiple_of(256) && late())
+                });
+            }
+            best.sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+            best.dedup_by_key(|b| b.1);
+            best.truncate(WIDE);
+            for (k, (_, i)) in best.into_iter().enumerate() {
+                if k % 256 == 255 && late() {
+                    return;
+                }
+                if !have.contains(&i) {
+                    found.extend(self.cand(n, i, q, ask, from, wanted));
+                }
+            }
+        }
+    }
+
+    /// Puts what was found in order: chains together, far things away from near ones, a famous name first.
+    #[allow(clippy::too_many_arguments)]
+    fn order(
+        &self,
+        answer: &mut Answer,
+        mut found: Vec<Cand>,
+        q: &Query,
+        ask: &Ask,
+        from: Point,
+        is_kind: bool,
+        stop: &Stop,
+    ) {
+        for c in found.iter_mut() {
+            let key = self.files[c.file].key(c.i);
+            for y in &ask.yours {
+                let own = !y.name.is_empty() && q.fit(&plain(&y.name)) >= 0.9;
+                let same = y.id != 0 && metres(y.at, c.hot.at) < 80.0 && self.id(c) == y.id;
+                if same {
+                    c.score += 0.09 * y.weight.clamp(0.0, 1.0);
+                    c.why.you = c.why.you.max(y.weight.clamp(0.0, 1.0));
+                    if own {
+                        c.exact = true;
+                    }
+                }
+            }
+            c.exact = c.exact && !key.is_empty();
+        }
+        found.sort_unstable_by(|a, b| b.score.total_cmp(&a.score).then(a.metres.total_cmp(&b.metres)));
+        // The same place twice, from the two ways of searching or from two files. The first file wins.
+        let mut unique: Vec<Cand> = vec![];
+        let mut seen = HashSet::new();
+        let mut names: HashMap<&str, Vec<usize>> = HashMap::new();
+        for c in found {
+            if !seen.insert((c.file, c.i)) {
+                continue;
+            }
+            let key = self.files[c.file].key(c.i);
+            let first = key.split('\n').next().unwrap_or("");
+            if self.files.len() > 1 && !first.is_empty() {
+                let l = names.entry(first).or_default();
+                let twin = l.iter().copied().find(|&k| {
+                    let o: &Cand = &unique[k];
+                    o.file != c.file && same_place(&o.hot, self.files[o.file].key(o.i), &c.hot, key)
+                });
+                if let Some(k) = twin {
+                    let o = &mut unique[k];
+                    // How known it is comes from the one that knows more.
+                    let known = o.hot.known.max(c.hot.known);
+                    o.score += 0.18 * (known - o.why.known);
+                    o.why.known = known;
+                    if c.file < o.file {
+                        (o.file, o.i, o.hot) = (c.file, c.i, Hot { known, ..c.hot });
+                    }
+                    continue;
+                }
+                l.push(unique.len());
+            }
+            unique.push(c);
+            if unique.len() > 4000 {
+                break;
+            }
+        }
+        drop(names);
+
+        let (mut near, mut far): (Vec<Cand>, Vec<Cand>) = unique.into_iter().partition(|c| c.metres <= FAR);
+        // The hour, and whether it is open, for those that have a chance.
+        near.sort_unstable_by(|a, b| b.score.total_cmp(&a.score));
+        let hour = |at: Point| {
+            let s = ask.when + crate::zones::offset(at, ask.when) as i64;
+            s.rem_euclid(86_400) as f32 / 3600.0
+        };
+        let here = hour(from);
+        let look = if ask.only.open { 400 } else { 60 };
+        let mut open: HashMap<(usize, u32), Open> = HashMap::new();
+        if ask.when != 0 {
+            for c in near.iter_mut().take(look) {
+                if stop.stopped() {
+                    return;
+                }
+                let state = self.open_at(c.file, c.i, ask.when);
+                open.insert((c.file, c.i), state.unwrap_or(Open::Maybe));
+                let is = match state {
+                    Some(Open::Yes) => 1.0,
+                    Some(Open::No) => 0.0,
+                    _ => 0.5,
+                };
+                c.why.now = 0.5 * is + 0.5 * hour_fits(c.hot.kind, here);
+                c.score += 0.05 * c.why.now;
+            }
+        }
+        if ask.only.open {
+            near.retain(|c| open.get(&(c.file, c.i)) == Some(&Open::Yes));
+        }
+        near.sort_by(|a, b| b.score.total_cmp(&a.score));
+
+        // Chains: same name and group. The nearest that is open stands for all.
+        let is_open = |c: &Cand| open.get(&(c.file, c.i)) != Some(&Open::No);
+        let near = self.chains(near, &is_open, ask.most);
+        // With something good here, far away only names that really fit are worth a row.
+        if near.iter().any(|(c, _)| c.why.words >= 0.75) {
+            far.retain(|c| c.why.words >= 0.8);
+        }
+        // The word for a kind means the ones here, not a village in Kansas.
+        if is_kind {
+            far.retain(|c| c.exact && c.hot.known >= 0.5);
+        }
+        let exact_here = near.iter().any(|(c, _)| c.exact);
+        let words = |c: &Cand| c.why.words * 0.5 + c.hot.known;
+        far.sort_by(|a, b| words(b).total_cmp(&words(a)).then(a.metres.total_cmp(&b.metres)));
+        let mut far = self.chains(far, &|_| true, ask.most.min(12));
+        // Far away leads only with exactly its name, among the most known on earth, and when nothing here has that name.
+        // Or when there is nothing here at all.
+        let leads = far.first().is_some_and(|(c, _)| {
+            c.exact && c.hot.known >= FAMOUS && !exact_here || near.is_empty() && c.why.words >= 0.9
+        });
+        let lead = leads.then(|| far.remove(0));
+        answer.lead = lead.and_then(|c| self.hit(c));
+        answer.near = near.into_iter().filter_map(|c| self.hit(c)).collect();
+        answer.far = far.into_iter().filter_map(|c| self.hit(c)).collect();
+    }
+
+    /// Places with a word of the person's own, such as "mum", come first.
+    fn own(&self, answer: &mut Answer, q: &Query, ask: &Ask, from: Point) {
+        let mut l: Vec<(f32, &Yours)> = ask
+            .yours
+            .iter()
+            .filter(|y| !y.name.is_empty())
+            .map(|y| (q.fit(&plain(&y.name)), y))
+            .filter(|y| y.0 >= 0.75)
+            .collect();
+        l.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for (words, y) in l {
+            let mut place = self.place(y.id, y.at).unwrap_or(Place {
+                id: y.id,
+                ..Place::new(&y.name, "place", y.at)
+            });
+            if place.name != y.name {
+                // Shown with the name that they know, and the real one is still there.
+                place
+                    .names
+                    .push(("alt".into(), std::mem::replace(&mut place.name, y.name.clone())));
+            }
+            answer.near.retain(|h| y.id == 0 || h.place.id != y.id);
+            let metres = metres(from, y.at);
+            let why = Why {
+                words,
+                near: nearness(metres, place.kind, place.known),
+                known: place.known,
+                you: 1.0,
+                now: 0.0,
+            };
+            answer.near.insert(
+                0,
+                Hit {
+                    metres,
+                    why,
+                    more: vec![],
+                    place,
+                    beside: None,
+                },
+            );
+        }
+    }
+
+    fn id(&self, c: &Cand) -> PlaceId {
+        self.files[c.file].id(c.i)
+    }
+
+    fn open_at(&self, file: usize, i: u32, when: i64) -> Option<Open> {
+        let p = self.files[file].place(i)?;
+        if p.hours.is_empty() {
+            return None;
+        }
+        Hours::read(&p.hours, p.at).ok().map(|h| h.is_open(when))
+    }
+
+    fn chains(&self, l: Vec<Cand>, is_open: &dyn Fn(&Cand) -> bool, most: usize) -> Vec<Row> {
+        let mut out: Vec<Row> = vec![];
+        let mut at: HashMap<(String, &str), usize> = HashMap::new();
+        for c in l {
+            let key = self.files[c.file].key(c.i);
+            let name = key.split('\n').next().unwrap_or("");
+            let group = kinds().about(c.hot.kind).group.as_str();
+            // Two towns with one name are two towns, and what has no name is no chain.
+            let single = name.is_empty() || matches!(group, "area" | "nature");
+            if !single {
+                if let Some(&k) = at.get(&(name.to_owned(), group)) {
+                    let (first, more) = &mut out[k];
+                    let better =
+                        is_open(&c) && !is_open(first) || is_open(&c) == is_open(first) && c.metres < first.metres;
+                    if better {
+                        more.push((first.metres, first.file, first.i));
+                        let score = first.score.max(c.score);
+                        *first = Cand { score, ..c };
+                    } else {
+                        more.push((c.metres, c.file, c.i));
+                    }
+                    continue;
+                }
+                if out.len() < most {
+                    at.insert((name.to_owned(), group), out.len());
+                }
+            }
+            if out.len() < most {
+                out.push((c, vec![]));
+            }
+        }
+        out.iter_mut().for_each(|c| c.1.sort_by(|a, b| a.0.total_cmp(&b.0)));
+        out
+    }
+
+    fn hit(&self, (c, more): Row) -> Option<Hit> {
+        let mut place = self.files[c.file].place(c.i)?;
+        place.known = c.why.known;
+        self.say_where(&mut place, c.metres > FAR);
+        Some(Hit {
+            place,
+            metres: c.metres,
+            more: more.into_iter().map(|(_, f, i)| self.files[f].id(i)).collect(),
+            why: c.why,
+            beside: None,
+        })
+    }
+
+    /// Fills in the quarter and the city, where the data does not say them.
+    fn say_where(&self, p: &mut Place, far: bool) {
+        if !p.area.is_empty() || far || kinds().about(p.kind).group == "area" && kinds().about(p.kind).id != "suburb" {
+            return;
+        }
+        let (area, city) = self.areas(p.at);
+        let l: Vec<&str> = [&area, &city]
+            .into_iter()
+            .map(|s| s.as_str())
+            .filter(|s| !s.is_empty() && *s != p.name)
+            .collect();
+        p.area = l.join(", ");
+    }
+
+    /// The quarter and the town that a point is in: the nearest, where a large town reaches further than a small one.
+    fn areas(&self, at: Point) -> (String, String) {
+        let id = |k: Kind| kinds().about(k).id.as_str();
+        let (mut quarter, mut town): (Option<Spot>, Option<Spot>) = (None, None);
+        for (n, f) in self.files.iter().enumerate() {
+            for (d, i) in f.areas_near(at, 45_000.0) {
+                let h = f.hot(i);
+                let (reach, slot) = match id(h.kind) {
+                    "suburb" => (3_000.0, &mut quarter),
+                    "city" => (15_000.0 + 25_000.0 * h.known as f64, &mut town),
+                    "town" => (6_000.0, &mut town),
+                    "village" => (2_500.0, &mut town),
+                    _ => continue,
+                };
+                let far = d / reach;
+                if far < 1.0 && slot.is_none_or(|s| far < s.0) {
+                    *slot = Some((far, n, i));
+                }
+            }
+        }
+        let name = |s: Option<Spot>| {
+            s.and_then(|(_, n, i)| self.files[n].place(i))
+                .map(|p| p.name)
+                .unwrap_or_default()
+        };
+        (name(quarter), name(town))
+    }
+
+    /// Places of some kinds around a point, the nearest first. All kinds when none is named; places without a name count
+    /// too, such as a toilet.
+    pub fn near(&self, at: Point, only: &[Kind], within: f64, most: usize) -> Vec<Place> {
+        let filter = Filter {
+            kinds: only.to_vec(),
+            ..Filter::default()
+        };
+        self.around_with(at, &filter, within, most, 0)
+            .into_iter()
+            .map(|p| p.1)
+            .collect()
+    }
+
+    /// The same with all filters. `when`: only used with `filter.open`. Gives metres and place.
+    pub fn around_with(&self, at: Point, filter: &Filter, within: f64, most: usize, when: i64) -> Vec<(f64, Place)> {
+        let mut out: Vec<(f64, Place)> = vec![];
+        let mut found: Vec<Spot> = vec![];
+        for (n, f) in self.files.iter().enumerate() {
+            let mut here: Vec<(f64, u32)> = vec![];
+            f.rings(at, within, &mut |r, ranges| {
+                for i in ranges.iter().cloned().flatten() {
+                    let h = f.hot(i);
+                    if h.flags & flag::WEAK > 0 && filter.kinds.is_empty() || !self.allowed(filter, &h) {
+                        continue;
+                    }
+                    let d = metres(at, h.at);
+                    if d <= within {
+                        here.push((d, i));
+                    }
+                }
+                // Some more than asked, because closed ones and twins fall out.
+                here.iter().filter(|x| x.0 <= r).count() < most * if filter.open { 6 } else { 2 }
+            });
+            here.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+            found.extend(here.into_iter().map(|(d, i)| (d, n, i)));
+        }
+        found.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for (d, n, i) in found {
+            if out.len() >= most {
+                break;
+            }
+            if filter.open && self.open_at(n, i, when) != Some(Open::Yes) {
+                continue;
+            }
+            let Some(p) = self.files[n].place(i) else { continue };
+            let twin = self.files.len() > 1
+                && out.iter().any(|(_, o)| {
+                    metres(o.at, p.at) < 60.0 && o.kind == p.kind && (o.id == p.id || plain(&o.name) == plain(&p.name))
+                });
+            if !twin {
+                out.push((d, p));
+            }
+        }
+        out
+    }
+
+    /// How many places the filter lets through, inside its shape.
+    pub fn count(&self, only: &Filter, stop: &Stop) -> usize {
+        let mut n = 0;
+        for (k, f) in self.files.iter().enumerate() {
+            let ranges = match &only.shape {
+                Some(s) => f.inside(s),
+                None => std::iter::once(0..f.len()).collect(),
+            };
+            for (step, i) in ranges.into_iter().flatten().enumerate() {
+                if step % 256 == 255 && stop.stopped() {
+                    return n;
+                }
+                let h = f.hot(i);
+                // The first file counts where two have the same area.
+                if h.flags & flag::WEAK > 0 || !self.allowed(only, &h) {
+                    continue;
+                }
+                let twin = || k > 0 && self.files[..k].iter().any(|o| !o.areas_near(h.at, 5_000.0).is_empty());
+                n += !twin() as usize;
+            }
+        }
+        n
+    }
+
+    /// A place by its number alone. Looks at all of them, some milliseconds for a country.
+    pub fn by_id(&self, id: PlaceId) -> Option<Place> {
+        self.files
+            .iter()
+            .find_map(|f| (0..f.len()).find(|&i| f.id(i) == id).and_then(|i| f.place(i)))
+    }
+
+    /// One place by its number, near where it was. For saved places after an update.
+    pub fn place(&self, id: PlaceId, at: Point) -> Option<Place> {
+        self.files.iter().find_map(|f| {
+            let ranges = f.inside(&Shape::Circle { at, metres: 300.0 });
+            ranges
+                .into_iter()
+                .flatten()
+                .find(|&i| f.id(i) == id)
+                .and_then(|i| f.place(i))
+                .map(|mut p| {
+                    self.say_where(&mut p, false);
+                    p
+                })
+        })
+    }
+
+    /// Where a point is, in words.
+    pub fn at(&self, at: Point) -> Address {
+        let mut a = Address {
+            country: crate::zones::country(at).into(),
+            ..Address::default()
+        };
+        let mut best = 200.0;
+        let mut house = 40.0;
+        for f in &self.files {
+            for i in f.streets_near(at) {
+                let Some((p, s)) = f.street(i) else { continue };
+                let d = s
+                    .lines
+                    .iter()
+                    .filter_map(|l| nearest_on(l, at))
+                    .map(|n| n.0)
+                    .fold(f64::MAX, f64::min);
+                if d < best {
+                    best = d;
+                    if house >= 40.0 {
+                        a.street = p.name.clone();
+                    }
+                    a.metres = d;
+                }
+                for (n, q) in &s.houses {
+                    let d = metres(*q, at);
+                    if d < house {
+                        house = d;
+                        a.house = n.clone();
+                        a.street = p.name.clone();
+                    }
+                }
+            }
+        }
+        (a.area, a.city) = self.areas(at);
+        a
+    }
+
+    /// The street "Janpath" and the house 12 in it, near a point: the place of the house, or of the street without it.
+    pub fn house(&self, street: &str, house: &str, near: Point) -> Option<Place> {
+        let q = Query::new(&format!("{street} "));
+        let kind = kinds().named("street")?;
+        let want = plain(house).replace(' ', "");
+        let ask = Ask {
+            only: Filter {
+                kinds: vec![kind],
+                ..Filter::default()
+            },
+            ..Ask::default()
+        };
+        let mut found = vec![];
+        for (n, file) in self.files.iter().enumerate() {
+            self.wide(n, file, &q, &ask, near, &[], &|| false, &mut found);
+            self.around(n, file, &q, &ask, near, &[], true, &|| false, &mut found);
+        }
+        found.retain(|c| c.why.words > 0.75 && c.metres < FAR);
+        found.sort_by(|a, b| b.score.total_cmp(&a.score));
+        // A street is cut into parts at the edges of the region's pieces, so ask several.
+        for c in found.iter().take(12) {
+            let Some((p, s)) = self.files[c.file].street(c.i) else {
+                continue;
+            };
+            let hit = s.houses.iter().find(|h| plain(&h.0).replace(' ', "") == want);
+            if let Some((n, at)) = hit {
+                let mut p = Place {
+                    id: crate::search::place::other_id(&format!("house {} {n}", p.id)),
+                    name: format!("{n} {}", p.name),
+                    names: vec![],
+                    kind: kinds().named("house")?,
+                    at: *at,
+                    house: n.clone(),
+                    street: p.name.clone(),
+                    ..p
+                };
+                let country = crate::zones::country(*at).into();
+                p.name = Address {
+                    house: n.clone(),
+                    street: p.street.clone(),
+                    country,
+                    ..Address::default()
+                }
+                .line();
+                self.say_where(&mut p, false);
+                return Some(p);
+            }
+        }
+        None
+    }
+
+    /// A spelling that is in the dictionary, for words that found nothing.
+    fn spelling(&self, q: &Query) -> Option<String> {
+        let mut out = vec![];
+        let mut changed = false;
+        for (w, _, wrong) in q.words() {
+            let best = self
+                .files
+                .iter()
+                .flat_map(|f| {
+                    let l = if f.word(w).is_some() {
+                        vec![(w.to_owned(), 0, 1)]
+                    } else {
+                        vec![]
+                    };
+                    let near = f
+                        .nearly(w, wrong + 1, false, 200)
+                        .into_iter()
+                        .map(|(n, d, p)| (n, d, f.many(p)));
+                    l.into_iter().chain(near).collect::<Vec<_>>()
+                })
+                .min_by_key(|(_, d, many)| (*d, usize::MAX - many))?;
+            changed |= best.0 != w;
+            out.push(best.0);
+        }
+        changed.then(|| out.join(" "))
+    }
+
+    /// Checks that a file can be used, for one that came from somebody else.
+    pub fn check(file: &std::path::Path) -> Result<()> {
+        let f = File::open(file)?;
+        for i in 0..f.len() {
+            if f.place(i).is_none() {
+                return Err(Error::Broken("a place in the search index is damaged".into()));
+            }
+        }
+        Ok(())
+    }
+}

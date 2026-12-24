@@ -1,5 +1,10 @@
 pub mod about;
+pub mod area;
+pub mod codes;
 pub mod guide;
 pub mod route;
+pub mod search;
 pub mod stop;
+pub mod stop;
+pub mod tiles;
 pub mod transit;
