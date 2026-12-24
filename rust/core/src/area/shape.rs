@@ -58,8 +58,15 @@ enum Part {
 
 impl Shape {
     pub fn square(west: f64, south: f64, east: f64, north: f64) -> Self {
+        // Steps are short, because of two ways between two points the shorter one is taken.
+        let wide = if west <= east { east - west } else { east - west + 360.0 };
+        let n = (wide / 90.0).ceil().max(1.0) as usize;
+        let x = |i: usize| west + wide * i as f64 / n as f64;
         Shape::Line {
-            points: vec![(west, south), (east, south), (east, north), (west, north)],
+            points: (0..=n)
+                .map(|i| (x(i), south))
+                .chain((0..=n).rev().map(|i| (x(i), north)))
+                .collect(),
         }
     }
 
@@ -514,6 +521,16 @@ fn crosses([a, b]: [(f64, f64); 2], (l, t): (f64, f64), w: f64) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_square_may_be_wider_than_half_the_world() {
+        let s = Shape::square(-179.0, -60.0, 179.0, 70.0);
+        assert!(s.has((0.0, 0.0)) && s.has((-100.0, 40.0)) && s.has((178.0, -50.0)));
+        assert!(!s.has((179.9, 0.0)) && !s.has((0.0, 75.0)));
+        assert!(s.km2() > 4.2e8 && s.km2() < 5.1e8);
+        let over = Shape::square(170.0, -20.0, -170.0, 10.0);
+        assert!(over.has((-175.0, 0.0)) && over.has((175.0, 0.0)) && !over.has((0.0, 0.0)));
+    }
     use crate::area::format::piece_of;
     use crate::testing::Dice;
 

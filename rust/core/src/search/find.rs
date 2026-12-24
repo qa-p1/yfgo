@@ -276,7 +276,7 @@ impl Index {
     pub(crate) fn names(&self, words: &str, ask: &Ask, from: Point, stop: &Stop) -> Answer {
         let end = Instant::now().checked_add(ask.limit);
         let late = || stop.stopped() || end.is_some_and(|e| Instant::now() >= e);
-        let q = Query::new(words);
+        let mut q = Query::new(words);
         let mut answer = Answer {
             from,
             ..Answer::default()
@@ -288,6 +288,9 @@ impl Index {
         let mut languages: Vec<&str> = vec![ask.language.split(['-', '_']).next().unwrap_or("en"), "en"];
         languages.extend(near_by);
         let is_kind = kinds().by_word(&q.text, &languages);
+        if is_kind.is_none() {
+            q.split_kind(&languages, &family);
+        }
         if q.text.chars().count() > 1 || !q.text.is_ascii() {
             answer.kinds = kinds().starting(&q.text, &languages);
             // Offices and gates are no row that anybody wants while typing.
@@ -344,7 +347,11 @@ impl Index {
         }
         let key = f.key(i);
         let mut words = q.fit(key);
-        let exact = words >= 1.0 || words > 0.98 && q.is_name(key);
+        let mut exact = words >= 1.0 || words > 0.98 && q.is_name(key);
+        if let Some((w, is)) = q.fit_kinded(key, hot.kind).filter(|w| w.0 > words) {
+            words = w;
+            exact = exact || is;
+        }
         // Weak ones are kept for those who type their name.
         if hot.flags & flag::WEAK > 0 && words < 0.9 {
             return None;
@@ -429,7 +436,8 @@ impl Index {
         found: &mut Vec<Cand>,
     ) {
         let have: HashSet<u32> = found.iter().filter(|c| c.file == n).map(|c| c.i).collect();
-        for q in std::iter::once(q).chain(q.latin()) {
+        let whole = q;
+        for q in std::iter::once(q).chain(q.latin()).chain(q.name_part()) {
             if late() {
                 return;
             }
@@ -531,6 +539,8 @@ impl Index {
                     return;
                 }
                 if !have.contains(&i) {
+                    let part = whole.name_part().is_some_and(|p| std::ptr::eq(p, q));
+                    let q = if part { whole } else { q };
                     found.extend(self.cand(n, i, q, ask, from, wanted));
                 }
             }

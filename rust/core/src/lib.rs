@@ -5,6 +5,7 @@ pub mod codes;
 pub mod geo;
 pub mod hours;
 pub mod mvt;
+pub mod pack;
 pub mod search;
 #[cfg(test)]
 mod testing;

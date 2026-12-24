@@ -100,9 +100,37 @@ pub struct Query {
     open: bool,
     /// The same in Latin letters, when it was typed in others.
     latin: Option<Box<Query>>,
+    /// "rajiv chowk metro": the words without the kind, and the kinds that are meant.
+    kinded: Option<Box<(Query, Vec<Kind>)>>,
 }
 
 impl Query {
+    /// Looks for a word for a kind at the end or the beginning, beside a name.
+    pub fn split_kind(&mut self, languages: &[&str], family: &dyn Fn(Kind) -> Vec<Kind>) {
+        let l: Vec<&str> = self.text.split(' ').collect();
+        for n in (1..=2.min(l.len().saturating_sub(1))).rev() {
+            let at = l.len() - n;
+            for (kind, name) in [(&l[at..], &l[..at]), (&l[..n], &l[n..])] {
+                if let Some(k) = kinds().by_word(&kind.join(" "), languages) {
+                    self.kinded = Some(Box::new((Query::new(&(name.join(" ") + " ")), family(k))));
+                    return;
+                }
+            }
+        }
+    }
+
+    pub fn name_part(&self) -> Option<&Query> {
+        self.kinded.as_ref().map(|k| &k.0)
+    }
+
+    /// How well the name without the kind fits, for a place of that kind, and whether it is the whole name.
+    pub fn fit_kinded(&self, key: &str, kind: Kind) -> Option<(f32, bool)> {
+        let (q, l) = self.kinded.as_deref()?;
+        let i = l.iter().position(|k| *k == kind)?;
+        let is = q.is_name(key);
+        Some((q.fit(key) * if i == 0 { 0.985 } else { 0.95 }, is))
+    }
+
     pub fn new(typed: &str) -> Self {
         let text = plain(typed);
         let open = !typed.ends_with(' ');
@@ -138,6 +166,7 @@ impl Query {
             tokens,
             open,
             latin: None,
+            kinded: None,
         }
     }
 

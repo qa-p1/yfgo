@@ -177,6 +177,7 @@ pub fn index() -> &'static Index {
             name: "Janpath".into(),
             names: vec![("hi".into(), "जनपथ".into())],
             lines: vec![vec![(77.21935, 28.6310), (77.2190, 28.6240), (77.2166, 28.6119)]],
+            area: "Connaught Place".into(),
             houses: vec![("12".into(), (77.2191, 28.6275)), ("14A".into(), (77.2189, 28.6262))],
         };
         Index::open(&[
