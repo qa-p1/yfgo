@@ -7,6 +7,7 @@ import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
+import '../core/location.dart';
 import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
@@ -155,8 +156,13 @@ class _ParkingPageState extends ConsumerState<ParkingPage> with OnMap {
   @override
   Widget build(BuildContext context) {
     final p = context.yf, m = ref.watch(amountsProvider), l = _all;
+    final me = ref.watch(meProvider.select((x) => x.at));
     return MapPage(
-      head: PageTop(w('Parking near {place}', {'place': widget.to.title})),
+      head: PageTop(
+        me != null && metresBetween(me, widget.to.at) < 25
+            ? w('Parking near you')
+            : w('Parking near {place}', {'place': widget.to.title}),
+      ),
       children: [
         if (_failure case final f?)
           YfCard(

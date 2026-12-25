@@ -87,8 +87,10 @@ class _DeparturesPageState extends ConsumerState<DeparturesPage> with OnMap {
       final times = await ref.read(timesProvider.future), day = <String, (int, int)>{};
       if (times != null) {
         for (final b in l) {
-          if (b.from.isNotEmpty) continue;
-          final r = await times.firstLast(stop: b.id, when: Clock.unix);
+          // Live departures come from afar, and the saved timetable still knows the day of the same station.
+          final own = b.from.isEmpty ? b.id : (await times.around(at: b.at, metres: 250)).firstOrNull?.id;
+          if (own == null) continue;
+          final r = await times.firstLast(stop: own, when: Clock.unix);
           if (r.isEmpty) continue;
           day[b.id] = (
             r.map((x) => x.first.toInt()).reduce((a, b) => a < b ? a : b),
