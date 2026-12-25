@@ -23,6 +23,7 @@ import '../core/spot.dart';
 import '../core/ui/chip.dart';
 import '../core/ui/net_picture.dart';
 import '../core/weather.dart';
+import '../core/ui/fact_pill.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
 import '../map/kinds.dart';
@@ -237,7 +238,7 @@ class BestTimeCard extends ConsumerWidget {
             runSpacing: 6,
             children: [
               Text(w('Best time to go'), style: YfType.strong.copyWith(color: p.ink)),
-              YfPill(
+              FactPill(
                 '${other ? '${w('Tomorrow')} ' : ''}${a.hour(best, zone: z)} ${w('to')} ${a.hour(b.to!, zone: z)}',
                 icon: Ph.sunHorizon,
                 accent: true,
