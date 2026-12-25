@@ -15,7 +15,6 @@ import '../core/speak.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import 'area_online.dart';
-import 'regions.dart';
 import 'stories.dart';
 import 'wiki.dart';
 

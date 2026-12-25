@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/bridge/api/codes.dart' show YfBounds;
 import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/bridge/api/stop.dart' show YfStop;

@@ -54,7 +54,7 @@ void main() {
     final said = saidOf(box.read(fixesProvider), shop)!;
     expect(said.gone, isTrue);
     expect(fixedSpot(shop, said.tags).title, 'Another shop');
-    expect(sent(n), isFalse);
+    expect(sent(n), isFalse, reason: '${[for (final a in n.asked) '${a.how} ${a.uri}']}');
     expect(find.textContaining('You said it is gone'), findsOneWidget);
     await t.runAsync(() => box.read(fixes).keep('here', shop));
     await settle(t);

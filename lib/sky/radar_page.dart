@@ -11,7 +11,6 @@ import '../core/words/words.dart';
 import '../map/layers/layer.dart';
 import '../map/layers/rain.dart';
 import '../map/on_map.dart';
-import '../map/ui/place_row.dart';
 
 /// The rain of the last two hours, moving over the map.
 class RadarPage extends ConsumerStatefulWidget {

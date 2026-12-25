@@ -11,7 +11,6 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/location.dart';
 import '../core/log.dart';
 import '../core/opened.dart';
-import '../core/point.dart';
 import '../core/sheet/covered.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';

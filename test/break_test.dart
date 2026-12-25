@@ -9,6 +9,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart' hide Table;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:yfgo/core/tones.dart';
 import 'package:yfgo/core/bridge/api/route.dart' show YfBy;
 import 'package:yfgo/core/db/db.dart' show Table, dbProvider;
 import 'package:yfgo/core/entries.dart';
@@ -40,8 +41,14 @@ import 'net.dart';
 /// `BREAK=7` is another way of being senseless, `BREAK_PART=0/4` one quarter of it, `BREAK_ONLY=/trips` one page.
 void main() {
   // This machine has no system for sounds. What is said is written down.
-  setUp(() => Voice.kept = []);
-  tearDown(() => Voice.kept = null);
+  setUp(() {
+    Voice.kept = [];
+    Loop.kept = [];
+  });
+  tearDown(() {
+    Voice.kept = null;
+    Loop.kept = null;
+  });
   final env = Platform.environment;
   final seed = int.parse(env['BREAK'] ?? '1'), steps = int.parse(env['BREAK_STEPS'] ?? '7'), only = env['BREAK_ONLY'];
   final part = (env['BREAK_PART'] ?? '0/1').split('/').map(int.parse).toList();

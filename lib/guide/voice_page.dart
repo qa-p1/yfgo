@@ -6,8 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
-import '../core/errors.dart';
-import '../core/net/client.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/tell.dart';

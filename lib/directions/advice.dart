@@ -14,7 +14,6 @@ import '../core/words/amounts.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../world/area_online.dart';
-import '../world/regions.dart';
 import '../world/ways.dart';
 import 'trip.dart';
 

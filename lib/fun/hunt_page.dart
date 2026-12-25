@@ -8,7 +8,6 @@ import '../core/knock.dart';
 import '../core/location.dart';
 import '../core/open.dart';
 import '../core/point.dart';
-import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';

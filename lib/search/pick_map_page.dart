@@ -14,7 +14,6 @@ import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/yf_map.dart';
 import '../world/area_online.dart';
-import '../world/regions.dart';
 
 /// The person moves the map under a pin, and takes what is there.
 class PickMapPage extends ConsumerStatefulWidget {

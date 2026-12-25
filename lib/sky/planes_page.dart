@@ -54,9 +54,7 @@ List<Plane> readPlanes(Object? json) => [
             flight: '${x['flight'] ?? ''}'.trim(),
             type: '${x['desc'] ?? x['t'] ?? ''}',
             sign: '${x['r'] ?? ''}',
-            high: ((x['alt_geom'] ?? x['alt_baro']) as Object?) is num
-                ? ((x['alt_geom'] ?? x['alt_baro'])! as num) * 0.3048
-                : null,
+            high: (x['alt_geom'] ?? x['alt_baro']) is num ? ((x['alt_geom'] ?? x['alt_baro'])! as num) * 0.3048 : null,
             speed: x['gs'] is num ? (x['gs']! as num) * 0.514444 : null,
             way: ((x['track'] ?? x['true_heading']) as num?)?.toDouble(),
             climbs: ((x['baro_rate'] as num?) ?? 0) * 0.3048,

@@ -10,7 +10,6 @@ import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
-import '../map/ui/place_row.dart';
 import '../map/ui/qr.dart';
 
 /// Keeps your devices, a list or a trip the same. [link] is what somebody scanned or opened.

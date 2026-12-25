@@ -18,7 +18,6 @@ import '../core/words/amounts.dart';
 import '../core/words/winds.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
-import '../map/hands.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../world/around.dart';

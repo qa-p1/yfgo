@@ -128,11 +128,10 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
 Measured by `tool/speed_far.dart` in `.github/workflows/far.yml` (run 51672961721) with the code that the app runs: 200 pieces of zoom 14
 in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then four at once, from an empty store.
 
-| From | Machine | Median | 95 of 100 | First view of 8 pieces |
-|---|---|--:|--:|--:|
-| our world files on GitHub | runner of GitHub in the US | 28 ms | 781 ms | 389 to 857 ms |
-| OpenFreeMap | the same | 102 ms | 360 ms | 139 to 462 ms |
-| our world files on GitHub | a cloud machine in the US | 100 ms | 1073 ms | 555 to 1391 ms |
+- **Our world files on GitHub, asked from a runner of GitHub in the US:** median 28 ms, 95 of 100 within 781 ms, a first view of 8 pieces in
+  389 to 857 ms.
+- **OpenFreeMap, from the same runner:** median 102 ms, 95 of 100 within 360 ms, a first view in 139 to 462 ms.
+- **Our world files, from a cloud machine in the US:** median 100 ms, 95 of 100 within 1073 ms, a first view in 555 to 1391 ms.
 
 - A runner stands beside the storage of GitHub, so its median says little about a phone in Delhi. That is why the app measures both while
   it is used and asks the quicker one first. The slow ones of our own files are all in the first view: the directory of the area comes before
@@ -194,14 +193,14 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 - The small world inside the app is the map to zoom 5 (15.1 MB) and 21,000 places (10.6 MB). Zoom 6 alone would be 45 MB.
 - Real regions with places, from this machine: Delhi 5 km 12.6 MB in 9 s, Berlin 5 km 46.3 MB in 15 s.
 
-| Region | Map | Places | By the formula (worked out by hand) |
-|---|--:|--:|--:|
-| Delhi, 5 km | 4.0 MB | 5.7 MB | 5.8 MB |
-| Berlin, 5 km | 16.2 MB | 21.7 MB | 23.4 MB |
-| Delhi, 20 km | 24.8 MB | 37.6 MB | 36.0 MB |
-| Berlin, 20 km | 71.2 MB | 53.2 MB | 43.3 MB |
-| Shimla, 20 km | 5.6 MB | 1.1 MB | 2.4 MB |
-| Nairobi, 12 km | 14.5 MB | 8.6 MB | 8.4 MB |
+What regions weigh, and in brackets what the formula said for the places:
+
+- **Delhi, 5 km:** map 4.0 MB, places 5.7 MB (5.8 MB).
+- **Berlin, 5 km:** map 16.2 MB, places 21.7 MB (23.4 MB).
+- **Delhi, 20 km:** map 24.8 MB, places 37.6 MB (36.0 MB).
+- **Berlin, 20 km:** map 71.2 MB, places 53.2 MB (43.3 MB).
+- **Shimla, 20 km:** map 5.6 MB, places 1.1 MB (2.4 MB).
+- **Nairobi, 12 km:** map 14.5 MB, places 8.6 MB (8.4 MB).
 
 The size of the map is exact. That of the places is a guess and the page says "about": it was up to 19 percent too small in large regions, and too
 large where few people live.

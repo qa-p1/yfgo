@@ -54,8 +54,9 @@ class _SketchPageState extends ConsumerState<SketchPage> with OnMap {
     if (l.length < (_what == SketchWhat.area ? 3 : 2)) return;
     final id = await ref.read(sketchBook).keep(Sketch(what: _what, line: l, colour: _colour, text: _text.text.trim()));
     _mine.add(id);
+    if (!mounted) return;
     _text.clear();
-    if (mounted) setState(() {});
+    setState(() {});
   }
 
   @override

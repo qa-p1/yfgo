@@ -46,6 +46,8 @@ class LanguagePage extends ConsumerWidget {
       head: PageTop(w('Language')),
       children: [
         RowsCard([row('system', w('As my device has it'), Words.languages[device] ?? Words.languages['en'])]),
+        if (Words.language != 'en')
+          CalmCard(w('The main pages, the map and the voice speak it. Small print is in English.'), icon: Ph.translate),
         RowsCard([for (final e in Words.languages.entries) row(e.key, e.value)]),
       ],
     );

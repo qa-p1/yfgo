@@ -263,7 +263,7 @@ class WidgetsPage extends StatelessWidget {
   Future<void> _put(BuildContext context, String name) async {
     try {
       if (await HomeWidget.isRequestPinWidgetSupported() ?? false) {
-        return HomeWidget.requestPinWidget(qualifiedAndroidName: 'io.github.qap1.yfgo.$name');
+        return await HomeWidget.requestPinWidget(qualifiedAndroidName: 'io.github.qap1.yfgo.$name');
       }
     } on Object catch (e) {
       Log.say('glance', '${e.runtimeType}');

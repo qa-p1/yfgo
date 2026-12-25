@@ -32,7 +32,7 @@ final fixesProvider = Provider<List<Fix>>(
   (ref) => [
     for (final r in ref.watch(_rows).value ?? const <Row>[])
       if (r['is'] == 'fix' && r['spot'] is Map) Fix(r),
-  ]..sort((a, b) => b.when.compareTo(a.when)),
+  ]..sort((a, b) => a.when == b.when ? b.row.changed.compareTo(a.row.changed) : b.when.compareTo(a.when)),
 );
 
 final fixes = Provider<Fixes>((ref) => Fixes(ref));

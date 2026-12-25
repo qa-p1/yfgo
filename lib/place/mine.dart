@@ -147,7 +147,8 @@ class _MineCardState extends ConsumerState<MineCard> {
 }
 
 /// Gives a place the name that the person has for it: "mum", "the good dosa". Search finds it by that name first.
-Future<void> nameIt(BuildContext context, WidgetRef ref, Spot s) async {
+Future<void> nameIt(BuildContext context, Spot s) async {
+  final ref = ProviderScope.containerOf(context, listen: false);
   final old = ref.read(yourPlaceProvider(s)), text = TextEditingController(text: old?.own ?? '');
   final yours = ref.read(yourPlaces);
   await showYfSheet<void>(

@@ -14,7 +14,6 @@ import '../core/tell.dart';
 import '../core/words/words.dart';
 import '../map/kinds.dart';
 import '../world/area_online.dart';
-import '../world/regions.dart';
 
 /// "When I pass any pharmacy, remind me of plasters." One row of `Table.alerts` with `is: remind`: `words`, and `kind` or `spot`,
 /// `near` (metres), `on`, `again` (it stays after it rang), `last` (when it rang).

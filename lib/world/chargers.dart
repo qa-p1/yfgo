@@ -12,7 +12,6 @@ import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import 'area_online.dart';
-import 'regions.dart';
 
 /// The plugs that yfgo knows, with the names people use.
 const plugNames = {

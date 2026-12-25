@@ -17,7 +17,6 @@ import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/on_map.dart';
-import '../map/ui/place_row.dart';
 import 'film.dart';
 
 /// Flies along a trip or a ride, day by day, and stops where a photo was taken.

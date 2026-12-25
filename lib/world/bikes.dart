@@ -10,7 +10,6 @@ import '../core/settings.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
 import 'area_online.dart';
-import 'regions.dart';
 
 /// A station of shared bikes, or one bike that stands free. A number that is null is one that nobody tells.
 class SharedBike {

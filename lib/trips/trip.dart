@@ -8,7 +8,6 @@ import '../core/point.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../world/area_online.dart';
-import '../world/regions.dart';
 
 /// A trip. Rows of `Table.trips` have `is`: `trip` for the trip itself, and `stop`, `pay`, `book`, `file` or `pack` with `trip` set to
 /// its id for what is in it. Each thing is a row of its own, so two people who change a plan at the same time lose nothing.

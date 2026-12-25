@@ -22,7 +22,6 @@ import '../map/on_map.dart';
 import '../world/area_online.dart';
 import '../world/drawing.dart';
 import '../world/files.dart';
-import '../world/regions.dart';
 import 'poster_page.dart' show PlanPainter;
 
 const _sheets = [

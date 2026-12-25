@@ -23,7 +23,6 @@ import '../map/on_map.dart';
 import '../map/yf_map.dart' show ownLook;
 import '../world/area_online.dart';
 import '../world/files.dart';
-import '../world/regions.dart';
 import '../world/drawing.dart';
 import 'parts.dart';
 

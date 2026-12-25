@@ -5,13 +5,14 @@ import 'package:flutter/services.dart';
 
 /// The words on the screen. The English sentence is the key, so the code reads like the screen. `tool/words.dart` collects
 /// all of them into `en.arb`, and `assets/words/<language>.json` has the others: `{"Where to?": "कहाँ जाना है?"}`.
-String w(String english, [Map<String, Object> parts = const {}]) => Words._fill(Words._now[english] ?? english, parts);
+String w(String english, [Map<String, Object> parts = const {}]) =>
+    Words._now[english] == null ? Words._apart(Words._fill(english, parts)) : Words._fill(Words._now[english]!, parts);
 
 /// One or many: `wn(3, '{n} place', '{n} places')`. A language with more forms keeps them as `one|few|many|other`.
 String wn(num n, String one, String many, [Map<String, Object> parts = const {}]) {
   final all = {'n': n, ...parts};
   final other = Words._now[many];
-  if (other == null) return Words._fill(n == 1 ? one : many, all);
+  if (other == null) return Words._apart(Words._fill(n == 1 ? one : many, all));
   final forms = other.split('|');
   if (forms.length == 1) return Words._fill(n == 1 ? Words._now[one] ?? other : other, all);
   return Words._fill(forms[Words.form(Words.language, n).clamp(0, forms.length - 1)], all);
@@ -55,6 +56,9 @@ abstract final class Words {
     language = code;
     _now = words;
   }
+
+  /// English between words that run from right to left keeps its full stop at its own end.
+  static String _apart(String s) => rightToLeft && s.isNotEmpty ? '\u2066$s\u2069' : s;
 
   static String _fill(String s, Map<String, Object> parts) =>
       parts.isEmpty ? s : s.replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) => '${parts[m[1]] ?? m[0]}');

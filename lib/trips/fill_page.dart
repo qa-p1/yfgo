@@ -12,7 +12,6 @@ import '../core/words/words.dart';
 import '../map/ui/place_row.dart';
 import '../search/search.dart';
 import '../world/area_online.dart';
-import '../world/regions.dart';
 import 'legs.dart';
 import 'plan.dart';
 import 'stop_page.dart';

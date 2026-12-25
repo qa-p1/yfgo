@@ -17,7 +17,6 @@ import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../place/place.dart';
 import '../world/area_online.dart';
-import '../world/regions.dart';
 import 'finder.dart';
 import 'picture.dart';
 

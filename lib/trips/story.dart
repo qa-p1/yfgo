@@ -21,6 +21,7 @@ Future<List<Chapter>> chaptersOf(WidgetRef ref, Trip t, String Function(int day)
       for (var i = 0; i < 100 && ref.context.mounted && (hold.read()?.busy ?? true); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
       }
+      if (!ref.context.mounted) return out;
       final v = hold.read();
       if (v == null || v.stands.isEmpty) continue;
       final line = <Point>[], stops = <FilmStop>[];

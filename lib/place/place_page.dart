@@ -332,7 +332,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
       if (said.whatsapp.isNotEmpty) MapChip(icon: Ph.whatsappLogo, label: 'WhatsApp', onTap: () => open(said.whatsapp)),
       if (book.startsWith('http')) MapChip(icon: Ph.calendarCheck, label: w('Book'), onTap: () => open(book)),
       MapChip(icon: Ph.shareNetwork, label: w('Share'), onTap: () => Place.share(context, s)),
-      MapChip(icon: Ph.pencilSimple, label: w('Your name for it'), onTap: () => nameIt(context, ref, s)),
+      MapChip(icon: Ph.pencilSimple, label: w('Your name for it'), onTap: () => nameIt(context, s)),
       MapChip(icon: Ph.money, label: w('Cash near here'), onTap: () => Search.nearSpot(context, 'atm', s)),
       if (said.instagram.isNotEmpty)
         MapChip(icon: Ph.instagramLogo, label: 'Instagram', onTap: () => open(said.instagram)),

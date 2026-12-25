@@ -7,7 +7,6 @@ import '../core/bridge/api/visits.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';

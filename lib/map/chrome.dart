@@ -49,8 +49,8 @@ class MapChrome extends ConsumerWidget {
             ),
             MapTaps(at: at),
             if (!own && room > 200)
-              PositionedDirectional(
-                start: c.left + 16,
+              Positioned(
+                left: c.left + 16,
                 // Under the weather, which has the corner.
                 top: c.top + safe.top + 64,
                 child: ScaleBar(hands: hands),
@@ -63,14 +63,14 @@ class MapChrome extends ConsumerWidget {
                 bottom: c.bottom + 80,
                 child: EdgeZoom(hands: hands),
               ),
-            PositionedDirectional(
-              start: c.left + 12,
+            Positioned(
+              left: c.left + 12,
               bottom: c.bottom + (wide ? 12 + safe.bottom : 8),
               child: Opacity(opacity: room > 40 ? 1 : 0, child: const Credit()),
             ),
             if (!own && room > 200)
-              PositionedDirectional(
-                start: c.left + 12,
+              Positioned(
+                left: c.left + 12,
                 bottom: c.bottom + (wide ? 12 + safe.bottom : 8) + 32,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

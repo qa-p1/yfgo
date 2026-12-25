@@ -237,7 +237,8 @@ void main() {
         },
       },
     })!;
-    expect((s.index, s.name, s.at, s.by), (154, 'Mandir Marg', (77.2, 28.6), ['Central Board', 'WAQI']));
+    expect((s.index, s.name, s.at), (154, 'Mandir Marg', (77.2, 28.6)));
+    expect(s.by, ['Central Board', 'WAQI']);
     for (final x in [
       null,
       7,

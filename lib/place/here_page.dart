@@ -138,10 +138,18 @@ class _HerePageState extends ConsumerState<HerePage> {
                   icon: Ph.bookmarkSimple,
                   label: w('Save'),
                   onTap: () async {
-                    final s = _now, yours = ref.read(yourPlaces);
+                    // The toast stays when this page is left.
+                    final s = _now,
+                        yours = ref.read(yourPlaces),
+                        all = Navigator.of(context, rootNavigator: true).context;
                     await yours.set(s, {'saved': true});
                     if (!context.mounted) return;
-                    showYfToast(context, w('Saved.'), action: w('Name it'), onAction: () => nameIt(context, ref, s));
+                    showYfToast(
+                      context,
+                      w('Saved.'),
+                      action: w('Name it'),
+                      onAction: () => all.mounted ? nameIt(all, s) : null,
+                    );
                   },
                 ),
                 MapChip(icon: Ph.compass, label: w('What is around me'), onTap: () => go('/around')),

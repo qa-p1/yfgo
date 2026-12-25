@@ -8,7 +8,6 @@ import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
-import '../map/hands.dart';
 import '../map/kinds.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';

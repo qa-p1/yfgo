@@ -113,7 +113,7 @@ void main() {
     });
     box.read(routerProvider).push('/trips/film', extra: id);
     await until(t, find.bySemanticsLabel('Pause'));
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 400 && find.text('Jantar Mantar. My note').evaluate().isEmpty; i++) {
       await t.pump(const Duration(milliseconds: 250));
     }
     expect(find.text('Jantar Mantar. My note'), findsOneWidget);

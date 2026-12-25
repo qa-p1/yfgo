@@ -8,7 +8,6 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/db/db.dart' as db;
 import '../core/errors.dart';
 import '../core/point.dart';
-import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
