@@ -13,6 +13,7 @@ import 'layers/layer.dart';
 import 'looks/look.dart';
 import 'lost.dart';
 import 'taps.dart';
+import 'tiles.dart';
 import 'yf_map.dart';
 
 /// What always floats over the map: layers and the compass at the top right, "where am I" above the sheet, and the credit.
@@ -56,6 +57,12 @@ class MapChrome extends ConsumerWidget {
               bottom: c.bottom + (wide ? 12 + safe.bottom : 8),
               child: Opacity(opacity: room > 40 ? 1 : 0, child: const Credit()),
             ),
+            if (!own && room > 200)
+              PositionedDirectional(
+                start: c.left + 12,
+                bottom: c.bottom + (wide ? 12 + safe.bottom : 8) + 32,
+                child: const NoMapHere(),
+              ),
             if (!own) ...[
               Positioned(
                 right: 12 + safe.right,
@@ -274,6 +281,44 @@ void showNoHere(BuildContext context, WidgetRef ref, NoHere no) => showYfToast(
   action: no == NoHere.off || no == NoHere.refusedForGood ? w('Settings') : null,
   onAction: () => ref.read(meProvider.notifier).openSettings(),
 );
+
+/// Stands on the map while nobody can give it: what is wrong, and one thing that helps.
+class NoMapHere extends StatelessWidget {
+  const NoMapHere({super.key});
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: MapTiles.missing,
+    builder: (context, missing, _) => missing
+        ? FloatingCard(
+            radius: 18,
+            child: YfPress(
+              onTap: () => context.push('/offline'),
+              radius: 18,
+              color: context.yf.surface,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: YfSize.minTap, maxWidth: 260),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 10,
+                    children: [
+                      Icon(Ph.cloudSlash, size: 20, color: context.yf.inkSoft),
+                      Flexible(
+                        child: Text(
+                          w('The map cannot be loaded here now. Saved maps always work.'),
+                          style: YfType.small.copyWith(color: context.yf.ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          )
+        : const SizedBox.shrink(),
+  );
+}
 
 /// "© OpenStreetMap", always readable. A tap shows all sources.
 class Credit extends ConsumerWidget {
