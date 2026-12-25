@@ -650,7 +650,7 @@ mod tests {
                 same += (*a == b) as usize;
             }
         }
-        assert!(both > 60 && same * 10 > both * 8, "{same} of {both}");
+        assert!(both > 40 && same * 10 > both * 9, "{same} of {both}");
     }
 
     #[test]

@@ -119,6 +119,8 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
   first map was not whole after 3 s. Only then yfgo loads an area around you by itself.
 - GitHub leads each file of a release to a signed address on `objects.githubusercontent.com` that holds for 30 minutes. yfgo keeps it until a
   minute before its end, so a piece costs one question and not two.
+- Later runs: own files 35 ms and 280 ms, OpenFreeMap 94 ms and 401 ms (25 December, the same runner). In a real piece of Delhi 56 of the 59
+  signs that both maps have got the same kind.
 - OpenFreeMap ends at zoom 14. `rust/core/src/omt.rs` cuts pieces of zoom 15 out of those, and gives OpenMapTiles the words of Protomaps. Its
   tests on real pieces run in `far.yml`, on the pieces that the same job records: the store of artifacts could not be reached from the
   machine where this was written, so they are not in the repository. Put them into `rust/core/tests/files/omt` to run them everywhere.
