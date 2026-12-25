@@ -539,12 +539,21 @@ fn pinyin(n: u32) -> &'static str {
 /// Words that sound alike become the same: plase and place, choury and chowri, गेट and gate. Takes one word in Latin
 /// letters. A word of digits stays.
 pub fn sound(w: &str) -> String {
+    hear(w, true)
+}
+
+/// The same, but a sound that comes again after a vowel counts again. [`sound`] hears babylon like balin, this does not.
+pub fn sounds(w: &str) -> String {
+    hear(w, false)
+}
+
+fn hear(w: &str, joined: bool) -> String {
     if w.bytes().any(|b| b.is_ascii_digit()) {
         return w.to_owned();
     }
     let b = w.as_bytes();
     let mut o = String::with_capacity(b.len());
-    let mut i = 0;
+    let (mut i, mut after) = (0, false);
     let vowel = |i: usize| b.get(i).is_some_and(|c| b"aeiouy".contains(c));
     let has = |i: usize, t: &str| b.get(i..i + t.len()) == Some(t.as_bytes());
     while i < b.len() {
@@ -605,10 +614,12 @@ pub fn sound(w: &str) -> String {
             )
         };
         for c in s.chars() {
-            if !o.ends_with(c) {
+            if !o.ends_with(c) || after && !joined {
                 o.push(c);
             }
+            after = false;
         }
+        after |= vowel(i);
         i += n;
     }
     o

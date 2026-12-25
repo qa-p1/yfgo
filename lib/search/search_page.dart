@@ -431,7 +431,11 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
             for (final n in _open[h.place.id]?.skip(1) ?? const <YfNear>[])
               Padding(
                 padding: const EdgeInsetsDirectional.only(start: 14),
-                child: PlaceRow(Spot.of(n.place), metres: n.metres, onTap: () => _take(Spot.of(n.place))),
+                child: PlaceRow(
+                  Spot.of(n.place),
+                  metres: _away(n.place, n.metres),
+                  onTap: () => _take(Spot.of(n.place)),
+                ),
               ),
           ],
         ]),
@@ -473,7 +477,17 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
           lines: 3,
         ),
         const RowsComing(rows: 3),
-      ] else if (nothing)
+      ] else if (nothing && f.unreached && f.onlineState != 'asking')
+        CalmCard(
+          w('The places around here could not be loaded.'),
+          icon: Ph.cloudSlash,
+          detail: ref.watch(setting(onlyOffline))
+              ? w('"Only offline" is on. This is what is saved on this device.')
+              : w('Nothing is saved around here, and the internet does not answer.'),
+          action: w('Try again'),
+          onAction: () => f.bringAround().whenComplete(f.again).ignore(),
+        )
+      else if (nothing && f.onlineState != 'asking')
         ..._nothing(a),
       if (a == null && f.busy) const RowsComing(rows: 4),
       if (f.online.isNotEmpty) ...[
@@ -551,6 +565,13 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
 
   void _why(YfHit h) => showWhy(context, ref, h, _find.words);
 
+  /// From the person, as on every other page. Somebody who looks at another country is told how far it is from what they see.
+  double _away(YfPlace p, double metres) {
+    final me = ref.read(meProvider).at;
+    final d = me == null ? null : metresBetween(me, (p.lon, p.lat));
+    return d == null || d > 100000 ? metres : d;
+  }
+
   Widget _hit(YfHit h, String typed, dynamic amounts) {
     final s = Spot.of(h.place), a = ref.read(amountsProvider), open = _open.containsKey(h.place.id);
     final mine = ref.watch(yourPlaceProvider(s));
@@ -559,7 +580,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
       s,
       fits: typed,
       title: mine != null && mine.own.isNotEmpty ? mine.own : null,
-      metres: h.metres,
+      metres: _away(h.place, h.metres),
       more: chain ? w('{n} near you', {'n': h.more.length + 1}) : null,
       said: h.beside != null
           ? w('{way} from {place}', {'way': a.way(h.beside!.metres), 'place': h.beside!.name})

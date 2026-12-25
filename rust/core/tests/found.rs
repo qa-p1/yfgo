@@ -207,3 +207,35 @@ fn a_station_and_the_sight_beside_it_with_its_name_are_one() {
     }
     std::fs::remove_file(&to).ok();
 }
+
+#[test]
+fn the_branches_of_a_chain_are_all_there_behind_five_hundred_others() {
+    let to = std::env::temp_dir().join(format!("yfgo-found-chain-{}.yfs", std::process::id()));
+    let at = |m: f64| (DELHI.0, DELHI.1 + m / 111_320.0);
+    let mut b = Builder::new(&to).unwrap();
+    for n in 0..500 {
+        b.put(&Place {
+            id: other_id(&format!("s{n}")),
+            ..Place::new(&format!("Stop {n}"), "bus_stop", at(n as f64))
+        })
+        .unwrap();
+    }
+    for n in 0..3 {
+        b.put(&Place {
+            id: other_id(&format!("k{n}")),
+            ..Place::new("Kurfürstenstraße", "bus_stop", at(3700.0 + 300.0 * n as f64))
+        })
+        .unwrap();
+    }
+    b.finish(0, &Stop::new()).unwrap();
+    let i = Index::open(std::slice::from_ref(&to)).unwrap();
+    let a = i.find(&ask("kurfurstenstrasse", DELHI), &Stop::new());
+    let h = &a.near[0];
+    let ids: Vec<_> = std::iter::once(h.place.id).chain(h.more.iter().copied()).collect();
+    assert_eq!(ids.len(), 3);
+    let l = i.by_ids(&ids);
+    assert_eq!(l.len(), 3);
+    assert!(l.iter().all(|p| p.name == "Kurfürstenstraße" && ids.contains(&p.id)));
+    assert!(i.by_ids(&[1, 2]).is_empty());
+    let _ = std::fs::remove_file(&to);
+}

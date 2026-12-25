@@ -65,6 +65,9 @@ abstract class YfIndex implements RustOpaqueInterface {
   /// A place by its number, near where it was.
   Future<YfPlace?> place({required PlatformInt64 id, required double lon, required double lat});
 
+  /// Places by their numbers, such as the branches of a chain.
+  Future<List<YfPlace>> places({required Int64List ids});
+
   /// The lines of a street (`kind` is `street`) by its number, to draw it.
   Future<List<List<(double, double)>>> streetLines({
     required PlatformInt64 id,

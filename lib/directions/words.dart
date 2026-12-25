@@ -68,6 +68,6 @@ double burnt(YfWayAbout a) => switch (travelOf(a.by)) {
 int breath(YfWayAbout a) => a.loud < 0.22 ? 0 : (a.loud < 0.48 ? 1 : 2);
 String breathShort(int b) => switch (b) {
   0 => w('good air'),
-  1 => w('some traffic air'),
-  _ => w('much traffic air'),
+  1 => w('some car fumes'),
+  _ => w('many car fumes'),
 };

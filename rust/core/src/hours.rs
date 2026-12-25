@@ -128,6 +128,36 @@ fn changes(rules: &Rules, from: DateTime<Tz>, days: i64) -> Option<i64> {
     (end < to).then(|| end.timestamp())
 }
 
+/// A rule with a note and no time, such as `"30 minutes before the first film"`, says that it depends, not that it is always
+/// open: it gets the word `unknown`.
+fn only_notes(text: &str) -> std::borrow::Cow<'_, str> {
+    if !text.contains('"') {
+        return text.into();
+    }
+    const SAID: [&str; 12] = [
+        ":", "24/7", "{", "open", "closed", "off", "unknown", "sunrise", "sunset", "dawn", "dusk", "week",
+    ];
+    let (mut out, mut rule) = (String::with_capacity(text.len() + 16), String::new());
+    let mut inside = false;
+    for c in text.chars() {
+        if c == '"' {
+            if !inside && !SAID.iter().any(|w| rule.to_lowercase().contains(w)) {
+                out.push_str("unknown ");
+                rule.push_str("unknown");
+            }
+            inside = !inside;
+        } else if !inside {
+            rule = if matches!(c, ';' | '|') {
+                String::new()
+            } else {
+                rule + c.encode_utf8(&mut [0; 4])
+            };
+        }
+        out.push(c);
+    }
+    out.into()
+}
+
 impl Hours {
     /// Reads the text for a place. The place gives the time zone, the holidays and the sun.
     pub fn read(text: &str, at: Point) -> Result<Self> {
@@ -145,6 +175,8 @@ impl Hours {
             .with_holidays(h.sure)
             .with_holidays_unknown(h.maybe);
         let parse = |t: &str| t.parse::<OpeningHours>().map_err(|e| Error::Broken(e.to_string()));
+        let said = only_notes(text);
+        let text = if parse(&said).is_ok() { &*said } else { text };
         let how = match parse(text) {
             Ok(r) => How::Rules(Box::new(r.with_context(context.clone()))),
             Err(e) => {
@@ -881,6 +913,19 @@ mod tests {
                 minutes: 30,
                 opens: Some(delhi(12, 25, 9, 0))
             }
+        );
+        for t in [
+            "\"30 minutes before first screening\"",
+            "Mo-Fr 17:00-23:00; Sa,Su \"half an hour before the first film\"",
+        ] {
+            let h = Hours::read(t, DELHI).unwrap();
+            assert_eq!(h.is_open(delhi(12, 26, 3, 0)), Open::Maybe, "{t}"); // a Saturday
+        }
+        let film = Hours::read("Mo-Fr 17:00+; Sa,Su \"before the first film\"", DELHI).unwrap();
+        assert_ne!(film.is_open(delhi(12, 25, 11, 0)), Open::Yes);
+        assert_eq!(
+            Hours::read("24/7 \"ring the bell\"", DELHI).unwrap().is_open(at(3, 0)),
+            Open::Yes
         );
         let maybe = Hours::read("\"by appointment\"", DELHI).unwrap();
         assert_eq!(maybe.advice(at(11, 0), at(12, 0)), Advice::Unknown);

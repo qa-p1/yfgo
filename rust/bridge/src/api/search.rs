@@ -476,6 +476,12 @@ impl YfIndex {
         self.inner.street_lines(id as u64, (lon, lat))
     }
 
+    /// Places by their numbers, such as the branches of a chain.
+    pub fn places(&self, ids: Vec<i64>) -> Vec<YfPlace> {
+        let ids: Vec<u64> = ids.into_iter().map(|i| i as u64).collect();
+        self.inner.by_ids(&ids).into_iter().map(place).collect()
+    }
+
     /// A place by its number, near where it was.
     pub fn place(&self, id: i64, lon: f64, lat: f64) -> Option<YfPlace> {
         self.inner.place(id as u64, (lon, lat)).map(place)

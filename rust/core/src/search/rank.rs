@@ -1,7 +1,7 @@
 //! How well a place fits: the words, how near it is for its kind, how known, whether it is yours, and the hour. The numbers
 //! are those of `docs/spec.md`; the test set of 300 searches may change them.
 use crate::search::kinds::{kinds, Kind};
-use crate::search::words::{changes, latin, plain, sound, wrong};
+use crate::search::words::{changes, latin, plain, sound, sounds, wrong};
 
 /// The parts of the order. Together they are 1.
 pub const WORDS: f32 = 0.46;
@@ -121,6 +121,7 @@ struct Token {
     letters: usize,
     mask: u32,
     sound: String,
+    sounds: String,
     wrong: usize,
     ascii: bool,
     /// Written in other letters by rule, so its vowels say little.
@@ -188,6 +189,7 @@ impl Query {
                 letters: w.chars().count(),
                 mask: mask(w),
                 sound: sound(w),
+                sounds: sounds(w),
                 // A number is another number when one digit is another.
                 wrong: if w.bytes().any(|b| b.is_ascii_digit()) {
                     0
@@ -457,7 +459,7 @@ impl Token {
                 || self.sound.len() == 2
                     && n.abs_diff(self.letters) < 2
                     && (self.loose || best > 0.0 && changes(&self.word, w, 1) < 2);
-            if best < 0.9 && self.ascii && fits && sound(w) == self.sound {
+            if best < 0.9 && self.ascii && fits && sound(w) == self.sound && sounds(w) == self.sounds {
                 best = 0.9;
             }
         }

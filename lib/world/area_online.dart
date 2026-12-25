@@ -56,14 +56,26 @@ class AreaOnline {
         _square((at.$1 + x * east, at.$2 + y * north)),
     };
     final there = {for (final r in e.regions) r.id};
-    final got = await Future.wait([
-      for (final s in all)
-        if (!there.contains(_idOf(s)) && !_bare.contains(_idOf(s))) _load(s).then((ok) => (s, ok)),
-    ]);
+    // What is nearest comes first, alone, so that somebody who waits sees the places next to them before those further away.
+    final got = <((int, int), bool)>[];
+    for (final part in [
+      [own],
+      all.skip(1),
+    ]) {
+      got.addAll(
+        await Future.wait([
+          for (final s in part)
+            if (!there.contains(_idOf(s)) && !_bare.contains(_idOf(s))) _load(s).then((ok) => (s, ok)),
+        ]),
+      );
+    }
     if (got.isEmpty) return _bare.contains(_idOf(own)) ? null : e.index;
     if (got.any((g) => g.$1 == own && !g.$2)) return null;
     return (await _ref.read(engineProvider.future)).index;
   }
+
+  /// Whether the world files have nothing there, such as in the sea.
+  bool isBare(Point at) => _bare.contains(_idOf(_square(at)));
 
   /// The same, or what is known at all when nothing can be loaded now.
   Future<YfIndex?> best(Point at) async {

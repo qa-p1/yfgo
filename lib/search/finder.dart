@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart' show Int64List;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/bridge/api/codes.dart';
@@ -96,17 +97,26 @@ class Finder extends ChangeNotifier {
   bool get coming => _loads > 0;
   int _loads = 0;
 
+  /// The places around here are not known, because they could not be loaded. So "nothing found" would not be true.
+  bool unreached = false;
+
   /// Where nothing is saved, the places around are loaded from the world files as soon as somebody wants to search: around the
   /// person, and where the map is, because that is what they look at. What arrives makes the answer anew by itself.
   Future<void> bringAround() async {
+    // Not while pages are built: the map cannot say then what is seen.
+    await null;
+    if (_gone) return;
     final me = box.read(meProvider).at, wide = (view.$3 - view.$1).abs();
     final middle = ((view.$1 + view.$3) / 2, (view.$2 + view.$4) / 2);
     final to = [if (!here) ?me, if (wide < 0.7 || me == null && wide < 3) middle];
     if (to.isEmpty) return;
     _loads++;
+    unreached = false;
     _tell();
     try {
-      await Future.wait([for (final p in to) box.read(areaOnlineProvider).index(p)]);
+      final areas = box.read(areaOnlineProvider);
+      final l = await Future.wait([for (final p in to) areas.index(p).then((i) => i != null || areas.isBare(p))]);
+      unreached = l.contains(false);
     } finally {
       _loads--;
       _tell();
@@ -397,16 +407,11 @@ class Finder extends ChangeNotifier {
     final index = (await box.read(engineProvider.future)).index;
     if (index == null) return const [];
     try {
-      final l = await index.near(
-        lon: from?.$1 ?? h.place.lon,
-        lat: from?.$2 ?? h.place.lat,
-        only: YfFilter(flags: only.flags, open: only.open, kinds: [h.place.kind], shape: only.shape),
-        within: 25000,
-        most: 400,
-        when: Clock.unix,
-      );
-      final ids = {h.place.id, ...h.more.inner}; // the list itself gives BigInt
-      return l.where((n) => ids.contains(n.place.id)).toList();
+      final at = box.read(meProvider).at ?? from ?? (h.place.lon, h.place.lat);
+      return [
+        for (final p in await index.places(ids: Int64List.fromList([h.place.id, ...h.more.inner])))
+          YfNear(place: p, metres: metresBetween(at, (p.lon, p.lat))),
+      ]..sort((a, b) => a.metres.compareTo(b.metres));
     } on Object catch (e) {
       Log.warn('search', e);
       return const [];

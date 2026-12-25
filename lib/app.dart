@@ -16,6 +16,7 @@ import 'core/opened.dart';
 import 'core/rust.dart';
 import 'core/settings.dart';
 import 'core/ui/colours.dart';
+import 'core/ui/messages.dart';
 import 'core/words/words.dart';
 import 'directions/next_card.dart';
 import 'fix/here.dart';
@@ -174,7 +175,7 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
       builder: (context, child) => Directionality(
         textDirection: Words.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
         // Words grow up to 1.6 times; beyond that a row no longer fits on a phone.
-        child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.6, child: child!),
+        child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.6, child: Messages(child: child!)),
       ),
     );
   }

@@ -287,8 +287,6 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         _chips(s, place, mine, saved, save),
         if (place != null) LateCard(spot: s, trip: trip),
         if (point) CodesCard(at: s.at) else StoryCard(spot: s),
-        if (!point) InsideCard(spot: s),
-        if (!point) TravelCard(spot: s),
         if (info?.door != null)
           PlainRow(
             lead: const YfBadge(Ph.door),
@@ -296,9 +294,12 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
             under: PlainRow.underText(context, w('The entrance with the shortest way for you')),
             onTap: () => hands.fly(info.door!.at, zoom: 18),
           ),
-        if (!point) BestTimeCard(spot: s),
         if (!point) PhotosCard(spot: s),
         FactsCard(spot: s, info: info),
+        // These ask others and come late, so they stand where they push nothing away that is read already.
+        if (!point) BestTimeCard(spot: s),
+        if (!point) InsideCard(spot: s),
+        if (!point) TravelCard(spot: s),
         if (!point && reviewsMatter(kind.group)) ReviewsCard(spot: s),
         MineCard(spot: s),
         SimilarCard(spot: s, point: point),

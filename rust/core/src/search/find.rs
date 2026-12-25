@@ -1155,6 +1155,27 @@ impl Index {
             .find_map(|f| (0..f.len()).find(|&i| f.id(i) == id).and_then(|i| f.place(i)))
     }
 
+    /// Places by their numbers, wherever they are: the branches of a chain.
+    pub fn by_ids(&self, ids: &[PlaceId]) -> Vec<Place> {
+        let mut left: HashSet<PlaceId> = ids.iter().copied().collect();
+        let mut out = vec![];
+        for f in &self.files {
+            for i in 0..f.len() {
+                if left.is_empty() {
+                    return out;
+                }
+                if left.contains(&f.id(i)) {
+                    if let Some(mut p) = f.place(i) {
+                        self.say_where(&mut p, false);
+                        left.remove(&p.id);
+                        out.push(p);
+                    }
+                }
+            }
+        }
+        out
+    }
+
     /// One place by its number, near where it was. For saved places after an update.
     pub fn place(&self, id: PlaceId, at: Point) -> Option<Place> {
         self.files.iter().find_map(|f| {
