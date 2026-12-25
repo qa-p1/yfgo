@@ -7,7 +7,6 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/knock.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';

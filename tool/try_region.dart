@@ -1,6 +1,5 @@
 // Makes a region from the real world files, to see that it works and how long it takes. By hand:
 //   flutter test --dart-define=AT=77.2167,28.6315 --dart-define=KM=5 --dart-define=TO=/tmp/region tool/try_region.dart
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

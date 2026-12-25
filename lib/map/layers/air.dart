@@ -5,7 +5,6 @@ import 'package:yf_kit/yf_kit.dart';
 import '../../core/errors.dart';
 import '../../core/log.dart';
 import '../../core/net/client.dart';
-import '../../core/point.dart';
 import '../geo.dart';
 import '../looks/inks.dart';
 import '../yf_map.dart';

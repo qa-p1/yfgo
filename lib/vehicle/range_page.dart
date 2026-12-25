@@ -11,7 +11,6 @@ import '../core/db/db.dart' show Table, dbProvider;
 import '../core/errors.dart';
 import '../core/garage.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';

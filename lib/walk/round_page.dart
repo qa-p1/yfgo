@@ -9,7 +9,6 @@ import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';

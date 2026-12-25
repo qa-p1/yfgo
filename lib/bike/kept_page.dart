@@ -12,7 +12,6 @@ import '../core/db/db.dart' hide Row;
 import '../core/db/db.dart' as db show Row;
 import '../core/errors.dart';
 import '../core/lines.dart';
-import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';

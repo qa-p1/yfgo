@@ -10,7 +10,6 @@ import '../core/bridge/api/tiles.dart';
 import '../core/bridge/api/transit.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
-import '../core/point.dart';
 import '../core/spot.dart';
 import '../map/geo.dart';
 import '../map/kinds.dart';
