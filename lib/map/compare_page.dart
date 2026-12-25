@@ -20,6 +20,12 @@ import 'looks/look.dart';
 import 'ui/place_row.dart';
 import 'yf_map.dart';
 
+/// One day of the earth from space, by NASA. A pixel is 250 m, so it is for snow, smoke and floods, not for houses.
+Uri dayFromSpace(DateTime d, int z, int x, int y) => Uri.parse(
+  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'
+  '${d.toIso8601String().substring(0, 10)}/GoogleMapsCompatible_Level9/$z/$y/$x.jpg',
+);
+
 /// Two maps with one line between them: this look and another one.
 class ComparePage extends ConsumerStatefulWidget {
   const ComparePage({super.key});
@@ -52,12 +58,6 @@ class _ComparePageState extends ConsumerState<ComparePage> {
     _covered();
   }
 
-  /// One day of the earth from space, by NASA. A pixel is 250 m, so it is for snow, smoke and floods, not for houses.
-  static Uri daily(DateTime d, int z, int x, int y) => Uri.parse(
-    'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'
-    '${d.toIso8601String().substring(0, 10)}/GoogleMapsCompatible_Level9/$z/$y/$x.jpg',
-  );
-
   Future<void> _set(String then) async {
     setState(() => _then = then);
     await _other.removeLayers(_sources, _layers);
@@ -76,7 +76,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
       await _other.addLayers(oldSource, l);
     } else if (then == 'day') {
       final d = _day, kind = 'day${d.toIso8601String().substring(0, 10)}';
-      _ends.add(giveFrom(client, kind, (z, x, y) => daily(d, z, x, y)));
+      _ends.add(giveFrom(client, kind, (z, x, y) => dayFromSpace(d, z, x, y)));
       _sources = [kind];
       _layers = ['then'];
       await _other.addLayers(
