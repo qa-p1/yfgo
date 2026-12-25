@@ -118,7 +118,8 @@ void main() {
     ) async {
       final box = await pumpApp(tester, route: '/record');
       await tester.tap(find.text('Record').last);
-      await settle(tester);
+      // It begins when its first line is on the disk, which takes longer on a slow machine.
+      await untilTrue(tester, () => box.read(recordProvider).now == Recording.on);
       final n = box.read(recordProvider.notifier);
       await go(tester, box, delhi, 1200);
       final end = goFrom(delhi, 90, 1200);
