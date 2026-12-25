@@ -12,6 +12,7 @@ import 'hands.dart';
 import 'layers/layer.dart';
 import 'looks/look.dart';
 import 'lost.dart';
+import 'scale_bar.dart';
 import 'taps.dart';
 import 'tiles.dart';
 import 'yf_map.dart';
@@ -47,6 +48,13 @@ class MapChrome extends ConsumerWidget {
               builder: (context, w, _) => Positioned.fill(child: w ?? const SizedBox.shrink()),
             ),
             MapTaps(at: at),
+            if (!own && room > 200)
+              PositionedDirectional(
+                start: c.left + 16,
+                // Under the weather, which has the corner.
+                top: c.top + safe.top + 64,
+                child: ScaleBar(hands: hands),
+              ),
             if (!own) const Positioned.fill(child: LostArrows()),
             if (!own && ref.watch(setting(edgeSetting)))
               Positioned(

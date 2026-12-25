@@ -47,6 +47,14 @@ final systemPart = PartOfApp(
       order: 20,
     ),
     Entry(
+      'Leave no trace',
+      Ph.maskHappy,
+      '/net',
+      words: 'incognito private mode hidden secret history off',
+      kind: EntryKind.setting,
+      order: 21,
+    ),
+    Entry(
       'Colours and icon',
       Ph.palette,
       '/look',

@@ -29,6 +29,7 @@ import 'parts.dart';
 import 'router.dart';
 import 'search/home_near.dart';
 import 'sky/warnings_page.dart';
+import 'system/quiet_card.dart';
 import 'together/sent_card.dart';
 import 'together/share_page.dart';
 import 'transit/ride_page.dart';
@@ -71,6 +72,7 @@ final appOverrides = [
   homeCards.overrideWith(
     (ref) => const [
       WarningNear(),
+      QuietRuns(),
       SentHere(),
       NextCard(),
       LiveRuns(),

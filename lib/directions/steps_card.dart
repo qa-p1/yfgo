@@ -1,21 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/clock.dart';
+import '../core/entries.dart';
 import '../core/settings.dart';
+import '../core/spot.dart';
+import '../core/ui/chip.dart';
 import '../core/ui/turns.dart';
 import '../core/words/words.dart';
 import '../map/yf_map.dart';
+import '../world/area_online.dart';
+import '../world/film.dart';
 import '../world/landmarks.dart';
-import '../world/regions.dart';
 import '../world/ways.dart';
 
 /// For each turn of a way what stands there, by the number of the step.
 final landmarksProvider = FutureProvider.autoDispose.family<Map<int, String>, Way>((ref, way) async {
-  final index = (await ref.watch(engineProvider.future)).index;
+  final online = ref.read(areaOnlineProvider);
+  await online.best(way.line.first);
+  final index = await online.best(way.line.last);
   if (index == null) return const {};
   final out = <int, String>{}, used = <String>{};
   for (final (i, s) in way.steps.indexed.take(60)) {
@@ -54,6 +61,21 @@ class StepsCard extends ConsumerStatefulWidget {
 class _StepsCardState extends ConsumerState<StepsCard> {
   bool _all = false;
 
+  /// The way as a film that rests at each turn.
+  Film _film() {
+    final way = widget.way, end = way.line.length - 1;
+    return Film(w('The way'), [
+      Chapter(ref.read(amountsProvider).way(way.metres), way.line, [
+        for (final s in way.steps)
+          if (s.act != YfAct.start)
+            FilmStop(
+              Spot(at: way.line[s.at.clamp(0, end)], name: stepWords(s)),
+              at: s.at.clamp(0, end),
+            ),
+      ], quick: true),
+    ]);
+  }
+
   String? _side(YfStep s, YfStep? next) {
     for (final x in widget.shade) {
       if (x.from == s.at && next != null) {
@@ -76,6 +98,19 @@ class _StepsCardState extends ConsumerState<StepsCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (hasPage(ref, '/film') && widget.way.line.length > 1)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: MapChip(
+                  icon: Ph.play,
+                  label: w('Fly along it'),
+                  raised: true,
+                  onTap: () => context.push('/film', extra: _film()),
+                ),
+              ),
+            ),
           for (var i = 0; i < show; i++)
             () {
               final s = steps[i], next = i + 1 < steps.length ? steps[i + 1] : null;

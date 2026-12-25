@@ -105,7 +105,7 @@ class _FilmPageState extends ConsumerState<FilmPage> with OnMap {
     if (next < _now.stops.length && (_now.stops[next].at <= i || _gone >= way.all)) {
       _seen = next;
       // A place with a photo is looked at longer.
-      _rests = (_now.stops[next].photos.isNotEmpty ? 12 : 7) ~/ _speed.clamp(0.5, 2);
+      _rests = _now.quick ? 0 : (_now.stops[next].photos.isNotEmpty ? 12 : 7) ~/ _speed.clamp(0.5, 2);
       setState(() {});
       redraw();
       return;
@@ -133,7 +133,8 @@ class _FilmPageState extends ConsumerState<FilmPage> with OnMap {
     ..put('route', collection([if (_now.line.length > 1) lineOf(_now.line)]))
     ..mark([
       for (final (i, s) in _now.stops.indexed)
-        if (i <= _seen || _over) Pin(s.spot.at, icon: s.spot.kind, text: s.spot.title, id: 's$i', spot: s.spot),
+        if (!_now.quick && (i <= _seen || _over))
+          Pin(s.spot.at, icon: s.spot.kind, text: s.spot.title, id: 's$i', spot: s.spot),
     ]);
 
   @override

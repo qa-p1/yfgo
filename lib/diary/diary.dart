@@ -13,6 +13,7 @@ import '../core/folder.dart';
 import '../core/location.dart';
 import '../core/log.dart';
 import '../core/point.dart';
+import '../core/quiet.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
@@ -144,7 +145,8 @@ class Diary extends Notifier<int> {
   });
 
   void _here(Here h) {
-    if (!ref.read(settingsProvider.notifier).get(diaryOn) || h.off > 200 || h.old) return;
+    final set = ref.read(settingsProvider.notifier);
+    if (!set.get(diaryOn) || set.get(leaveNoTrace) || h.off > 200 || h.old) return;
     final last = _last, s = Seen(h.at, h.when, off: h.off, speed: h.speed, height: h.height);
     if (last != null) {
       final far = metresBetween(last.at, s.at), time = s.when - last.when;

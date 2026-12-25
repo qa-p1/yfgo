@@ -184,5 +184,8 @@ void main() {
       expect(sayNoHere(no), isNotEmpty);
     }
     expect(YfChoice('a', 'b').value, 'a');
+    // The weather of the start page may still wait for its turn.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
   });
 }

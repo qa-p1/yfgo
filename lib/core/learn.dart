@@ -7,6 +7,7 @@ import 'clock.dart';
 import 'db/db.dart';
 import 'lines.dart';
 import 'point.dart';
+import 'quiet.dart';
 import 'settings.dart';
 import 'spot.dart';
 import 'yours.dart' show learnSetting;
@@ -24,7 +25,10 @@ class Learn {
   Learn(this.ref);
   final Ref ref;
   Db get _db => ref.read(dbProvider);
-  bool get on => ref.read(settingsProvider.notifier).get(learnSetting);
+  bool get on {
+    final s = ref.read(settingsProvider.notifier);
+    return s.get(learnSetting) && !s.get(leaveNoTrace);
+  }
 
   /// Streets by square, kind of travel and hour, as they were read: from, to, factor, how often.
   Map<String, List<List<num>>>? _streets;

@@ -19,10 +19,13 @@ class FilmStop {
 
 /// A day of a trip, or a whole ride.
 class Chapter {
-  const Chapter(this.title, this.line, this.stops, {this.under = ''});
+  const Chapter(this.title, this.line, this.stops, {this.under = '', this.quick = false});
   final String title, under;
   final List<Point> line;
   final List<FilmStop> stops;
+
+  /// The stops are turns: said while one flies past, with no rest and no pin.
+  final bool quick;
 }
 
 /// What a film flies along.

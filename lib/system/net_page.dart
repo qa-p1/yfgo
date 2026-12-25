@@ -4,6 +4,7 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/net/client.dart';
 import '../core/net/sources.dart';
+import '../core/quiet.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
@@ -53,6 +54,13 @@ class NetPage extends ConsumerWidget {
             detail: w('yfgo opens no connection at all'),
             value: alone,
             onChanged: (v) => s.put(onlyOffline, v),
+          ),
+          YfSwitchRow(
+            icon: Ph.maskHappy,
+            title: w('Leave no trace'),
+            detail: w('Searches, places you open, trips and the diary are not written down until you switch it off'),
+            value: ref.watch(setting(leaveNoTrace)),
+            onChanged: (v) => s.put(leaveNoTrace, v),
           ),
         ]),
         ValueListenableBuilder(

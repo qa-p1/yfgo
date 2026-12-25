@@ -20,6 +20,7 @@ import 'package:yfgo/map/looks/kind_colours.dart';
 import 'package:yfgo/map/looks/look.dart';
 import 'package:yfgo/map/lost.dart';
 import 'package:yfgo/map/steady.dart';
+import 'package:yfgo/map/scale_bar.dart';
 import 'package:yfgo/map/style.dart';
 import 'package:yfgo/world/buildings.dart';
 import 'package:yfgo/world/known.dart';
@@ -321,5 +322,23 @@ void main() {
     Words.set('en', const {});
     expect(latinReader('en'), isTrue);
     expect(latinReader('hi'), isFalse);
+  });
+
+  test('the scale is a round length that fits, in metres, feet and miles', () {
+    expect(metresOfDot(0, 0), closeTo(78271.5, 0.1));
+    expect(metresOfDot(60, 10), closeTo(78271.5 / 2 / 1024, 0.01));
+    for (final (most, want) in [
+      (96.0, 50.0),
+      (100.0, 100.0),
+      (219.0, 200.0),
+      (1999.0, 1000.0),
+      (0.7, 0.5),
+      (0.0, 0.0),
+    ]) {
+      expect(roundLength(most), closeTo(want, 1e-9), reason: '$most');
+    }
+    expect(roundLength(100, unit: 0.3048) / 0.3048, closeTo(200, 1e-6));
+    expect(roundLength(5000, unit: 1609.344) / 1609.344, closeTo(2, 1e-6));
+    expect(roundLength(double.nan), 0);
   });
 }

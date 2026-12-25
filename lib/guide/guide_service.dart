@@ -24,6 +24,7 @@ import '../core/spot.dart';
 import '../core/steps.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
+import '../world/area_online.dart';
 import '../world/landmarks.dart';
 import '../world/online.dart';
 import '../world/regions.dart';
@@ -185,9 +186,14 @@ class GuideNow extends Notifier<GuideView?> {
   Future<void> _landmarks() async {
     final g = _guide;
     try {
-      final index = (await ref.read(engineProvider.future)).index;
-      if (index == null || g == null) return;
-      final l = await landmarksAt(index, g.corners());
+      if (g == null) return;
+      final online = ref.read(areaOnlineProvider);
+      final corners = g.corners();
+      if (corners.length < 2) return;
+      await online.best((corners.first, corners[1]));
+      final index = await online.best((corners[corners.length - 2], corners.last));
+      if (index == null) return;
+      final l = await landmarksAt(index, corners);
       if (g == _guide) await g.landmarks(near: l);
     } on Object catch (e) {
       Log.warn('guide', e); // turns are told without them

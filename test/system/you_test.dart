@@ -1,12 +1,16 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Table;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:yf_kit/yf_kit.dart';
+import 'package:yfgo/core/db/db.dart' hide Row;
 import 'package:yfgo/core/entries.dart';
+import 'package:yfgo/core/learn.dart';
 import 'package:yfgo/core/net/client.dart';
 import 'package:yfgo/core/settings.dart';
+import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/tried.dart';
 import 'package:yfgo/core/words/words.dart';
+import 'package:yfgo/core/yours.dart' hide learnSetting;
 import 'package:yfgo/router.dart';
 
 import '../app.dart';
@@ -77,6 +81,33 @@ void main() {
       await settle(t, rounds: 3);
     }
     expect(box.read(setting(netOff)), ['review']);
+  });
+
+  testWidgets('leave no trace: nothing is written down until it is off, and the start page says so', (t) async {
+    final box = await pumpApp(t, overrides: [FakeNet().override], route: '/net');
+    await until(t, find.text('Leave no trace'));
+    await t.tap(find.text('Leave no trace'));
+    await settle(t);
+    const spot = Spot(at: delhi, name: 'A place', kind: 'cafe');
+    late int before, after;
+    await t.runAsync(() async {
+      final db = box.read(dbProvider);
+      await box.read(recents).add(spot: spot);
+      await box.read(learnProvider).went(spot);
+      before = (await db.all(Table.searches)).length + (await db.all(Table.learnt)).length;
+      await box.read(yourPlaces).set(spot, {'been': true});
+    });
+    expect(before, 0);
+    box.read(routerProvider).go('/');
+    await until(t, find.text('Leaving no trace'));
+    await t.tap(find.byWidgetPredicate((x) => x is YfIconButton && x.label == 'Write down again'));
+    await settle(t);
+    expect(find.text('Leaving no trace'), findsNothing);
+    await t.runAsync(() async {
+      await box.read(recents).add(spot: spot);
+      after = (await box.read(dbProvider).all(Table.searches)).length;
+    });
+    expect(after, 1);
   });
 
   testWidgets('units and language change the app at once', (t) async {

@@ -30,6 +30,9 @@ What changed in yfgo, newest first.
   photos.
 - Look inside stations, malls and airports: every floor, its shops and lifts, and a search over all floors.
 - Rain radar as its own page: the last two hours move over the map.
+- Fly along any route before you go, and hear about landmarks at turns anywhere, not only in saved maps.
+- "Leave no trace": searches, places, trips and the diary are not written down while it is on.
+- A scale shows on the map while you zoom.
 - Nearest help, chargers and everything around you now work anywhere in the world without saving a map first.
 - Bring all your places from Google Maps with the ZIP of Google Takeout as it is, and from Organic Maps, OsmAnd and Maps.me. Lists, notes and stars
   come along. Google does not say where the places of its lists are, so yfgo works that out and looks for each one.

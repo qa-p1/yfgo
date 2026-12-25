@@ -6,6 +6,7 @@ import 'bridge/api/search.dart';
 import 'clock.dart';
 import 'db/db.dart';
 import 'point.dart';
+import 'quiet.dart';
 import 'settings.dart';
 import 'spot.dart';
 import 'words/words.dart';
@@ -177,7 +178,8 @@ class Recents {
 
   /// Remembers a place that was opened, or words that were searched, unless the person does not want that.
   Future<void> add({Spot? spot, String words = ''}) async {
-    if (!_ref.read(settingsProvider.notifier).get(keepSearches)) return;
+    final s = _ref.read(settingsProvider.notifier);
+    if (!s.get(keepSearches) || s.get(leaveNoTrace)) return;
     final all = [for (final r in await _db.all(Table.searches)) Recent(r)];
     final old = all
         .where((r) => spot != null ? r.spot?.same(spot) ?? false : r.words.toLowerCase() == words.toLowerCase())
