@@ -26,7 +26,8 @@
   "exit_right": "오른쪽 출구로 나가세요",
   "merge": "본선에 합류하세요",
   "straight": "직진하세요",
-  "roundabout": "회전교차로에서 {n}번째 출구로 나가세요",
+  "roundabout": "회전교차로에서 {n} 출구로 나가세요",
+  "exit": "{n} 출구로 나가세요",
   "ferry": "배를 타세요",
   "stairs_up": "계단을 올라가세요",
   "stairs_down": "계단을 내려가세요",
@@ -38,6 +39,8 @@
   "in": "{distance} 앞에서 {act}",
   "then": "{act}, 그다음 {next}",
   "go_on": "계속 가세요",
+  "continue_on": "{street}에서 {distance} 계속 가세요",
+  "continue": "{distance} 계속 가세요",
   "stop": "경유지에 도착했습니다",
   "stop_left": "경유지에 도착했습니다. 왼쪽에 있습니다",
   "stop_right": "경유지에 도착했습니다. 오른쪽에 있습니다",
@@ -61,6 +64,16 @@
   "limit": "제한 속도는 {n}입니다",
   "slow_down": "속도를 줄이세요"
  },
+ "exits": [
+  "첫 번째",
+  "두 번째",
+  "세 번째",
+  "네 번째",
+  "다섯 번째",
+  "여섯 번째",
+  "일곱 번째",
+  "여덟 번째"
+ ],
  "distances": {
   "metre": {
    "other": "{n}미터"

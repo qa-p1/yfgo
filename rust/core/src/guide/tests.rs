@@ -37,6 +37,7 @@ fn every_language_has_every_sentence() {
         for w in WORDS {
             assert_eq!(holes(t.word(w)), holes(en.word(w)), "{code} {w}");
         }
+        assert!(t.exits.iter().all(|x| !x.contains(['{', ','])), "{code}");
         for m in [1.0, 2.0, 5.0, 11.0, 21.0, 300.0, 1500.0, 2000.0, 12_000.0] {
             for u in [Units::Metres, Units::Yards, Units::Feet] {
                 let d = t.distance(m, u);
@@ -159,34 +160,31 @@ fn every_word_of_a_drive_and_when() {
     for s in &said {
         println!("{:>4.0} s {:>5.0} m  {}", s.0, s.1, s.2.text);
     }
-    assert_eq!(text[0], "Go east on Long Row");
+    assert_eq!(text[0], "Head east on Long Row");
     assert_eq!(text[1], "Speed camera ahead, the limit is 60");
-    // Left at about 25 s, at about 8 s, and at the turn.
+    // Once with everything in it, and once in few words right before the turn.
     let at = |i: usize| (f.steps[1].metres - said[i].1) / speed;
     assert!(
         text[2].starts_with("In ") && text[2].ends_with(" metres, turn left onto Hill Lane"),
         "{}",
         text[2]
     );
-    assert!((at(2) - 25.0).abs() < 2.0, "{}", at(2));
-    assert!(
-        text[3].starts_with("In 1") && text[3].ends_with("turn left onto Hill Lane"),
-        "{}",
-        text[3]
-    );
-    assert!((at(3) - 8.5).abs() < 1.6, "{}", at(3));
+    assert!((20.0..25.5).contains(&at(2)), "{}", at(2));
     assert_eq!(
-        (text[4], said[4].2.kind, said[4].2.knock),
+        (text[3], said[3].2.kind, said[3].2.knock),
         ("Turn left", SayKind::Now, Some(Knock::Left))
     );
-    assert!(at(4) < 3.0);
+    assert!((3.0..5.0).contains(&at(3)), "{}", at(3));
     // Two turns 70 m apart are told together.
     assert!(
         text.iter()
-            .any(|t| t.contains("turn right onto Long Row, then turn left")),
+            .any(|t| t.to_lowercase().contains("turn right, then turn left")),
         "{text:?}"
     );
-    assert_eq!(text[text.len() - 1], "You have arrived, it is on the right");
+    assert_eq!(
+        text[text.len() - 1],
+        "You have arrived, your destination is on the right"
+    );
     // Never two sentences within two seconds.
     assert!(said.windows(2).all(|w| w[1].0 - w[0].0 >= 2.0));
 }
@@ -234,7 +232,7 @@ fn thirty_drives_say_each_turn_in_time_and_not_too_often() {
                 "{by:?} {i} {j} did not arrive, {last} of {}",
                 g.whole()
             );
-            // Not more than three times for a turn, and never two at once.
+            // Not more than twice for a turn, on a fast road three times, and never two at once.
             for k in 0..f.steps.len() {
                 let turn = |w: &&(f64, Now)| {
                     let kind = w.1.say.as_ref().unwrap().kind;
@@ -270,6 +268,33 @@ fn thirty_drives_say_each_turn_in_time_and_not_too_often() {
 }
 
 #[test]
+fn what_comes_is_known_before_it_is_said() {
+    let (_d, _r, f) = corner("coming");
+    let (fixes, _) = drive(&f, 1.0, 0.0, 1);
+    let mut g = Guide::new(f, &talk("en"));
+    let (mut ready, mut hits, mut n) = (vec![], 0, 0);
+    for x in &fixes {
+        let before = g.save().unwrap();
+        let next = g.coming(3);
+        assert_eq!(before, g.save().unwrap(), "looking ahead changes nothing");
+        ready.extend(next);
+        if let Some(s) = g.at(*x).say {
+            n += 1;
+            hits += ready.contains(&s.text) as usize;
+        }
+    }
+    assert!(n >= 6 && hits + 2 >= n, "{hits} of {n}");
+}
+
+#[test]
+fn an_exit_is_counted_like_people_do() {
+    let en = talk("en");
+    assert_eq!(en.exit(3), "take the third exit");
+    assert_eq!(en.exit(11), "take the 11 exit");
+    assert_eq!(talk("hi").exit(2), "दूसरा निकास लें");
+}
+
+#[test]
 fn a_wrong_turn_is_seen_and_the_new_way_goes_on() {
     let (_d, mut r, f) = corner("wrong");
     let (fixes, _) = drive(&f, 1.0, 2.0, 3);
@@ -297,7 +322,7 @@ fn a_wrong_turn_is_seen_and_the_new_way_goes_on() {
         };
         let now = g.at(fix);
         if now.off_way {
-            assert_eq!(now.say.as_ref().unwrap().text, "Looking for a new way");
+            assert_eq!(now.say.as_ref().unwrap().text, "Finding a new route");
             missed = Some((i, fix));
             break;
         }

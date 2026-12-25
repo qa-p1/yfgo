@@ -188,6 +188,8 @@ class GuideNow extends Notifier<GuideView?> {
 
   // Positions.
 
+  double _prepared = 0;
+
   double get _seconds => Clock.now().millisecondsSinceEpoch / 1000;
 
   void _here(Here h) {
@@ -251,6 +253,10 @@ class GuideNow extends Notifier<GuideView?> {
     if (n.say case final s?) {
       ref.read(voiceProvider).say(s);
       if (!v.way.about.by.motor || _get(knockSetting)) _knock(s.knock);
+    }
+    if (n.say != null || before?.turn.index != n.turn.index || _seconds - _prepared > 12) {
+      _prepared = _seconds;
+      if (_guide case final g?) ref.read(voiceProvider).prepare(g.coming(most: 3));
     }
     if (n.tooFast && !_tooFast && _get(tooFastSetting)) Knock.long();
     _tooFast = n.tooFast;

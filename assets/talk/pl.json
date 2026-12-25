@@ -26,7 +26,8 @@
   "exit_right": "zjedź zjazdem po prawej",
   "merge": "włącz się do ruchu na głównej drodze",
   "straight": "jedź prosto",
-  "roundabout": "na rondzie wybierz zjazd {n}",
+  "roundabout": "na rondzie wybierz {n} zjazd",
+  "exit": "wybierz {n} zjazd",
   "ferry": "wjedź na prom",
   "stairs_up": "wejdź po schodach",
   "stairs_down": "zejdź po schodach",
@@ -38,6 +39,8 @@
   "in": "za {distance} {act}",
   "then": "{act}, a potem {next}",
   "go_on": "jedź dalej",
+  "continue_on": "jedź dalej {distance}, {street}",
+  "continue": "jedź dalej {distance}",
   "stop": "to jest twój przystanek",
   "stop_left": "to jest twój przystanek, po lewej stronie",
   "stop_right": "to jest twój przystanek, po prawej stronie",
@@ -61,6 +64,16 @@
   "limit": "ograniczenie do {n}",
   "slow_down": "zwolnij"
  },
+ "exits": [
+  "pierwszy",
+  "drugi",
+  "trzeci",
+  "czwarty",
+  "piąty",
+  "szósty",
+  "siódmy",
+  "ósmy"
+ ],
  "distances": {
   "metre": {
    "one": "{n} metr",

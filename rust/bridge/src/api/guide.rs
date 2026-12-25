@@ -335,6 +335,12 @@ impl YfGuide {
         hold(&self.inner).new_way((*way.inner).clone());
     }
 
+    /// The next sentences, up to `most`, as they will be said if nothing changes: for a voice that takes time to speak.
+    #[frb(sync)]
+    pub fn coming(&self, most: u32) -> Vec<String> {
+        hold(&self.inner).coming(most as usize)
+    }
+
     /// The corners where a landmark would help, as longitude, latitude, and so on.
     #[frb(sync)]
     pub fn corners(&self) -> Vec<f64> {

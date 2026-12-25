@@ -751,7 +751,7 @@ impl Guide {
         self.state.said_at = when;
     }
 
-    /// The right words at the right moment: 25 seconds before a turn, 8 seconds before it, and at it.
+    /// The right words at the right moment.
     fn say(&mut self, i: usize, turn: &Turn, then: Option<&Turn>, limit: Option<u8>, when: f64) -> Option<Say> {
         let level = self.state.ways.level;
         if level == Level::Nothing {
@@ -837,22 +837,53 @@ impl Guide {
         self.talk.act(&t.step, None, true)
     }
 
+    /// What to say of the turn that comes: early with everything in it, and once more right before it in few words. On a fast
+    /// road also a minute before it. Nobody hears the same sentence three times.
     fn say_turn(&mut self, i: usize, turn: &Turn, then: Option<&Turn>, when: f64, quiet: f64) -> Option<Say> {
+        /// Told with some time left.
         const EARLY: u8 = 1;
+        /// Told some seconds before it, because there was no time for early.
         const SOON: u8 = 2;
         const NOW: u8 = 4;
+        /// The street or the landmark was named.
+        const NAMED: u8 = 8;
+        const FAR: u8 = 16;
+        /// It was said how long the street goes on.
+        const ON: u8 = 32;
         let act = turn.step.act;
         let foot = self.way.by.is_foot();
         let done = self.said(i);
         let speed = self.state.speed.max(if foot { 1.0 } else { 2.0 });
         let t = turn.metres / speed;
         let less = self.state.ways.level == Level::Less;
+        let units = self.state.ways.units;
         let knock = match act {
             a if a.is_left() => Some(Knock::Left),
             a if a.is_right() => Some(Knock::Right),
             Act::UTurn | Act::Stop | Act::Roundabout => Some(Knock::Long),
             _ => None,
         };
+        // How long the street goes on, when nothing has to be done for a while.
+        let before = i.checked_sub(1).map(|b| &self.way.steps[b]);
+        if let Some(b) = before.filter(|b| b.act != Act::Start && done == 0 && !less) {
+            let since = self.state.gone - self.along[b.at as usize];
+            if turn.metres > if foot { 700.0 } else { 1_500.0 }
+                && t > 75.0
+                && quiet > 4.0
+                && (15.0..400.0).contains(&since)
+            {
+                let street = if b.name.is_empty() { &b.number } else { &b.name };
+                let d = self.talk.distance(turn.metres, units);
+                let key = if street.is_empty() { "continue" } else { "continue_on" };
+                let text = self.talk.with(key, &[("street", street), ("distance", &d)]);
+                self.note(i, ON, when);
+                return Some(Say {
+                    text,
+                    kind: SayKind::Early,
+                    knock: None,
+                });
+            }
+        }
         // The end is told once before it, and when it is reached.
         if act == Act::Arrive || act == Act::Stop {
             if act == Act::Stop && turn.metres < if foot { 10.0 } else { 18.0 } && done & NOW == 0 {
@@ -865,7 +896,7 @@ impl Guide {
             }
             if t < 25.0 && turn.metres > 40.0 && done & EARLY == 0 && quiet > 3.0 {
                 self.note(i, 3, when);
-                let d = self.talk.distance(turn.metres, self.state.ways.units);
+                let d = self.talk.distance(turn.metres, units);
                 let key = if act == Act::Arrive { "arrive_soon" } else { "stop_soon" };
                 return Some(Say {
                     text: self.talk.with(key, &[("distance", &d)]),
@@ -877,59 +908,80 @@ impl Guide {
         }
         // The one after it, when there is no time to say it on its own.
         let gap = then.map(|n| (n.metres - turn.metres) / speed);
-        let chained = then.filter(|n| gap.is_some_and(|g| g < 11.0) && !matches!(n.step.act, Act::Stop));
+        let chained = then.filter(|n| gap.is_some_and(|g| g < 9.0) && !matches!(n.step.act, Act::Stop));
         let mark = turn.landmark.as_ref();
-        let near = if foot { 4.0 } else { 14.0 };
-        let mut text = None;
-        if (t <= 2.6 || turn.metres < near) && done & NOW == 0 {
-            // Just said, with no time in between: once is enough.
-            let just = done & SOON != 0 && quiet < 3.0;
-            let small = matches!(act, Act::Straight | Act::Merge);
-            if just && turn.metres > 3.0 {
+        let small = matches!(act, Act::Straight | Act::Merge);
+        let near = if foot { 7.0 } else { 28.0 };
+        let named = |s: &Self| s.talk.act(&turn.step, mark, false);
+        let (mut text, kind, bits);
+        if done & NOW == 0 && (t <= 4.6 || turn.metres < near) {
+            // A sentence that is not over yet comes first.
+            if quiet < 2.6 && turn.metres > if foot { 2.0 } else { 9.0 } {
                 return None;
             }
-            self.note(i, 7, when);
-            if just || small || (less && done & SOON != 0) {
+            // Just said, or told once as somebody wants it: that is enough.
+            if small || (done & SOON != 0 && (less || quiet < 6.0)) {
+                self.note(i, NOW, self.state.said_at);
                 return None;
             }
-            text = Some((self.talk.act(&turn.step, None, done & SOON != 0), SayKind::Now, knock));
-        } else if t <= 9.0 && done & (SOON | NOW) == 0 && (quiet > 2.5 || t < 5.0) {
-            self.note(i, 3, when);
-            let act = self.talk.act(&turn.step, mark, false);
-            let d = self.talk.distance(turn.metres, self.state.ways.units);
-            let said = if turn.metres > 25.0 && mark.is_none() {
-                fill_in(&self.talk, &d, &act)
+            text = if done & NAMED == 0 {
+                named(self)
+            } else if act == Act::Roundabout {
+                self.talk.exit(turn.step.exit)
             } else {
-                act
+                self.talk.act(&turn.step, None, true)
             };
-            text = Some((said, SayKind::Soon, None));
-        } else if t <= 26.0
-            && t > 13.0
-            && done == 0
-            && !less
-            && quiet > 4.0
-            && !matches!(act, Act::Straight | Act::Merge)
-        {
-            self.note(i, EARLY, when);
-            let act = self.talk.act(&turn.step, mark, false);
-            let d = self.talk.distance(turn.metres, self.state.ways.units);
-            text = Some((fill_in(&self.talk, &d, &act), SayKind::Early, None));
-        }
-        let (mut text, kind, knock) = text?;
-        if let Some(n) = chained.filter(|_| kind != SayKind::Early) {
-            // At the turn itself the second one is told only if it was not told with the first words.
-            if kind == SayKind::Soon || done & SOON == 0 {
-                text = self.talk.with("then", &[("act", &text), ("next", &self.short(n))]);
-                let next = n.index;
-                self.note(next, EARLY, when);
+            (kind, bits) = (SayKind::Now, 7 | NAMED);
+        } else if t <= 10.5 && done & (EARLY | SOON | NOW) == 0 && quiet > 2.5 {
+            text = named(self);
+            if turn.metres > 45.0 && mark.is_none() && !less {
+                text = fill_in(&self.talk, &self.talk.distance(turn.metres, units), &text);
             }
+            (kind, bits) = (SayKind::Soon, SOON | NAMED);
+        } else if (13.0..=25.0).contains(&t) && done & (EARLY | SOON | NOW) == 0 && !less && quiet > 3.5 && !small {
+            text = fill_in(&self.talk, &self.talk.distance(turn.metres, units), &named(self));
+            (kind, bits) = (SayKind::Early, EARLY | NAMED);
+        } else if (45.0..=70.0).contains(&t) && speed > 17.0 && done & !ON == 0 && !less && quiet > 8.0 && !small {
+            text = fill_in(&self.talk, &self.talk.distance(turn.metres, units), &named(self));
+            (kind, bits) = (SayKind::Early, FAR);
+        } else {
+            return None;
+        }
+        self.note(i, bits, when);
+        if let Some(n) = chained.filter(|_| kind != SayKind::Early && self.said(i) & 64 == 0) {
+            text = self.talk.with("then", &[("act", &text), ("next", &self.short(n))]);
+            self.note(n.index, SOON, when);
+            self.note(i, 64, when);
         }
         let mut c = text.chars();
         let text = c
             .next()
             .map(|f| f.to_uppercase().chain(c).collect())
             .unwrap_or_default();
+        let knock = knock.filter(|_| kind == SayKind::Now);
         Some(Say { text, kind, knock })
+    }
+
+    /// What will be said next, up to `most` sentences within a minute and a half at this speed. A voice that takes time to
+    /// speak has them ready then.
+    pub fn coming(&mut self, most: usize) -> Vec<String> {
+        let kept = self.state.clone();
+        let mut out = vec![];
+        if kept.when > 0.0 && !kept.arrived && kept.off_since.is_none() {
+            let speed = kept.speed.max(if self.way.by.is_foot() { 1.2 } else { 5.0 });
+            for s in 1..=90 {
+                self.state.gone = (kept.gone + speed * s as f64).min(self.whole());
+                self.state.speed = speed;
+                if let Some(x) = self.now(kept.when + s as f64, false, false).say {
+                    out.push(x.text);
+                    if out.len() >= most {
+                        break;
+                    }
+                }
+            }
+        }
+        self.state = kept;
+        out
     }
 }
 

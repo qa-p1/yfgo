@@ -736,7 +736,14 @@ impl Maker<'_> {
             let bigger = real
                 .iter()
                 .any(|(w, b)| b.abs() < 50 && weight(self.net.facts(*w).kind) > mine);
-            let clear = angle.abs() + 20 < nearest && angle.abs() < 25 && !bigger;
+            // The road itself goes on, and only slip roads or much smaller streets leave it: nobody has to be told.
+            let leaves = |w: u32| {
+                let o = self.net.facts(w);
+                (o.link && !y.link) || weight(o.kind) + 1 < mine
+            };
+            let goes_on = x.kind == y.kind && x.link == y.link && angle.abs() < 28;
+            let alone = goes_on && real.iter().all(|&(w, b)| b.abs() >= 50 || leaves(w));
+            let clear = alone || (angle.abs() + 20 < nearest && angle.abs() < 25 && !bigger);
             if !clear {
                 let left = forward.iter().filter(|&&b| b < angle).count();
                 let right = forward.iter().filter(|&&b| b > angle).count();

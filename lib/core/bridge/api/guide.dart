@@ -26,6 +26,9 @@ abstract class YfGuide implements RustOpaqueInterface {
   /// A new position. `street` is what matching says of it, when somebody asked.
   YfNow at({required YfFix fix, YfOn? street});
 
+  /// The next sentences, up to `most`, as they will be said if nothing changes: for a voice that takes time to speak.
+  List<String> coming({required int most});
+
   /// The corners where a landmark would help, as longitude, latitude, and so on.
   Float64List corners();
 

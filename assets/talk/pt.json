@@ -26,7 +26,8 @@
   "exit_right": "pegue a saída à direita",
   "merge": "entre na via principal",
   "straight": "siga em frente",
-  "roundabout": "na rotatória, pegue a saída {n}",
+  "roundabout": "na rotatória, pegue a {n} saída",
+  "exit": "pegue a {n} saída",
   "ferry": "pegue a balsa",
   "stairs_up": "suba as escadas",
   "stairs_down": "desça as escadas",
@@ -38,6 +39,8 @@
   "in": "em {distance}, {act}",
   "then": "{act}, depois {next}",
   "go_on": "continue",
+  "continue_on": "continue por {distance}, {street}",
+  "continue": "continue por {distance}",
   "stop": "você chegou à sua parada",
   "stop_left": "você chegou à sua parada, à esquerda",
   "stop_right": "você chegou à sua parada, à direita",
@@ -61,6 +64,16 @@
   "limit": "o limite é {n}",
   "slow_down": "reduza a velocidade"
  },
+ "exits": [
+  "primeira",
+  "segunda",
+  "terceira",
+  "quarta",
+  "quinta",
+  "sexta",
+  "sétima",
+  "oitava"
+ ],
  "distances": {
   "metre": {
    "one": "{n} metro",

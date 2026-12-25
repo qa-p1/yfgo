@@ -22,6 +22,7 @@ import 'recorder_page.dart';
 import 'traffic_layer.dart';
 import 'voice.dart';
 import 'voice_page.dart';
+import 'voices.dart';
 
 /// The pages, tools and settings of this folder.
 final guidePart = PartOfApp(
@@ -29,6 +30,7 @@ final guidePart = PartOfApp(
     CarGone.take(ref);
     watchTraffic(ref);
     ref.listenManual(carProvider, (_, _) {});
+    ref.listenManual(naturalLoadProvider, (_, _) {});
     Speak.chosen = ref.read(voiceProvider).words;
     Speak.tick = ref.read(voiceProvider).tick;
     Speak.ring = ref.read(voiceProvider).ring;

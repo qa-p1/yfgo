@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import 'log.dart';
+import 'voices.dart';
 import 'words/words.dart';
 
 /// Reads something aloud with the voice of the system, made on the device. Guidance has its own voice.
@@ -47,6 +48,26 @@ abstract final class Speak {
     return null;
   }
 
+  static final Map<String, Map<String, String>?> _best = {};
+
+  /// Gives a language to the voice of the system, and the best voice that the device has for it.
+  static Future<void> take(FlutterTts t, String language) async {
+    if (!_best.containsKey(language)) {
+      try {
+        _best[language] = bestVoice(
+          await t.getVoices,
+          language,
+          country: Platform.localeName.split(RegExp('[_.-]')).elementAtOrNull(1) ?? '',
+        );
+      } on Object catch (e) {
+        Log.warn('voice', e);
+        _best[language] = null;
+      }
+    }
+    await t.setLanguage(language);
+    if (_best[language] case final v?) await t.setVoice(v);
+  }
+
   static Future<void> say(String text, {String? language}) async {
     await stop();
     now.value = text;
@@ -72,8 +93,8 @@ abstract final class Speak {
           Log.say('voice', 'failed');
           now.value = null;
         });
-      await t.setLanguage(l);
-      await t.speak(text);
+      await take(t, l);
+      await t.speak(spoken(text, l));
     } on Object catch (e) {
       Log.warn('voice', e);
       now.value = null;

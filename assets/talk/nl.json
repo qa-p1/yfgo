@@ -26,7 +26,8 @@
   "exit_right": "neem de afslag rechts",
   "merge": "voeg in op de hoofdweg",
   "straight": "ga rechtdoor",
-  "roundabout": "neem op de rotonde afslag {n}",
+  "roundabout": "neem op de rotonde de {n} afslag",
+  "exit": "neem de {n} afslag",
   "ferry": "neem de veerboot",
   "stairs_up": "ga de trap op",
   "stairs_down": "ga de trap af",
@@ -38,6 +39,8 @@
   "in": "over {distance}, {act}",
   "then": "{act}, daarna {next}",
   "go_on": "ga verder",
+  "continue_on": "blijf {distance} op {street}",
+  "continue": "ga {distance} rechtdoor",
   "stop": "je bent bij je tussenstop",
   "stop_left": "je bent bij je tussenstop, aan de linkerkant",
   "stop_right": "je bent bij je tussenstop, aan de rechterkant",
@@ -61,6 +64,16 @@
   "limit": "de limiet is {n}",
   "slow_down": "rijd langzamer"
  },
+ "exits": [
+  "eerste",
+  "tweede",
+  "derde",
+  "vierde",
+  "vijfde",
+  "zesde",
+  "zevende",
+  "achtste"
+ ],
  "distances": {
   "metre": {
    "other": "{n} meter"

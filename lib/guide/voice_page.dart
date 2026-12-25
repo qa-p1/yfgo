@@ -22,17 +22,6 @@ class VoicePage extends ConsumerStatefulWidget {
 }
 
 class _VoicePageState extends ConsumerState<VoicePage> {
-  StreamSubscription<double>? _load;
-  bool _loading = false;
-  double _far = 0;
-  AppFailure? _failure;
-
-  @override
-  void dispose() {
-    _load?.cancel().ignore();
-    super.dispose();
-  }
-
   /// A sentence from guidance itself, so that one hears what one gets.
   void _try() => ref.read(voiceProvider).words(_sample[talkLanguage(ref.read(settingsProvider))] ?? _sample['en']!);
 
@@ -65,36 +54,16 @@ class _VoicePageState extends ConsumerState<VoicePage> {
     'th': 'อีก 200 เมตร เลี้ยวซ้าย',
   };
 
-  void _get() {
-    setState(() {
-      _loading = true;
-      _far = 0;
-      _failure = null;
-    });
-    _load = naturalModel
-        .load(ref.read(clientProvider))
-        .listen(
-          (x) => setState(() => _far = x),
-          onError: (Object e) => setState(() {
-            _failure = AppFailure.of(e);
-            _loading = false;
-          }),
-          onDone: () {
-            if (!mounted) return;
-            setState(() => _loading = false);
-            ref.read(voiceProvider).forget();
-            if (naturalModel.here) _try();
-          },
-          cancelOnError: true,
-        );
-  }
-
   @override
   Widget build(BuildContext context) {
     final p = context.yf, s = ref.read(settingsProvider.notifier), all = ref.watch(settingsProvider);
     final speaker = ref.watch(setting(speakerSetting)), level = ref.watch(setting(levelSetting));
     final language = talkLanguage(all), m = ref.watch(amountsProvider);
-    final speaks = naturalLanguages.contains(language), here = naturalModel.here;
+    final speaks = naturalLanguages.contains(language), load = ref.watch(naturalLoadProvider);
+    final here = load.here, loading = load.far != null;
+    ref.listen(naturalLoadProvider.select((l) => l.here), (_, on) {
+      if (on && speaker == 'natural') _try();
+    });
     return MapPage(
       head: PageTop(
         w('Voice'),
@@ -106,8 +75,8 @@ class _VoicePageState extends ConsumerState<VoicePage> {
       children: [
         YfCard.rows([
           for (final (id, icon, title, about) in [
-            ('system', Ph.speakerHigh, w('Voice of the system'), w('It is there at once, in many languages')),
             ('natural', Ph.waveform, w('Natural voice'), w('Sounds like a person, made on this device')),
+            ('system', Ph.speakerHigh, w('Voice of the system'), w('It is there at once, in many languages')),
             ('sounds', Ph.bell, w('Sounds only'), w('Down for left, up for right')),
             ('silent', Ph.speakerSlash, w('Silent'), w('Only what you see and feel')),
           ])
@@ -135,36 +104,29 @@ class _VoicePageState extends ConsumerState<VoicePage> {
                 title: w('Ten voices, 17 languages'),
                 detail: here
                     ? w('On this device')
-                    : _loading
-                    ? w('{n}% loaded', {'n': (_far * 100).round()})
-                    : _failure != null
-                    ? _failure!.say
+                    : loading
+                    ? w('{n}% loaded', {'n': (load.far! * 100).round()})
+                    : load.failure != null
+                    ? load.failure!.say
                     : w('Load {size} once', {'size': m.bytes(naturalModel.bytes)}),
                 trailing: here
                     ? YfIconButton(
                         icon: Ph.trash,
                         label: w('Remove the natural voice'),
-                        onTap: () async {
-                          ref.read(voiceProvider).forget();
-                          await naturalModel.remove();
-                          if (mounted) setState(() {});
-                        },
+                        onTap: () => ref.read(naturalLoadProvider.notifier).remove().ignore(),
                       )
-                    : _loading
+                    : loading
                     ? YfIconButton(
                         icon: Ph.pause,
                         label: w('Stop loading'),
-                        onTap: () {
-                          _load?.cancel().ignore();
-                          setState(() => _loading = false);
-                        },
+                        onTap: ref.read(naturalLoadProvider.notifier).stop,
                       )
                     : Icon(Ph.downloadSimple, size: 20, color: p.accentText),
                 onTap: here
                     ? _try
-                    : _loading
+                    : loading
                     ? null
-                    : _get,
+                    : ref.read(naturalLoadProvider.notifier).get,
               ),
             ]),
             if (here) ...[

@@ -26,7 +26,8 @@
   "exit_right": "从右侧出口驶出",
   "merge": "并入主路",
   "straight": "直行",
-  "roundabout": "在环岛从第{n}个出口驶出",
+  "roundabout": "在环岛从{n}出口驶出",
+  "exit": "从{n}出口驶出",
   "ferry": "乘坐渡轮",
   "stairs_up": "上楼梯",
   "stairs_down": "下楼梯",
@@ -38,6 +39,8 @@
   "in": "{distance}后{act}",
   "then": "{act}，然后{next}",
   "go_on": "继续前行",
+  "continue_on": "沿{street}继续行驶{distance}",
+  "continue": "继续行驶{distance}",
   "stop": "您已到达途经点",
   "stop_left": "您已到达途经点，在左侧",
   "stop_right": "您已到达途经点，在右侧",
@@ -61,6 +64,16 @@
   "limit": "限速{n}",
   "slow_down": "请减速"
  },
+ "exits": [
+  "第一个",
+  "第二个",
+  "第三个",
+  "第四个",
+  "第五个",
+  "第六个",
+  "第七个",
+  "第八个"
+ ],
  "distances": {
   "metre": {
    "other": "{n}米"

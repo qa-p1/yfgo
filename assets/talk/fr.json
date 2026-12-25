@@ -26,7 +26,8 @@
   "exit_right": "prenez la sortie à droite",
   "merge": "insérez-vous sur la route principale",
   "straight": "continuez tout droit",
-  "roundabout": "au rond-point, prenez la sortie {n}",
+  "roundabout": "au rond-point, prenez la {n} sortie",
+  "exit": "prenez la {n} sortie",
   "ferry": "prenez le ferry",
   "stairs_up": "montez les escaliers",
   "stairs_down": "descendez les escaliers",
@@ -38,6 +39,8 @@
   "in": "dans {distance}, {act}",
   "then": "{act}, puis {next}",
   "go_on": "continuez",
+  "continue_on": "continuez sur {street} pendant {distance}",
+  "continue": "continuez pendant {distance}",
   "stop": "vous êtes à votre étape",
   "stop_left": "vous êtes à votre étape, sur la gauche",
   "stop_right": "vous êtes à votre étape, sur la droite",
@@ -61,6 +64,16 @@
   "limit": "la limite est de {n}",
   "slow_down": "ralentissez"
  },
+ "exits": [
+  "première",
+  "deuxième",
+  "troisième",
+  "quatrième",
+  "cinquième",
+  "sixième",
+  "septième",
+  "huitième"
+ ],
  "distances": {
   "metre": {
    "one": "{n} mètre",

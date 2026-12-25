@@ -26,7 +26,8 @@
   "exit_right": "đi theo lối ra bên phải",
   "merge": "nhập vào đường chính",
   "straight": "đi thẳng",
-  "roundabout": "tại vòng xuyến, đi theo lối ra thứ {n}",
+  "roundabout": "tại vòng xuyến, đi theo lối ra {n}",
+  "exit": "đi theo lối ra {n}",
   "ferry": "đi phà",
   "stairs_up": "đi lên cầu thang",
   "stairs_down": "đi xuống cầu thang",
@@ -38,6 +39,8 @@
   "in": "sau {distance}, {act}",
   "then": "{act}, rồi {next}",
   "go_on": "tiếp tục đi",
+  "continue_on": "tiếp tục đi trên {street} {distance}",
+  "continue": "tiếp tục đi {distance}",
   "stop": "bạn đã đến điểm dừng",
   "stop_left": "bạn đã đến điểm dừng, ở bên trái",
   "stop_right": "bạn đã đến điểm dừng, ở bên phải",
@@ -61,6 +64,16 @@
   "limit": "giới hạn là {n}",
   "slow_down": "đi chậm lại"
  },
+ "exits": [
+  "thứ nhất",
+  "thứ hai",
+  "thứ ba",
+  "thứ tư",
+  "thứ năm",
+  "thứ sáu",
+  "thứ bảy",
+  "thứ tám"
+ ],
  "distances": {
   "metre": {
    "other": "{n} mét"

@@ -27,6 +27,7 @@
   "merge": "bergabung ke jalan utama",
   "straight": "jalan terus",
   "roundabout": "di bundaran, ambil jalan keluar {n}",
+  "exit": "ambil jalan keluar {n}",
   "ferry": "naik feri",
   "stairs_up": "naik tangga",
   "stairs_down": "turun tangga",
@@ -38,6 +39,8 @@
   "in": "dalam {distance}, {act}",
   "then": "{act}, lalu {next}",
   "go_on": "jalan terus saja",
+  "continue_on": "terus di {street} sejauh {distance}",
+  "continue": "terus sejauh {distance}",
   "stop": "Anda sampai di persinggahan",
   "stop_left": "Anda sampai di persinggahan, di sebelah kiri",
   "stop_right": "Anda sampai di persinggahan, di sebelah kanan",
@@ -61,6 +64,16 @@
   "limit": "batas kecepatan {n}",
   "slow_down": "kurangi kecepatan"
  },
+ "exits": [
+  "pertama",
+  "kedua",
+  "ketiga",
+  "keempat",
+  "kelima",
+  "keenam",
+  "ketujuh",
+  "kedelapan"
+ ],
  "distances": {
   "metre": {
    "other": "{n} meter"

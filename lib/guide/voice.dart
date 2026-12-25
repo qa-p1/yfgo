@@ -14,14 +14,15 @@ import '../core/folder.dart';
 import '../core/log.dart';
 import '../core/settings.dart';
 import '../core/speak.dart';
+import '../core/voices.dart';
 import '../core/words/words.dart';
 import 'sounds.dart';
 import 'voices.dart';
 
-/// Who speaks: `natural`, `system`, `sounds` or `silent`.
-const speakerSetting = Setting('guide.voice', 'system');
+/// Who speaks: `natural`, `system`, `sounds` or `silent`. Where the natural voice is not loaded yet, the one of the system does.
+const speakerSetting = Setting('guide.voice', 'natural');
 
-const _before = Setting('guide.voice.before', 'system');
+const _before = Setting('guide.voice.before', 'natural');
 
 /// Silent, or again the one who spoke before.
 void hush(Settings s, {required bool on}) {
@@ -45,7 +46,7 @@ const musicSetting = Setting('guide.music', false);
 const voiceLanguage = Setting('guide.language', '');
 
 /// Which of the ten natural voices.
-const naturalSetting = Setting('guide.natural', 0);
+const naturalSetting = Setting('guide.natural', 1);
 
 /// The languages that have all sentences of guidance, in `assets/talk/`.
 const talkLanguages = [
@@ -91,6 +92,13 @@ class Voice {
     }
   }
 
+  /// What will probably be said next. The natural voice makes it now, so that it is there in the moment it is needed.
+  void prepare(List<String> texts) {
+    if (kept != null || _get(speakerSetting) != 'natural' || !natural) return;
+    final l = talkLanguage(ref.read(settingsProvider));
+    (_natural ??= NaturalSpeaker()).prepare([for (final t in texts) spoken(t, l)], l, _get(naturalSetting));
+  }
+
   /// The model was removed or loaded: the next sentence looks again.
   void forget() {
     _natural?.close();
@@ -112,7 +120,7 @@ class Voice {
     if (_get(speakerSetting) == 'natural' && natural) {
       try {
         final w = await (_natural ??= NaturalSpeaker()).say(
-          text,
+          spoken(text, talkLanguage(ref.read(settingsProvider))),
           talkLanguage(ref.read(settingsProvider)),
           _get(naturalSetting),
         );
@@ -130,8 +138,8 @@ class Voice {
     try {
       final t = _tts ??= await _newTts();
       await t.stop();
-      await t.setLanguage(l);
-      await t.speak(text, focus: true);
+      await Speak.take(t, l);
+      await t.speak(spoken(text, l), focus: true);
     } on Object catch (e) {
       Log.warn('voice', e);
     }
@@ -230,6 +238,28 @@ class NaturalSpeaker {
 
   Future<void> get ready => _to.future.then((_) {});
 
+  List<(String, String, int)> _later = const [];
+
+  /// Makes sentences ahead, one after the other, and never while somebody waits for another one.
+  void prepare(List<String> texts, String language, int voice) {
+    _later = [for (final t in texts) (t, language, voice)];
+    _ahead();
+  }
+
+  Future<void> _ahead() async {
+    while (_open.isEmpty && _later.isNotEmpty) {
+      final (t, l, v) = _later.first;
+      _later = _later.sublist(1);
+      if (_made.containsKey((t, l, v))) continue;
+      try {
+        await say(t, l, v);
+      } on Object catch (e) {
+        Log.warn('voice', e);
+        return;
+      }
+    }
+  }
+
   Future<void> _start() async {
     _from.listen((x) {
       switch (x) {
@@ -254,13 +284,20 @@ class NaturalSpeaker {
   /// The sentence as a sound file. Late is worth nothing on the road: after five seconds it is a failure.
   Future<Uint8List> say(String text, String language, int voice) async {
     final key = (text, language, voice);
-    if (_made[key] case final w?) return w;
+    if (_made.remove(key) case final w?) return _made[key] = w; // the ones that come again stay longest
     final id = _id++, c = _open[id] = Completer<Uint8List>();
     final p = await _to.future.timeout(const Duration(seconds: 8));
     p.send((id, text, language, voice));
-    final w = await c.future.timeout(const Duration(seconds: 5));
+    final Uint8List w;
+    try {
+      w = await c.future.timeout(const Duration(seconds: 5));
+    } finally {
+      _open.remove(id);
+    }
     if (_made.length > 40) _made.remove(_made.keys.first);
-    return _made[key] = w;
+    _made[key] = w;
+    unawaited(_ahead());
+    return w;
   }
 
   void close() {

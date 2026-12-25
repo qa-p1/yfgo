@@ -41,6 +41,7 @@ pub const WORDS: &[&str] = &[
     "merge",
     "straight",
     "roundabout",
+    "exit",
     "ferry",
     "stairs_up",
     "stairs_down",
@@ -52,6 +53,8 @@ pub const WORDS: &[&str] = &[
     "in",
     "then",
     "go_on",
+    "continue_on",
+    "continue",
     "stop",
     "stop_left",
     "stop_right",
@@ -89,6 +92,8 @@ pub struct Talk {
     /// What stands between whole and part: `1.5` or `1,5`.
     pub point: String,
     pub words: BTreeMap<String, String>,
+    /// "first" to "eighth", as they stand before the exit of a roundabout.
+    pub exits: Vec<String>,
     /// "300 metres" with `{n}`, for each form that the language has: `one`, `two`, `few`, `many`, `other`.
     pub distances: BTreeMap<String, BTreeMap<String, String>>,
 }
@@ -178,6 +183,9 @@ impl Talk {
             if t.words.get(*w).is_none_or(|x| x.trim().is_empty()) {
                 return Err(Error::Broken(format!("{} has no words for {w}", t.language)));
             }
+        }
+        if t.exits.len() != 8 || t.exits.iter().any(|x| x.trim().is_empty()) {
+            return Err(Error::Broken(format!("{} cannot count exits", t.language)));
         }
         for d in DISTANCES {
             if t.distances.get(*d).is_none_or(|x| !x.contains_key("other")) {
@@ -270,7 +278,7 @@ impl Talk {
                 _ => "arrive",
             },
         };
-        let mut t = fill(self.word(key), &[("n", &s.exit.max(1).to_string())]);
+        let mut t = fill(self.word(key), &[("n", &self.count_exit(s.exit))]);
         if short || matches!(s.act, Act::Stop | Act::Arrive) {
             return t;
         }
@@ -292,9 +300,25 @@ impl Talk {
         {
             t = fill(self.word("toward"), &[("act", &t), ("place", &s.toward)]);
         } else if !street.is_empty() {
-            t = fill(self.word("onto"), &[("act", &t), ("street", street)]);
+            // Where the street goes first in the sentence, two places in a row would be hard to follow.
+            let first = self.word("onto").starts_with("{street}") && s.act == Act::Roundabout;
+            t = if first {
+                format!("{t}, {street}")
+            } else {
+                fill(self.word("onto"), &[("act", &t), ("street", street)])
+            };
         }
         t
+    }
+
+    fn count_exit(&self, n: u8) -> String {
+        let n = n.max(1);
+        self.exits.get(n as usize - 1).cloned().unwrap_or_else(|| n.to_string())
+    }
+
+    /// "take the second exit", right before the roundabout.
+    pub fn exit(&self, n: u8) -> String {
+        fill(self.word("exit"), &[("n", &self.count_exit(n))])
     }
 
     /// The first sentence of a trip: "Go north on Janpath".

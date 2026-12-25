@@ -34,7 +34,8 @@ class Model {
   static const _step = 4 << 20;
 
   /// Loads and unpacks it, and says how far it is, 0 to 1. Goes on where it was stopped. Cancel the subscription to pause.
-  Stream<double> load(YfClient client) async* {
+  /// It waits for [calm] between two parts.
+  Stream<double> load(YfClient client, {Future<void> Function()? calm}) async* {
     if (here) {
       yield 1;
       return;
@@ -45,6 +46,7 @@ class Model {
     final out = await part.open(mode: FileMode.append);
     try {
       while (at < size) {
+        await calm?.call();
         final a = await client.get(
           from,
           why: Why.model,

@@ -26,7 +26,8 @@
   "exit_right": "sağdaki çıkışa girin",
   "merge": "ana yola katılın",
   "straight": "düz devam edin",
-  "roundabout": "döner kavşakta {n}. çıkıştan çıkın",
+  "roundabout": "döner kavşakta {n} çıkıştan çıkın",
+  "exit": "{n} çıkıştan çıkın",
   "ferry": "feribota binin",
   "stairs_up": "merdivenlerden çıkın",
   "stairs_down": "merdivenlerden inin",
@@ -38,6 +39,8 @@
   "in": "{distance} sonra {act}",
   "then": "{act}, ardından {next}",
   "go_on": "devam edin",
+  "continue_on": "{street} üzerinde {distance} devam edin",
+  "continue": "{distance} devam edin",
   "stop": "durağınıza vardınız",
   "stop_left": "durağınıza vardınız, sol tarafta",
   "stop_right": "durağınıza vardınız, sağ tarafta",
@@ -61,6 +64,16 @@
   "limit": "hız sınırı {n}",
   "slow_down": "yavaşlayın"
  },
+ "exits": [
+  "birinci",
+  "ikinci",
+  "üçüncü",
+  "dördüncü",
+  "beşinci",
+  "altıncı",
+  "yedinci",
+  "sekizinci"
+ ],
  "distances": {
   "metre": {
    "other": "{n} metre"

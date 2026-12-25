@@ -26,7 +26,8 @@
   "exit_right": "die Ausfahrt rechts nehmen",
   "merge": "auf die Hauptstraße einfädeln",
   "straight": "geradeaus weiter",
-  "roundabout": "im Kreisverkehr Ausfahrt {n} nehmen",
+  "roundabout": "im Kreisverkehr die {n} Ausfahrt nehmen",
+  "exit": "die {n} Ausfahrt nehmen",
   "ferry": "die Fähre nehmen",
   "stairs_up": "die Treppe hinaufgehen",
   "stairs_down": "die Treppe hinuntergehen",
@@ -38,6 +39,8 @@
   "in": "in {distance} {act}",
   "then": "{act}, dann {next}",
   "go_on": "weiter geradeaus",
+  "continue_on": "auf {street} bleiben, weiter geht es in {distance}",
+  "continue": "der Straße folgen, weiter geht es in {distance}",
   "stop": "Zwischenstopp erreicht",
   "stop_left": "Zwischenstopp erreicht, er liegt links",
   "stop_right": "Zwischenstopp erreicht, er liegt rechts",
@@ -61,6 +64,16 @@
   "limit": "erlaubt sind {n}",
   "slow_down": "langsamer fahren"
  },
+ "exits": [
+  "erste",
+  "zweite",
+  "dritte",
+  "vierte",
+  "fünfte",
+  "sechste",
+  "siebte",
+  "achte"
+ ],
  "distances": {
   "metre": {
    "one": "{n} Meter",

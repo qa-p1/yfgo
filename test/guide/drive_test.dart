@@ -124,7 +124,7 @@ void main() {
     await settle(tester);
     expect(box.read(guideProvider)!.arrived, isTrue);
     expect(find.text('You are there'), findsOneWidget);
-    expect(Voice.kept!.first.toLowerCase(), startsWith('go '));
+    expect(Voice.kept!.first.toLowerCase(), startsWith('head '));
     expect(
       Voice.kept!.join('|').toLowerCase(),
       allOf(contains('tolstoy marg'), contains('janpath'), contains('arrived')),
@@ -177,7 +177,7 @@ void main() {
     expect(v.version, 1);
     expect(v.going.to.title, 'India Gate');
     expect(metresBetween(v.way.line.last, gate.at), lessThan(250));
-    expect(Voice.kept!.join('|').toLowerCase(), contains('new way'));
+    expect(Voice.kept!.join('|').toLowerCase(), contains('new route'));
     // How long it takes from the wrong place.
     final h = box.read(meProvider).here!;
     await tester.runAsync(() async {
@@ -273,7 +273,7 @@ void main() {
     expect(box.read(settingsProvider.notifier).get(speakerSetting), 'silent');
     await tester.tap(find.byWidgetPredicate((x) => x is YfPress && x.label == 'Speak'));
     await settle(tester);
-    expect(box.read(settingsProvider.notifier).get(speakerSetting), 'system');
+    expect(box.read(settingsProvider.notifier).get(speakerSetting), 'natural');
     await tester.tap(find.byWidgetPredicate((x) => x is YfPress && x.label == 'Close'));
     await settle(tester);
     expect(box.read(nightProvider), isFalse);
