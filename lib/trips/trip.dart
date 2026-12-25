@@ -7,6 +7,7 @@ import '../core/hours.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 
 /// A trip. Rows of `Table.trips` have `is`: `trip` for the trip itself, and `stop`, `pay`, `book`, `file` or `pack` with `trip` set to
@@ -216,7 +217,7 @@ class Trips {
   Future<YfPlace?> _facts(Spot s) async {
     if (s.id == null) return null;
     try {
-      final index = (await _ref.read(engineProvider.future)).index;
+      final index = await _ref.read(areaOnlineProvider).best(s.at);
       return await index?.place(id: s.id!, lon: s.at.$1, lat: s.at.$2);
     } on Object {
       return null; // the plan says then that the hours are not known

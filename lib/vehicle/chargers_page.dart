@@ -146,7 +146,7 @@ class _ChargersPageState extends ConsumerState<ChargersPage> with OnMap {
             icon: Ph.chargingStation,
             title: w('None found here'),
             detail: _all!.isEmpty
-                ? w('No charger is in your map within 25 km.')
+                ? w('No charger is known within 25 km.')
                 : w('There are {n}, but none of them fits what you chose.', {'n': _all!.length}),
           )
         else

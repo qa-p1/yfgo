@@ -326,7 +326,7 @@ class Tales extends Notifier<TalesView> {
     _named = b;
     _busy = true;
     try {
-      final index = (await ref.read(engineProvider.future)).index;
+      final index = await ref.read(areaOnlineProvider).best(at);
       if (index == null) return;
       final f = await inFront(index, at, b);
       if (f == null || !state.facing) return;

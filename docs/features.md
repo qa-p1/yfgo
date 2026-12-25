@@ -14,7 +14,7 @@ the "Only offline" switch on.
 - [x] **map-3 Real shadows.** Slide the time of day and see where the shade falls, today or on any date. *How:* Sun position on the device. Each building outline is moved by height divided by the tangent of the sun, and joined to its own outline. Offline. In the prototype: `tool:sun`.
 - [x] **map-4 3D mountains.** Hills rise when you tilt, with contour lines and soft shading. *How:* Height tiles (Mapterhorn) as terrain source, saved with a region when chosen. Offline, and better online.
 - [ ] **map-5 Layers.** Turn on cycle paths, trails, metro, rain, air, snow, sea marks, railways, borders or house numbers. Each one is one tap, and they stay on. *How:* Every layer is a source plus style layers in a registry, so a new one is one file. Offline, and better online. In the prototype: `sheet:layers`.
-- [ ] **map-6 Places inside buildings.** Malls, stations and airports show each floor, with a floor switch. *How:* OpenStreetMap indoor data in the map tiles of our own build; the floor switch appears from zoom 17 when there is any. Offline, and better online.
+- [x] **map-6 Places inside buildings.** Malls, stations and airports show each floor, with a floor switch. *How:* OpenStreetMap indoor data, asked for one building when its place is opened, and kept for 30 days. Online first.
 - [x] **map-7 Names in your language.** Every name in your language, in the local one, or both at once. *How:* name:xx, then name, then a letter by letter transcription made on the device. Offline. In the prototype: `sheet:looks`.
 - [x] **map-8 Bigger words.** Make map text up to twice as large without zooming. *How:* A factor on every text size of the style, tied to the system text size at first. Offline. In the prototype: `sheet:looks`.
 - [x] **map-9 Hide what you do not need.** Switch off kinds of places, such as shops or bus stops, for a quieter map. *How:* A filter on the kind of a place, kept in settings. Offline. In the prototype: `sheet:layers`.
@@ -207,8 +207,8 @@ the "Only offline" switch on.
 - [x] **trips-4 Reads your bookings.** Drop a PDF, and flight, hotel and time are in the plan. *How:* Text of the file read on the device by rules for common formats. Offline.
 - [x] **trips-5 Split the money.** Who paid what, in any currency. *How:* Local sums, rates of the day when online. Offline, and better online.
 - [x] **trips-6 Packing list.** Made from the weather, the days and what you plan to do. *How:* Rules and the forecast. Offline, and better online.
-- [ ] **trips-7 Trip as a film.** A short film that flies along your trip with your photos. *How:* The map is drawn frame by frame and written as a video on the device. Offline. In the prototype: `tool:film`.
-- [ ] **trips-8 Trip as a book.** A PDF with maps, days and photos, ready to print. *How:* Pages made on the device. Offline.
+- [x] **trips-7 Trip as a film.** A short film that flies along your trip with your photos. *How:* The map of the app flies along the days. A recording of the screen makes a video of it. Offline. In the prototype: `tool:film`.
+- [x] **trips-8 Trip as a book.** A PDF with maps, days and photos, ready to print. *How:* Pages made on the device. Offline.
 - [x] **trips-9 Good to know.** Plug, water, tipping, emergency numbers, holidays and money of the country. *How:* Wikidata and Wikivoyage, packed with a region. Offline. In the prototype: `sheet:country`.
 - [x] **trips-10 Travel together.** Everyone sees and changes the same plan. *How:* Direct link between devices. Online.
 
@@ -250,7 +250,7 @@ the "Only offline" switch on.
 
 ## sky: Sky and air
 
-- [ ] **sky-1 Rain radar.** Rain of the last two hours and the next one, moving over the map. *How:* RainViewer pictures. Online. In the prototype: `tool:rain`.
+- [x] **sky-1 Rain radar.** Rain of the last two hours, moving over the map. *How:* RainViewer pictures. Online. In the prototype: `tool:rain`.
 - [x] **sky-2 Weather anywhere.** Tap any point: now, today and ten days. *How:* MET Norway and Open-Meteo. Online. In the prototype: `here`.
 - [ ] **sky-3 Air quality.** Fine dust by hour, and routes with cleaner air. *How:* Open-Meteo air quality, and distance from large roads. Online. In the prototype: `sheet:layers`.
 - [x] **sky-4 Sun and moon.** Rise, set, golden hour and the exact line where the sun goes down. *How:* Worked out on the device. Offline. In the prototype: `tool:sun`.

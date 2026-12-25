@@ -103,7 +103,10 @@ class _RainPageState extends ConsumerState<RainPage> with OnMap {
     try {
       final asked = <Point, Future<Forecast>>{};
       for (final x in points) {
-        asked[weatherAt(x.at)] ??= ref.read(weatherProvider(weatherAt(x.at)).future);
+        final of = weatherProvider(weatherAt(x.at));
+        // Another page may still hold the failure of before.
+        if (!asked.containsKey(weatherAt(x.at)) && ref.read(of).hasError) ref.invalidate(of);
+        asked[weatherAt(x.at)] ??= ref.read(of.future);
       }
       final all = <Point, Forecast>{for (final e in asked.entries) e.key: await e.value};
       if (!mounted) return;

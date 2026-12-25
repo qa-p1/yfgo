@@ -11,6 +11,7 @@ import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
+import 'area_online.dart';
 import 'regions.dart';
 
 /// The plugs that yfgo knows, with the names people use.
@@ -98,7 +99,7 @@ class Chargers {
 
   /// The nearest ones: from the saved map, and from Open Charge Map when the person has a key.
   Future<List<Charger>> near(Point at, {double within = 10000, int most = 40}) async {
-    final index = (await ref.read(engineProvider.future)).index;
+    final index = await ref.read(areaOnlineProvider).best(at);
     final own = [
       for (final n
           in await index?.near(

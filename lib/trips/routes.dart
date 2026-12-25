@@ -10,6 +10,7 @@ import 'money_page.dart';
 import 'new_page.dart';
 import 'pack_page.dart';
 import 'stop_page.dart';
+import 'story_page.dart';
 import 'trips_page.dart';
 
 /// The pages, tools and settings of this folder. What a page is about comes with it; opened without that, the plan is shown.
@@ -39,6 +40,14 @@ final tripsPart = PartOfApp(
       return x is (String, String) ? PayPage(trip: x.$1, id: x.$2) : const TripsPage();
     }),
     yfRoute('/trips/pack', (context, s) => s.extra is String ? PackPage(trip: s.extra! as String) : const TripsPage()),
+    yfRoute(
+      '/trips/film',
+      (context, s) => s.extra is String ? TripFilmPage(trip: s.extra! as String) : const TripsPage(),
+    ),
+    yfRoute(
+      '/trips/paper',
+      (context, s) => s.extra is String ? TripPaperPage(trip: s.extra! as String) : const TripsPage(),
+    ),
     yfRoute('/trips/country', (context, s) => CountryPage(at: s.extra is Spot ? (s.extra! as Spot).at : null)),
   ],
   entries: const [
@@ -48,7 +57,7 @@ final tripsPart = PartOfApp(
       '/trips',
       words: 'plan holiday travel days itinerary route bookings money split packing vacation fill my day',
       kind: EntryKind.page,
-      features: ['trips-1', 'trips-2', 'trips-3', 'trips-4', 'trips-5', 'trips-6'],
+      features: ['trips-1', 'trips-2', 'trips-3', 'trips-4', 'trips-5', 'trips-6', 'trips-7', 'trips-8'],
       order: 4,
     ),
     Entry(

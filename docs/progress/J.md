@@ -12,7 +12,6 @@ What was done for trips.
 - **Bookings** are read by `read_booking.dart` from the words of a PDF, a pass, a mail, a calendar file or a picture. The person sees what was read
   before it counts. The texts of the tests are made after real ones, with other names. No real ticket was read yet.
 - **Tests:** `test/trips`.
-- **Not done:** film, book, travel together.
 
 ## Bring, give and draw, 25 December 2026
 
@@ -22,3 +21,12 @@ What was done for trips.
   first, then at Photon, one a second. With no answer the cell stays.
 - **Many rows at once** go through `Db.together` and `YourPlaces.bring`: one transaction, and whoever listens hears once.
 - **Tests:** `test/saved/import_test.dart`.
+
+## Film and book, 25 December 2026
+
+- **Where:** `lib/trips/story.dart` (days as chapters), `story_page.dart` (`/trips/film`, `/trips/paper`), `paper.dart`, `lib/world/film.dart`,
+  `film_page.dart`, `pdf_pages.dart`.
+- **The film** runs on the map of the app itself, half a minute for a day, and rests where a photo is. It is not written as a video file: the phones have
+  no free encoder that every system brings. Recording the screen gives one, and the page says so.
+- **The book** is a PDF of A4 pages drawn as pictures with 150 dots for an inch, so any script looks right. Each page is packed before the next.
+- **Tests:** `test/trips/story_test.dart`.

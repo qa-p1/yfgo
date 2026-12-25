@@ -3,6 +3,9 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/entries.dart';
 import '../core/page.dart';
 import '../core/spot.dart';
+import '../map/ui/gone_page.dart';
+import '../world/film.dart';
+import '../world/film_page.dart';
 import 'bike_page.dart';
 import 'bikes_page.dart';
 import 'kept_page.dart';
@@ -18,6 +21,13 @@ final bikePart = PartOfApp(
     yfRoute('/bikes', (context, state) => BikesPage(around: state.given<Spot>())),
     yfRoute('/record', (context, state) => const RecordPage()),
     yfRoute('/record/kept', (context, state) => KeptPage(id: state.given<String>() ?? '')),
+    yfRoute(
+      '/film',
+      (context, state) => switch (state.given<Film>()) {
+        final f? => FilmPage(film: f),
+        _ => const GonePage(),
+      },
+    ),
     yfRoute('/sensors', (context, state) => const SensorsPage()),
   ],
   entries: const [

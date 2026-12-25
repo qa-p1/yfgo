@@ -13,6 +13,7 @@ import '../core/spot.dart';
 import '../core/tell.dart';
 import '../core/words/words.dart';
 import '../map/kinds.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 
 /// "When I pass any pharmacy, remind me of plasters." One row of `Table.alerts` with `is: remind`: `words`, and `kind` or `spot`,
@@ -112,7 +113,7 @@ class RemindWatch {
       for (final r in _on)
         if (r.spot == null) r.kind,
     };
-    final index = kinds.isEmpty ? null : (await _ref.read(engineProvider.future)).index;
+    final index = kinds.isEmpty ? null : await _ref.read(areaOnlineProvider).best(me);
     final near = <String, List<Spot>>{};
     for (final k in kinds) {
       final l = await index?.near(

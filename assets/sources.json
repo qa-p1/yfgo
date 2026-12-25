@@ -490,6 +490,20 @@
   "atOnce": 2
  },
  {
+  "name": "Overpass",
+  "hosts": [
+   "overpass.private.coffee",
+   "overpass-api.de",
+   "maps.mail.ru"
+  ],
+  "what": "Floors and rooms inside malls, stations and airports",
+  "licence": "ODbL 1.0",
+  "link": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+  "credit": "© OpenStreetMap",
+  "gap": 2000,
+  "atOnce": 1
+ },
+ {
   "name": "Fuel prices",
   "hosts": [
    "creativecommons.tankerkoenig.de",

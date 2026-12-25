@@ -20,6 +20,7 @@ import '../map/geo.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../place/place.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
 import 'rounds.dart';
@@ -83,7 +84,7 @@ class _RoundPageState extends ConsumerState<RoundPage> with OnMap {
         _busy = false;
       });
       redraw();
-      final index = (await ref.read(engineProvider.future)).index;
+      final index = await ref.read(areaOnlineProvider).best(way.line.first);
       final l = index == null ? const <(YfPlace, double)>[] : await passed(index, way);
       if (!mounted || _way != way) return;
       setState(() => _see = l);

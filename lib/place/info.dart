@@ -11,6 +11,7 @@ import '../core/log.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
 import '../map/kinds.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import '../world/tile_at.dart';
 
@@ -54,7 +55,8 @@ const _nowhere = YfAddress(house: '', street: '', area: '', city: '', country: '
 
 /// All facts of a place: from the index by its number, or by its name right there.
 final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, spot) async {
-  final e = await ref.watch(engineProvider.future), index = e.index;
+  final online = ref.read(areaOnlineProvider), engine = ref.watch(engineProvider.future);
+  final index = await online.best(spot.at), e = await engine;
   if (index == null) return PlaceInfo(spot: spot, address: _nowhere);
   final (lon, lat) = spot.at;
   YfPlace? about = spot.about;

@@ -15,6 +15,7 @@ import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/words/words.dart';
+import 'area_online.dart';
 import 'regions.dart';
 
 /// `time`, `changes`, `walking` or `price`.
@@ -498,7 +499,7 @@ class RideFinder {
   /// The entrance and the exit that are nearest to where the person comes from and goes to, by the gates of the saved map. A
   /// gate that somebody named already stays.
   Future<Ride> doors(Ride r, Point from, Point to) async {
-    final index = (await ref.read(engineProvider.future)).index;
+    final index = await ref.read(areaOnlineProvider).best(from);
     if (index == null || r.rides.isEmpty) return r;
     final parts = [...r.parts];
     Future<void> door(int i, RideStop at, Point toward) async {

@@ -29,6 +29,7 @@ import '../core/words/words.dart';
 import '../core/yours.dart';
 import '../map/kinds.dart';
 import '../map/ui/place_row.dart';
+import '../world/area_online.dart';
 import '../world/buildings.dart';
 import '../world/regions.dart';
 import 'best_time.dart';
@@ -104,7 +105,7 @@ class LateCard extends ConsumerWidget {
 /// The nearest place of the same kind that is open at a moment, and an hour longer.
 final openInsteadProvider = FutureProvider.autoDispose.family<YfNear?, (Spot, int)>((ref, ask) async {
   final (s, at) = ask;
-  final index = (await ref.watch(engineProvider.future)).index;
+  final index = await ref.read(areaOnlineProvider).best(s.at);
   if (index == null) return null;
   final l = await index.near(
     lon: s.at.$1,
@@ -707,7 +708,8 @@ class Similar {
 /// Same kind, and shared facts, by walking time. Around a point: whatever is right there.
 final similarProvider = FutureProvider.autoDispose.family<List<Similar>, (Spot, bool)>((ref, ask) async {
   final (s, point) = ask;
-  final e = await ref.watch(engineProvider.future), index = e.index;
+  final online = ref.read(areaOnlineProvider), engine = ref.watch(engineProvider.future);
+  final index = Kinds.of(s.kind).group == 'area' ? null : await online.best(s.at), e = await engine;
   if (index == null || Kinds.of(s.kind).group == 'area') return const [];
   final l = await index.near(
     lon: s.at.$1,

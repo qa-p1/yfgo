@@ -11,6 +11,7 @@ import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/ui/place_row.dart';
 import '../search/search.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import 'legs.dart';
 import 'plan.dart';
@@ -53,7 +54,7 @@ class _FillPageState extends ConsumerState<FillPage> {
     final s = ref.read(settingsProvider.notifier), all = ref.read(trips), out = leaver(context);
     final midnight = t.midnight(widget.day), end = midnight + s.get(_back) * 60;
     try {
-      final index = (await ref.read(engineProvider.future)).index;
+      final index = await ref.read(areaOnlineProvider).best(from.at);
       final kinds = kindsToFill(s.get(_liked).toSet());
       final near = <YfNear>[];
       // The known sights of a whole city, and food close to where one is.

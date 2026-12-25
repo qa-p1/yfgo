@@ -5,6 +5,7 @@ import '../core/page.dart';
 import '../core/spot.dart';
 import 'cool_page.dart';
 import 'planes_page.dart';
+import 'radar_page.dart';
 import 'sunset_page.dart';
 import 'tonight_page.dart';
 import 'warnings_page.dart';
@@ -14,6 +15,7 @@ import 'weather_page.dart';
 final skyPart = PartOfApp(
   routes: [
     yfRoute('/weather', (context, s) => WeatherPage(spot: s.given<Spot>())),
+    yfRoute('/radar', (context, s) => const RadarPage()),
     yfRoute('/warnings', (context, s) => const WarningsPage()),
     yfRoute('/planes', (context, s) => const PlanesPage()),
     yfRoute('/tonight', (context, s) => const TonightPage()),
@@ -22,6 +24,14 @@ final skyPart = PartOfApp(
   ],
   over: const [WeatherOnMap()],
   entries: const [
+    Entry(
+      'Rain radar',
+      Ph.cloudRain,
+      '/radar',
+      words: 'rain clouds storm monsoon weather map moving snow',
+      order: 11,
+      features: ['sky-1'],
+    ),
     Entry(
       'Weather',
       Ph.cloudSun,

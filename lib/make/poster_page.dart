@@ -21,6 +21,7 @@ import '../map/hands.dart';
 import '../map/looks/look.dart';
 import '../map/on_map.dart';
 import '../map/yf_map.dart' show ownLook;
+import '../world/area_online.dart';
 import '../world/files.dart';
 import '../world/regions.dart';
 import '../world/drawing.dart';
@@ -104,7 +105,7 @@ class _PosterPageState extends ConsumerState<PosterPage> with OnMap {
         '${lat.abs().toStringAsFixed(4)}° ${lat < 0 ? 'S' : 'N'}, ${lon.abs().toStringAsFixed(4)}° ${lon < 0 ? 'W' : 'E'}';
     if (_title.text.isNotEmpty || widget.party) return;
     try {
-      final index = (await ref.read(engineProvider.future)).index;
+      final index = await ref.read(areaOnlineProvider).best(_at);
       final a = await index?.at(lon: lon, lat: lat);
       if (mounted && a != null && _title.text.isEmpty)
         setState(() => _title.text = a.city.isNotEmpty ? a.city : a.area);

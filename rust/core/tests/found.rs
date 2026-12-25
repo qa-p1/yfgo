@@ -174,3 +174,31 @@ fn near_comes_before_far_and_what_everybody_knows_is_not_hidden() {
     let a = find("book land");
     assert!(a.near.is_empty() && a.far.is_empty() && a.lead.is_none(), "{:?}", a.far);
 }
+
+#[test]
+fn a_station_and_the_sight_beside_it_with_its_name_are_one() {
+    let to = std::env::temp_dir().join(format!("yfgo-found-twin-{}.yfs", std::process::id()));
+    let at = |m: f64| (DELHI.0, DELHI.1 + m / 111_320.0);
+    for turned in [false, true] {
+        let mut b = Builder::new(&to).unwrap();
+        for (k, kind, m) in [
+            ("a", if turned { "sight" } else { "train" }, 5.0),
+            ("b", if turned { "train" } else { "sight" }, 40.0),
+            ("c", "sight", 900.0),
+        ] {
+            b.put(&Place {
+                id: other_id(k),
+                ..Place::new("Old Central Station", kind, at(m))
+            })
+            .unwrap();
+        }
+        b.finish(0, &Stop::new()).unwrap();
+        let i = Index::open(std::slice::from_ref(&to)).unwrap();
+        let a = i.find(&ask("old central station", DELHI), &Stop::new());
+        let l: Vec<_> = a.lead.iter().chain(&a.near).map(|h| yfgo_core::search::kinds().about(h.place.kind).id.as_str()).collect();
+        assert_eq!(l.iter().filter(|k| **k == "train").count(), 1, "{l:?}");
+        assert!(l.first() == Some(&"train"), "{l:?}");
+        assert!(l.iter().filter(|k| **k == "sight").count() <= 1, "{l:?}");
+    }
+    std::fs::remove_file(&to).ok();
+}

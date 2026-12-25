@@ -23,6 +23,7 @@ import '../directions/directions.dart';
 import '../map/geo.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 
 /// What somebody may need at once, always in the same order.
@@ -126,23 +127,38 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
     final me = _from ?? hands.middle;
     _for = me;
     try {
-      final l = await nearestHelp(await ref.read(engineProvider.future), me, _run);
-      if (!mounted) return;
-      setState(() {
-        _all = l;
-        _failure = null;
-      });
-      redraw();
-      if (onTop) {
-        await hands.fit([
-          me,
-          for (final h in l)
-            if (h.place != null && h.seconds < 1500) (h.place!.lon, h.place!.lat),
-        ], most: 16);
+      // What is on the device answers at once. Where nothing is saved, the places and streets around are loaded.
+      final online = ref.read(areaOnlineProvider);
+      if (_all == null) {
+        final e = await ref.read(engineProvider.future);
+        if (e.covers(me)) await _show(e, me);
       }
+      await Future.wait([
+        online.best(me),
+        online.roads([me]).timeout(const Duration(seconds: 15), onTimeout: () => false),
+      ]);
+      if (!mounted) return;
+      await _show(await ref.read(engineProvider.future), me);
     } on Object catch (x) {
       final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);
+    }
+  }
+
+  Future<void> _show(Engine e, Point me) async {
+    final l = await nearestHelp(e, me, _run);
+    if (!mounted) return;
+    setState(() {
+      _all = l;
+      _failure = null;
+    });
+    redraw();
+    if (onTop) {
+      await hands.fit([
+        me,
+        for (final h in l)
+          if (h.place != null && h.seconds < 1500) (h.place!.lon, h.place!.lat),
+      ], most: 16);
     }
   }
 
@@ -202,7 +218,7 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
                   ? PlainRow(
                       lead: KindBadge(helpKinds[i].$1.first),
                       title: PlainRow.titleText(context, w(h.title)),
-                      under: PlainRow.underText(context, w('None in what is saved here')),
+                      under: PlainRow.underText(context, w('None is known here')),
                     )
                   : PlainRow(
                       lead: KindBadge(helpKinds[i].$1.first),

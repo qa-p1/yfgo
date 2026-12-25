@@ -37,6 +37,7 @@ import 'cards.dart';
 import 'facts.dart';
 import 'hours_sheet.dart';
 import 'info.dart';
+import 'inside_page.dart';
 import 'mine.dart';
 import 'place.dart';
 
@@ -286,6 +287,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         _chips(s, place, mine, saved, save),
         if (place != null) LateCard(spot: s, trip: trip),
         if (point) CodesCard(at: s.at) else StoryCard(spot: s),
+        if (!point) InsideCard(spot: s),
         if (!point) TravelCard(spot: s),
         if (info?.door != null)
           PlainRow(

@@ -129,13 +129,17 @@ final rainLayer = MapLayer(
 
 /// A line of time under the rain: pull it, or let it run.
 class RainTime extends ConsumerStatefulWidget {
-  const RainTime({super.key});
+  const RainTime({super.key, this.runs = false});
+
+  /// Moves by itself from the start.
+  final bool runs;
   @override
   ConsumerState<RainTime> createState() => _RainTimeState();
 }
 
 class _RainTimeState extends ConsumerState<RainTime> {
   Timer? _runs;
+  bool _began = false;
 
   @override
   void dispose() {
@@ -164,6 +168,10 @@ class _RainTimeState extends ConsumerState<RainTime> {
       error: (e, _) => Text(AppFailure.of(e).say, style: YfType.caption.copyWith(color: p.inkSoft)),
       data: (f) {
         if (f.frames.isEmpty) return const SizedBox.shrink();
+        if (widget.runs && !_began && !context.yfCalm) {
+          _began = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) => mounted && _runs == null ? _run(f) : null);
+        }
         final i = (ref.watch(rainAt) ?? rainNow(f)).clamp(0, f.frames.length - 1);
         return Row(
           children: [

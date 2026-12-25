@@ -13,6 +13,7 @@ import '../core/weather.dart';
 import '../core/words/amounts.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
 import 'trip.dart';
@@ -192,7 +193,7 @@ Future<Advice?> _hours(Ref ref, Spot to, YfPlace p, int leave, int arrive, Amoun
   }
   Spot? open;
   if (a.kind == YfAdviceKind.late_ || a.kind == YfAdviceKind.closed || a.kind == YfAdviceKind.early) {
-    final index = (await ref.read(engineProvider.future)).index;
+    final index = await ref.read(areaOnlineProvider).best((p.lon, p.lat));
     final near = await index?.near(
       lon: p.lon,
       lat: p.lat,

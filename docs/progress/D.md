@@ -60,3 +60,11 @@ What was done for driving on the Rust side. The service, the voices and the page
 - **Tests:** `test/guide` 25.
 - **Gaps:** arrows in the camera use the compass and not ARKit or ARCore, so they shake a little. The price of a car park is there only when
   OpenStreetMap has it. The time of a frame was not measured on a phone.
+
+## Inside buildings, 25 December 2026
+
+- **Where:** `lib/place/inside.dart` (asks and reads), `inside_page.dart` (the card on a place and `/inside`).
+- **The tiles** of the world files have no rooms, so the plan of one building is asked from Overpass when somebody opens a mall, a station, an airport, a
+  museum, a hospital, a university or a market. The card is there only when at least three things inside are drawn.
+- **Tried** with Berlin Central Station: 6 floors, 85 places. Many malls in India have nothing drawn yet.
+- **Tests:** `test/place/inside_test.dart`.

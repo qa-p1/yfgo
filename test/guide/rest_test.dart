@@ -265,16 +265,18 @@ void main() {
       final a = await way(tester, box, khan);
       final t = box.read(trafficProvider), s = box.read(settingsProvider.notifier);
       await tester.runAsync(() async => expect(await t.delay(a), isNull));
-      expect(net.asked, isEmpty);
+      // The places around the end of the way may be loaded: that is not traffic.
+      Iterable<FakeAsk> asked() => net.asked.where((x) => x.uri.host == 'api.tomtom.com');
+      expect(asked(), isEmpty, reason: '${net.asked.map((x) => x.uri)}');
       s.put(tomtomKey, 'mine');
       await tester.runAsync(() async => expect(await t.delay(a), 300));
-      final ask = net.asked.single;
+      final ask = asked().single;
       expect(ask.uri.queryParameters['traffic'], 'true');
       final sent = jsonDecode(utf8.decode(ask.body.takeBytes())) as Map;
       expect((sent['supportingPoints'] as List).length, greaterThan(5));
       s.put(onlyOffline, true);
       await tester.runAsync(() async => expect(await t.delay(a), isNull));
-      expect(net.asked, hasLength(1));
+      expect(asked(), hasLength(1));
     });
   });
 

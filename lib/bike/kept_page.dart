@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' hide Table;
 import 'package:yf_kit/yf_kit.dart';
 
@@ -20,6 +21,7 @@ import '../core/words/words.dart';
 import '../directions/directions.dart';
 import '../map/geo.dart';
 import '../map/on_map.dart';
+import '../world/film.dart';
 import '../world/files.dart';
 import '../world/regions.dart';
 import 'record.dart';
@@ -192,7 +194,18 @@ class _KeptPageState extends ConsumerState<KeptPage> with OnMap, Once {
     return MapPage(
       head: PageTop(
         m.day(n('when').toInt()),
-        actions: [YfIconButton(icon: Ph.trash, label: w('Remove this recording'), onTap: _remove)],
+        actions: [
+          if (_line.length > 1)
+            YfIconButton(
+              icon: Ph.filmStrip,
+              label: w('Watch it'),
+              onTap: () => context.push(
+                '/film',
+                extra: Film(_name.text.isEmpty ? w('Recording') : _name.text, [Chapter(_name.text, _line, const [])]),
+              ),
+            ),
+          YfIconButton(icon: Ph.trash, label: w('Remove this recording'), onTap: _remove),
+        ],
       ),
       children: [
         YfField(controller: _name, onPage: true, icon: Ph.pencilSimple, hint: w('Name'), onChanged: _rename),

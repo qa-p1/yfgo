@@ -19,6 +19,7 @@ import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/looks/look.dart';
 import '../map/on_map.dart';
+import '../world/area_online.dart';
 import '../world/drawing.dart';
 import '../world/files.dart';
 import '../world/regions.dart';
@@ -93,7 +94,7 @@ class _PrintPageState extends ConsumerState<PrintPage> with OnMap {
 
   Future<void> _name() async {
     try {
-      final a = await (await ref.read(engineProvider.future)).index?.at(lon: _at.$1, lat: _at.$2);
+      final a = await (await ref.read(areaOnlineProvider).best(_at))?.at(lon: _at.$1, lat: _at.$2);
       if (mounted && a != null && _title.text.isEmpty) {
         setState(() => _title.text = a.area.isNotEmpty ? a.area : a.city);
       }

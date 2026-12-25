@@ -6,6 +6,7 @@ import '../core/spot.dart';
 import '../map/ui/gone_page.dart';
 import 'cards.dart';
 import 'here_page.dart';
+import 'inside_page.dart';
 import 'place_page.dart';
 import 'scan_page.dart';
 import 'share_page.dart';
@@ -29,6 +30,7 @@ final placePart = PartOfApp(
       },
     ),
     yfRoute('/place/street', (context, s) => StreetPage(spot: s.given<Spot>() ?? _nowhere)),
+    yfRoute('/inside', (context, s) => InsidePage(spot: s.given<Spot>() ?? _nowhere)),
     yfRoute('/streets', (context, s) => const StreetHere()),
     yfRoute('/scan', (context, s) => ScanPage(give: s.uri.queryParameters['give'] == '1')),
     yfRoute('/place/photos', (context, s) {

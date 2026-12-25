@@ -9,6 +9,7 @@ import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
+import 'area_online.dart';
 import 'regions.dart';
 
 /// A station of shared bikes, or one bike that stands free. A number that is null is one that nobody tells.
@@ -141,7 +142,7 @@ class SharedBikes {
 
   Future<List<SharedBike>> _city(Point at) async {
     final client = ref.read(clientProvider), country = ref.read(settingsProvider.notifier).get(countrySetting);
-    final index = (await ref.read(engineProvider.future)).index;
+    final index = await ref.read(areaOnlineProvider).best(at);
     final towns = {
       for (final n
           in await index?.near(

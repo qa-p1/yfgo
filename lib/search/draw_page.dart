@@ -18,6 +18,7 @@ import '../map/kinds.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../place/place.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import 'near_page.dart' show wideKinds;
 
@@ -64,7 +65,7 @@ class _DrawSearchPageState extends ConsumerState<DrawSearchPage> with OnMap {
       final shape = YfShape.line(points: _line), b = shape.bounds();
       if (b == null) return;
       final mid = ((b.west + b.east) / 2, (b.south + b.north) / 2);
-      final index = (await ref.read(engineProvider.future)).index;
+      final index = await ref.read(areaOnlineProvider).best(mid);
       final kind = _kind;
       final l = await index?.near(
         lon: mid.$1,

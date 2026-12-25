@@ -65,6 +65,12 @@ class AreaOnline {
     return (await _ref.read(engineProvider.future)).index;
   }
 
+  /// The same, or what is known at all when nothing can be loaded now.
+  Future<YfIndex?> best(Point at) async {
+    final i = await index(at).timeout(const Duration(seconds: 25), onTimeout: () => null).catchError((_) => null);
+    return i ?? (await _ref.read(engineProvider.future)).index;
+  }
+
   static (int, int) _square(Point at) =>
       ((((at.$1 + 180) % 360) * 4).floor().clamp(0, 1439), ((at.$2 + 90) * 4).floor().clamp(0, 719));
   static String _idOf((int, int) s) => 'q${s.$1}_${s.$2}';

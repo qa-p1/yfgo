@@ -26,6 +26,11 @@ What changed in yfgo, newest first.
 - Send a place or a trip from one of your devices to the others with one tap. It waits there on the start page.
 - Places know much more: tips, prices and hours from travellers (Wikivoyage), plugs and power of chargers, and Instagram, Facebook, WhatsApp and
   mail where a place has them. The files of the world were made again with GeoNames, Open Charge Map and Wikivoyage in them.
+- Watch your trip as a short film that flies along each day and stops where you took photos, or make a book of it: a PDF with maps, days, notes and
+  photos.
+- Look inside stations, malls and airports: every floor, its shops and lifts, and a search over all floors.
+- Rain radar as its own page: the last two hours move over the map.
+- Nearest help, chargers and everything around you now work anywhere in the world without saving a map first.
 - Bring all your places from Google Maps with the ZIP of Google Takeout as it is, and from Organic Maps, OsmAnd and Maps.me. Lists, notes and stars
   come along. Google does not say where the places of its lists are, so yfgo works that out and looks for each one.
 - Draw lines, areas and words on the map. They stay as a layer of your own and go out as a file. Your places go out as a file, too.

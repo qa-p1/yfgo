@@ -857,6 +857,24 @@ impl Index {
             if same > 0.0 && !name.is_empty() && out.iter().any(|(o, _)| twice(o)) {
                 continue;
             }
+            // "Berlin Central Station" is a station and, a few steps away, a sight. The one that says what it is stays.
+            let bare = |o: &Cand| kinds().about(o.hot.kind).id == "sight";
+            let other = |o: &Cand| {
+                bare(o) != bare(&c)
+                    && metres(o.hot.at, c.hot.at) < 150.0
+                    && self.files[o.file].key(o.i).split('\n').next() == Some(name)
+            };
+            if !name.is_empty() && group != "area" {
+                if let Some((o, _)) = out.iter_mut().find(|(o, _)| other(o)) {
+                    if bare(o) {
+                        *o = Cand {
+                            score: o.score.max(c.score),
+                            ..c
+                        };
+                    }
+                    continue;
+                }
+            }
             // Two towns with one name are two towns, and what has no name is no chain.
             let single = name.is_empty() || matches!(group, "area" | "nature");
             if !single {

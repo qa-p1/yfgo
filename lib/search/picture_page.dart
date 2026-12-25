@@ -16,6 +16,7 @@ import '../map/geo.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../place/place.dart';
+import '../world/area_online.dart';
 import '../world/regions.dart';
 import 'finder.dart';
 import 'picture.dart';
@@ -103,9 +104,9 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _busy = true);
     try {
-      final index = (await ref.read(engineProvider.future)).index;
-      if (!mounted) return;
       final near = ref.read(meProvider).at ?? hands.middle;
+      final index = await ref.read(areaOnlineProvider).best(near);
+      if (!mounted) return;
       final f = index == null
           ? const FoundInText([])
           : await findInText(_text.text, index, near, (words) => _finder.askFor(words));
