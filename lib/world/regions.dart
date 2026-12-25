@@ -231,7 +231,12 @@ class Engine {
 }
 
 /// The small world inside the app: 60,000 known places and the map to zoom 6, as files.
-Future<(String?, String?)> smallWorld() async {
+Future<(String?, String?)> smallWorld() => _small[Folder.root.path] ??= _smallWorld();
+
+/// Copied out of the app once in each run: the engine opens again with every region.
+final Map<String, Future<(String?, String?)>> _small = {};
+
+Future<(String?, String?)> _smallWorld() async {
   final to = Folder.folder('small');
   Future<String?> put(String name) async {
     final f = File('${to.path}/$name');
