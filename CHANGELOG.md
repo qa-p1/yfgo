@@ -11,6 +11,8 @@ What changed in yfgo, newest first.
   photos on the map, "where did I eat in March?", your Google Timeline brought along, a lock, and forgetting that really forgets.
 - Outdoors: every peak you see with its name on a skyline made from the heights of the land, steep ground coloured as avalanches care about it,
   water, huts and camps near you, tides and waves, and a way to record for days on one charge.
+- Fix the map: add a missing place in three taps, correct hours from a photo of the sign, say that a road is closed or one way, or leave a note.
+  It is right on your own map at once, and OpenStreetMap is told without a login, so every map gets it.
 - Weather: a small badge on the map with the heat and the air, and a page with every hour, ten days, wind, UV and when the rain begins.
 - Share where you are with a link for a time or until you are there. It is sealed on your phone, needs no account and ends by itself.
 - Walk with me: somebody follows your way home, yfgo asks when you stand for long, and tells them when nobody answers.

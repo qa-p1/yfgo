@@ -300,12 +300,12 @@ the "Only offline" switch on.
 
 ## fix: Fix the map
 
-- [ ] **fix-1 Add a missing place.** Three taps: what, where, name. The whole world gets it. *How:* Sent to OpenStreetMap with the person's own free login. Checked before sending. Online. In the prototype: `sheet:addplace`.
-- [ ] **fix-2 Is it still here?.** One quiet question when you stand in front of something old in the data. *How:* Oldest checked places near you, at most one a day. Online.
-- [ ] **fix-3 Fix hours by photo.** Take a photo of the sign and check what it read. *How:* Text recognition on the device. Offline, and better online.
-- [ ] **fix-4 Correct a road.** One way, closed, wrong name, new speed limit. *How:* Small forms that change exactly one tag. Online. In the prototype: `sheet:addplace`.
-- [ ] **fix-5 Leave a note.** Say in words what is wrong, and somebody nearby fixes it. *How:* OpenStreetMap notes, no login needed. Online. In the prototype: `sheet:addplace`.
-- [ ] **fix-6 Seen it live.** Your change appears on your own map at once. *How:* Kept as a small layer until the next map has it. Offline, and better online.
+- [x] **fix-1 Add a missing place.** Three taps: what, where, name. The whole world gets it. *How:* Sent to OpenStreetMap with the person's own free login. Checked before sending. Online. In the prototype: `sheet:addplace`.
+- [x] **fix-2 Is it still here?.** One quiet question when you stand in front of something old in the data. *How:* Oldest checked places near you, at most one a day. Online.
+- [x] **fix-3 Fix hours by photo.** Take a photo of the sign and check what it read. *How:* Text recognition on the device. Offline, and better online.
+- [x] **fix-4 Correct a road.** One way, closed, wrong name, new speed limit. *How:* Small forms that change exactly one tag. Online. In the prototype: `sheet:addplace`.
+- [x] **fix-5 Leave a note.** Say in words what is wrong, and somebody nearby fixes it. *How:* OpenStreetMap notes, no login needed. Online. In the prototype: `sheet:addplace`.
+- [x] **fix-6 Seen it live.** Your change appears on your own map at once. *How:* Kept as a small layer until the next map has it. Offline, and better online.
 
 ## safe: Safety and access
 

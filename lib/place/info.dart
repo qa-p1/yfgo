@@ -6,6 +6,7 @@ import '../core/bridge/api/sky.dart';
 import '../core/bridge/api/stop.dart';
 import '../core/clock.dart';
 import '../core/location.dart';
+import '../core/fixes.dart';
 import '../core/log.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
@@ -23,6 +24,7 @@ class PlaceInfo {
     this.lines = const [],
     this.door,
     this.street,
+    this.gone = false,
   });
 
   /// The place with all its facts.
@@ -43,6 +45,9 @@ class PlaceInfo {
 
   /// The street it is on.
   final YfOn? street;
+
+  /// The person said that it does not exist any more.
+  final bool gone;
 }
 
 const _nowhere = YfAddress(house: '', street: '', area: '', city: '', country: '', line: '');
@@ -69,7 +74,8 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
         .where((p) => names.contains(p.name.toLowerCase()) || p.names.any((n) => names.contains(n.$2.toLowerCase())))
         .firstOrNull;
   }
-  final full = about == null
+  final said = saidOf(ref.watch(fixesProvider), about == null ? spot : Spot.of(about));
+  final known = about == null
       ? spot
       : Spot(
           at: (about.lon, about.lat),
@@ -83,6 +89,8 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
           note: spot.note,
           source: about.source,
         );
+  // What the person corrected is right on their map at once.
+  final full = said == null ? known : fixedSpot(known, said.tags);
   final address = await index.at(lon: full.at.$1, lat: full.at.$2);
   final group = Kinds.of(full.kind).group;
   if (full.kind == 'street') {
@@ -122,6 +130,7 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
     tall: house == null || house.height == 3.2 ? null : house.height,
     door: door,
     street: street,
+    gone: said?.gone ?? false,
   );
 });
 

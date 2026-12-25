@@ -194,7 +194,8 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
             ].join(', '),
             style: YfType.caption.copyWith(color: p.inkSoft, fontSize: 14),
           ),
-          if (open != null)
+          if (info?.gone ?? false) Text(w('You said it is gone.'), style: YfType.strong.copyWith(color: p.ink)),
+          if (open != null && !(info?.gone ?? false))
             Text.rich(
               TextSpan(
                 children: [

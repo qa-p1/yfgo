@@ -16,6 +16,7 @@ import 'core/settings.dart';
 import 'core/ui/colours.dart';
 import 'core/words/words.dart';
 import 'directions/next_card.dart';
+import 'fix/here.dart';
 import 'guide/guide_service.dart';
 import 'guide/home.dart';
 import 'home_page.dart';
@@ -72,6 +73,7 @@ final appOverrides = [
       TalesRun(),
       RecordRuns(),
       RideRuns(),
+      StillHere(),
       HomeNear(),
     ],
   ),
