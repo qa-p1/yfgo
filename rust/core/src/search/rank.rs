@@ -80,6 +80,35 @@ fn mask(w: &str) -> u32 {
     })
 }
 
+/// Short forms that people type and signs do not have. What begins like the whole word is found without this list.
+const SHORT: [(&str, &str); 14] = [
+    ("hbf", "hauptbahnhof"),
+    ("bhf", "bahnhof"),
+    ("stn", "station"),
+    ("rly", "railway"),
+    ("intl", "international"),
+    ("govt", "government"),
+    ("bldg", "building"),
+    ("blvd", "boulevard"),
+    ("hwy", "highway"),
+    ("mkt", "market"),
+    ("rd", "road"),
+    ("ngr", "nagar"),
+    ("sbi", "state bank of india"),
+    ("pnb", "punjab national bank"),
+];
+
+/// The text with its short forms written out, when it has any.
+fn spelled(text: &str) -> Option<String> {
+    let whole = |w: &str| SHORT.iter().find(|s| s.0 == w).map(|s| s.1);
+    let mut any = false;
+    let l: Vec<&str> = text
+        .split(' ')
+        .map(|w| whole(w).inspect(|_| any = true).unwrap_or(w))
+        .collect();
+    any.then(|| l.join(" "))
+}
+
 struct Token {
     word: String,
     letters: usize,
@@ -98,7 +127,7 @@ pub struct Query {
     tokens: Vec<Token>,
     /// The last word may still be growing.
     open: bool,
-    /// The same in Latin letters, when it was typed in others.
+    /// The same in Latin letters, when it was typed in others, or with its short forms written out.
     latin: Option<Box<Query>>,
     /// "rajiv chowk metro": the words without the kind, and the kinds that are meant.
     kinded: Option<Box<(Query, Vec<Kind>)>>,
@@ -138,6 +167,8 @@ impl Query {
         let l = latin(&q.text);
         if l != q.text {
             q.latin = Some(Box::new(Self::of(l.into_owned(), open, true)));
+        } else if let Some(whole) = spelled(&q.text) {
+            q.latin = Some(Box::new(Self::of(whole, open, false)));
         }
         q
     }
