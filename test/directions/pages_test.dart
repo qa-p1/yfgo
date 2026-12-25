@@ -74,6 +74,7 @@ void main() {
       extra: const DirectionsAsk(to: gate),
     );
     await until(tester, find.textContaining('Fastest', findRichText: true));
+    await tester.pump(const Duration(seconds: 4)); // timetables from far have three seconds
     expect(tester.takeException(), isNull);
   });
 

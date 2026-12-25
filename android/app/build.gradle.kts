@@ -41,6 +41,11 @@ android {
         }
     }
 
+    // The lint of this Android Gradle plugin crashes on the comments of camera_android_camerax. Our own Kotlin is small.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (System.getenv("YFGO_KEY") == null) "debug" else "own")
