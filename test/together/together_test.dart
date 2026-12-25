@@ -1,6 +1,4 @@
-import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,67 +16,7 @@ import 'package:yfgo/together/middle_page.dart';
 
 import '../app.dart';
 import '../net.dart';
-
-/// A relay of Nostr in this test: it keeps the newest of each writer and room, and tells who listens.
-class Relay {
-  final kept = <String, Map<String, Object?>>{};
-  final lines = <_Line>[];
-  bool dead = false;
-  int came = 0;
-
-  WebSocket open() {
-    if (dead) throw const SocketException('gone');
-    final l = _Line(this);
-    lines.add(l);
-    return l;
-  }
-
-  void take(_Line from, String text) {
-    final m = jsonDecode(text) as List;
-    if (m[0] == 'EVENT') {
-      came++;
-      final e = (m[1] as Map).cast<String, Object?>();
-      final room = ((e['tags']! as List).first as List)[1] as String;
-      kept['$room ${e['pubkey']}'] = e;
-      for (final l in lines) {
-        if (l.rooms.contains(room)) l.hear(['EVENT', room, e]);
-      }
-    } else if (m[0] == 'REQ') {
-      from.rooms.add('${m[1]}');
-      kept.forEach((k, e) => k.startsWith('${m[1]} ') ? from.hear(['EVENT', m[1], e]) : null);
-      from.hear(['EOSE', m[1]]);
-    } else {
-      from.rooms.remove(m[1]);
-    }
-  }
-}
-
-class _Line extends Stream<dynamic> implements WebSocket {
-  _Line(this.relay);
-  final Relay relay;
-  final rooms = <String>{};
-  final _out = StreamController<dynamic>();
-  void hear(Object x) => _out.isClosed ? null : _out.add(jsonEncode(x));
-  @override
-  Duration? pingInterval;
-  @override
-  void add(dynamic data) => relay.take(this, data as String);
-  @override
-  Future<dynamic> close([int? code, String? reason]) async {
-    relay.lines.remove(this);
-    if (!_out.isClosed) unawaited(_out.close());
-  }
-
-  @override
-  StreamSubscription<dynamic> listen(
-    void Function(dynamic)? onData, {
-    Function? onError,
-    void Function()? onDone,
-    bool? cancelOnError,
-  }) => _out.stream.listen(onData, onError: onError, onDone: onDone, cancelOnError: cancelOnError);
-  @override
-  dynamic noSuchMethod(Invocation i) => null;
-}
+import '../relay.dart';
 
 /// The other person, with nothing but the link.
 class Friend {
@@ -102,7 +40,7 @@ class Friend {
       until: Clock.unix + 600,
       text: jsonEncode({'v': 1, 'w': writer, 't': Clock.unix, ...what}),
     )!;
-    relay.take(_Line(relay), '["EVENT",$e]');
+    relay.take(RelayLine(relay), '["EVENT",$e]');
   }
 }
 

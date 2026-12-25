@@ -8,6 +8,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/hours.dart';
+import '../core/link/same.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/ui/fact_pill.dart';
@@ -178,6 +179,12 @@ class _TripsPageState extends ConsumerState<TripsPage> with OnMap {
                 label: w('Change {name}', {'name': t.name}),
                 onTap: () => context.push('/trips/new', extra: t.id),
               ),
+              if (hasPage(ref, '/same'))
+                YfIconButton(
+                  icon: Ph.usersThree,
+                  label: w('Travel together'),
+                  onTap: () => context.push('/same', extra: (SameWhat.trip, t.id, t.name)),
+                ),
               YfIconButton(icon: Ph.plus, label: w('Plan a trip'), onTap: () => context.push('/trips/new')),
             ],
           ),

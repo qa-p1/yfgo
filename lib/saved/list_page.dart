@@ -6,6 +6,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/db/db.dart' show dbProvider;
 import '../core/entries.dart';
 import '../core/leave.dart';
+import '../core/link/same.dart';
 import '../core/lists.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -131,7 +132,15 @@ class _ListPageState extends ConsumerState<ListPage> with Once {
     return MapPage(
       head: PageTop(
         _id == null ? w('New list') : w('Change the list'),
-        actions: [if (l != null) YfIconButton(icon: Ph.trash, label: w('Remove this list'), onTap: _remove)],
+        actions: [
+          if (l != null && !_smart && hasPage(ref, '/same'))
+            YfIconButton(
+              icon: Ph.usersThree,
+              label: w('Fill it together'),
+              onTap: () => context.push('/same', extra: (SameWhat.list, l.id, _name.text.trim())),
+            ),
+          if (l != null) YfIconButton(icon: Ph.trash, label: w('Remove this list'), onTap: _remove),
+        ],
       ),
       bottom: YfPrimaryButton(label: _id == null ? w('Make the list') : w('Keep it'), icon: Ph.check, onTap: _keep),
       children: [

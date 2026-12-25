@@ -193,11 +193,11 @@ the "Only offline" switch on.
 - [ ] **saved-2 Bring them from Google.** All starred places, lists and reviews from Google Takeout, and from Apple, Organic Maps, OsmAnd and Maps.me. *How:* Readers for each file. What cannot be matched is shown, not dropped. Offline. In the prototype: `sheet:import`.
 - [x] **saved-3 Been there.** Tick a place and rate it for yourself. *How:* Local library. Offline. In the prototype: `go:saved`.
 - [x] **saved-4 Reminders by place.** "When I pass any pharmacy, remind me of plasters." *How:* Fences around the nearest matching places, moved as you move. Offline. In the prototype: `tool:remind`.
-- [ ] **saved-5 Shared lists.** Fill a list with friends. No accounts. *How:* Direct link between devices, changes merge by themselves. Online.
+- [x] **saved-5 Shared lists.** Fill a list with friends. No accounts. *How:* Direct link between devices, changes merge by themselves. Online.
 - [x] **saved-6 Home, work and more.** As many as you like, each with a time it is used. *How:* Local library. Offline. In the prototype: `go:saved`.
 - [ ] **saved-7 Colour the map.** Draw lines, areas and notes on the map and keep them as your own layer. *How:* Own shapes in the library, exported as GeoJSON or KML. Offline. In the prototype: `tool:sketch`.
 - [x] **saved-8 Tags and smart lists.** "All cafes I rated 4 or more within 2 km" fills itself. *How:* A saved question to the index. Offline. In the prototype: `go:saved`.
-- [ ] **saved-9 Never lose one.** Everything can be undone for 30 days. *How:* Removed things wait in a bin. Offline.
+- [x] **saved-9 Never lose one.** Everything can be undone for 30 days. *How:* Removed things wait in a bin. Offline.
 
 ## trips: Trips
 
@@ -210,7 +210,7 @@ the "Only offline" switch on.
 - [ ] **trips-7 Trip as a film.** A short film that flies along your trip with your photos. *How:* The map is drawn frame by frame and written as a video on the device. Offline. In the prototype: `tool:film`.
 - [ ] **trips-8 Trip as a book.** A PDF with maps, days and photos, ready to print. *How:* Pages made on the device. Offline.
 - [x] **trips-9 Good to know.** Plug, water, tipping, emergency numbers, holidays and money of the country. *How:* Wikidata and Wikivoyage, packed with a region. Offline. In the prototype: `sheet:country`.
-- [ ] **trips-10 Travel together.** Everyone sees and changes the same plan. *How:* Direct link between devices. Online.
+- [x] **trips-10 Travel together.** Everyone sees and changes the same plan. *How:* Direct link between devices. Online.
 
 ## diary: Your diary
 
@@ -336,8 +336,8 @@ the "Only offline" switch on.
 - [ ] **system-4 Shortcuts and voice.** "Take me home", "where did I park". *How:* App Intents on iPhone, shortcuts on Android. Offline.
 - [ ] **system-5 Share to yfgo.** Any address or link from any app. *How:* Share target on phones, a system wide hotkey on computers. Offline.
 - [ ] **system-6 As your main map.** Opens geo: links and addresses from other apps. *How:* Registered for geo: and map links where the system allows it. Offline.
-- [ ] **system-7 Your devices, one map.** Lists, trips and diary on all your devices, with no account. *How:* Pairing by code. Changes go directly, encrypted. Offline, and better online. In the prototype: `sheet:devices`.
-- [ ] **system-8 One file backup.** Everything in one file that you own. *How:* Encrypted if you set a word, written in open formats inside. Offline. In the prototype: `sheet:devices`.
+- [x] **system-7 Your devices, one map.** Lists, trips and diary on all your devices, with no account. *How:* Pairing by code. Changes go directly, encrypted. Offline, and better online. In the prototype: `sheet:devices`.
+- [x] **system-8 One file backup.** Everything in one file that you own. *How:* Encrypted if you set a word, written in open formats inside. Offline. In the prototype: `sheet:devices`.
 
 ## private: Private and honest
 

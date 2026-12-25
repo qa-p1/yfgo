@@ -1,17 +1,26 @@
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
+import '../core/link/same.dart';
 import '../core/page.dart';
 import '../core/spot.dart';
 import 'find_page.dart';
 import 'live_page.dart';
 import 'meet_page.dart';
 import 'middle_page.dart';
+import 'same_page.dart';
 import 'share_page.dart';
 
 /// The pages, tools and settings of this folder.
 final togetherPart = PartOfApp(
   routes: [
+    yfRoute('/devices', (context, s) => SamePage(what: SameWhat.all, link: s.given<String>() ?? '')),
+    yfRoute('/same', (context, s) {
+      // A link, or a list or trip with its name.
+      if (s.given<String>() case final link?) return SamePage(what: SameWhat.all, link: link);
+      final (what, id, name) = s.given<(SameWhat, String, String)>() ?? (SameWhat.all, '', '');
+      return SamePage(what: what, id: id, name: name);
+    }),
     yfRoute('/share', (context, s) => const SharePage()),
     yfRoute('/live', (context, s) => LivePage(secret: s.given<String>() ?? '')),
     yfRoute('/live/find', (context, s) {
@@ -21,7 +30,17 @@ final togetherPart = PartOfApp(
     yfRoute('/meet', (context, s) => MeetPage(spot: s.given<Spot>())),
     yfRoute('/middle', (context, s) => const MiddlePage()),
   ],
+  // Devices, lists and trips that are the same elsewhere, from the start of the app on.
+  start: (ref) => ref.listenManual(sameProvider, (_, _) {}),
   entries: const [
+    Entry(
+      'Your devices',
+      Ph.laptop,
+      '/devices',
+      words: 'sync synchronise computer phone tablet pair connect account cloud',
+      order: 64,
+      features: ['system-7'],
+    ),
     Entry(
       'Share where I am',
       Ph.shareNetwork,

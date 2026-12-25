@@ -10,6 +10,7 @@ import 'core/fake.dart';
 import 'core/folder.dart';
 import 'core/net/sources.dart';
 import 'core/link/live.dart';
+import 'core/link/same.dart';
 import 'core/opened.dart';
 import 'core/rust.dart';
 import 'core/settings.dart';
@@ -117,6 +118,7 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
   void _opened(Opened x) {
     if (!mounted) return;
     final router = ref.read(routerProvider);
+    if (Same.read(x.text) != null) return unawaited(router.push('/same', extra: x.text));
     if (secretOf(x.text) != null) return unawaited(router.push('/live', extra: x.text));
     if (!x.isFile) {
       router.push(shortcut(x.text) ?? '/search?q=${Uri.encodeQueryComponent(x.text)}');

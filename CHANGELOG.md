@@ -16,6 +16,9 @@ What changed in yfgo, newest first.
 - Make something: a poster of any place as large as a wall (picture, PDF or SVG), a run in the shape of a heart, a star or letters, your own map
   colours from three colours or a photo, a small map for a wedding, a piece of the city for a 3D printer, a wallpaper that follows the light, and a
   map for a website as one file.
+- Your devices: places, lists, trips and tickets on all of them with one code and no account. Friends fill one list or plan one trip together.
+  All of it goes sealed.
+- Backup: everything in one file that you own, sealed with a word if you like, and what you removed comes back for 30 days.
 - Weather: a small badge on the map with the heat and the air, and a page with every hour, ten days, wind, UV and when the rain begins.
 - Share where you are with a link for a time or until you are there. It is sealed on your phone, needs no account and ends by itself.
 - Walk with me: somebody follows your way home, yfgo asks when you stand for long, and tells them when nobody answers.

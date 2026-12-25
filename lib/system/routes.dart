@@ -4,6 +4,7 @@ import '../core/entries.dart';
 import '../core/net/asked.dart';
 import '../core/page.dart';
 import 'about_page.dart';
+import 'backup_page.dart';
 import 'features_page.dart';
 import 'language_page.dart';
 import 'look_page.dart';
@@ -23,6 +24,7 @@ final systemPart = PartOfApp(
     yfRoute('/look', (context, s) => const LookPage()),
     yfRoute('/units', (context, s) => const UnitsOfPage()),
     yfRoute('/language', (context, s) => const LanguagePage()),
+    yfRoute('/backup', (context, s) => const BackupPage()),
     yfRoute('/about', (context, s) => const AboutPage()),
   ],
   entries: const [
@@ -67,6 +69,15 @@ final systemPart = PartOfApp(
       words: 'language hindi punjabi tamil english spanish french german words',
       kind: EntryKind.setting,
       order: 62,
+    ),
+    Entry(
+      'Backup',
+      Ph.fileLock,
+      '/backup',
+      words: 'save export restore file zip undo removed bin deleted bring back lost trash',
+      kind: EntryKind.setting,
+      features: ['system-8', 'saved-9'],
+      order: 63,
     ),
     Entry(
       'About yfgo',

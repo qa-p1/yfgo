@@ -22,6 +22,9 @@ class Relays {
   /// Room and who listens there.
   final Map<String, void Function(String event)> _rooms = {};
 
+  /// Several rooms that belong together are asked for at once: relays allow only a few questions at a time.
+  final Map<String, List<String>> _many = {};
+
   /// The newest message of each room, said again when a relay comes back.
   final Map<String, String> _last = {};
   final Set<String> _heard = {};
@@ -39,9 +42,16 @@ class Relays {
     _all();
   }
 
+  /// The same for several rooms under one [name].
+  void listenMany(String name, List<String> rooms, void Function(String event) to) {
+    _many[name] = rooms;
+    listen(name, to);
+  }
+
   void leave(String room) {
     _rooms.remove(room);
     _last.remove(room);
+    _many.remove(room)?.forEach(_last.remove);
     for (final s in _open.values) {
       s.add(jsonEncode(['CLOSE', room]));
     }
@@ -65,7 +75,7 @@ class Relays {
       room,
       {
         'kinds': [30078],
-        '#d': [room],
+        '#d': _many[room] ?? [room],
       },
     ]),
   );
@@ -153,6 +163,7 @@ class Relays {
   void close() {
     _gone = true;
     _rooms.clear();
+    _many.clear();
     _hang();
   }
 }
