@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yf_kit/yf_kit.dart';
+import 'package:yfgo/core/ui/colours.dart';
 import 'package:yfgo/core/bridge/api/guide.dart';
 import 'package:yfgo/core/bridge/api/route.dart';
 import 'package:yfgo/core/bridge/api/stop.dart';
@@ -283,7 +284,7 @@ void main() {
   testWidgets('lanes are said and shown', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: yfTheme(YfBrand.yfgo.light),
+        theme: lookOf(yfgoLight),
         home: Builder(
           builder: (context) => const Lanes([
             YfLane(arrows: [YfArrow.left], good: true),

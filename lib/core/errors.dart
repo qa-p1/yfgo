@@ -45,3 +45,8 @@ class AppFailure implements Exception {
 class OnlyOffline extends AppFailure {
   OnlyOffline() : super('only-offline', w('"Only offline" is on, so yfgo did not ask the internet.'));
 }
+
+/// The person switched this off in "Who yfgo talked to", so nobody was asked.
+class SwitchedOff extends AppFailure {
+  SwitchedOff() : super('switched-off', w('You switched this off, so yfgo did not ask anybody.'));
+}

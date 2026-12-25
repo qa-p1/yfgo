@@ -4,14 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:yf_kit/yf_kit.dart';
 
 import '../core/log.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/me.dart';
 import '../map/on_map.dart';
-import '../map/style.dart';
 import '../world/ways.dart';
 import 'guide_service.dart';
 
@@ -113,7 +111,7 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
     return lineOf(
       [a, ...w.line.sublist(math.min(i, j), j), b],
       {
-        if (far) ...{'c': hex(context.yf.accent), 'w': 8},
+        if (far) 'w': 8,
         // Seen from low, dots in a line become splinters. The whole way keeps them.
         if (far && w.travel == Travel.walk) 'dash': 1,
       },

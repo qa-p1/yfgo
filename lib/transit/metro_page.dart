@@ -135,7 +135,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
       ..put(
         'dots',
         collection([
-          for (final s in [?_a, ?_b]) pointAt(s.at, {'c': hex(p.accent), 'r': 9}),
+          for (final s in [?_a, ?_b]) pointAt(s.at, {'r': 9}),
         ]),
       );
   }

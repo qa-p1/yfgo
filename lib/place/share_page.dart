@@ -19,6 +19,7 @@ import '../map/ui/qr.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
 import '../map/kinds.dart';
+import '../core/ui/colours.dart';
 import '../map/looks/kind_colours.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
@@ -211,7 +212,7 @@ Future<Uint8List> placeCard(Spot s, Uint8List? map, String address) async {
     p.paint(c, Offset(x, y));
   }
 
-  final ink = YfBrand.yfgo.light.ink, soft = YfBrand.yfgo.light.inkSoft;
+  final ink = yfgoLight.ink, soft = yfgoLight.inkSoft;
   const top = high - under;
   text(s.title, 60, top + 40, YfType.headline.copyWith(fontSize: 64, color: ink));
   text(

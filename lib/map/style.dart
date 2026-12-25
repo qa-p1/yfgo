@@ -15,7 +15,7 @@ enum Names { mine, local, both }
 class StyleWish {
   const StyleWish({
     this.look = Look.calm,
-    this.accent = '#0B79B5',
+    this.accent = '#0F0F11',
     this.words = 1,
     this.names = Names.mine,
     this.language = 'en',
@@ -654,6 +654,31 @@ String mapStyle(
           ],
         },
       ),
+    // Under the way: a name must not cut a hole into it.
+    v('road-names', 'symbol', 'roads', text(c.text, 1.8), {
+      'minzoom': 12.6,
+      'filter': ['has', 'name'],
+      'layout': {
+        'symbol-placement': 'line',
+        'text-field': name,
+        'text-font': font,
+        'text-size': _zoom([12.5, 10 * big, 18, 15 * big]),
+        'text-max-angle': 32,
+        'symbol-spacing': 210,
+        // Large streets have their name first.
+        'symbol-sort-key': [
+          'match',
+          ['get', 'kind'],
+          'highway',
+          0,
+          'major_road',
+          1,
+          'minor_road',
+          3,
+          4,
+        ],
+      },
+    }),
     {
       'id': 'route-edge',
       'type': 'line',
@@ -851,30 +876,6 @@ String mapStyle(
       },
     }),
     // Over the signs: a street says where you are, so its name comes before the tenth shop.
-    v('road-names', 'symbol', 'roads', text(c.text, 1.8), {
-      'minzoom': 12.6,
-      'filter': ['has', 'name'],
-      'layout': {
-        'symbol-placement': 'line',
-        'text-field': name,
-        'text-font': font,
-        'text-size': _zoom([12.5, 10 * big, 18, 15 * big]),
-        'text-max-angle': 32,
-        'symbol-spacing': 210,
-        // Large streets have their name first.
-        'symbol-sort-key': [
-          'match',
-          ['get', 'kind'],
-          'highway',
-          0,
-          'major_road',
-          1,
-          'minor_road',
-          3,
-          4,
-        ],
-      },
-    }),
     // Places that many people know, over everything of the same size: `world/known.dart` puts them here when the map rests.
     {
       'id': 'known',
@@ -1007,7 +1008,7 @@ String mapStyle(
           ['get', 'r'],
           7,
         ],
-        'circle-stroke-color': '#ffffff',
+        'circle-stroke-color': dark ? '#121416' : '#ffffff',
         'circle-stroke-width': 2.5,
       },
     },

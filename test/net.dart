@@ -25,6 +25,7 @@ class FakeNet {
     ref.onDispose(c.close);
     return c;
   });
+  HttpClient http() => _Http(this);
   YfClient client(Directory folder) => YfClient(offline: () => offline, make: () => _Http(this), folder: folder);
 
   Future<(int, List<int>, Map<String, String>)> _answer(FakeAsk a) async {

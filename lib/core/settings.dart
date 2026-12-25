@@ -98,8 +98,8 @@ const languageSetting = Setting('words.language', 'system');
 /// `system`, `light` or `dark`.
 const themeSetting = Setting('look.theme', 'system');
 
-/// `Sky`, `Coral`, `Leaf` or `Lime`.
-const colourSetting = Setting('look.colour', 'Sky');
+/// `Black and white`, `Coral`, `Leaf` or `Lime`.
+const colourSetting = Setting('look.colour', 'Black and white');
 
 /// Empty until the person changes one: then what `Amounts.toJson` gives.
 const amountsSetting = Setting<Map<String, Object?>>('words.amounts', {});

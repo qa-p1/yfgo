@@ -81,3 +81,8 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
 - **O4, night.** Charger and Wi-Fi over night with an old region. Seen: the date of the region is new in the morning.
 - **O5, hand to hand.** Two phones in one Wi-Fi without internet, "Give it to a friend", scan. Seen: the region works on the second one.
 - **O5, card.** Android with a memory card: add its folder, move a region. Seen: the map works, and says calmly when the card is out.
+
+## Reminders by place
+
+- Make a reminder for a pharmacy, lock the phone, and walk past one. It rings within 150 m, once.
+- The same after yfgo was closed by the system.

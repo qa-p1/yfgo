@@ -184,19 +184,19 @@ the "Only offline" switch on.
 - [x] **offline-7 Pause, resume, limit.** Survives a closed app, a lost network and a full disk. *How:* Pieces are checked one by one and put in place whole. Online. In the prototype: `go:offline`.
 - [ ] **offline-8 Share a map nearby.** Give a saved region to a friend with no internet at all. *How:* Direct between two devices over Wi-Fi. Offline. In the prototype: `go:offline`.
 - [x] **offline-9 On a memory card.** Keep regions on a card or an external disk. *How:* The folder of each region can be moved. Offline.
-- [ ] **offline-10 Only offline.** One switch, and yfgo makes no connection at all. *How:* The network layer refuses everything. Every page still works or says what it lacks. Offline. In the prototype: `sheet:net`.
+- [x] **offline-10 Only offline.** One switch, and yfgo makes no connection at all. *How:* The network layer refuses everything. Every page still works or says what it lacks. Offline. In the prototype: `sheet:net`.
 - [x] **offline-11 How old is it.** Each region says the date of its data. *How:* The date is inside the file. Offline. In the prototype: `go:offline`.
 
 ## saved: Saved places
 
-- [ ] **saved-1 Lists with a face.** Want to go, loved it, for rainy days: with colour, icon and order. *How:* Local library. Offline. In the prototype: `go:saved`.
+- [x] **saved-1 Lists with a face.** Want to go, loved it, for rainy days: with colour, icon and order. *How:* Local library. Offline. In the prototype: `go:saved`.
 - [ ] **saved-2 Bring them from Google.** All starred places, lists and reviews from Google Takeout, and from Apple, Organic Maps, OsmAnd and Maps.me. *How:* Readers for each file. What cannot be matched is shown, not dropped. Offline. In the prototype: `sheet:import`.
-- [ ] **saved-3 Been there.** Tick a place and rate it for yourself. *How:* Local library. Offline. In the prototype: `go:saved`.
-- [ ] **saved-4 Reminders by place.** "When I pass any pharmacy, remind me of plasters." *How:* Fences around the nearest matching places, moved as you move. Offline. In the prototype: `tool:remind`.
+- [x] **saved-3 Been there.** Tick a place and rate it for yourself. *How:* Local library. Offline. In the prototype: `go:saved`.
+- [x] **saved-4 Reminders by place.** "When I pass any pharmacy, remind me of plasters." *How:* Fences around the nearest matching places, moved as you move. Offline. In the prototype: `tool:remind`.
 - [ ] **saved-5 Shared lists.** Fill a list with friends. No accounts. *How:* Direct link between devices, changes merge by themselves. Online.
-- [ ] **saved-6 Home, work and more.** As many as you like, each with a time it is used. *How:* Local library. Offline. In the prototype: `go:saved`.
+- [x] **saved-6 Home, work and more.** As many as you like, each with a time it is used. *How:* Local library. Offline. In the prototype: `go:saved`.
 - [ ] **saved-7 Colour the map.** Draw lines, areas and notes on the map and keep them as your own layer. *How:* Own shapes in the library, exported as GeoJSON or KML. Offline. In the prototype: `tool:sketch`.
-- [ ] **saved-8 Tags and smart lists.** "All cafes I rated 4 or more within 2 km" fills itself. *How:* A saved question to the index. Offline. In the prototype: `go:saved`.
+- [x] **saved-8 Tags and smart lists.** "All cafes I rated 4 or more within 2 km" fills itself. *How:* A saved question to the index. Offline. In the prototype: `go:saved`.
 - [ ] **saved-9 Never lose one.** Everything can be undone for 30 days. *How:* Removed things wait in a bin. Offline.
 
 ## trips: Trips
@@ -341,9 +341,9 @@ the "Only offline" switch on.
 
 ## private: Private and honest
 
-- [ ] **private-1 Who it talked to.** A live list of every server yfgo asked, how often, and what for. *How:* All connections pass one place in the code that counts them. Offline. In the prototype: `sheet:net`.
-- [ ] **private-2 No account.** Nothing to sign up for. Ever. *How:* There is no server of ours. Offline.
-- [ ] **private-3 Rounded place.** Weather and air get a place rounded to 10 km. *How:* Rounded before it leaves the device. Online. In the prototype: `sheet:net`.
+- [x] **private-1 Who it talked to.** A live list of every server yfgo asked, how often, and what for. *How:* All connections pass one place in the code that counts them. Offline. In the prototype: `sheet:net`.
+- [x] **private-2 No account.** Nothing to sign up for. Ever. *How:* There is no server of ours. Offline.
+- [x] **private-3 Rounded place.** Weather and air get a place rounded to 10 km. *How:* Rounded before it leaves the device. Online. In the prototype: `sheet:net`.
 - [x] **private-4 Where facts come from.** Tap any fact and see its source and its date. *How:* Source is stored with each fact. Offline. In the prototype: `place:India Gate`.
 - [ ] **private-5 Lock the diary.** Face or finger before the diary and home open. *How:* System lock. Offline. In the prototype: `go:diary`.
 - [x] **private-6 Says what it does not know.** No made up traffic, no guessed hours, no invented ratings. *How:* Every unknown has its own words on screen. Offline.

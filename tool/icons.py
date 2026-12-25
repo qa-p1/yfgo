@@ -54,6 +54,8 @@ def main():
     for n in (64, 128, 256, 512):
         save(rounded(draw(icon, n), 0.2), f"linux/icons/{n}.png")
     save(rounded(draw(icon, 512), 0.2), "assets/icon/icon-round.png")
+    for sign, svg in SVG.items():
+        save(draw(svg, 512).convert("RGB"), f"assets/icon/{sign}.png")
     res = "android/app/src/main/res"
     for name, k in dict(mdpi=1, hdpi=1.5, xhdpi=2, xxhdpi=3, xxxhdpi=4).items():
         for sign, svg in SVG.items():
@@ -61,10 +63,10 @@ def main():
             save(rounded(draw(svg, round(48 * k)), 0.22), f"{res}/mipmap-{name}/{s}.png")
             save(draw(wide(svg), round(108 * k)), f"{res}/mipmap-{name}/{s}_front.png")
         one = wide(icon)
-        one = re.sub(r'stroke="#0B79B5"', 'stroke="none"', one).replace("#7FD0F7", "#FFFFFF")
+        one = re.sub(r'stroke="#0F0F11"', 'stroke="none"', one)
         save(draw(one, round(108 * k)), f"{res}/mipmap-{name}/ic_launcher_one.png")
         # The small sign in the bar on top: white on nothing.
-        save(draw(re.sub(r"<rect[^>]*/>", "", re.sub(r'stroke="#0B79B5"', 'stroke="none"', icon)).replace("#7FD0F7", "#FFFFFF"),
+        save(draw(re.sub(r"<rect[^>]*/>", "", re.sub(r'stroke="#0F0F11"', 'stroke="none"', icon)),
                   round(24 * k)), f"{res}/drawable-{name}/ic_note.png")
     for sign, svg in SVG.items():
         s = "ic_launcher" if sign == "icon" else "ic_launcher_" + sign[-1]

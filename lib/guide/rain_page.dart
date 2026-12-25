@@ -141,14 +141,14 @@ class _RainPageState extends ConsumerState<RainPage> with OnMap {
               final m = widget.way.metres - l.last.metres;
               final (a, x) = widget.way.at(m + l[i - 1].metres);
               final (b, y) = widget.way.at(m + l[i].metres);
-              return lineOf([a, ...widget.way.line.sublist(math.min(x, y), y), b], {'c': hex(p.accent), 'w': 7});
+              return lineOf([a, ...widget.way.line.sublist(math.min(x, y), y), b], {'w': 7});
             }(),
       ]),
     );
     hands.put(
       'dots',
       collection([
-        for (final x in l) pointAt(x.at, {'c': hex(x.wet ? p.accent : p.inkFaint), 'r': x.wet ? 8 : 5}),
+        for (final x in l) pointAt(x.at, {if (!x.wet) 'c': hex(p.inkFaint), 'r': x.wet ? 8 : 5}),
       ]),
     );
     hands.fit(widget.way.line);

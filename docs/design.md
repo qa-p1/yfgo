@@ -16,30 +16,32 @@ accent colour means one thing: you and your way. It is used for the route, the a
 ## Setup
 
 ```dart
-MaterialApp.router(theme: yfTheme(YfBrand.yfgo.light), darkTheme: yfTheme(YfBrand.yfgo.dark));
+MaterialApp.router(theme: lookOf(yfgoLight), darkTheme: lookOf(yfgoDark));
 ```
 
 The font is Bricolage Grotesque from the kit, also on the map (made into glyph files in F5). Icons are Phosphor, from the kit.
 
 ## Colours
 
-They are in `YfBrand.yfgo`, and never written anywhere else.
+They are in `lib/core/ui/colours.dart`, the same black and white as yfvp, and never written anywhere else.
 
-- **Page** light `#EFF1F4`, dark `#12161C`. **Card** `#FFFFFF`, `#1C222B`. **Field in a card** `#F2F4F7`, `#29313C`.
-- **Text** `#151B23`, `#EDF1F6`. **Second line** `#58636F`, `#A9B4C1`. **Decoration only** `#9AA5B1`, `#616D7B`.
-  **Lines** `#DFE4E9`, `#38424F`.
-- **Accent, Sky** `#0B79B5`, `#6EC6F5`. **On it** `#FFFFFF`, `#00293F`. **Soft** `#D5EDFA`, `#123E55`. **As text** `#075A88`,
-  `#B1E0F9`.
-- **Warning** `#94490A` on `#FFEBD2`, dark `#FFB770` on `#452C13`.
+- **Page** light `#ECEDEE`, dark `#0B0C0D`. **Card** `#FFFFFF`, `#17191B`. **Field in a card** `#F6F6F7`, `#232629`.
+- **Text** `#121416`, `#F2F4F6`. **Second line** `#55595E`, `#A8AEB4`. **Decoration only** `#8F9499`, `#6A7076`.
+  **Lines** `#D9DCDF`, `#30343A`.
+- **Accent, black and white** `#16181B`, `#F2F4F6`. **On it** `#FFFFFF`, `#121416`. **Soft** `#E2E5E8`, `#33383D`. **As text** the
+  accent itself.
+- **Warning** `#9A4600` on `#FFE7CE`, dark `#FFB36B` on `#472A12`.
 
-Sky is the colour of yfgo and what everybody sees at first. "Colours and icon" also offers these three, as the person's own choice:
+Black and white is how yfgo looks at first, so the map is the only colour there is. "Colours and icon" also offers these three,
+which change only the accent, as the person's own choice:
 
 - **Coral** accent `#D93A22` / `#FF7F69`, on it `#FFFFFF` / `#3B0C03`, soft `#FFE3DD` / `#54201A`, text `#AC2A15` / `#FFB9AC`.
 - **Leaf** `#0C7A4B` / `#5DD69A`, `#FFFFFF` / `#00301A`, `#D3F1E0` / `#134331`, `#075C37` / `#A5ECC8`.
 - **Lime** `#1A2410` / `#CFF24F`, `#D8FA62` / `#1C2700`, `#E3F6A5` / `#36451A`, `#40540A` / `#DDF58F`.
 
-Water on the map is much paler than the way, and the way always has a white edge (dark in the dark looks), so the two blues are never
-mixed up. The map's own colours are in `prototype/source/mapstyle.js`, one list for each of the eight looks. Move them to
+The way and the point where you are follow the map, not the pages: black with a white edge on a light look, white with a dark edge on
+a dark one. Names of streets are drawn under the way, so they never cut a hole into it. After sunset the pages turn dark together with
+the map, unless the person chose light or dark. The map's own colours are in `prototype/source/mapstyle.js`, one list for each of the eight looks. Move them to
 `lib/map/looks/` as they are.
 
 ## The icon

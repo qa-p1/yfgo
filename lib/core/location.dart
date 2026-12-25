@@ -34,8 +34,9 @@ class Here {
 /// Why there is no location, each with its own calm words on screen.
 enum NoHere { none, notAsked, refused, refusedForGood, off, notHere }
 
-/// How often the location is needed. The sensor sleeps when nobody needs it.
-enum Need { rest, map, move, guide }
+/// How often the location is needed. The sensor sleeps when nobody needs it. [quiet] goes on with the screen off and takes the
+/// least: the diary and reminders by place.
+enum Need { rest, quiet, map, move, guide }
 
 class Me {
   const Me({this.here, this.no = NoHere.notAsked, this.compass = -1});
@@ -63,6 +64,7 @@ class MeNow extends Notifier<Me> {
   Timer? _drive;
   final Map<Object, Need> _needs = {};
   Need _now = Need.rest;
+  bool _away = false;
 
   /// `YFGO_AT=lat,lon` stands the app at a place, `YFGO_DRIVE=file.gpx` moves it along a file.
   static String? get _at => Platform.environment['YFGO_AT'];
@@ -115,8 +117,10 @@ class MeNow extends Notifier<Me> {
 
   void _change() {
     final most = _needs.values.fold(Need.rest, (a, b) => b.index > a.index ? b : a);
-    if (most == _now) return;
+    final away = _needs.containsValue(Need.quiet) || most == Need.guide;
+    if (most == _now && away == _away) return;
     _now = most;
+    _away = away;
     if (!played && state.no == NoHere.none) _listen();
   }
 
@@ -148,7 +152,7 @@ class MeNow extends Notifier<Me> {
     }
     state = state.copy(no: no);
     if (no == NoHere.none) {
-      if (_now == Need.rest) _now = Need.map;
+      if (_now.index < Need.map.index) _now = Need.map;
       _listen();
     }
     return no;
@@ -167,6 +171,7 @@ class MeNow extends Notifier<Me> {
       return;
     }
     final (accuracy, metres, every) = switch (_now) {
+      Need.quiet => (LocationAccuracy.medium, 60, 40),
       Need.map => (LocationAccuracy.high, 4, 3),
       Need.move => (LocationAccuracy.high, 3, 2),
       _ => (LocationAccuracy.bestForNavigation, 0, 1),
@@ -183,8 +188,8 @@ class MeNow extends Notifier<Me> {
         accuracy: accuracy,
         distanceFilter: metres,
         activityType: _now == Need.guide ? ActivityType.automotiveNavigation : ActivityType.other,
-        pauseLocationUpdatesAutomatically: _now == Need.map,
-        allowBackgroundLocationUpdates: _now == Need.guide && Platform.isIOS,
+        pauseLocationUpdatesAutomatically: _now == Need.map && !_away,
+        allowBackgroundLocationUpdates: _away && Platform.isIOS,
         showBackgroundLocationIndicator: _now == Need.guide,
       );
     } else {

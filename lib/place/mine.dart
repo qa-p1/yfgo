@@ -2,13 +2,16 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/db/db.dart' show Db;
+import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/lists.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
@@ -78,11 +81,24 @@ class _MineCardState extends ConsumerState<MineCard> {
       }
     }
     final phone = Platform.isAndroid || Platform.isIOS;
+    final said = [
+      if (mine != null && mine.rating > 0) wn(mine.rating, '{n} star from you', '{n} stars from you'),
+      for (final l in ref.watch(listsProvider))
+        if (mine?.lists.contains(l.id) ?? false) l.name,
+      for (final t in mine?.tags ?? const <String>[]) '#$t',
+    ].join(', ');
     return YfCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
         children: [
+          if (hasPage(ref, '/saved/choose'))
+            PlainRow(
+              lead: const YfBadge(Ph.listPlus),
+              title: PlainRow.titleText(context, w('Lists, stars and tags')),
+              under: said.isEmpty ? null : PlainRow.underText(context, said),
+              onTap: () => context.push('/saved/choose', extra: widget.spot),
+            ),
           Text(w('Your note'), style: YfType.strong.copyWith(color: context.yf.ink)),
           YfField(
             controller: _note,

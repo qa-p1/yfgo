@@ -73,12 +73,16 @@ class SunDown extends Notifier<bool> {
   }
 }
 
+/// After sunset the map and all pages turn dark together, unless the person chose light or dark themselves.
+bool eveningNow(WidgetRef ref) =>
+    ref.watch(setting(themeSetting)) == 'system' && ref.watch(setting(nightByItself)) && ref.watch(sunDownProvider);
+
 /// The look a style is made from now.
 Look lookNow(WidgetRef ref, bool dark) {
   final page = ref.watch(pageLook), name = page.isEmpty ? ref.watch(setting(lookSetting)) : page;
   final chosen = ref.watch(hourProvider);
   if (ref.watch(setting(nightByItself)) &&
-      (chosen == null ? dark || ref.watch(sunDownProvider) : !chosen) &&
+      (chosen == null ? dark || eveningNow(ref) : !chosen) &&
       const {'Calm', 'Bright', 'Paper', 'Metro'}.contains(name))
     return Look.night;
   if (name == 'Own') {
@@ -215,9 +219,12 @@ class _YfMapState extends ConsumerState<YfMap> {
     if (YfMap.plain) hands.plain = MediaQuery.sizeOf(context);
     if (YfMap.plain) return ColoredBox(color: colourOf(lookNow(ref, p.isDark).land));
     final names = ref.watch(setting(namesSetting));
+    final look = widget.look ?? lookNow(ref, p.isDark);
+    // The way and you are black on a light map and white on a dark one, whatever the pages look like.
+    final both = coloursOf(ref.watch(setting(colourSetting))), own = look.dark ? both.$2 : both.$1;
     final wish = StyleWish(
-      look: widget.look ?? lookNow(ref, p.isDark),
-      accent: hex(p.accent),
+      look: look,
+      accent: hex(own.accent),
       words: ref.watch(setting(wordsSetting)) * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.6),
       names: Names.values.firstWhere((n) => n.name == names, orElse: () => Names.mine),
       language: Words.language,
@@ -231,8 +238,8 @@ class _YfMapState extends ConsumerState<YfMap> {
       colourBlind: ref.watch(setting(eyesSetting)),
     );
     ref.watch(piecesProvider);
-    Signs.accent = p.accent;
-    Signs.onAccent = p.onAccent;
+    Signs.accent = own.accent;
+    Signs.onAccent = own.onAccent;
     // A new style is made only when a wish changed. What pages draw goes straight to the map.
     if (_wish != wish || _made == null) {
       _wish = wish;

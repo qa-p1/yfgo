@@ -76,8 +76,14 @@ class Asked {
   int last = 0;
 }
 
+/// What the person switched off in "Who yfgo talked to", by the names of [Why].
+const netOff = Setting<List<String>>('net.off', []);
+
 final clientProvider = Provider<YfClient>((ref) {
-  final c = YfClient(offline: () => ref.read(settingsProvider.notifier).get(onlyOffline));
+  final c = YfClient(
+    offline: () => ref.read(settingsProvider.notifier).get(onlyOffline),
+    off: (why) => ref.read(settingsProvider.notifier).get(netOff).contains(why.name),
+  );
   ref.listen(settingsProvider.select((s) => Settings.read(s, onlyOffline)), (_, on) => on ? c.hangUp() : null);
   ref.onDispose(c.close);
   return c;
@@ -85,11 +91,14 @@ final clientProvider = Provider<YfClient>((ref) {
 
 /// The only way to the network.
 class YfClient {
-  YfClient({required this.offline, HttpClient Function()? make, Directory? folder, this.version = '1.0.0'})
+  YfClient({required this.offline, this.off, HttpClient Function()? make, Directory? folder, this.version = '1.0.0'})
     : _make = make ?? HttpClient.new,
       _folder = folder;
 
   final bool Function() offline;
+
+  /// Whether the person does not want anybody to be asked for this.
+  final bool Function(Why why)? off;
   final HttpClient Function() _make;
   final Directory? _folder;
   final String version;
@@ -210,6 +219,7 @@ class YfClient {
     bool follow = true,
   ]) async {
     if (offline()) throw OnlyOffline();
+    if (off?.call(why) ?? false) throw SwitchedOff();
     if (uri.scheme != 'https' && !_local(uri.host)) throw AppFailure('net', w('This address is not safe to ask.'));
     final host = uri.host;
     if (Fake.on && !_local(host)) {
@@ -305,6 +315,24 @@ class YfClient {
     _open[host] = (_open[host] ?? 1) - 1;
     final l = _waiting[host];
     if (l != null && l.isNotEmpty) l.removeAt(0).complete();
+  }
+
+  /// What was asked today before the app was closed.
+  void askedBefore(List<Asked> before) {
+    final l = [...asked.value];
+    for (final b in before) {
+      final i = l.indexWhere((a) => a.host == b.host && a.why == b.why);
+      if (i < 0) {
+        l.add(b);
+      } else {
+        l[i]
+          ..times += b.times
+          ..kept += b.kept
+          ..bytes += b.bytes;
+      }
+    }
+    _day = Clock.unix ~/ 86400;
+    asked.value = l;
   }
 
   void _note(String host, Why why, int bytes, bool kept) {

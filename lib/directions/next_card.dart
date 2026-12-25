@@ -66,6 +66,7 @@ final nextProvider = Provider.autoDispose<Next?>((ref) {
     home: ref.watch(roleProvider('home'))?.spot,
     work: ref.watch(roleProvider('work'))?.spot,
     never: ref.watch(setting(_never)).toSet(),
+    usual: [for (final y in ref.watch(yourPlacesProvider)) ?Usual.of(y.spot, y.row.body)],
   );
 });
 

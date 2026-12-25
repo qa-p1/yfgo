@@ -27,7 +27,7 @@ void watchTraffic(WidgetRef ref) {
               'id': 'traffic',
               'type': 'raster',
               'source': 'traffic',
-              'below': 'road-names',
+              'below': 'water-names',
               'paint': {'raster-opacity': 0.8},
             },
           ],

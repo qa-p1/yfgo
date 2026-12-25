@@ -34,9 +34,9 @@ android {
         create("own") {
             System.getenv("YFGO_KEY")?.let {
                 storeFile = file(it)
-                storePassword = "yfgo-open"
-                keyAlias = "yfgo"
-                keyPassword = "yfgo-open"
+                storePassword = System.getenv("YFGO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("YFGO_KEY_ALIAS")
+                keyPassword = System.getenv("YFGO_KEY_PASSWORD")
             }
         }
     }

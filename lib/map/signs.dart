@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/ui/colours.dart';
 import 'kinds.dart';
 import 'looks/kind_colours.dart';
 
@@ -11,8 +12,9 @@ import 'looks/kind_colours.dart';
 /// a pin with a number, `pin-flag` the target, `me` you, `arrow` you while you move, `plane`.
 abstract final class Signs {
   /// The accent of the person's theme.
-  static Color accent = YfBrand.yfgo.light.accent;
-  static Color onAccent = YfBrand.yfgo.light.onAccent;
+  /// It is black on a light map and white on a dark one, so what stands around it is [onAccent] and never plain white.
+  static Color accent = yfgoLight.accent;
+  static Color onAccent = yfgoLight.onAccent;
 
   static Future<void> resolve(ml.StyleController style, String id) async {
     if (id.startsWith('k-')) return _paint(style, id, 24, 24, (c) => _round(c, Kinds.of(id.substring(2))));
@@ -87,7 +89,7 @@ abstract final class Signs {
     }
 
     c.drawShadow(drop(20, 53), signInk, 2.5, false);
-    c.drawPath(drop(21, 56), Paint()..color = signEdge);
+    c.drawPath(drop(21, 56), Paint()..color = on);
     c.drawPath(drop(18.5, 52), Paint()..color = colour);
     if (number != null) {
       final p = TextPainter(
@@ -119,13 +121,13 @@ abstract final class Signs {
             .createShader(Rect.fromCircle(center: m, radius: 30)),
     );
     c.drawCircle(m, 12, Paint()..color = signShadow);
-    c.drawCircle(m, 11, Paint()..color = signEdge);
+    c.drawCircle(m, 11, Paint()..color = onAccent);
     c.drawCircle(m, 8, Paint()..color = accent);
   }
 
   static void _arrow(Canvas c) {
     c.drawCircle(const Offset(30, 31), 21, Paint()..color = signShadow);
-    c.drawCircle(const Offset(30, 30), 20, Paint()..color = signEdge);
+    c.drawCircle(const Offset(30, 30), 20, Paint()..color = onAccent);
     final p = Path()
       ..moveTo(30, 15)
       ..lineTo(41, 42)

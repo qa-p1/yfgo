@@ -2,7 +2,6 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:yf_kit/yf_kit.dart';
 
 import 'bike/record_page.dart';
 import 'core/entries.dart';
@@ -22,6 +21,7 @@ import 'transit/riding.dart';
 import 'walk/guide_page.dart';
 import 'home_page.dart';
 import 'map/kinds.dart';
+import 'map/yf_map.dart';
 import 'parts.dart';
 import 'router.dart';
 import 'world/files.dart';
@@ -119,12 +119,12 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
       title: 'yfgo',
       debugShowCheckedModeBanner: false,
       key: ValueKey(Words.language),
-      theme: yfTheme(brand.$1),
-      darkTheme: yfTheme(brand.$2),
+      theme: lookOf(brand.$1),
+      darkTheme: lookOf(brand.$2),
       themeMode: switch (ref.watch(setting(themeSetting))) {
         'light' => ThemeMode.light,
         'dark' => ThemeMode.dark,
-        _ => ThemeMode.system,
+        _ => eveningNow(ref) ? ThemeMode.dark : ThemeMode.system,
       },
       locale: Locale(Words.language),
       supportedLocales: [for (final l in Words.languages.keys) Locale(l)],

@@ -97,4 +97,33 @@ void main() {
     ask(t, DateTime(2026, 11, 3, 18), work);
     expect(w.elapsedMilliseconds, lessThan(60));
   });
+
+  test('hours that the person gave bring the way there before, and the way home after', () {
+    const school = Usual(mum, 8 * 60, 14 * 60, days: [1, 2, 3, 4, 5]);
+    Next? at(int day, int hour, int minute, Spot here) => guessNext(
+      const [],
+      now: monday.add(Duration(days: day, hours: hour, minutes: minute)),
+      at: here.at,
+      home: home,
+      usual: const [school],
+    );
+    expect(at(0, 7, 30, home)?.to.name, 'Mum');
+    expect(at(0, 7, 30, home)!.card, isTrue);
+    expect(at(5, 7, 30, home), isNull); // Saturday
+    expect(at(0, 10, 0, home), isNull);
+    expect(at(0, 14, 5, mum)?.role, 'home');
+    expect(at(0, 14, 5, mum)!.card, isTrue);
+    // A shift over midnight, from 22 to 6 on Monday night.
+    const night = Usual(work, 22 * 60, 6 * 60, days: [1]);
+    Next? late(int day, int hour, Spot here) => guessNext(
+      const [],
+      now: monday.add(Duration(days: day, hours: hour)),
+      at: here.at,
+      home: home,
+      usual: const [night],
+    );
+    expect(late(0, 21, home)?.to.name, 'Office');
+    expect(late(1, 6, work)!.card, isTrue);
+    expect(late(1, 21, home), isNull);
+  });
 }

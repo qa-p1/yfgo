@@ -27,6 +27,8 @@ env:
 
 jobs:
   android:
+    outputs:
+      own_key: ${{ steps.key.outputs.own }}
     if: inputs.only == 'all' || inputs.only == 'android'
     runs-on: ubuntu-24.04
     timeout-minutes: 80
@@ -44,14 +46,34 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('android/**/*.kts', 'pubspec.lock') }}
           restore-keys: gradle-
-      # One key for all builds, so that a newer yfgo goes over an older one. It is made once and kept in the cache.
-      - uses: actions/cache@v4
-        with: { path: ~/yfgo-key, key: yfgo-key-1 }
-      - run: |
-          mkdir -p ~/yfgo-key
-          test -f ~/yfgo-key/yfgo.jks || keytool -genkeypair -keystore ~/yfgo-key/yfgo.jks -storepass yfgo-open -keypass yfgo-open \
-            -alias yfgo -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=yfgo"
-          echo "YFGO_KEY=$HOME/yfgo-key/yfgo.jks" >> "$GITHUB_ENV"
+      # Android installs a newer yfgo over an older one only when both are signed with the same key. The maker's lies in the
+      # secrets of this repository. Without it a key made here signs the files, and is thrown away.
+      - name: The key that signs it
+        id: key
+        env:
+          KEYSTORE: ${{ secrets.YFGO_KEYSTORE_B64 }}
+          PASSWORD: ${{ secrets.YFGO_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.YFGO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.YFGO_KEY_PASSWORD }}
+        run: |
+          key="$RUNNER_TEMP/yfgo.jks"
+          if [ -n "$KEYSTORE" ]; then
+            base64 -d <<< "$KEYSTORE" > "$key"
+            echo "own=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "own=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::YFGO_KEYSTORE_B64 is not set. A key that is thrown away signs these files, so the next ones cannot go over them."
+            PASSWORD=$(openssl rand -hex 16) KEY_PASSWORD=$PASSWORD ALIAS=yfgo
+            echo "::add-mask::$PASSWORD"
+            keytool -genkeypair -keystore "$key" -storepass "$PASSWORD" -keypass "$PASSWORD" -alias yfgo -keyalg RSA -keysize 4096 \
+              -validity 20000 -dname "CN=yfgo"
+          fi
+          {
+            echo "YFGO_KEY=$key"
+            echo "YFGO_KEYSTORE_PASSWORD=$PASSWORD"
+            echo "YFGO_KEY_ALIAS=$ALIAS"
+            echo "YFGO_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
       - run: flutter pub get
       - run: flutter build apk --release --split-per-abi
       - run: |
@@ -61,6 +83,8 @@ jobs:
           cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "out/yfgo-$v-android-arm32.apk"
           cp build/app/outputs/flutter-apk/app-x86_64-release.apk "out/yfgo-$v-android-x64.apk"
           ls -la out
+          tool=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner
+          for f in out/*.apk; do "$tool" verify --print-certs "$f" | grep -m1 'SHA-256'; done
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/, if-no-files-found: error }
 
@@ -166,6 +190,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - if: needs.android.outputs.own_key != 'true'
+        run: echo "The Android files are signed with a key that was thrown away. No draft is made of them." && exit 1
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: files, merge-multiple: true }

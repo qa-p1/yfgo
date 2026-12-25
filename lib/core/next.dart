@@ -44,6 +44,46 @@ class Next {
   bool get card => sure >= 0.62 && times >= 3;
 }
 
+/// The hours that the person gave to a place of theirs: school from 8 to 14 on weekdays.
+class Usual {
+  const Usual(this.spot, this.from, this.to, {this.days = const [], this.role = ''});
+
+  /// From a row of `Table.places`, null when it has no hours.
+  static Usual? of(Spot spot, Map<String, Object?> body) {
+    final a = body['from'], b = body['to'];
+    if (a is! num || b is! num) return null;
+    final days = (body['days'] as List?)?.whereType<num>().map((d) => d.toInt()).toList() ?? const <int>[];
+    return Usual(spot, a.toInt(), b.toInt(), days: days, role: body['role'] as String? ?? '');
+  }
+
+  final Spot spot;
+
+  /// Minutes of the day.
+  final int from, to;
+
+  /// 1 is Monday. Empty: every day.
+  final List<int> days;
+  final String role;
+
+  bool _on(int weekday) => days.isEmpty || days.contains(weekday);
+
+  /// It is time to go there: from 75 minutes before until a quarter after.
+  bool starts(DateTime now) {
+    final d = from - (now.hour * 60 + now.minute);
+    // Something that begins just after midnight belongs to the next day.
+    final next = d < -720;
+    final left = next ? d + 1440 : d;
+    return left <= 75 && left >= -15 && _on(next ? now.weekday % 7 + 1 : now.weekday);
+  }
+
+  /// It just ended: from 10 minutes before until an hour after.
+  bool ends(DateTime now) {
+    final d = now.hour * 60 + now.minute - to, since = d < -720 ? d + 1440 : d;
+    final before = d < -720 || (to < from);
+    return since >= -10 && since <= 60 && _on(before ? (now.weekday + 5) % 7 + 1 : now.weekday);
+  }
+}
+
 /// How much a trip of the past says about this moment: the same hour, the same kind of day, from about here, and not long ago.
 double _says(Went t, DateTime now, Point? at) {
   final d = moment(t.when), hours = (d.hour + d.minute / 60) - (now.hour + now.minute / 60);
@@ -65,6 +105,7 @@ Next? guessNext(
   Spot? home,
   Spot? work,
   Set<String> never = const {},
+  List<Usual> usual = const [],
 }) {
   bool away(Spot s) => at == null || metresBetween(at, s.at) > 350;
   final sums = <String, double>{},
@@ -102,6 +143,18 @@ Next? guessNext(
         times: hits[e.key] ?? 0,
         role: role,
       );
+    }
+  }
+  if (best != null && best.card) return best;
+  // What the person said themselves: the way to a place before its hours, and the way home after them.
+  for (final u in usual) {
+    if (away(u.spot) && !never.contains(keyOf(u.spot)) && u.starts(now)) {
+      return Next(u.spot, 0.8, by: kinds[keyOf(u.spot)]?.keys.first ?? '', times: 3, role: u.role);
+    }
+  }
+  for (final u in usual) {
+    if (home != null && u.role != 'home' && !away(u.spot) && away(home) && u.ends(now)) {
+      return Next(home, 0.8, times: 3, role: 'home');
     }
   }
   if (best != null && best.sure >= 0.4) return best;
