@@ -456,6 +456,9 @@ class _ChoosePlaceState extends ConsumerState<ChoosePlace> {
       AppFailure.of(e);
       return;
     }
+    // The same city stands in the map more than once: as a city and as its middle.
+    final had = <String>{};
+    out.retainWhere((o) => had.add('${o.name}|${o.code ?? o.detail}'));
     if (mounted && turn == _turn) setState(() => _list = out);
   }
 
