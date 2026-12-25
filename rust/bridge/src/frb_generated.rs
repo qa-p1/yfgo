@@ -8690,10 +8690,11 @@ fn wire__crate__api__view__yf_drawing_impl(
             let api_pieces = <Vec<crate::api::sky::YfPieceAt>>::sse_decode(&mut deserializer);
             let api_bounds = <crate::api::search::YfBounds>::sse_decode(&mut deserializer);
             let api_off = <f64>::sse_decode(&mut deserializer);
+            let api_languages = <Vec<String>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::stop::YfError>((move || {
-                    let output_ok = crate::api::view::yf_drawing(api_pieces, api_bounds, api_off)?;
+                    let output_ok = crate::api::view::yf_drawing(api_pieces, api_bounds, api_off, api_languages)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -10893,6 +10894,18 @@ impl SseDecode for Vec<crate::api::view::YfDrawnGroup> {
     }
 }
 
+impl SseDecode for Vec<crate::api::view::YfDrawnName> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::view::YfDrawnName>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::files::YfFileLine> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -12448,9 +12461,11 @@ impl SseDecode for crate::api::view::YfDrawing {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_high = <f64>::sse_decode(deserializer);
         let mut var_groups = <Vec<crate::api::view::YfDrawnGroup>>::sse_decode(deserializer);
+        let mut var_names = <Vec<crate::api::view::YfDrawnName>>::sse_decode(deserializer);
         return crate::api::view::YfDrawing {
             high: var_high,
             groups: var_groups,
+            names: var_names,
         };
     }
 }
@@ -12477,6 +12492,26 @@ impl SseDecode for crate::api::view::YfDrawnGroup {
         return crate::api::view::YfDrawnGroup {
             points: var_points,
             ends: var_ends,
+        };
+    }
+}
+
+impl SseDecode for crate::api::view::YfDrawnName {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_text = <String>::sse_decode(deserializer);
+        let mut var_x = <f64>::sse_decode(deserializer);
+        let mut var_y = <f64>::sse_decode(deserializer);
+        let mut var_turn = <f64>::sse_decode(deserializer);
+        let mut var_room = <f64>::sse_decode(deserializer);
+        let mut var_rank = <u8>::sse_decode(deserializer);
+        return crate::api::view::YfDrawnName {
+            text: var_text,
+            x: var_x,
+            y: var_y,
+            turn: var_turn,
+            room: var_room,
+            rank: var_rank,
         };
     }
 }
@@ -15555,6 +15590,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::view::YfDrawing {
         [
             self.high.into_into_dart().into_dart(),
             self.groups.into_into_dart().into_dart(),
+            self.names.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -15595,6 +15631,26 @@ impl flutter_rust_bridge::IntoDart for crate::api::view::YfDrawnGroup {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::view::YfDrawnGroup {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::view::YfDrawnGroup> for crate::api::view::YfDrawnGroup {
     fn into_into_dart(self) -> crate::api::view::YfDrawnGroup {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::view::YfDrawnName {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.text.into_into_dart().into_dart(),
+            self.x.into_into_dart().into_dart(),
+            self.y.into_into_dart().into_dart(),
+            self.turn.into_into_dart().into_dart(),
+            self.room.into_into_dart().into_dart(),
+            self.rank.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::view::YfDrawnName {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::view::YfDrawnName> for crate::api::view::YfDrawnName {
+    fn into_into_dart(self) -> crate::api::view::YfDrawnName {
         self
     }
 }
@@ -18412,6 +18468,16 @@ impl SseEncode for Vec<crate::api::view::YfDrawnGroup> {
     }
 }
 
+impl SseEncode for Vec<crate::api::view::YfDrawnName> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::view::YfDrawnName>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::files::YfFileLine> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -19729,6 +19795,7 @@ impl SseEncode for crate::api::view::YfDrawing {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <f64>::sse_encode(self.high, serializer);
         <Vec<crate::api::view::YfDrawnGroup>>::sse_encode(self.groups, serializer);
+        <Vec<crate::api::view::YfDrawnName>>::sse_encode(self.names, serializer);
     }
 }
 
@@ -19746,6 +19813,18 @@ impl SseEncode for crate::api::view::YfDrawnGroup {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<f32>>::sse_encode(self.points, serializer);
         <Vec<u32>>::sse_encode(self.ends, serializer);
+    }
+}
+
+impl SseEncode for crate::api::view::YfDrawnName {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.text, serializer);
+        <f64>::sse_encode(self.x, serializer);
+        <f64>::sse_encode(self.y, serializer);
+        <f64>::sse_encode(self.turn, serializer);
+        <f64>::sse_encode(self.room, serializer);
+        <u8>::sse_encode(self.rank, serializer);
     }
 }
 

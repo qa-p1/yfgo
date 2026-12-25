@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/core/db/db.dart' hide Row;
 import 'package:yfgo/core/link/same.dart';
+import 'package:yfgo/core/link/sent.dart';
 import 'package:yfgo/core/lists.dart';
 import 'package:yfgo/core/net/client.dart';
 import 'package:yfgo/core/settings.dart';
@@ -211,5 +212,28 @@ void main() {
       expect(t.takeException(), isNull, reason: r);
       await t.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('pc-7: a trip from one device waits on the start page of the other', (t) async {
+    final a = await app(t, '/'), b = other();
+    await settle(t);
+    final same = a.read(sameProvider.notifier).start(SameWhat.all);
+    b.read(sameProvider.notifier).join(same.link);
+    b.listen(sentHere, (_, _) {});
+    // From the phone to the computer.
+    await t.runAsync(() => a.read(sending).send(fort, stops: [tea], by: 'walk'));
+    await untilTrue(t, () => b.read(sentHere).isNotEmpty);
+    final s = b.read(sentHere).single;
+    expect((s.to.title, s.stops.single.title, s.by, s.isTrip), ('Red Fort', 'Sharma Tea', 'walk', true));
+    expect(a.read(sentHere), isEmpty, reason: 'it does not wait where it came from');
+    // And back: it shows as a card, and closing it takes it from both.
+    await t.runAsync(() => b.read(sending).send(tea));
+    await untilTrue(t, () => a.read(sentHere).isNotEmpty);
+    await settle(t);
+    expect(find.text('Sharma Tea'), findsWidgets);
+    await t.runAsync(() => a.read(sending).done(a.read(sentHere).single));
+    await settle(t);
+    expect(a.read(sentHere), isEmpty);
+    await end(t, [b]);
   });
 }

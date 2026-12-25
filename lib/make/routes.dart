@@ -7,6 +7,7 @@ import '../core/spot.dart';
 import 'city_page.dart';
 import 'own_look_page.dart';
 import 'poster_page.dart';
+import 'print_page.dart';
 import 'run_page.dart';
 import 'wall.dart';
 import 'wall_page.dart';
@@ -16,6 +17,7 @@ import 'web_page.dart';
 final makePart = PartOfApp(
   routes: [
     yfRoute('/make/poster', (context, s) => PosterPage(spot: s.given<Spot>())),
+    yfRoute('/print', (context, s) => PrintPage(spots: s.given<List<Spot>>() ?? [?s.given<Spot>()])),
     yfRoute('/make/party', (context, s) => PosterPage(spot: s.given<Spot>(), party: true)),
     yfRoute('/make/run', (context, s) => RunPage(spot: s.given<Spot>())),
     yfRoute('/make/look', (context, s) => const OwnLookPage()),
@@ -24,6 +26,14 @@ final makePart = PartOfApp(
     yfRoute('/make/web', (context, s) => WebPage(spot: s.given<Spot>())),
   ],
   entries: const [
+    Entry(
+      'Print the map',
+      Ph.printer,
+      '/print',
+      words: 'paper pdf a4 scale north sheet hike atlas',
+      order: 69,
+      features: ['pc-6'],
+    ),
     Entry(
       'Poster',
       Ph.image,

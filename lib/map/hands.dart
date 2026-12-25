@@ -259,6 +259,11 @@ class MapHands extends ChangeNotifier {
 
   /// Follows something every second or so, in one smooth move.
   Future<void> glide(Point to, {double? zoom, double? bearing, double? pitch, int time = 950}) async {
+    if (_map == null) {
+      final c = cam.value;
+      cam.value = Cam(to, zoom ?? c?.zoom ?? 15, bearing: bearing ?? c?.bearing ?? 0, pitch: pitch ?? c?.pitch ?? 0);
+      return;
+    }
     await _map
         ?.animateCamera(
           ml.CameraUpdate.position(center: _geo(to), zoom: zoom, bearing: bearing, pitch: pitch),

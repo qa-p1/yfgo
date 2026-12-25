@@ -659,6 +659,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfDrawnGroup> dco_decode_list_yf_drawn_group(dynamic raw);
 
   @protected
+  List<YfDrawnName> dco_decode_list_yf_drawn_name(dynamic raw);
+
+  @protected
   List<YfFileLine> dco_decode_list_yf_file_line(dynamic raw);
 
   @protected
@@ -1050,6 +1053,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfDrawnGroup dco_decode_yf_drawn_group(dynamic raw);
+
+  @protected
+  YfDrawnName dco_decode_yf_drawn_name(dynamic raw);
 
   @protected
   YfError dco_decode_yf_error(dynamic raw);
@@ -2031,6 +2037,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfDrawnGroup> sse_decode_list_yf_drawn_group(SseDeserializer deserializer);
 
   @protected
+  List<YfDrawnName> sse_decode_list_yf_drawn_name(SseDeserializer deserializer);
+
+  @protected
   List<YfFileLine> sse_decode_list_yf_file_line(SseDeserializer deserializer);
 
   @protected
@@ -2424,6 +2433,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   YfDrawnGroup sse_decode_yf_drawn_group(SseDeserializer deserializer);
+
+  @protected
+  YfDrawnName sse_decode_yf_drawn_name(SseDeserializer deserializer);
 
   @protected
   YfError sse_decode_yf_error(SseDeserializer deserializer);
@@ -3509,6 +3521,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_drawn_group(List<YfDrawnGroup> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_yf_drawn_name(List<YfDrawnName> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_yf_file_line(List<YfFileLine> self, SseSerializer serializer);
 
   @protected
@@ -3909,6 +3924,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_yf_drawn_group(YfDrawnGroup self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_drawn_name(YfDrawnName self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_error(YfError self, SseSerializer serializer);

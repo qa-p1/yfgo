@@ -53,6 +53,7 @@ dependencies:
   camera: 0.12.2
   connectivity_plus: ^7.3.1
   workmanager: ^0.10.11
+  desktop_drop: ^0.8.4
 
 dev_dependencies:
   flutter_test:

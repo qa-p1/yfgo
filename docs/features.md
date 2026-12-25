@@ -103,7 +103,7 @@ the "Only offline" switch on.
 - [ ] **go-10 Any vehicle.** Set width, height, weight and top speed for a truck, van, bus, auto rickshaw or caravan. *How:* Limits from OpenStreetMap against the size of your vehicle. Offline. In the prototype: `sheet:vehicle`.
 - [x] **go-11 What it costs.** Fuel or charge, tolls and parking for each choice. *How:* Distance and climb times your vehicle's use and a price you set. Offline. In the prototype: `route:Humayun's Tomb`.
 - [x] **go-12 Compare with a taxi.** A fair price for a taxi or auto here, so you know before you ask. *How:* Fare rules by city in a file anyone can improve. Offline. In the prototype: `tool:fare`.
-- [ ] **go-13 Send to another device.** Plan on the computer, and the phone already has it. *How:* Your own devices talk to each other directly. Offline, and better online.
+- [x] **go-13 Send to another device.** Plan on the computer, and the phone already has it. *How:* Your own devices talk to each other directly. Offline, and better online.
 - [x] **go-14 Take a file.** Open and save GPX, KML, KMZ, GeoJSON, TCX and FIT. *How:* Readers in the engine; opening one from another app shows it on the map. Offline. In the prototype: `sheet:files`.
 
 ## drive: Driving
@@ -320,13 +320,13 @@ the "Only offline" switch on.
 
 ## pc: On the computer
 
-- [ ] **pc-1 A real desk map.** Plan on the left, map in the middle, details on the right, and keys for everything. *How:* Own layout from 860 px, not a stretched phone. Offline. In the prototype: `as:pc`.
-- [ ] **pc-2 Command field.** Ctrl K: a place, a page or a tool. *How:* The same search. Offline. In the prototype: `go:search`.
-- [ ] **pc-3 Drop anything on it.** Files, links, photos, a list of addresses from a table. *How:* Readers by kind. Offline, and better online. In the prototype: `sheet:files`.
-- [ ] **pc-4 Many tabs.** Several maps at once, each with its own look. *How:* Each tab is a view with a camera and layers. Offline.
-- [ ] **pc-5 A hundred addresses.** Paste a column of addresses and see all of them on the map. *How:* Search for each, with a list of the unsure ones. Offline.
-- [ ] **pc-6 Print.** Any map, on any paper, with scale and north. *How:* PDF made on the device. Offline. In the prototype: `tool:poster`.
-- [ ] **pc-7 Send to phone.** One click, and the phone shows it. *How:* Your devices talk to each other. Offline.
+- [x] **pc-1 A real desk map.** The plan beside the map, never over it, and keys for everything. *How:* Own layout from 860 px, not a stretched phone. Offline. In the prototype: `as:pc`.
+- [x] **pc-2 Command field.** Ctrl K: a place, a page or a tool. *How:* The same search. Offline. In the prototype: `go:search`.
+- [x] **pc-3 Drop anything on it.** Files, links, photos, a list of addresses from a table. *How:* Readers by kind. Offline, and better online. In the prototype: `sheet:files`.
+- [x] **pc-4 Many tabs.** Several maps at once, each with its own look. *How:* Each tab is a view with a camera and layers. Offline.
+- [x] **pc-5 A hundred addresses.** Paste a column of addresses and see all of them on the map. *How:* Search for each, with a list of the unsure ones. Offline.
+- [x] **pc-6 Print.** Any map, on any paper, with scale and north. *How:* PDF made on the device. Offline. In the prototype: `tool:poster`.
+- [x] **pc-7 Send to phone.** One click, and the phone shows it. *How:* Your devices talk to each other. Offline.
 
 ## system: Everywhere on your device
 

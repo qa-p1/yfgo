@@ -9,6 +9,7 @@ import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider;
 import '../core/errors.dart';
 import '../core/lines.dart';
+import '../core/link/sent.dart';
 import '../core/open.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
@@ -27,9 +28,13 @@ import 'directions_page.dart';
 
 /// Sends the way, or saves it as a file. And opens files of others.
 class FilesPage extends ConsumerStatefulWidget {
-  const FilesPage({super.key, this.way, this.name = ''});
+  const FilesPage({super.key, this.way, this.name = '', this.stops = const [], this.to});
   final Way? way;
   final String name;
+
+  /// The trip that the way belongs to, for the other devices. A drawn way has none.
+  final List<Spot> stops;
+  final Spot? to;
   @override
   ConsumerState<FilesPage> createState() => _FilesPageState();
 }
@@ -94,6 +99,22 @@ class _FilesPageState extends ConsumerState<FilesPage> {
               detail: w('As a GPX file, bends and all'),
               onTap: _busy ? null : () => _do(YfFileForm.gpx, share: true),
             ),
+            if (widget.to case final to?)
+              YfRow(
+                icon: Ph.devices,
+                title: w('To your other devices'),
+                detail: w('It waits there on the start page'),
+                onTap: () {
+                  if (!ref.read(sending).ready) return context.push('/devices').ignore();
+                  final by = switch (way.travel) {
+                    Travel.walk => YfBy.walk,
+                    Travel.bike => YfBy.bike,
+                    _ => YfBy.car,
+                  };
+                  ref.read(sending).send(to, stops: widget.stops, by: by.name);
+                  showYfToast(context, w('Sent. It is on the start page there.'));
+                },
+              ),
           ]),
           YfSection(w('Save as a file')),
           YfCard.rows([

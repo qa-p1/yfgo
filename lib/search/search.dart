@@ -1,11 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/point.dart';
+import '../core/net/client.dart';
+import '../core/settings.dart';
 import '../core/spot.dart';
+import '../core/words/words.dart';
+import '../map/yf_map.dart';
 import 'finder.dart';
+import 'online.dart';
 
 /// What is looked for on a way. [line] is what is left of it.
 class AlongAsk {
@@ -50,6 +57,42 @@ abstract final class Search {
     } finally {
       f.dispose();
     }
+  }
+
+  /// The place for an address out of a list, the best one first, and whether it is surely meant. Asks the internet, one address
+  /// after the other and slowly, only when this device does not know it.
+  static Future<({List<Spot> spots, bool sure})> address(ProviderContainer box, String words) async {
+    final f = Finder(box, pick: true);
+    try {
+      await f.type(words, entered: true);
+      final a = f.answer, seen = <String>{};
+      if (a?.target case final t?) return (spots: [Spot(at: t, name: words)], sure: true);
+      final hits = [
+        for (final h in [?a?.lead, ...?a?.near, ...?a?.far]) (Spot.of(h.place), h.why.words),
+      ];
+      final all = [for (final h in hits.take(5)) h.$1], known = hits.isNotEmpty && hits.first.$2 >= 0.75;
+      final sure = known && spellsOf(all.first, words) >= 0.6;
+      final s = box.read(settingsProvider.notifier);
+      if (!sure && s.get(searchOnline) && !s.get(onlyOffline)) {
+        final o = OnlineSearch(box.read(clientProvider));
+        final near = f.from ?? box.read(mapProvider).middle;
+        final l = await o.photon(words, near, Words.language, Completer<void>().future);
+        l.sort((x, y) => spellsOf(y, words).compareTo(spellsOf(x, words)));
+        if (l.isNotEmpty && spellsOf(l.first, words) >= 0.5) return (spots: [...l.take(4), ...all.take(3)], sure: true);
+        all.addAll(l.take(3));
+      }
+      return (spots: all.where((s) => seen.add('${s.id ?? s.at}')).toList(), sure: sure);
+    } finally {
+      f.dispose();
+    }
+  }
+
+  /// How much of what was written stands in the place, from 0 to 1.
+  static double spellsOf(Spot s, String words) {
+    List<String> cut(String t) => t.toLowerCase().split(RegExp(r'[\s,.;/()]+')).where((x) => x.length > 1).toList();
+    final has = cut('${s.name} ${s.names.values.join(' ')} ${s.street} ${s.area}').toSet(), want = cut(words);
+    if (want.isEmpty) return 0;
+    return want.where((x) => has.any((y) => y == x || (x.length > 4 && y.startsWith(x)))).length / want.length;
   }
 
   /// Lets the person choose a place, by name or on the map. Null when they went back.

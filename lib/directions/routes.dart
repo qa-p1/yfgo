@@ -67,7 +67,16 @@ final directionsPart = PartOfApp(
     }),
     yfRoute('/directions/files', (context, state) {
       final x = state.extra;
-      return x is (Way, String) ? FilesPage(way: x.$1, name: x.$2) : const FilesPage();
+      return switch (x) {
+        (final Way way, final String name) => FilesPage(way: way, name: name),
+        (final Way way, final String name, final List<Spot> stops, final Spot to) => FilesPage(
+          way: way,
+          name: name,
+          stops: stops,
+          to: to,
+        ),
+        _ => const FilesPage(),
+      };
     }),
     yfRoute('/file', (context, state) {
       final x = state.extra;

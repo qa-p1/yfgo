@@ -5,6 +5,7 @@ import 'package:yf_kit/yf_kit.dart';
 import 'core/sheet/covered.dart';
 import 'core/sheet/map_page.dart';
 import 'core/words/words.dart';
+import 'desk/desk.dart';
 import 'map/chrome.dart';
 import 'map/yf_map.dart';
 import 'router.dart';
@@ -34,7 +35,9 @@ class AppShell extends ConsumerWidget {
           children: [
             const Positioned.fill(child: YfMap()),
             Positioned.fill(child: MapChrome(at: at)),
-            Positioned.fill(child: child),
+            Positioned.fill(
+              child: Desk(at: at, onRoot: (i) => goRoot(context, i), child: child),
+            ),
             if (bar) Positioned(left: 0, right: 0, bottom: 0, child: BottomBar(index: root)),
             if (rail > 0)
               Positioned(

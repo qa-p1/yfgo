@@ -204,6 +204,13 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 The size of the map is exact. That of the places is a guess and the page says "about": it was up to 19 percent too small in large regions, and too
 large where few people live.
 
+## The computer, 25 December 2026
+
+- `desktop_drop` 0.9.2 (Apache 2.0) takes files that are dropped on the window, on Windows, macOS and Linux.
+- Keys are taken with `HardwareKeyboard.addHandler` and not with `Shortcuts`: the map has no focus of its own, and a letter in a field must stay
+  a letter.
+- `GoRouter.restore` with the list of matches brings the pages of a tab back, with what was given to them.
+
 ## Smoothness
 
 Measured with `tool/smooth.sh` on a machine that draws without a graphics card, so the times are long and only good for comparing.

@@ -302,14 +302,47 @@ pub struct YfDrawing {
     /// Height of the picture for a width of 1.
     pub high: f64,
     pub groups: Vec<YfDrawnGroup>,
+    /// The most important first.
+    pub names: Vec<YfDrawnName>,
+}
+
+/// A name and where it goes, 1 for the width of the picture.
+pub struct YfDrawnName {
+    pub text: String,
+    pub x: f64,
+    pub y: f64,
+    /// Radians: it reads along its street.
+    pub turn: f64,
+    /// The straight room it has. 0 for a place, which has all of it.
+    pub room: f64,
+    /// 0 is a city, then 1 towns, 2 quarters, 3 big, 4 middle and 5 small streets.
+    pub rank: u8,
 }
 
 /// `pieces` are vector pieces of the map, each unpacked. `off`: how far a line may be from the real one, 1 for the width.
-pub fn yf_drawing(pieces: Vec<YfPieceAt>, bounds: YfBounds, off: f64) -> Result<YfDrawing, YfError> {
+/// `languages`: which names are wanted, the first that there is.
+pub fn yf_drawing(
+    pieces: Vec<YfPieceAt>,
+    bounds: YfBounds,
+    off: f64,
+    languages: Vec<String>,
+) -> Result<YfDrawing, YfError> {
     let l: Vec<yfgo_core::drawn::Piece> = pieces.iter().map(|p| (p.z, p.x, p.y, p.bytes.as_slice())).collect();
-    let d = yfgo_core::drawn::drawing(&l, &bounds.into(), off)?;
+    let d = yfgo_core::drawn::drawing(&l, &bounds.into(), off, &languages)?;
     Ok(YfDrawing {
         high: d.high,
+        names: d
+            .names
+            .into_iter()
+            .map(|n| YfDrawnName {
+                text: n.text,
+                x: n.x.into(),
+                y: n.y.into(),
+                turn: n.turn.into(),
+                room: n.room.into(),
+                rank: n.rank,
+            })
+            .collect(),
         groups: d
             .groups
             .into_iter()

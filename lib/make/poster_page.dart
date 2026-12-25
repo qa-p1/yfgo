@@ -51,7 +51,7 @@ class _PosterPageState extends ConsumerState<PosterPage> with OnMap {
   late final _title = TextEditingController(text: widget.spot?.title ?? '');
   final _under = TextEditingController(), _label = TextEditingController();
   final _marks = <Mark>[];
-  bool _across = false, _busy = true, _houses = true;
+  bool _across = false, _busy = true, _houses = true, _streets = false;
   int _paper = 0;
   Drawing? _d;
   AppFailure? _failure;
@@ -93,6 +93,7 @@ class _PosterPageState extends ConsumerState<PosterPage> with OnMap {
       under: _under.text.trim(),
       marks: List.of(_marks),
       buildings: _houses,
+      names: _streets,
     );
   }
 
@@ -341,6 +342,12 @@ class _PosterPageState extends ConsumerState<PosterPage> with OnMap {
             value: _houses,
             onChanged: (x) => setState(() => _houses = x),
           ),
+          YfSwitchRow(
+            icon: Ph.textAa,
+            title: w('Names of streets'),
+            value: _streets,
+            onChanged: (x) => setState(() => _streets = x),
+          ),
         ]),
         Text(
           w('The picture has 300 dots for an inch. PDF and SVG are lines, sharp at any size.'),
@@ -365,6 +372,8 @@ class PlanPainter extends CustomPainter {
       o.plan.look != plan.look ||
       o.plan.marks.length != plan.marks.length ||
       o.plan.buildings != plan.buildings ||
+      o.plan.names != plan.names ||
+      o.plan.metres != plan.metres ||
       o.plan.wide != plan.wide ||
       o.plan.high != plan.high;
 }

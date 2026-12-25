@@ -12,13 +12,22 @@ class Opened {
       type.startsWith('image/') || RegExp(r'\.(jpe?g|png|heic|webp)$', caseSensitive: false).hasMatch(name);
   bool get isFile => path.isNotEmpty;
 
+  /// Lines of words, such as a column of addresses out of a table.
+  bool get isList => RegExp(r'\.(csv|tsv|txt)$', caseSensitive: false).hasMatch(name);
+
   /// What the program was started with, on a computer.
   static List<String> args = const [];
 
   static const _native = MethodChannel('yfgo/open');
 
+  static void Function(Opened x)? _to;
+
+  /// A file that was dropped on the window.
+  static void give(Opened x) => _to?.call(x);
+
   /// Tells of each one, first of those that came before anybody listened.
   static Future<void> listen(void Function(Opened x) to) async {
+    _to = to;
     for (final a in args) {
       final x = ofArgument(a);
       if (x != null) to(x);

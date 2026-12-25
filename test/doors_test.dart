@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:yfgo/core/entries.dart';
 import 'package:yfgo/core/lists.dart';
 import 'package:yfgo/core/spot.dart';
@@ -52,6 +53,18 @@ void main() {
     for (final r in roots.skip(1)) {
       expect(hasPageOf(box.read(partsProvider), r), isTrue, reason: r);
     }
+  });
+
+  testWidgets('no two folders have a page at the same address', (t) async {
+    final box = await pumpApp(t, overrides: [FakeNet().override]);
+    final all = [
+      for (final p in box.read(partsProvider))
+        for (final r in p.routes.whereType<GoRoute>()) r.path,
+    ];
+    expect({
+      for (final r in all)
+        if (all.where((x) => x == r).length > 1) r,
+    }, isEmpty);
   });
 
   testWidgets('every page of the lists opens without a fault', (t) async {

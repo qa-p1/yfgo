@@ -19,6 +19,11 @@ What changed in yfgo, newest first.
 - Your devices: places, lists, trips and tickets on all of them with one code and no account. Friends fill one list or plan one trip together.
   All of it goes sealed.
 - Backup: everything in one file that you own, sealed with a word if you like, and what you removed comes back for 30 days.
+- On a computer: keys for everything, a field for any place, page or tool with Ctrl K, several maps at once, and files, photos or a table of
+  addresses that you drop on the window.
+- Paste a hundred addresses and see all of them on the map. The ones that are not sure ask you.
+- Print any part of the map with street names, a true scale and the north, as a PDF. Posters can have the names, too.
+- Send a place or a trip from one of your devices to the others with one tap. It waits there on the start page.
 - For fun: "take me anywhere" with one good place you have not seen, a city to guess every day from its streets alone, treasure hunts that go as a
   code, a slow flight along the border of any country, the longest straight walk, who a street is named after, and now and then one card with
   something you have not tried.

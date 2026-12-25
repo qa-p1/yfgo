@@ -45,8 +45,13 @@ Future<List<(double, double)>> yfSimplify({required List<(double, double)> line,
     RustLib.instance.api.crateApiViewYfSimplify(line: line, off: off);
 
 /// `pieces` are vector pieces of the map, each unpacked. `off`: how far a line may be from the real one, 1 for the width.
-Future<YfDrawing> yfDrawing({required List<YfPieceAt> pieces, required YfBounds bounds, required double off}) =>
-    RustLib.instance.api.crateApiViewYfDrawing(pieces: pieces, bounds: bounds, off: off);
+/// `languages`: which names are wanted, the first that there is.
+Future<YfDrawing> yfDrawing({
+  required List<YfPieceAt> pieces,
+  required YfBounds bounds,
+  required double off,
+  required List<String> languages,
+}) => RustLib.instance.api.crateApiViewYfDrawing(pieces: pieces, bounds: bounds, off: off, languages: languages);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfHeights>>
 abstract class YfHeights implements RustOpaqueInterface {
@@ -142,15 +147,22 @@ class YfDrawing {
   final double high;
   final List<YfDrawnGroup> groups;
 
-  const YfDrawing({required this.high, required this.groups});
+  /// The most important first.
+  final List<YfDrawnName> names;
+
+  const YfDrawing({required this.high, required this.groups, required this.names});
 
   @override
-  int get hashCode => high.hashCode ^ groups.hashCode;
+  int get hashCode => high.hashCode ^ groups.hashCode ^ names.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is YfDrawing && runtimeType == other.runtimeType && high == other.high && groups == other.groups;
+      other is YfDrawing &&
+          runtimeType == other.runtimeType &&
+          high == other.high &&
+          groups == other.groups &&
+          names == other.names;
 }
 
 /// All shapes of one part of the map: green, water, rivers, buildings, paths, rails, small, middle and big roads, in this order.
@@ -170,6 +182,46 @@ class YfDrawnGroup {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is YfDrawnGroup && runtimeType == other.runtimeType && points == other.points && ends == other.ends;
+}
+
+/// A name and where it goes, 1 for the width of the picture.
+class YfDrawnName {
+  final String text;
+  final double x;
+  final double y;
+
+  /// Radians: it reads along its street.
+  final double turn;
+
+  /// The straight room it has. 0 for a place, which has all of it.
+  final double room;
+
+  /// 0 is a city, then 1 towns, 2 quarters, 3 big, 4 middle and 5 small streets.
+  final int rank;
+
+  const YfDrawnName({
+    required this.text,
+    required this.x,
+    required this.y,
+    required this.turn,
+    required this.room,
+    required this.rank,
+  });
+
+  @override
+  int get hashCode => text.hashCode ^ x.hashCode ^ y.hashCode ^ turn.hashCode ^ room.hashCode ^ rank.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfDrawnName &&
+          runtimeType == other.runtimeType &&
+          text == other.text &&
+          x == other.x &&
+          y == other.y &&
+          turn == other.turn &&
+          room == other.room &&
+          rank == other.rank;
 }
 
 /// Metres along a line, and the height there.

@@ -29,6 +29,7 @@ import 'parts.dart';
 import 'router.dart';
 import 'search/home_near.dart';
 import 'sky/warnings_page.dart';
+import 'together/sent_card.dart';
 import 'together/share_page.dart';
 import 'transit/ride_page.dart';
 import 'transit/riding.dart';
@@ -70,6 +71,7 @@ final appOverrides = [
   homeCards.overrideWith(
     (ref) => const [
       WarningNear(),
+      SentHere(),
       NextCard(),
       LiveRuns(),
       GuideRuns(),
@@ -130,6 +132,8 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
     }
     x.isPicture
         ? router.push('/search/picture', extra: x.path)
+        : x.isList
+        ? router.push('/addresses', extra: x.path)
         : router.push('/file', extra: OpenedFile(x.path, x.name));
   }
 

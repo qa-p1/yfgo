@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -11,6 +12,7 @@ import '../core/bridge/api/codes.dart';
 import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/link/sent.dart';
 import '../core/log.dart';
 import '../core/open.dart';
 import '../core/sheet/map_page.dart';
@@ -134,6 +136,11 @@ class _SharePageState extends ConsumerState<SharePage> with OnMap {
             _busy ? w('One moment') : w('A small map with the name'),
             _busy ? () {} : _picture,
           ),
+          row(Ph.devices, w('To your other devices'), w('It waits there on the start page'), () {
+            if (!ref.read(sending).ready) return unawaited(context.push('/devices'));
+            ref.read(sending).send(s);
+            showYfToast(context, w('Sent. It is on the start page there.'));
+          }),
           if (hasPage(ref, '/make/poster'))
             row(Ph.paintBrush, w('As a poster'), w('Large, to print'), () => context.push('/make/poster', extra: s)),
         ]),

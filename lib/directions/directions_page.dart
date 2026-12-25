@@ -327,7 +327,10 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
                 MapChip(
                   icon: Ph.export,
                   label: w('Send or save'),
-                  onTap: () => context.push('/directions/files', extra: (v.way!, v.to.title)),
+                  onTap: () => context.push(
+                    '/directions/files',
+                    extra: (v.way!, v.to.title, [for (final s in v.stops) s.spot], v.to),
+                  ),
                 ),
             ],
           ),

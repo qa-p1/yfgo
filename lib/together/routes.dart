@@ -39,7 +39,7 @@ final togetherPart = PartOfApp(
       '/devices',
       words: 'sync synchronise computer phone tablet pair connect account cloud',
       order: 64,
-      features: ['system-7'],
+      features: ['system-7', 'pc-7', 'go-13'],
     ),
     Entry(
       'Share where I am',

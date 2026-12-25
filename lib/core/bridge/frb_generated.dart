@@ -845,6 +845,7 @@ abstract class RustLibApi extends BaseApi {
     required List<YfPieceAt> pieces,
     required YfBounds bounds,
     required double off,
+    required List<String> languages,
   });
 
   Future<void> crateApiAreaYfDropJob({required String to});
@@ -6303,6 +6304,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required List<YfPieceAt> pieces,
     required YfBounds bounds,
     required double off,
+    required List<String> languages,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -6311,18 +6313,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           sse_encode_list_yf_piece_at(pieces, serializer);
           sse_encode_box_autoadd_yf_bounds(bounds, serializer);
           sse_encode_f_64(off, serializer);
+          sse_encode_list_String(languages, serializer);
           pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 215, port: port_);
         },
         codec: SseCodec(decodeSuccessData: sse_decode_yf_drawing, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiViewYfDrawingConstMeta,
-        argValues: [pieces, bounds, off],
+        argValues: [pieces, bounds, off, languages],
         apiImpl: this,
       ),
     );
   }
 
   TaskConstMeta get kCrateApiViewYfDrawingConstMeta =>
-      const TaskConstMeta(debugName: "yf_drawing", argNames: ["pieces", "bounds", "off"]);
+      const TaskConstMeta(debugName: "yf_drawing", argNames: ["pieces", "bounds", "off", "languages"]);
 
   @override
   Future<void> crateApiAreaYfDropJob({required String to}) {
@@ -8480,6 +8483,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<YfDrawnName> dco_decode_list_yf_drawn_name(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_yf_drawn_name).toList();
+  }
+
+  @protected
   List<YfFileLine> dco_decode_list_yf_file_line(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_yf_file_line).toList();
@@ -9439,8 +9448,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfDrawing dco_decode_yf_drawing(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2) throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return YfDrawing(high: dco_decode_f_64(arr[0]), groups: dco_decode_list_yf_drawn_group(arr[1]));
+    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return YfDrawing(
+      high: dco_decode_f_64(arr[0]),
+      groups: dco_decode_list_yf_drawn_group(arr[1]),
+      names: dco_decode_list_yf_drawn_name(arr[2]),
+    );
   }
 
   @protected
@@ -9463,6 +9476,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return YfDrawnGroup(
       points: dco_decode_list_prim_f_32_strict(arr[0]),
       ends: dco_decode_list_prim_u_32_strict(arr[1]),
+    );
+  }
+
+  @protected
+  YfDrawnName dco_decode_yf_drawn_name(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6) throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return YfDrawnName(
+      text: dco_decode_String(arr[0]),
+      x: dco_decode_f_64(arr[1]),
+      y: dco_decode_f_64(arr[2]),
+      turn: dco_decode_f_64(arr[3]),
+      room: dco_decode_f_64(arr[4]),
+      rank: dco_decode_u_8(arr[5]),
     );
   }
 
@@ -12022,6 +12050,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<YfDrawnName> sse_decode_list_yf_drawn_name(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <YfDrawnName>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_yf_drawn_name(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<YfFileLine> sse_decode_list_yf_file_line(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -13431,7 +13471,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_high = sse_decode_f_64(deserializer);
     var var_groups = sse_decode_list_yf_drawn_group(deserializer);
-    return YfDrawing(high: var_high, groups: var_groups);
+    var var_names = sse_decode_list_yf_drawn_name(deserializer);
+    return YfDrawing(high: var_high, groups: var_groups, names: var_names);
   }
 
   @protected
@@ -13451,6 +13492,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_points = sse_decode_list_prim_f_32_strict(deserializer);
     var var_ends = sse_decode_list_prim_u_32_strict(deserializer);
     return YfDrawnGroup(points: var_points, ends: var_ends);
+  }
+
+  @protected
+  YfDrawnName sse_decode_yf_drawn_name(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_text = sse_decode_String(deserializer);
+    var var_x = sse_decode_f_64(deserializer);
+    var var_y = sse_decode_f_64(deserializer);
+    var var_turn = sse_decode_f_64(deserializer);
+    var var_room = sse_decode_f_64(deserializer);
+    var var_rank = sse_decode_u_8(deserializer);
+    return YfDrawnName(text: var_text, x: var_x, y: var_y, turn: var_turn, room: var_room, rank: var_rank);
   }
 
   @protected
@@ -16157,6 +16210,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_yf_drawn_name(List<YfDrawnName> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_yf_drawn_name(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_yf_file_line(List<YfFileLine> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
@@ -17307,6 +17369,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self.high, serializer);
     sse_encode_list_yf_drawn_group(self.groups, serializer);
+    sse_encode_list_yf_drawn_name(self.names, serializer);
   }
 
   @protected
@@ -17322,6 +17385,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_f_32_strict(self.points, serializer);
     sse_encode_list_prim_u_32_strict(self.ends, serializer);
+  }
+
+  @protected
+  void sse_encode_yf_drawn_name(YfDrawnName self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.text, serializer);
+    sse_encode_f_64(self.x, serializer);
+    sse_encode_f_64(self.y, serializer);
+    sse_encode_f_64(self.turn, serializer);
+    sse_encode_f_64(self.room, serializer);
+    sse_encode_u_8(self.rank, serializer);
   }
 
   @protected

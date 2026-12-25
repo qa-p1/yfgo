@@ -40,6 +40,9 @@ class Drawing {
   bool get empty => _d.groups.every((g) => g.ends.isEmpty);
   List<YfDrawnGroup> get groups => _d.groups;
 
+  /// The most important first.
+  List<YfDrawnName> get names => _d.names;
+
   static Path _path(YfDrawnGroup g, {required bool closed}) {
     final p = Path(), l = Float32List.fromList(g.points);
     var from = 0;
@@ -72,7 +75,7 @@ class Drawing {
         w('The map of this part could not be loaded. Try again with internet, or save the area.'),
       );
     }
-    return Drawing(b, metres, await yfDrawing(pieces: l, bounds: b, off: 0.00025));
+    return Drawing(b, metres, await yfDrawing(pieces: l, bounds: b, off: 0.00025, languages: [Words.language]));
   }
 
   /// How wide each part is drawn, 1 for the width: as in the world, but never so thin that it is lost.
@@ -148,6 +151,8 @@ class Plan {
     this.marks = const [],
     this.buildings = true,
     this.framed = true,
+    this.names = false,
+    this.metres = 0,
   });
 
   /// Millimetres on paper.
@@ -160,10 +165,21 @@ class Plan {
   /// With a border and a title. Without, the map goes to the edge.
   final bool framed;
 
-  double get edge => framed ? wide * 0.055 : 0;
+  /// Names of towns and streets.
+  final bool names;
+
+  /// Metres over the width of the map. Not 0 for a sheet to find the way with: it gets a scale and the north.
+  final double metres;
+  bool get sheet => metres > 0;
+
+  double get edge => sheet ? 8 : (framed ? wide * 0.055 : 0);
 
   /// The height under the map for the words.
-  double get foot => !framed ? 0 : (title.isEmpty && under.isEmpty ? edge + wide * 0.03 : wide * 0.24);
+  double get foot => sheet
+      ? 24
+      : !framed
+      ? 0
+      : (title.isEmpty && under.isEmpty ? edge + wide * 0.03 : wide * 0.24);
   double get mapWide => wide - 2 * edge;
   double get mapHigh => high - edge - foot;
   double get aspect => mapWide / mapHigh;
@@ -187,21 +203,24 @@ void paintPlan(Canvas c, Plan p, Drawing d, double scale, {bool words = true, bo
     c.restore();
   }
   if (words) {
+    if (p.names) _paintNames(c, p, d);
     for (final m in p.marks) {
       final at = Offset(p.edge, p.edge) + d.at(m.at) * p.mapWide;
       if (!Rect.fromLTWH(p.edge, p.edge, p.mapWide, p.mapHigh).contains(at)) continue;
-      final r = p.wide * 0.011;
+      final r = p.sheet ? 1.6 : p.wide * 0.011, tall = p.sheet ? 3.6 : p.wide * 0.036;
       c
         ..drawCircle(at, r * 1.35, Paint()..color = colourOf(p.look.halo))
         ..drawCircle(at, r, Paint()..color = ink);
       final right = at.dx < p.wide * 0.62;
       for (final halo in const [true, false]) {
-        final t = _words(m.text, p.wide * 0.036, ink, halo: halo ? colourOf(p.look.halo) : null, wide: p.wide * 0.4);
+        final t = _words(m.text, tall, ink, halo: halo ? colourOf(p.look.halo) : null, wide: p.wide * 0.4);
         t.paint(c, Offset(right ? at.dx + r * 2 : at.dx - r * 2 - t.width, at.dy - t.height / 2));
         t.dispose();
       }
     }
-    if (p.framed) {
+    if (p.sheet) {
+      _paintFoot(c, p, ink);
+    } else if (p.framed) {
       var y = p.high - p.foot + p.wide * 0.035;
       if (p.title.isNotEmpty) {
         final t = _words(p.title, p.wide * 0.092, ink, wide: p.mapWide, heavy: true, lines: 1);
@@ -222,17 +241,111 @@ void paintPlan(Canvas c, Plan p, Drawing d, double scale, {bool words = true, bo
       }
     }
     // The licence of the map asks for it, on every picture.
-    final t = _words(credit, p.wide * 0.014, ink.withValues(alpha: 0.6), wide: p.wide);
+    final t = _words(credit, p.sheet ? 2.4 : p.wide * 0.014, ink.withValues(alpha: 0.6), wide: p.wide);
     t.paint(
       c,
       Offset(
         p.wide - t.width - (p.framed ? p.edge : p.wide * 0.02),
-        p.high - t.height - (p.framed ? p.edge * 0.55 : p.wide * 0.02),
+        p.high - t.height - (p.sheet ? 6 : (p.framed ? p.edge * 0.55 : p.wide * 0.02)),
       ),
     );
     t.dispose();
   }
   c.restore();
+}
+
+/// Names where there is room for them, the important ones first, none over another and none twice close by.
+void _paintNames(Canvas c, Plan p, Drawing d) {
+  final k = math.sqrt(p.wide / 210), ink = colourOf(p.look.text), halo = colourOf(p.look.halo);
+  final taken = <(Offset, double)>[for (final m in p.marks) (Offset(p.edge, p.edge) + d.at(m.at) * p.mapWide, 5 * k)];
+  final said = <String, List<Offset>>{};
+  final frame = Rect.fromLTWH(p.edge, p.edge, p.mapWide, p.mapHigh);
+  for (final n in d.names) {
+    final place = n.rank < 3, size = const [5.2, 4.4, 3.5, 2.7, 2.3, 1.95][n.rank.clamp(0, 5)] * k;
+    // A rough length saves laying out thousands of names that cannot fit.
+    if (!place && n.text.length * size * 0.45 > n.room * p.mapWide) continue;
+    final at = Offset(p.edge + n.x * p.mapWide, p.edge + n.y * p.mapWide);
+    if (said[n.text]?.any((o) => (o - at).distance < 45 * k) ?? false) continue;
+    final t = _words(n.text, size, ink, wide: place ? 34 * k : double.infinity, heavy: place, lines: 1);
+    if (!place && t.width > n.room * p.mapWide * 1.05) {
+      t.dispose();
+      continue;
+    }
+    final r = t.height * 0.55,
+        along = Offset(math.cos(n.turn), math.sin(n.turn)),
+        half = math.max(0, t.width / 2 - r * 0.5);
+    final own = [for (var x = -half; x <= half + 0.01; x += math.max(r, 0.5)) (at + along * x.toDouble(), r)];
+    final free =
+        own.every((o) => frame.deflate(r * 0.8).contains(o.$1)) &&
+        own.every((o) => taken.every((x) => (x.$1 - o.$1).distance > x.$2 + o.$2));
+    if (free) {
+      taken.addAll(own);
+      (said[n.text] ??= []).add(at);
+      final h = _words(n.text, size, ink, halo: halo, wide: double.infinity, heavy: place, lines: 1);
+      c
+        ..save()
+        ..translate(at.dx, at.dy)
+        ..rotate(n.turn);
+      for (final x in [h, t]) {
+        x.paint(c, Offset(-t.width / 2, -t.height / 2));
+      }
+      c.restore();
+      h.dispose();
+    }
+    t.dispose();
+  }
+}
+
+/// A round number of metres that is at most [most]: 1, 2 or 5 and noughts.
+double roundUnder(double most) {
+  final p = math.pow(10, (math.log(most) / math.ln10).floor()).toDouble();
+  return [5.0, 2.0, 1.0].map((x) => x * p).firstWhere((x) => x <= most, orElse: () => p);
+}
+
+/// Title, scale and north under a sheet.
+void _paintFoot(Canvas c, Plan p, Color ink) {
+  final top = p.high - p.foot + 3, line = Paint()..color = ink;
+  if (p.title.isNotEmpty) {
+    final t = _words(p.title, 6, ink, wide: p.mapWide * 0.5, lines: 1);
+    t.paint(c, Offset(p.edge, top));
+    t.dispose();
+  }
+  if (p.under.isNotEmpty) {
+    final t = _words(p.under, 2.8, ink.withValues(alpha: 0.7), wide: p.mapWide * 0.5, lines: 2);
+    t.paint(c, Offset(p.edge, top + 7.5));
+    t.dispose();
+  }
+  // The arrow to the north, at the right end.
+  final x = p.wide - p.edge - 4;
+  c..drawPath(
+    Path()
+      ..moveTo(x, top)
+      ..lineTo(x + 2.6, top + 7)
+      ..lineTo(x, top + 5.4)
+      ..lineTo(x - 2.6, top + 7)
+      ..close(),
+    line,
+  );
+  final n = _words(w('N'), 3.2, ink, wide: 20);
+  n.paint(c, Offset(x - n.width / 2, top + 7.4));
+  n.dispose();
+  // The bar: at most a third of the width, in four parts.
+  final per = p.metres / p.mapWide, long = roundUnder(per * p.mapWide * 0.3), mm = long / per, from = x - 12 - mm;
+  for (var i = 0; i < 4; i++) {
+    c.drawRect(
+      Rect.fromLTWH(from + mm / 4 * i, top + 1.2, mm / 4, 1.5),
+      i.isEven ? line : (Paint()..color = ink.withValues(alpha: 0.25)),
+    );
+  }
+  final said = long >= 1000 ? '${(long / 1000).round()} km' : '${long.round()} m';
+  for (final (text, at) in [('0', from), (said, from + mm)]) {
+    final t = _words(text, 2.6, ink, wide: 40);
+    t.paint(c, Offset(at - t.width / 2, top + 3.2));
+    t.dispose();
+  }
+  final t = _words('1 : ${(per * 1000).round()}', 2.6, ink.withValues(alpha: 0.7), wide: 60);
+  t.paint(c, Offset(from + mm / 2 - t.width / 2, top + 7.4));
+  t.dispose();
 }
 
 TextPainter _words(
@@ -428,19 +541,26 @@ Future<Uint8List> pdfOf(Plan p, Drawing d) async {
 
   // At most 4000 dots wide, which is what every graphics chip can draw at once.
   final scale = math.min(600 / 25.4, 4000 / p.wide);
-  final pictures = [
-    await words(Rect.fromLTRB(0, p.framed ? p.high - p.foot : p.high * 0.95, p.wide, p.high), scale),
-    for (final m in p.marks)
-      if (d.at(m.at) * p.mapWide case final Offset o when o.dx > 0 && o.dx < p.mapWide && o.dy > 0 && o.dy < p.mapHigh)
-        await words(
-          Rect.fromCenter(
-            center: o + Offset(p.edge, p.edge),
-            width: p.wide * 0.9,
-            height: p.wide * 0.11,
-          ).intersect(Rect.fromLTWH(0, 0, p.wide, p.high - p.foot)),
-          scale,
-        ),
-  ];
+  // Names lie all over the sheet: strips of it, at 300 for an inch, so that a phone has the memory for it.
+  final pictures = p.names
+      ? [
+          for (var y = 0.0; y < p.high; y += p.high / 6)
+            await words(Rect.fromLTWH(0, y, p.wide, p.high / 6), math.min(dots, 4000 / p.wide)),
+        ]
+      : [
+          await words(Rect.fromLTRB(0, p.framed ? p.high - p.foot : p.high * 0.95, p.wide, p.high), scale),
+          for (final m in p.marks)
+            if (d.at(m.at) * p.mapWide case final Offset o
+                when o.dx > 0 && o.dx < p.mapWide && o.dy > 0 && o.dy < p.mapHigh)
+              await words(
+                Rect.fromCenter(
+                  center: o + Offset(p.edge, p.edge),
+                  width: p.wide * 0.9,
+                  height: p.wide * 0.11,
+                ).intersect(Rect.fromLTWH(0, 0, p.wide, p.high - p.foot)),
+                scale,
+              ),
+        ];
   final groups = d.groups, widths = d.widths, colours = d.colours(p.look);
   final l = p.look;
   return _elsewhere((
