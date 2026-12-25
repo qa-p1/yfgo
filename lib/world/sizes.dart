@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -119,7 +120,10 @@ class Sizes {
         final set = (await _ref.read(worldListProvider.future)).places;
         if (set?.list == null) return PartSize(map ~/ 7, about: true);
         final l = _places ??= await worldPlaces(client, set!);
-        return PartSize((await l.bytes(shape: shape) * 1.5).round() + map ~/ 12, about: true);
+        // The squares of the world files are a quarter of a degree, larger than a small shape: then the map says more. Measured with
+        // real regions, see docs/findings.md.
+        final whole = await l.bytes(shape: shape) * 1.55 + map * 0.13;
+        return PartSize(math.min(whole, map * 1.45).round(), about: true);
       }),
       // Streets for the ways have 10 km more around them. They weigh about an eighth of the map there: 9 to 17 percent in
       // Delhi, Berlin, Nairobi, Shimla and Kansas (docs/findings.md).

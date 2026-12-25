@@ -1,1 +1,1 @@
-Made by the workflow world.yml. The map to zoom 6 and 60,000 known places.
+Made by the workflow world.yml: the map to zoom 5 and the 21,000 most known places. `yfgo-world shrink` makes the places fewer.

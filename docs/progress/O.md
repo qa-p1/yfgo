@@ -48,3 +48,10 @@
 - Real run with release `world-202612`: 5 km of Delhi, map 4.2 MB in 3.5 s, places from the map 0.7 MB in 0.16 s, routes 2.9 MB in 2.3 s.
 - For the trips: `keep.dart` reads rows of table `trips` with `name`, `start`, `end` (Unix seconds) and `stops` ([[lon, lat], ...]).
 - Gaps: downloads in the background, the night work and giving a region by Wi-Fi were not tried on phones.
+
+## F7 the world files, run for real, commit 28e8ee9 and after
+
+- `world.yml` run 51705491381 on work/search ended well: map, routes, places, limits and `world.json` in the release `world`.
+- Tests in `rust/world/tests/world.rs` for the two faults of the first run: a place on the edge of a degree, and a writer that gives up.
+- `yfgo-world shrink` makes the small world fit. `assets/world-small` has 25.6 MB.
+- Seen in the app with nothing saved: the map streams from the release, and search finds places around after some seconds.

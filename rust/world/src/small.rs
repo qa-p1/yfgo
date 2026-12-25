@@ -6,11 +6,12 @@ use std::path::Path;
 use yfgo_core::area::borders::Lands;
 use yfgo_core::area::{pieces, write_region, Go, Shape};
 use yfgo_core::pack::pieces::Areas;
+use yfgo_core::search::index::File;
 use yfgo_core::search::{kinds, Builder, Place};
 use yfgo_core::{zones, Stop};
 
-/// How many places are in it.
-const MANY: usize = 60_000;
+/// How many places are in it: about 470 bytes each, and map and places together stay under 25 MB of the app.
+pub const MANY: usize = 21_000;
 /// Languages of names that it keeps.
 #[rustfmt::skip]
 const LANGUAGES: [&str; 42] = [
@@ -56,15 +57,11 @@ fn area(p: &Place, towns: &Areas, lands: &Lands) -> String {
     }
 }
 
-/// The most known places of `famous` as a search index.
-pub fn places(famous: &Path, borders: &Path, to: &Path, made: i64) -> Result<usize> {
-    let mut l = read_famous(famous)?;
-    let lands = Lands::read(&std::fs::read(borders)?)?;
-    let k = kinds();
-    // Countries always, then big cities before a village that is read about a lot.
+/// Keeps the ones to have on every device. Countries always, then big cities before a village that is read about a lot.
+fn best(l: &mut Vec<Place>, many: usize) {
     let rank = |p: &Place| {
         p.known
-            + match k.about(p.kind).id.as_str() {
+            + match kinds().about(p.kind).id.as_str() {
                 "country" => 2.0,
                 "state" => 0.6,
                 "city" => 0.25,
@@ -75,7 +72,27 @@ pub fn places(famous: &Path, borders: &Path, to: &Path, made: i64) -> Result<usi
     };
     l.sort_by(|a, b| rank(b).total_cmp(&rank(a)).then(a.id.cmp(&b.id)));
     l.dedup_by_key(|p| p.id);
-    l.truncate(MANY);
+    l.truncate(many);
+}
+
+/// Makes a small world smaller, without the places of the whole world at hand.
+pub fn shrink(from: &Path, to: &Path, many: usize, made: i64) -> Result<usize> {
+    let f = File::open(from)?;
+    let mut l: Vec<Place> = (0..f.len()).filter_map(|i| f.place(i)).collect();
+    best(&mut l, many);
+    let mut b = Builder::new(to)?;
+    l.iter().try_for_each(|p| b.put(p))?;
+    let n = b.len();
+    b.finish(made, &Stop::new())?;
+    Ok(n)
+}
+
+/// The most known places of `famous` as a search index.
+pub fn places(famous: &Path, borders: &Path, to: &Path, made: i64) -> Result<usize> {
+    let mut l = read_famous(famous)?;
+    let lands = Lands::read(&std::fs::read(borders)?)?;
+    best(&mut l, MANY);
+    let k = kinds();
     let mut towns = Areas::default();
     l.iter().for_each(|p| towns.put(p));
     let mut b = Builder::new(to)?;

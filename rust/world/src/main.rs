@@ -14,6 +14,7 @@ yfgo-world makes the monthly world files.
   routes                 all route files as one, with their list
   places  --work FOLDER  all places, joined, and the small world of the app
   limits  --work FOLDER  lanes, towns on signs, and limits of height, width, length and weight
+  shrink  --from FILE --into FILE --many N   a small world with fewer places. Needs no --to
   list                   world.json, when everything else is there
 
 All take --to owner/repo@tag, with a token in GITHUB_TOKEN, or --to FOLDER.
@@ -49,6 +50,12 @@ fn run() -> Result<()> {
     let a = Args(m);
     if what.is_empty() || what == "help" {
         println!("{HELP}");
+        return Ok(());
+    }
+    if what == "shrink" {
+        let many = a.number("many", small::MANY as u64)? as usize;
+        let n = small::shrink(a.get("from", "").as_ref(), a.get("into", "").as_ref(), many, now())?;
+        println!("{n} places");
         return Ok(());
     }
     let to = To::open(a.0.get("to").ok_or_else(|| fail("--to is missing"))?)?;

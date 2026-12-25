@@ -530,6 +530,8 @@ fn a_whole_month() {
         (hit.place.name.as_str(), hit.place.area.as_str()),
         ("Agra", "Uttar Pradesh, India")
     );
+    let n = small::shrink(&work.join("small.yfs"), &work.join("smaller.yfs"), 1, 5).unwrap();
+    assert_eq!(n, 1);
     let z = small::map(&mut far.clone(), &work.join("small.pmtiles"), 18_000_000).unwrap();
     assert_eq!(z, 6);
     let f = yfgo_core::tiles::File::open(&work.join("small.pmtiles")).unwrap();

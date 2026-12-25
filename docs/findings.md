@@ -167,3 +167,25 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 - **The lists of fuel prices** were written after their documentation. No one of them was asked from this machine.
 - **No timetable says** whether a vehicle has air condition or which end of a platform is the right one, so yfgo does not either.
 - **An iPhone** knocks with one length only while the screen is off, and tells no app when the Bluetooth of the car goes away.
+
+## The world files of December 2026, made on 25 December 2026
+
+- Run 51705491381: 146,145,938 places in 6.7 GB, routes 10.1 GB, map 140.6 GB, limits 104 MB. The places took 1 h 53 min on a runner.
+- The run before it waited for ever at degree 3000: a place a few centimetres beside a whole degree lay in one degree before it was written and in
+  the next one after, the writer gave up, and the threads were never told. Places are now sorted by the position as it is kept, and an
+  error ends the run.
+- The small world inside the app is the map to zoom 5 (15.1 MB) and 21,000 places (10.6 MB). Zoom 6 alone would be 45 MB.
+- Real regions with places, from this machine: Delhi 5 km 12.6 MB in 9 s, Berlin 5 km 46.3 MB in 15 s.
+
+| Region | Map | Places | Said before |
+|---|--:|--:|--:|
+| Delhi, 5 km | 4.0 MB | 5.7 MB | 5.8 MB |
+| Berlin, 5 km | 16.2 MB | 21.7 MB | 23.4 MB |
+| Delhi, 20 km | 24.8 MB | 37.6 MB | 36.0 MB |
+| Berlin, 20 km | 71.2 MB | 53.2 MB | 43.3 MB |
+| Shimla, 20 km | 5.6 MB | 1.1 MB | 2.4 MB |
+| Nairobi, 12 km | 14.5 MB | 8.6 MB | 8.4 MB |
+
+The size of the map is exact. That of the places is a guess and the page says "about": it was up to 19 percent too small in large regions, and too
+large where few people live.
+
