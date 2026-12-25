@@ -136,7 +136,7 @@ class CarLink extends Notifier<bool> {
 
   /// For tests, which have no car.
   @visibleForTesting
-  static bool any = Platform.isAndroid || Platform.isIOS;
+  static bool any = Platform.isAndroid || Platform.isIOS && const bool.fromEnvironment('YFGO_CARPLAY');
 
   /// What the lists on the screen of the car hold now, by their number.
   List<Spot> _places = const [];
