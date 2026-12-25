@@ -292,14 +292,14 @@ recorded once; the times of `spec.md`; "Easy to miss" 5 and 6; damaged files.
 **Tests:** a truck of 4 m does not go under a bridge of 3.8 m; no toll means no toll; an area that is drawn is not entered; every reason that
 is shown is true.
 
-### [ ] G3: Directions
+### [x] G3: Directions
 
 **Files:** `lib/directions/{directions,directions_page,ways_view}.dart` **Features:** go-1, go-4, go-6, go-12, smart-10
 
 **Tests:** all kinds of travel are seen in 400 ms offline; pulling the line keeps to the finger and gives a new way each 60 ms; "arrive by" over
 midnight.
 
-### [ ] G4: Stops
+### [x] G4: Stops
 
 **Files:** `rust/core/src/route/order.rs`, `lib/directions/stops_view.dart` **Features:** go-3
 
@@ -315,7 +315,7 @@ midnight.
 
 **Tests:** three weeks of made up days: right in 8 of 10; never at a place the person deleted; forgets everything on one tap.
 
-### [ ] G7: Files
+### [x] G7: Files
 
 **Files:** `rust/core/src/files/`, `lib/directions/files.dart` **Features:** go-14
 
@@ -331,7 +331,7 @@ drive-8, go-8, fast-5
 **Tests:** 30 recorded and made up drives played at 20 times the speed, with every word that must be said and when; the page closed, the phone
 locked, the app killed; a wrong turn gives the new way in 1 s; lanes are right at 40 corners.
 
-### [ ] D2: Matching
+### [x] D2: Matching
 
 **Files:** `rust/core/src/match/` **Features:** drive-5
 

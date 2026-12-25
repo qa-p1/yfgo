@@ -409,6 +409,8 @@ class RideFinder {
     } on AppFailure catch (e) {
       if (e.stopped) rethrow;
       why = e;
+    } on Object catch (e) {
+      Log.warn('transit', e.runtimeType); // an answer of another kind than the documented one
     }
     if (own.isNotEmpty) return own;
     if (why is AppFailure && (why.code == 'net' || why.code == 'slow')) throw why;
@@ -524,8 +526,10 @@ class RideFinder {
     }
 
     final first = parts.indexWhere((p) => p.rides), last = parts.lastIndexWhere((p) => p.rides);
-    await door(first - 1, parts[first].stops.first, from);
-    await door(last + 1, parts[last].stops.last, to);
+    // A bus stop beside a station has no gates.
+    bool gates(RidePart p) => p.vehicle!.class_ == YfClass.metro || p.vehicle!.class_ == YfClass.train;
+    if (gates(parts[first])) await door(first - 1, parts[first].stops.first, from);
+    if (gates(parts[last])) await door(last + 1, parts[last].stops.last, to);
     return Ride(
       parts: parts,
       leave: r.leave,

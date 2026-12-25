@@ -155,3 +155,15 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 - `mobile_scanner` 7.5.1 (BSD-3) reads square codes on Android, iOS and macOS.
 - Vermillion and blue (`#D55E00`, `#0072B2`) keep apart for all three kinds of colour blindness. Pink and blue did not for red blindness.
 - The lint of the Android Gradle plugin crashes on the comments of `camera_android_camerax`, so release builds skip it.
+
+## Ways, driving and riding, 25 December 2026
+
+- **An engine of Flutter for the whole process** on Android: guidance lives on when the window is swiped away, and the car can start yfgo
+  without a window. The window must be `singleTask` then, two windows cannot share an engine.
+- **The map in the car** is a second engine with the entry `carMap`. The plugin of the map knows engines apart by their number, so both
+  draw at the same time. Only the parts that the map needs are added to it.
+- **Lint of the Android build** fails inside the code of the camera plugin, so `lintVital` is off.
+- **Ubuntu 22.04 of GitHub** needs `libunwind-dev` named before the packages of GStreamer, else apt gives up.
+- **The lists of fuel prices** were written after their documentation. No one of them was asked from this machine.
+- **No timetable says** whether a vehicle has air condition or which end of a platform is the right one, so yfgo does not either.
+- **An iPhone** knocks with one length only while the screen is off, and tells no app when the Bluetooth of the car goes away.
