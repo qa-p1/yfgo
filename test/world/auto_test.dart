@@ -44,7 +44,7 @@ void main() {
     await settle(tester);
     expect(box.read(downloadsProvider), isEmpty);
     box.read(onlinePiecesProvider).slow.value = true;
-    bool whole() => box.read(regionsProvider).any((r) => r.parts.containsKey(Part.routes));
+    bool whole() => box.read(regionsProvider).any((r) => r.parts.containsKey(Part.limits));
     for (var i = 0; i < 12 && !whole(); i++) {
       await settle(tester, rounds: 20);
     }
@@ -57,7 +57,7 @@ void main() {
     await settle(tester);
     final r = box.read(regionsProvider).single;
     expect((r.auto, r.name), (true, 'Around you'));
-    expect(r.parts.keys.toSet(), {Part.map, Part.places, Part.routes});
+    expect(r.parts.keys.toSet(), {Part.map, Part.places, Part.routes, Part.limits});
     // It is there, so nothing more comes.
     await box.read(autoProvider).look();
     await settle(tester);

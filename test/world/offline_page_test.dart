@@ -56,7 +56,7 @@ void main() {
     }
     final r = box.read(regionsProvider).single;
     expect((r.name, r.auto), ('Home', false));
-    expect(r.parts.keys.toSet(), {Part.map, Part.places, Part.routes});
+    expect(r.parts.keys.toSet(), {Part.map, Part.places, Part.routes, Part.limits});
     await until(tester, find.text('Home'));
     expect(find.textContaining('data of'), findsOneWidget);
     expect(tester.takeException(), isNull);

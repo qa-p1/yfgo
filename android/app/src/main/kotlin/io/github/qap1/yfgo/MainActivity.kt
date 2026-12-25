@@ -134,7 +134,10 @@ class MainActivity : FlutterFragmentActivity() {
             Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(what, Intent.EXTRA_STREAM, Uri::class.java)
             else -> return
         }
-        if (uri != null && (uri.scheme == "content" || uri.scheme == "file")) return copy(uri)
+        if (uri != null && (uri.scheme == "content" || uri.scheme == "file")) {
+            copy(uri)
+            return
+        }
         val text = uri?.toString() ?: what.getStringExtra(Intent.EXTRA_TEXT) ?: return
         tell(mapOf("text" to text))
     }

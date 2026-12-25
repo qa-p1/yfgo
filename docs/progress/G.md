@@ -68,3 +68,14 @@ pages and the garage are not in it.
 - **Tests:** `test/core/next_test.dart` 5, `test/directions/next_test.dart` 4, `test/core/opened_test.dart`.
 - **Gaps:** the names of the shortcuts are English only. Neither the shortcuts nor Siri were tried on a device, see
   `docs/device-tests.md`.
+
+## The world file `limits`: lanes, towns on signs, low bridges
+
+- **Where:** `rust/world/src/limits.rs` (command `yfgo-world limits`), a job of its own in `world.yml`, `Part.limits` in `lib/world`.
+- **What it reads:** `turn:lanes`, `destination`, `maxheight`, `maxwidth`, `maxlength`, `maxweight` of all streets of the planet file of
+  OpenStreetMap, and bars over a road that are single points. It writes `limits.000` and `limits.list`, by squares of a quarter degree.
+- **In the app** the squares of a region come with "Ways", as `limits.yfl`, and also for areas that are loaded only for one way. A world
+  list without them still works: then there are no lanes, and the garage says that heights are not known.
+- **Tests:** `lanes_towns_and_limits_come_out_of_the_planet` with a small made planet, also as part of `a_whole_month`; in Dart the region
+  tests load it from the little world.
+- **Not run:** the workflow with the real planet. The memory of that run is a guess: 16 bytes for each of about 60 million points.

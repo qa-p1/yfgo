@@ -15,7 +15,19 @@ import '../core/settings.dart';
 import '../core/words/words.dart';
 
 /// What a region can hold. Each part has its own size and date.
-enum Part { map, routes, places, heights, satellite, stories, photos, times }
+enum Part {
+  map,
+  routes,
+  places,
+  heights,
+  satellite,
+  stories,
+  photos,
+  times,
+
+  /// Lanes, towns on signs, and limits of height, width, length and weight. It always comes with [routes].
+  limits,
+}
 
 /// One saved region: a folder with `region.json`, as `docs/architecture.md` says.
 class Region {
@@ -92,6 +104,7 @@ class Region {
     Part.stories => 'stories.db',
     Part.photos => 'photos.db',
     Part.times => 'times.yft',
+    Part.limits => 'limits.yfl',
   };
 
   Region copy({
@@ -259,8 +272,11 @@ class EngineNow extends AsyncNotifier<Engine> {
     final tiles = maps.isEmpty ? null : await open(() => YfTiles.open(files: maps));
     final index = indexes.isEmpty ? null : await open(() => YfIndex.open(files: indexes));
     final roads = await open(() => YfRoads.open(files: files(Part.routes)));
-    if (roads != null && maps.isNotEmpty) {
+    final limits = files(Part.limits);
+    if (roads != null && (maps.isNotEmpty || limits.isNotEmpty)) {
       await open(() async {
+        // Before the map, which takes them in.
+        await roads.useLimits(files: limits);
         await roads.useMap(files: files(Part.map), language: Words.language);
         return true;
       });

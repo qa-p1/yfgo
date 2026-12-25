@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use yfgo_world::places::{Heap, Views};
 use yfgo_world::release::To;
 use yfgo_world::source::Far;
-use yfgo_world::{copy, date, fail, list, now, overture, places, plan, planet, routes, small, Result};
+use yfgo_world::{copy, date, fail, limits, list, now, overture, places, plan, planet, routes, small, Result};
 
 const HELP: &str = "\
 yfgo-world makes the monthly world files.
@@ -13,6 +13,7 @@ yfgo-world makes the monthly world files.
   copy    --part N       one part of the planet map with its checksums
   routes                 all route files as one, with their list
   places  --work FOLDER  all places, joined, and the small world of the app
+  limits  --work FOLDER  lanes, towns on signs, and limits of height, width, length and weight
   list                   world.json, when everything else is there
 
 All take --to owner/repo@tag, with a token in GITHUB_TOKEN, or --to FOLDER.
@@ -123,6 +124,28 @@ fn run() -> Result<()> {
             }
             to.put_file("places.list", &out.join("places.list"))?;
             to.put_file("world-small.yfs", &work.join("small.yfs"))?;
+        }
+        "limits" => {
+            let there = to.list()?;
+            if there.contains_key("limits.list") {
+                println!("the limits are there");
+                return Ok(());
+            }
+            let work = PathBuf::from(a.get("work", "world-work"));
+            let out = work.join("limits-out");
+            let _ = std::fs::remove_dir_all(&out);
+            limits::make(&Far::open(&of(&the_plan["planet"])?)?, &work, &out, size, threads)?;
+            for n in there.keys().filter(|n| n.starts_with("limits.")) {
+                to.remove(n)?;
+            }
+            for i in 0.. {
+                let f = out.join(format!("limits.{i:03}"));
+                if !f.exists() {
+                    break;
+                }
+                to.put_file(&format!("limits.{i:03}"), &f)?;
+            }
+            to.put_file("limits.list", &out.join("limits.list"))?;
         }
         "list" => {
             let v = list::list(&to, &the_plan, &date(now()))?;

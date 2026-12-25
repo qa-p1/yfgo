@@ -137,18 +137,21 @@ class RegionMaker {
 
   /// The small and useful ones first: a map, then what to find on it, then the ways.
   static const order = [
-    Part.map, Part.places, Part.routes, Part.times, Part.heights, Part.stories, Part.photos, Part.satellite, //
+    Part.map, Part.places, Part.routes, Part.limits, Part.times, Part.heights, Part.stories, Part.photos, Part.satellite, //
   ];
 
   /// How many ranges come side by side.
   static const atOnce = 2;
+
+  bool _wants(Part p) => wish.parts.contains(p == Part.limits ? Part.routes : p);
 
   String _path(String name) => '${wish.folder.path}/$name';
 
   /// Which data a part would be made from today.
   String version(Part p) => switch (p) {
     Part.map => world.map.id,
-    Part.routes || Part.places => world.made.toIso8601String().substring(0, 10),
+    Part.limits when world.limits == null => 'none',
+    Part.routes || Part.places || Part.limits => world.made.toIso8601String().substring(0, 10),
     Part.heights || Part.satellite => '1',
     Part.stories || Part.photos || Part.times => world.made.toIso8601String().substring(0, 7),
   };
@@ -163,7 +166,7 @@ class RegionMaker {
     r = r.copy(name: wish.name, shape: wish.shape, auto: wish.auto);
     final sameShape = now == null || jsonEncode(jsonDecode(now.shape)) == jsonEncode(jsonDecode(wish.shape));
     for (final p in order) {
-      if (!wish.parts.contains(p)) continue;
+      if (!_wants(p)) continue;
       final v = version(p);
       if (sameShape && r.versions[p] == v && await File(r.file(p)).exists()) continue;
       _check();
@@ -188,6 +191,7 @@ class RegionMaker {
         Part.stories => _stories(r, to),
         Part.photos => _photos(r, to),
         Part.times => _times(to),
+        Part.limits => _limits(to),
       };
       final f = File(to);
       // Some places have no timetable and no story: then the part is there and empty, and says so.
@@ -205,7 +209,7 @@ class RegionMaker {
     // What the person does not want any more.
     final gone = [
       for (final p in r.parts.keys)
-        if (!wish.parts.contains(p)) p,
+        if (!_wants(p)) p,
     ];
     if (gone.isNotEmpty) {
       r = r.copy(parts: {...r.parts}..removeWhere((k, _) => gone.contains(k)));
@@ -437,6 +441,44 @@ class RegionMaker {
   Future<bool> routesAlone(String to) async {
     await wish.folder.create(recursive: true);
     return _routes(to);
+  }
+
+  /// For the same areas: the ways are good without them, too.
+  Future<bool> limitsAlone(String to) async {
+    try {
+      return await _limits(to);
+    } on Object catch (e) {
+      Log.warn('limits', e);
+      return false;
+    }
+  }
+
+  /// Lanes, signs and limits. A world without them gives a region without them, and the app says that heights are not known.
+  Future<bool> _limits(String to) async {
+    final set = world.limits;
+    if (set?.list == null) return false;
+    final a = await client.get(set!.list!, why: why, keep: const Duration(days: 20));
+    if (a.status != 200) throw AppFailure('far', w('The world files cannot be reached now.'));
+    final cells = await limitCells(list: a.bytes, shapes: _rings(_shape));
+    // Squares that lie side by side come together.
+    final ranges = <YfRange>[];
+    for (final c in cells) {
+      final last = ranges.lastOrNull;
+      if (last != null && c.from - last.to < 1 << 15 && c.to - last.from < 1 << 22) {
+        ranges.last = YfRange(from: last.from, to: c.to);
+      } else {
+        ranges.add(YfRange(from: c.from, to: c.to));
+      }
+    }
+    final got = <int, Uint8List>{};
+    await _ranges(FarFile(client, set, why: why), ranges, (from, b) async => got[from] = b);
+    final frames = [
+      for (final c in cells)
+        if (ranges.firstWhere((r) => c.from >= r.from && c.to <= r.to).from case final start)
+          (c.cell, Uint8List.sublistView(got[start]!, c.from - start, c.to - start)),
+    ];
+    await writeLimits(cells: frames, to: to);
+    return cells.isNotEmpty;
   }
 
   Future<bool> _routes(String to) async {

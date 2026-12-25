@@ -89,7 +89,13 @@ class AreaOnline {
       );
       final made = await f(m, r.file(part));
       if (made == false || made == 0 && part == Part.places) return false;
-      await r.copy(parts: {part: await File(r.file(part)).length()}, versions: {part: m.version(part)}).save();
+      final limits = File(r.file(Part.limits)), known = part == Part.routes && await m.limitsAlone(limits.path);
+      await r
+          .copy(
+            parts: {part: await File(r.file(part)).length(), if (known) Part.limits: await limits.length()},
+            versions: {part: m.version(part)},
+          )
+          .save();
       await _tidy(root, id);
       await _ref.read(nearAreasProvider.notifier).again();
       return true;
