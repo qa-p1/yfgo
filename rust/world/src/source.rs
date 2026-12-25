@@ -65,6 +65,18 @@ pub fn again<T>(what: &str, f: &mut dyn FnMut() -> Result<T>) -> Result<T> {
     }
 }
 
+/// A whole file from its beginning, for a server that does not say how long it is.
+pub fn whole(name: &str) -> Result<Box<dyn Read + Send + Sync>> {
+    if !is_web(name) {
+        return Ok(Box::new(File::open(name)?));
+    }
+    let r = agent().get(name).call()?;
+    if r.status() != 200 {
+        return Err(fail(format!("status {}", r.status())));
+    }
+    Ok(Box::new(r.into_body().into_reader()))
+}
+
 impl Far {
     pub fn open(name: &str) -> Result<Self> {
         if !is_web(name) {

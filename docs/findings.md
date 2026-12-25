@@ -37,6 +37,13 @@ What was tried, what answered and what did not. Tested on 24 December 2026. Add 
   confidence of 0.25 or more, 13.8 million had a name that `kinds.json` did not know, 2.7 million of them no name at all.
 - How sure Overture is says something. The share that a second list has too, in India, by confidence of the places of Meta: 0.5 percent
   at 0.5, 1.1 at 0.6, 1.5 at 0.7, 6.9 at 0.9. So the limit for a sure place is 0.6.
+- GeoNames, December 2026: 423 MB for the world, in India 638,000 names, 546,000 of them villages. A village lies up to some kilometres
+  beside where it is, so it is the same as one of OpenStreetMap with a like name within 5 km. 19,238 postcodes of India.
+- Open Charge Map on GitHub: 266,691 chargers as one file each, 251,000 from partners with an open licence. One partner allows no
+  use in apps. OurAirports was looked at: OpenStreetMap has the airports and their codes already.
+- Wikivoyage in English: 284,000 entries with a position, in a file of 133 MB. Read by `bzip2` (MIT and Apache 2.0, in Rust alone).
+- Overture's addresses are 28 GB and have none of India. They would make each square of places several times larger, so a house number
+  is asked for online.
 - Google and Apple allow nobody to keep or show their places outside their own maps. They are not a source.
 - QRank, `https://qrank.toolforge.org/download/qrank.csv.gz`, 77 MB, says how often each Wikidata item is read. It is the best open
   sign for how known a place is.

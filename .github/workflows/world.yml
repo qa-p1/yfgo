@@ -48,7 +48,7 @@ jobs:
         run: |
           tag="${TAG:-world-$(date -u +%Y%m)}"
           gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --prerelease --title "World files $tag" \
-            --notes "Map, routes and places that the app loads from. Made by .github/workflows/world.yml. OpenStreetMap (ODbL), Protomaps, Overture Maps (CDLA Permissive 2.0), Foursquare (Apache 2.0), All the Places (CC0), BRouter, QRank."
+            --notes "Map, routes and places that the app loads from. Made by .github/workflows/world.yml. OpenStreetMap (ODbL), Protomaps, Overture Maps (CDLA Permissive 2.0), Foursquare (Apache 2.0), All the Places (CC0), GeoNames (CC BY 4.0), Open Charge Map (CC BY 4.0), Wikivoyage (CC BY-SA 4.0), BRouter, QRank."
           rust/target/release/yfgo-world plan --to "$GH_REPO@$tag" > plan.json
           cat plan.json
           echo "tag=$tag" >> "$GITHUB_OUTPUT"

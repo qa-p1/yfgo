@@ -49,6 +49,33 @@
   "inFiles": true
  },
  {
+  "name": "GeoNames",
+  "hosts": [],
+  "what": "Villages, hills and postcodes",
+  "licence": "CC BY 4.0",
+  "link": "https://www.geonames.org",
+  "credit": "GeoNames",
+  "inFiles": true
+ },
+ {
+  "name": "Open Charge Map in the files",
+  "hosts": [],
+  "what": "Chargers and their plugs, of the partners that allow it",
+  "licence": "CC BY 4.0",
+  "link": "https://openchargemap.org",
+  "credit": "Open Charge Map",
+  "inFiles": true
+ },
+ {
+  "name": "Wikivoyage",
+  "hosts": [],
+  "what": "What travellers wrote about sights, food and hotels",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://en.wikivoyage.org",
+  "credit": "Wikivoyage",
+  "inFiles": true
+ },
+ {
   "name": "BRouter",
   "hosts": [
    "brouter.de"

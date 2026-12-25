@@ -41,6 +41,24 @@ pub struct Inside {
     packed: bool,
 }
 
+impl Inside {
+    pub fn size(&self) -> u64 {
+        self.long
+    }
+
+    /// Where its packed bytes are, behind its own head.
+    pub fn body(&self, far: &Far) -> Result<(u64, u64)> {
+        let head = far.read(self.at, self.at + 30)?;
+        let (Some(name), Some(extra), Some(b"PK\x03\x04")) =
+            (little(&head, 26, 2), little(&head, 28, 2), head.get(..4))
+        else {
+            return Err(fail(format!("{} is not where the zip file says", self.name)));
+        };
+        let from = self.at + 30 + name + extra;
+        Ok((from, from + self.long))
+    }
+}
+
 fn little(b: &[u8], at: usize, long: usize) -> Option<u64> {
     let v = b.get(at..at.checked_add(long)?)?;
     Some(v.iter().rev().fold(0, |n, x| n << 8 | *x as u64))
@@ -154,13 +172,8 @@ pub fn place(line: &str) -> Option<Place> {
 
 /// Gives the places of one file, some thousand at a time.
 fn one(far: &Far, f: &Inside, give: &mut dyn FnMut(Vec<Place>) -> Result<()>) -> Result<()> {
-    let head = far.read(f.at, f.at + 30)?;
-    let (Some(name), Some(extra), Some(b"PK\x03\x04")) = (little(&head, 26, 2), little(&head, 28, 2), head.get(..4))
-    else {
-        return Err(fail(format!("{} is not where the zip file says", f.name)));
-    };
-    let from = f.at + 30 + name + extra;
-    let raw = far.stream(from, from + f.long);
+    let (from, to) = f.body(far)?;
+    let raw = far.stream(from, to);
     let mut r: Box<dyn BufRead> = if f.packed {
         Box::new(BufReader::with_capacity(1 << 18, DeflateDecoder::new(raw)))
     } else {

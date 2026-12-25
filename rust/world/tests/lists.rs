@@ -248,6 +248,7 @@ fn lists_that_agree_make_a_place_sure_and_old_ones_only_help() {
                 },
                 place("f", "Long gone", 0.05, true),
             ],
+            ..Others::default()
         },
         &views,
     );
@@ -259,4 +260,52 @@ fn lists_that_agree_make_a_place_sure_and_old_ones_only_help() {
     let alone = of("Alone").unwrap();
     assert!(alone.flags & flag::WEAK > 0 && alone.phone == "+91 11 7");
     assert!(of("Long gone").is_none());
+}
+
+#[test]
+fn what_has_another_name_in_another_list_is_still_once() {
+    let d = folder("beside");
+    let v = d.join("q.gz");
+    let mut z = flate2::write::GzEncoder::new(std::fs::File::create(&v).unwrap(), flate2::Compression::fast());
+    z.write_all(b"Entity,QRank\nQ7,9000\n").unwrap();
+    z.finish().unwrap();
+    let views = Views::read(&Far::open(v.to_str().unwrap()).unwrap()).unwrap();
+    let at = |n: u64, name: &str, kind: &str, x: f64| Place {
+        id: osm_id('n', n),
+        ..Place::new(name, kind, (77.2 + x, 28.6))
+    };
+    let new = |id: &str, name: &str, kind: &str, x: f64| Place {
+        id: other_id(id),
+        ..Place::new(name, kind, (77.2 + x, 28.6))
+    };
+    let mut fort = at(3, "लाल क़िला", "fort", 0.1);
+    fort.wikidata = "Q7".into();
+    let l = join(
+        vec![at(1, "Rampura", "village", 0.0), at(2, "", "charging", 0.05), fort],
+        Others {
+            names: vec![
+                new("g1", "Rāmpura", "village", 0.03),
+                new("g2", "Kheri", "village", 0.03),
+            ],
+            chargers: vec![
+                Place {
+                    more: vec![("socket:type2".into(), "2".into())],
+                    ..new("c1", "Volt Mall", "charging", 0.0503)
+                },
+                new("c2", "Volt Park", "charging", 0.06),
+            ],
+            travel: vec![Place {
+                wikidata: "Q7".into(),
+                more: vec![("voyage".into(), "Go early.".into())],
+                ..new("w1", "Red Fort", "sight", 0.105)
+            }],
+            ..Others::default()
+        },
+        &views,
+    );
+    assert_eq!(l.len(), 5, "{:?}", l.iter().map(|p| &p.name).collect::<Vec<_>>());
+    let of = |n: u64| l.iter().find(|p| p.id == osm_id('n', n)).unwrap();
+    assert_eq!(of(2).more("socket:type2"), Some("2"));
+    assert_eq!(of(3).more("voyage"), Some("Go early."));
+    assert!(of(3).names.iter().any(|n| n.1 == "Red Fort"));
 }

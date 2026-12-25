@@ -46,6 +46,7 @@ fn main() -> Result<()> {
             overture: pick(v, 'v')?,
             foursquare: pick(f, 'f')?,
             old: pick(f, 'x')?,
+            ..Others::default()
         };
         Ok(join(vec![], o, &views))
     };

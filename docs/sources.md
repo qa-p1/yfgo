@@ -13,6 +13,10 @@ Every request has the user agent `yfgo/<version> (+https://github.com/qa-p1/yfgo
 - **Foursquare Open Source Places,** Apache 2.0, "© 2024 Foursquare Labs, Inc." in the sources page. Read from the open copy on
   source.coop, the version of February 2025. Newer ones need an account on Hugging Face.
 - **All the Places,** CC0. What companies say on their own pages about their branches, with opening hours. A new zip file each week.
+- **GeoNames,** CC BY 4.0. Villages, hills and landmarks that OpenStreetMap does not have, and postcodes. Not its hotels: many are gone.
+- **Open Charge Map,** CC BY 4.0, the open copy of its list on GitHub. Only chargers of partners that allow everybody to use them
+  (`OPEN` in `rust/world/src/more.rs`).
+- **Wikivoyage,** CC BY-SA 4.0. What travellers wrote about a place, its price and how to get there, always shown with its name and a link.
 - **BRouter** route files, from OpenStreetMap (ODbL), format MIT.
 - **QRank,** how often Wikidata items are read, public domain.
 - **Wikidata,** CC0. **Natural Earth,** public domain, for borders seen from far.

@@ -11,10 +11,12 @@ use yfgo_core::pack::add_other;
 use yfgo_core::pack::cells::{by_cell, cell_of, pack, Writer};
 use yfgo_core::pack::join::{Grid, Key};
 use yfgo_core::search::place::{flag, known_of_views};
+use yfgo_core::search::words::{alike, plain};
 use yfgo_core::search::{kinds, Place};
 
-/// The marks of the heaps: OpenStreetMap, All the Places, Overture, Foursquare, and what Foursquare knew years ago.
-const FROM: [char; 5] = ['o', 'a', 'v', 'f', 'x'];
+/// The marks of the heaps: OpenStreetMap, All the Places, Overture, Foursquare, what Foursquare knew years ago, chargers of Open
+/// Charge Map, Wikivoyage, and GeoNames.
+const FROM: [char; 8] = ['o', 'a', 'v', 'f', 'x', 'c', 'w', 'g'];
 
 /// What waits for the disk, by source and degree.
 type Parts = HashMap<(char, u32), Vec<u8>>;
@@ -160,6 +162,87 @@ pub struct Others {
     pub foursquare: Vec<Place>,
     /// Nobody has looked at these for years. They may complete a place that another list knows, and are none by themselves.
     pub old: Vec<Place>,
+    pub chargers: Vec<Place>,
+    pub travel: Vec<Place>,
+    /// Villages, hills and postcodes.
+    pub names: Vec<Place>,
+}
+
+/// What is the same without the same name: chargers, which have none, villages, which everybody writes in another way, and what
+/// has the same number in Wikidata.
+struct Beside {
+    cells: HashMap<(u8, i32, i32), Vec<u32>>,
+    numbers: HashMap<String, u32>,
+}
+
+impl Beside {
+    fn new(l: &[Place]) -> Self {
+        let mut b = Self {
+            cells: HashMap::new(),
+            numbers: HashMap::new(),
+        };
+        l.iter().enumerate().for_each(|(i, p)| b.put(i, p));
+        b
+    }
+
+    /// 1: a charger, 2: a town or village, 0: neither.
+    fn sort(p: &Place) -> u8 {
+        let a = kinds().about(p.kind);
+        match (a.id.as_str(), a.group.as_str()) {
+            ("charging", _) => 1,
+            ("village" | "town" | "city" | "suburb", _) => 2,
+            _ => 0,
+        }
+    }
+
+    fn cell(at: yfgo_core::Point) -> (i32, i32) {
+        ((at.0 * 20.0).floor() as i32, (at.1 * 20.0).floor() as i32)
+    }
+
+    fn put(&mut self, i: usize, p: &Place) {
+        if !p.wikidata.is_empty() {
+            self.numbers.entry(p.wikidata.clone()).or_insert(i as u32);
+        }
+        let s = Self::sort(p);
+        if s > 0 {
+            let (x, y) = Self::cell(p.at);
+            self.cells.entry((s, x, y)).or_default().push(i as u32);
+        }
+    }
+
+    fn find(&self, p: &Place, all: &[Place]) -> Option<usize> {
+        if let Some(&i) = self.numbers.get(&p.wikidata).filter(|_| !p.wikidata.is_empty()) {
+            if yfgo_core::metres(all[i as usize].at, p.at) < 3_000.0 {
+                return Some(i as usize);
+            }
+        }
+        let s = Self::sort(p);
+        if s == 0 {
+            return None;
+        }
+        let (x, y) = Self::cell(p.at);
+        let name = plain(&p.name);
+        let mut best: Option<(f64, usize)> = None;
+        for (dx, dy) in (-1..=1).flat_map(|i| (-1..=1).map(move |j| (i, j))) {
+            for &i in self.cells.get(&(s, x + dx, y + dy)).into_iter().flatten() {
+                let o = &all[i as usize];
+                let far = yfgo_core::metres(o.at, p.at);
+                let same = if s == 1 {
+                    far < 60.0
+                } else {
+                    // The library puts a village up to some kilometres beside where it is.
+                    far < 5_000.0 && {
+                        let one = |n: &str| alike(&plain(n), &name) > 0.8;
+                        one(&o.name) || o.names.iter().any(|n| one(&n.1))
+                    }
+                };
+                if same && best.is_none_or(|b| far < b.0) {
+                    best = Some((far, i as usize));
+                }
+            }
+        }
+        best.map(|b| b.1)
+    }
 }
 
 /// One degree: every place once, with how known it is.
@@ -178,11 +261,15 @@ pub fn join(mut osm: Vec<Place>, others: Others, views: &Views) -> Vec<Place> {
     }
     let weak = |p: &Place| p.flags & flag::WEAK > 0;
     let mut all = osm;
+    let mut beside = Beside::new(&all);
     for (from, mut l) in [
         ('a', others.shops),
+        ('w', others.travel),
+        ('c', others.chargers),
         ('v', others.overture),
         ('f', others.foursquare),
         ('x', others.old),
+        ('g', others.names),
     ] {
         // The surest first, so that a weaker one of the same place finds it.
         l.sort_by(|a, b| {
@@ -193,18 +280,27 @@ pub fn join(mut osm: Vec<Place>, others: Others, views: &Views) -> Vec<Place> {
         l.dedup_by_key(|p| p.id);
         for p in l {
             let k = Key::of(&p);
-            match grid.same(&k) {
-                Some(i) => {
-                    let (i, first) = at[i];
+            let there = beside
+                .find(&p, &all)
+                .map(|i| (i, 'o'))
+                .or_else(|| grid.same(&k).map(|i| at[i]));
+            match there {
+                Some((i, first)) => {
                     let there = &mut all[i];
                     let news = there.is_osm()
                         || there.phone.is_empty()
                         || there.website.is_empty()
                         || there.hours.is_empty() && !p.hours.is_empty();
+                    let more = matches!(from, 'w' | 'c').then(|| p.more.clone());
                     // Two lists that do not know of each other are not both wrong.
                     let sure = !weak(there) || !weak(&p) || from == 'f' && first != 'f';
                     if news {
                         add_other(there, p);
+                    }
+                    for (k, v) in more.into_iter().flatten() {
+                        if there.more(&k).is_none() {
+                            there.more.push((k, v));
+                        }
                     }
                     if sure && there.kind != kinds().other() {
                         there.flags &= !flag::WEAK;
@@ -214,6 +310,7 @@ pub fn join(mut osm: Vec<Place>, others: Others, views: &Views) -> Vec<Place> {
                 None => {
                     grid.put(k);
                     at.push((all.len(), from));
+                    beside.put(all.len(), &p);
                     all.push(p);
                 }
             }
@@ -300,6 +397,9 @@ pub fn write(heap: &Heap, views: &Views, to: &Path, part: u64, made: i64, thread
                 overture: heap.get('v', d)?,
                 foursquare: heap.get('f', d)?,
                 old: heap.get('x', d)?,
+                chargers: heap.get('c', d)?,
+                travel: heap.get('w', d)?,
+                names: heap.get('g', d)?,
             };
             by_cell(join(heap.get('o', d)?, others, views))
         };
