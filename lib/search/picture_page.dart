@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/picture_words.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
@@ -125,7 +126,7 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
 
   @override
   Widget build(BuildContext context) {
-    final f = _found, me = ref.watch(meProvider).at, a = ref.watch(amountsProvider);
+    final f = _found, me = ref.watch(meProvider.select((m) => m.at)), a = ref.watch(amountsProvider);
     return MapPage(
       head: PageTop(w('A picture becomes a place')),
       children: [

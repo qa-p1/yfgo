@@ -18,6 +18,9 @@ String yfFileName({required String name}) => RustLib.instance.api.crateApiFilesY
 /// The end of a file name for a form: `gpx`.
 String yfFileEnd({required YfFileForm form}) => RustLib.instance.api.crateApiFilesYfFileEnd(form: form);
 
+/// The words of a booking: a PDF, a pass for a wallet, a mail or a page. Empty when it has none, such as a scanned page.
+Future<String> yfWordsOfFile({required String path}) => RustLib.instance.api.crateApiFilesYfWordsOfFile(path: path);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfLayer>>
 abstract class YfLayer implements RustOpaqueInterface {
   /// Everything as GeoJSON for the map. Lines may be `off` metres from the real one, 0 keeps every point.

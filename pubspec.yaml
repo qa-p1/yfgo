@@ -68,6 +68,7 @@ flutter:
     - assets/sources.json
     - assets/fares.json
     - assets/features.json
+    - assets/countries.json.gz
     - assets/borders.zst
     - assets/icon/icon.svg
     - assets/icon/icon.png

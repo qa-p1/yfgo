@@ -201,15 +201,15 @@ the "Only offline" switch on.
 
 ## trips: Trips
 
-- [ ] **trips-1 Plan by day.** Drag places into days. It shows the walk, the time and what is closed that day. *How:* Order by the route engine, hours by date. Offline. In the prototype: `go:trips`.
-- [ ] **trips-2 Fill my day.** Give it a start, an end and what you like, and it proposes a day that is really possible. *How:* Rules over kind, hours, distance, rest and light. Offline. In the prototype: `go:trips`.
-- [ ] **trips-3 Everything in the trip.** Tickets, bookings, notes, money and people, all offline. *How:* Files kept inside the trip. Offline. In the prototype: `go:trips`.
-- [ ] **trips-4 Reads your bookings.** Drop a PDF, and flight, hotel and time are in the plan. *How:* Text of the file read on the device by rules for common formats. Offline.
-- [ ] **trips-5 Split the money.** Who paid what, in any currency. *How:* Local sums, rates of the day when online. Offline, and better online.
-- [ ] **trips-6 Packing list.** Made from the weather, the days and what you plan to do. *How:* Rules and the forecast. Offline, and better online.
+- [x] **trips-1 Plan by day.** Drag places into days. It shows the walk, the time and what is closed that day. *How:* Order by the route engine, hours by date. Offline. In the prototype: `go:trips`.
+- [x] **trips-2 Fill my day.** Give it a start, an end and what you like, and it proposes a day that is really possible. *How:* Rules over kind, hours, distance, rest and light. Offline. In the prototype: `go:trips`.
+- [x] **trips-3 Everything in the trip.** Tickets, bookings, notes, money and people, all offline. *How:* Files kept inside the trip. Offline. In the prototype: `go:trips`.
+- [x] **trips-4 Reads your bookings.** Drop a PDF, and flight, hotel and time are in the plan. *How:* Text of the file read on the device by rules for common formats. Offline.
+- [x] **trips-5 Split the money.** Who paid what, in any currency. *How:* Local sums, rates of the day when online. Offline, and better online.
+- [x] **trips-6 Packing list.** Made from the weather, the days and what you plan to do. *How:* Rules and the forecast. Offline, and better online.
 - [ ] **trips-7 Trip as a film.** A short film that flies along your trip with your photos. *How:* The map is drawn frame by frame and written as a video on the device. Offline. In the prototype: `tool:film`.
 - [ ] **trips-8 Trip as a book.** A PDF with maps, days and photos, ready to print. *How:* Pages made on the device. Offline.
-- [ ] **trips-9 Good to know.** Plug, water, tipping, emergency numbers, holidays and money of the country. *How:* Wikidata and Wikivoyage, packed with a region. Offline. In the prototype: `sheet:country`.
+- [x] **trips-9 Good to know.** Plug, water, tipping, emergency numbers, holidays and money of the country. *How:* Wikidata and Wikivoyage, packed with a region. Offline. In the prototype: `sheet:country`.
 - [ ] **trips-10 Travel together.** Everyone sees and changes the same plan. *How:* Direct link between devices. Online.
 
 ## diary: Your diary

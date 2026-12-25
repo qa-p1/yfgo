@@ -50,6 +50,14 @@ abstract class YfIndex implements RustOpaqueInterface {
     required PlatformInt64 when,
   });
 
+  /// Businesses for the map between the signs that it has itself, spread over the box, the best first. `without`: kinds that are switched off.
+  Future<List<YfPlace>> onMap({
+    required YfBounds bounds,
+    required double zoom,
+    required List<String> without,
+    required int most,
+  });
+
   /// Opens `places.yfs` files, regions first and the small world of the app last. One that is broken is left out.
   static Future<YfIndex> open({required List<String> files}) =>
       RustLib.instance.api.crateApiSearchYfIndexOpen(files: files);

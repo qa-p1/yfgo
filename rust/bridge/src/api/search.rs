@@ -436,6 +436,22 @@ impl YfIndex {
             .collect()
     }
 
+    /// Businesses for the map between the signs that it has itself, spread over the box, the best first. `without`: kinds that are switched off.
+    pub fn on_map(&self, bounds: YfBounds, zoom: f64, without: Vec<String>, most: u32) -> Vec<YfPlace> {
+        let b = yfgo_core::Bounds {
+            west: bounds.west,
+            south: bounds.south,
+            east: bounds.east,
+            north: bounds.north,
+        };
+        let hide: Vec<_> = without.iter().filter_map(|k| search::kinds().named(k)).collect();
+        self.inner
+            .on_map(b, zoom, &hide, most as usize)
+            .into_iter()
+            .map(place)
+            .collect()
+    }
+
     /// The most known places that Wikidata has, the best one first.
     pub fn famous(&self, most: u32) -> Vec<YfPlace> {
         self.inner.famous(most as usize).into_iter().map(place).collect()

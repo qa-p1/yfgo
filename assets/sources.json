@@ -235,6 +235,7 @@
   "name": "Open-Meteo",
   "hosts": [
    "api.open-meteo.com",
+   "archive-api.open-meteo.com",
    "air-quality-api.open-meteo.com",
    "marine-api.open-meteo.com"
   ],

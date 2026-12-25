@@ -3,6 +3,7 @@
 pub mod fit;
 pub mod json;
 pub mod kml;
+pub mod text;
 pub mod tracks;
 pub mod xml;
 pub mod zip;

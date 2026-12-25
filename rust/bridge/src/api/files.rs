@@ -252,3 +252,9 @@ pub fn yf_file_name(name: String) -> String {
 pub fn yf_file_end(form: YfFileForm) -> String {
     Form::from(form).end().into()
 }
+
+/// The words of a booking: a PDF, a pass for a wallet, a mail or a page. Empty when it has none, such as a scanned page.
+pub fn yf_words_of_file(path: String) -> Result<String, YfError> {
+    let data = std::fs::read(&path).map_err(|e| yfgo_core::Error::File(e.to_string()))?;
+    Ok(files::text::words(&data, &path)?)
+}
