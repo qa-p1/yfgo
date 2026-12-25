@@ -10,7 +10,7 @@ use crate::pack::join::{Grid, Key};
 use crate::pack::pieces::{on_map, Found};
 use crate::search::kinds::kinds;
 use crate::search::place::{flag, Place};
-use crate::search::Builder;
+use crate::search::{Builder, Ready};
 use crate::tiles::File;
 use crate::{Result, Stop};
 use std::collections::HashSet;
@@ -46,16 +46,46 @@ pub fn make_places(list: &List, load: &Load, to: &Path, made: i64, stop: &Stop) 
     let mut index = Builder::new(to)?;
     let mut areas = pieces::Areas::default();
     let mut fill = || -> Result<()> {
-        load.each(list, stop, &mut |p| {
-            areas.put(&p);
+        load.raw(list, stop, &mut |b| {
+            if pieces::Areas::takes(list.kind(b)?) {
+                areas.put(&list.place(b)?);
+            }
             Ok(())
         })?;
-        load.each(list, stop, &mut |mut p| {
-            if p.area.is_empty() || !p.area.contains(',') {
-                p.area = areas.of(p.at, &p.name);
+        // Some thousand places at a time, on all cores.
+        let mut heap: Vec<Vec<Vec<u8>>> = vec![vec![]];
+        let mut give = |heap: &mut Vec<Vec<Vec<u8>>>| -> Result<()> {
+            for r in crate::many::many(heap, |l| -> Result<Ready> {
+                let (areas, mut out) = (areas.clone(), Ready::default());
+                for b in l {
+                    let mut p = list.place(b)?;
+                    if p.area.is_empty() || !p.area.contains(',') {
+                        p.area = areas.of(p.at, &p.name);
+                    }
+                    out.put(&p);
+                }
+                Ok(out)
+            }) {
+                index.take(r?)?;
             }
-            index.put(&p)
-        })
+            *heap = vec![vec![]];
+            Ok(())
+        };
+        let most = crate::many::threads() * 2;
+        load.raw(list, stop, &mut |b| {
+            if heap.last().is_none_or(|l| l.len() >= 4096) {
+                if heap.len() >= most {
+                    give(&mut heap)?;
+                } else {
+                    heap.push(vec![]);
+                }
+            }
+            if let Some(l) = heap.last_mut() {
+                l.push(b.into());
+            }
+            Ok(())
+        })?;
+        give(&mut heap)
     };
     if let Err(e) = fill() {
         index.forget();

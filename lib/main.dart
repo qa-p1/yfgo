@@ -10,5 +10,6 @@ Future<void> main(List<String> args) async {
   Opened.args = args;
   Frames.start();
   await startYfgo();
+  Frames.mark('ready');
   runApp(ProviderScope(retry: (_, _) => null, overrides: appOverrides, child: const YfgoApp()));
 }

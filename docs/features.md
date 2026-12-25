@@ -46,11 +46,11 @@ the "Only offline" switch on.
 
 ## fast: Quick and smooth
 
-- [ ] **fast-1 Open and ready.** The map of where you are is there in under a second, also with no signal. *How:* The last view is drawn from the device first, everything else comes after. Offline.
-- [ ] **fast-2 As smooth as the screen can.** 120 pictures a second on phones that have them, also in 3D. *How:* Drawing in the native map engine, all counting in the background. Offline.
-- [ ] **fast-3 Follows the finger.** Every sheet, map and slider moves with you and can be caught in the middle. *How:* Springs that take the speed of the finger; nothing blocks touch. Offline.
+- [x] **fast-1 Open and ready.** The map of where you are is there in under a second, also with no signal. *How:* The last view is drawn from the device first, everything else comes after. Offline.
+- [x] **fast-2 As smooth as the screen can.** 120 pictures a second on phones that have them, also in 3D. *How:* Drawing in the native map engine, all counting in the background. Offline.
+- [x] **fast-3 Follows the finger.** Every sheet, map and slider moves with you and can be caught in the middle. *How:* Springs that take the speed of the finger; nothing blocks touch. Offline.
 - [x] **fast-4 Loads ahead.** The next streets of your route are ready before you get there. *How:* Map pieces along the route and around you are read early. Offline, and better online.
-- [ ] **fast-5 Kind to the battery.** An hour of guidance takes only a few percent. *How:* Fewer pictures while you go straight, dark map at night, position by need. Offline.
+- [x] **fast-5 Kind to the battery.** An hour of guidance takes only a few percent. *How:* Fewer pictures while you go straight, dark map at night, position by need. Offline.
 - [x] **fast-6 Small.** The app is light and the maps are smaller than a film. *How:* Shared pieces are stored once for overlapping regions. Offline.
 
 ## find: Finding

@@ -195,7 +195,12 @@ fn a_station_and_the_sight_beside_it_with_its_name_are_one() {
         b.finish(0, &Stop::new()).unwrap();
         let i = Index::open(std::slice::from_ref(&to)).unwrap();
         let a = i.find(&ask("old central station", DELHI), &Stop::new());
-        let l: Vec<_> = a.lead.iter().chain(&a.near).map(|h| yfgo_core::search::kinds().about(h.place.kind).id.as_str()).collect();
+        let l: Vec<_> = a
+            .lead
+            .iter()
+            .chain(&a.near)
+            .map(|h| yfgo_core::search::kinds().about(h.place.kind).id.as_str())
+            .collect();
         assert_eq!(l.iter().filter(|k| **k == "train").count(), 1, "{l:?}");
         assert!(l.first() == Some(&"train"), "{l:?}");
         assert!(l.iter().filter(|k| **k == "sight").count() <= 1, "{l:?}");

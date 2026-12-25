@@ -113,6 +113,9 @@ class MapHands extends ChangeNotifier {
 
   /// It moves because of a finger, and not by itself.
   final ValueNotifier<bool> byHand = ValueNotifier(false);
+
+  /// Pictures a second while the map only follows, to spare the battery. Null: as many as the screen shows.
+  final ValueNotifier<int?> rate = ValueNotifier(null);
   final ValueNotifier<Follow> follow = ValueNotifier(Follow.off);
 
   /// What lies over the lower part of the map: the sheet. And on the left: the panel of a computer.
@@ -239,6 +242,7 @@ class MapHands extends ChangeNotifier {
 
   Future<void> _go(ml.CameraUpdate to, int time) async {
     if (_map == null) return;
+    rate.value = null;
     final mine = ++_flight;
     if (time > 0) await _calm();
     final m = _map;
@@ -257,8 +261,9 @@ class MapHands extends ChangeNotifier {
     }
   }
 
-  /// Follows something every second or so, in one smooth move.
-  Future<void> glide(Point to, {double? zoom, double? bearing, double? pitch, int time = 950}) async {
+  /// Follows something every second or so, in one smooth move, with [pictures] a second.
+  Future<void> glide(Point to, {double? zoom, double? bearing, double? pitch, int time = 950, int? pictures}) async {
+    rate.value = pictures;
     if (_map == null) {
       final c = cam.value;
       cam.value = Cam(to, zoom ?? c?.zoom ?? 15, bearing: bearing ?? c?.bearing ?? 0, pitch: pitch ?? c?.pitch ?? 0);
@@ -506,6 +511,7 @@ class MapHands extends ChangeNotifier {
     resting.dispose();
     cam.dispose();
     byHand.dispose();
+    rate.dispose();
     follow.dispose();
     covered.dispose();
     goal.dispose();

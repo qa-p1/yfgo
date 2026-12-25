@@ -264,51 +264,55 @@ class _YfMapState extends ConsumerState<YfMap> {
       label: w('Map'),
       child: ValueListenableBuilder(
         valueListenable: widget.hands == null ? Covered.rest : hands.covered,
-        builder: (context, cover, _) => ml.MapLibreMap(
-          options: ml.MapOptions(
-            style: ml.MapStyle.json(_made!),
-            initCamera: ml.CameraUpdate.position(
-              center: ml.Geographic(lon: c.at.$1, lat: c.at.$2),
-              zoom: c.zoom,
-              bearing: c.bearing,
-              pitch: c.pitch,
+        builder: (context, cover, _) => ListenableBuilder(
+          listenable: Listenable.merge([hands.rate, hands.byHand]),
+          builder: (context, _) => ml.MapLibreMap(
+            options: ml.MapOptions(
+              maxFrameRate: hands.byHand.value ? null : hands.rate.value,
+              style: ml.MapStyle.json(_made!),
+              initCamera: ml.CameraUpdate.position(
+                center: ml.Geographic(lon: c.at.$1, lat: c.at.$2),
+                zoom: c.zoom,
+                bearing: c.bearing,
+                pitch: c.pitch,
+              ),
+              maxZoom: 21,
+              maxPitch: const ml.PitchLimit.fixed(68),
+              padding: cover,
+              // Once somebody saw the map, a sheet slides over it and nothing jumps.
+              paddingKeep: _seen ? ml.PaddingKeep.picture : ml.PaddingKeep.center,
+              loadColor: colourOf(wish.look.land),
+              gestures: widget.gestures ? const ml.MapGestures() : const ml.MapGestures.none(),
+              fallbackFonts: mapFonts,
             ),
-            maxZoom: 21,
-            maxPitch: const ml.PitchLimit.fixed(68),
-            padding: cover,
-            // Once somebody saw the map, a sheet slides over it and nothing jumps.
-            paddingKeep: _seen ? ml.PaddingKeep.picture : ml.PaddingKeep.center,
-            loadColor: colourOf(wish.look.land),
-            gestures: widget.gestures ? const ml.MapGestures() : const ml.MapGestures.none(),
-            fallbackFonts: mapFonts,
+            onMapCreated: hands.attach,
+            onStyleLoaded: (s) {
+              hands.styleIs(s);
+            },
+            resolveStyleImage: Signs.resolve,
+            onCameraMoveStart: (e) {
+              hands.byHand.value = e.reason == ml.CameraChangeReason.gesture;
+              if (hands.byHand.value) _seen = true;
+              if (hands.byHand.value && hands.follow.value != Follow.off) hands.follow.value = Follow.off;
+            },
+            onCameraMove: (e) => _moved(e.camera),
+            onCameraMoveEnd: (e) {
+              _moved(e.camera);
+              hands.byHand.value = false;
+            },
+            onClick: (e) => _tap(e.point, e.screenPoint),
+            onLongClick: (e) => _tap(e.point, e.screenPoint, long: true),
+            onSecondaryClick: (e) => _tap(e.point, e.screenPoint, long: true),
+            onRenderFrame: Frames.on
+                ? (e) => Frames.drew(
+                    (e.stats?.encodingTime.inMicroseconds ?? 0) / 1000 +
+                        (e.stats?.renderingTime.inMicroseconds ?? 0) / 1000,
+                    e.stats?.drawCalls ?? 0,
+                  )
+                : null,
+            onError: (e) => Log.say('map', e.kind.name),
+            children: [if (!widget.still) MeOnMap(hands: hands)],
           ),
-          onMapCreated: hands.attach,
-          onStyleLoaded: (s) {
-            hands.styleIs(s);
-          },
-          resolveStyleImage: Signs.resolve,
-          onCameraMoveStart: (e) {
-            hands.byHand.value = e.reason == ml.CameraChangeReason.gesture;
-            if (hands.byHand.value) _seen = true;
-            if (hands.byHand.value && hands.follow.value != Follow.off) hands.follow.value = Follow.off;
-          },
-          onCameraMove: (e) => _moved(e.camera),
-          onCameraMoveEnd: (e) {
-            _moved(e.camera);
-            hands.byHand.value = false;
-          },
-          onClick: (e) => _tap(e.point, e.screenPoint),
-          onLongClick: (e) => _tap(e.point, e.screenPoint, long: true),
-          onSecondaryClick: (e) => _tap(e.point, e.screenPoint, long: true),
-          onRenderFrame: Frames.on
-              ? (e) => Frames.drew(
-                  (e.stats?.encodingTime.inMicroseconds ?? 0) / 1000 +
-                      (e.stats?.renderingTime.inMicroseconds ?? 0) / 1000,
-                  e.stats?.drawCalls ?? 0,
-                )
-              : null,
-          onError: (e) => Log.say('map', e.kind.name),
-          children: [if (!widget.still) MeOnMap(hands: hands)],
         ),
       ),
     );

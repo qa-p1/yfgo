@@ -8,6 +8,7 @@ import 'bike/record_page.dart';
 import 'core/entries.dart';
 import 'core/fake.dart';
 import 'core/folder.dart';
+import 'core/frames.dart';
 import 'core/net/sources.dart';
 import 'core/link/live.dart';
 import 'core/link/same.dart';
@@ -44,7 +45,13 @@ Future<void> startYfgo({String? core}) async {
   await Folder.open();
   await Fake.open();
   await Settings.open();
-  await Future.wait([Core.open(library: core), Sources.open(), Kinds.open(), Regions.open()]);
+  Future<void> timed(String name, Future<void> f) => f.then((_) => Frames.mark(name));
+  await Future.wait([
+    timed('core', Core.open(library: core)),
+    timed('sources', Sources.open()),
+    timed('kinds', Kinds.open()),
+    timed('regions', Regions.open()),
+  ]);
   final own = Settings.early(languageSetting);
   await Words.use(own == 'system' ? PlatformDispatcher.instance.locale.languageCode : own);
 }

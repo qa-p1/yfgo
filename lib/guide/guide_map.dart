@@ -118,6 +118,13 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
     );
   }
 
+  /// In the last seconds before a turn the map moves as smoothly as on any page. On the stretches between, half the pictures
+  /// look the same and cost half the battery.
+  static int picturesOf(GuideView v) {
+    final n = v.now;
+    return n == null || n.turn.metres < math.max(60, n.speed * 1.7) ? 60 : 30;
+  }
+
   static double zoomOf(GuideView v) {
     if (v.way.travel == Travel.walk) return 18.2;
     if (v.way.travel == Travel.bike) return 17.4;
@@ -133,6 +140,13 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
     final n = v.now;
     final Point at = n == null ? v.way.line.first : (n.lon, n.lat);
     final double turn = n?.heading ?? (v.way.line.length > 1 ? bearingTo(v.way.line[0], v.way.line[1]) : 0.0);
-    hands.glide(at, zoom: zoomOf(v), bearing: turn, pitch: tiltOf(v), time: quick ? 1000 : 500);
+    hands.glide(
+      at,
+      zoom: zoomOf(v),
+      bearing: turn,
+      pitch: tiltOf(v),
+      time: quick ? 1000 : 500,
+      pictures: quick ? picturesOf(v) : null,
+    );
   }
 }

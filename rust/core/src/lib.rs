@@ -11,6 +11,7 @@ pub mod holidays;
 pub mod hours;
 pub mod link;
 pub mod make;
+mod many;
 #[path = "match/mod.rs"]
 pub mod matching;
 pub mod mvt;

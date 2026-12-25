@@ -158,6 +158,30 @@ impl List {
 
     /// Every place of one square, one after the other.
     pub fn each(&self, frame: impl Read, on: &mut dyn FnMut(Place) -> Result<()>) -> Result<()> {
+        self.raw(frame, &mut |b| on(self.place(b)?))
+    }
+
+    /// One place from the bytes of [`Self::raw`].
+    pub fn place(&self, b: &[u8]) -> Result<Place> {
+        let mut p = Place::read(b, &mut 0, &self.kinds)?;
+        let theirs = p.flags;
+        p.flags &= !crate::search::place::flag::ALL;
+        for (a, b) in &self.flags {
+            if theirs & a != 0 {
+                p.flags |= b;
+            }
+        }
+        Ok(p)
+    }
+
+    /// The kind of a place, without reading the rest of it.
+    pub fn kind(&self, b: &[u8]) -> Result<Kind> {
+        let k = varint(b, &mut 21)? as usize;
+        Ok(self.kinds.get(k).copied().unwrap_or(kinds().other()))
+    }
+
+    /// The bytes of every place of a frame.
+    pub fn raw(&self, frame: impl Read, on: &mut dyn FnMut(&[u8]) -> Result<()>) -> Result<()> {
         let bad = |e: std::io::Error| broken(&format!("a square of places: {e}"));
         let mut d = std::io::BufReader::new(zstd::Decoder::new(frame).map_err(bad)?);
         let mut b = vec![];
@@ -186,15 +210,7 @@ impl List {
             if b.len() as u64 != n {
                 return Err(broken("a square of places ends too early"));
             }
-            let mut p = Place::read(&b, &mut 0, &self.kinds)?;
-            let theirs = p.flags;
-            p.flags &= !crate::search::place::flag::ALL;
-            for (a, b) in &self.flags {
-                if theirs & a != 0 {
-                    p.flags |= b;
-                }
-            }
-            on(p)?;
+            on(&b)?;
         }
     }
 }
@@ -356,13 +372,18 @@ impl Load {
 
     /// Every place that is there.
     pub fn each(&self, list: &List, stop: &Stop, on: &mut dyn FnMut(Place) -> Result<()>) -> Result<()> {
+        self.raw(list, stop, &mut |b| on(list.place(b)?))
+    }
+
+    /// The bytes of every place that is there, for [`List::place`].
+    pub fn raw(&self, list: &List, stop: &Stop, on: &mut dyn FnMut(&[u8]) -> Result<()>) -> Result<()> {
         for (c, _, there) in &self.cells {
             if stop.stopped() {
                 return Err(Error::Stopped);
             }
             if *there {
                 let f = std::fs::File::open(self.folder.join(format!("{c}.places")))?;
-                list.each(std::io::BufReader::new(f), on)?;
+                list.raw(std::io::BufReader::new(f), on)?;
             }
         }
         Ok(())

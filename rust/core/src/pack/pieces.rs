@@ -7,8 +7,8 @@ use crate::search::kinds::kinds;
 use crate::search::{Builder, Place, Street};
 use crate::tiles::File;
 use crate::{metres, Bounds, Error, Point, Result, Stop};
-use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
+use std::sync::Mutex;
 
 /// Metres that a line may move when points are left out.
 const FINE: f64 = 2.5;
@@ -25,9 +25,10 @@ pub struct Areas {
     list: Vec<Area>,
     squares: HashMap<(i32, i32), Vec<u32>>,
     /// What was looked up already, by hundredths of a degree.
-    near: RefCell<HashMap<(i32, i32), Vec<u32>>>,
+    near: Mutex<HashMap<(i32, i32), Vec<u32>>>,
 }
 
+#[derive(Clone)]
 struct Area {
     at: Point,
     name: String,
@@ -41,7 +42,23 @@ fn square(at: Point) -> (i32, i32) {
     ((at.0 * 4.0).floor() as i32, (at.1 * 4.0).floor() as i32)
 }
 
+/// Each core gets one of its own, so that they need not wait for each other.
+impl Clone for Areas {
+    fn clone(&self) -> Self {
+        Self {
+            list: self.list.clone(),
+            squares: self.squares.clone(),
+            near: Mutex::default(),
+        }
+    }
+}
+
 impl Areas {
+    /// Whether a place of this kind can be an area.
+    pub fn takes(kind: crate::search::Kind) -> bool {
+        matches!(kinds().about(kind).id.as_str(), "city" | "town" | "village" | "suburb")
+    }
+
     pub fn put(&mut self, p: &Place) {
         let people = p.more("population").and_then(|n| n.parse::<f64>().ok()).unwrap_or(0.0);
         let (reach, whole) = match kinds().about(p.kind).id.as_str() {
@@ -54,7 +71,9 @@ impl Areas {
         if p.name.is_empty() {
             return;
         }
-        self.near.get_mut().clear();
+        if let Ok(n) = self.near.get_mut() {
+            n.clear();
+        }
         self.squares
             .entry(square(p.at))
             .or_default()
@@ -104,7 +123,7 @@ impl Areas {
         // Part, whole: how far compared with how far it reaches.
         let mut best: [Option<(f64, &str)>; 2] = [None, None];
         let spot = ((at.0 * 100.0).floor() as i32, (at.1 * 100.0).floor() as i32);
-        let mut near = self.near.borrow_mut();
+        let mut near = self.near.lock().unwrap_or_else(|e| e.into_inner());
         for &a in near.entry(spot).or_insert_with(|| self.reaching(spot)).iter() {
             let a = &self.list[a as usize];
             let d = metres(at, a.at) / a.reach;

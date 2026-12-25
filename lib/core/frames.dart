@@ -23,8 +23,17 @@ abstract final class Frames {
     if (on) _counts[what] = (_counts[what] ?? 0) + 1;
   }
 
+  static final _clock = Stopwatch()..start();
+
+  /// Writes down when a step of the start was done.
+  static void mark(String what) {
+    if (on) stdout.writeln('START $what ${_clock.elapsedMilliseconds}');
+  }
+
   static void start() {
     if (!on) return;
+    mark('main');
+    SchedulerBinding.instance.addPostFrameCallback((_) => mark('frame'));
     SchedulerBinding.instance.addTimingsCallback((l) => _work.addAll(l.map((t) => t.buildDuration.inMicroseconds)));
     HardwareKeyboard.instance.addHandler((e) {
       if (e is! KeyDownEvent) return false;

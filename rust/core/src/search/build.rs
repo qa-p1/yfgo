@@ -1,13 +1,14 @@
 //! Makes the search index of a region, `places.yfs`. Places come in any order and wait on disk, so a region of a million
 //! places needs little memory. The parts of the file are described in `index.rs`.
 use crate::area::format::{beside, number, put_varint};
+use crate::many::{many, threads};
 use crate::mvt::piece;
 use crate::search::index::{MAGIC, PARTS, VERSION, ZOOM};
-use crate::search::kinds::kinds;
+use crate::search::kinds::{kinds, Kind};
 use crate::search::place::{flag, Place};
 use crate::search::words::{is_unspaced, latin, plain, sound};
 use crate::{Error, Point, Result, Stop};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
@@ -16,6 +17,8 @@ use std::path::{Path, PathBuf};
 pub(crate) const BLOCK: usize = 64;
 /// How much the words may take in memory before they go to disk.
 const WORDS: usize = 48 << 20;
+/// Places that one core works on at a time.
+const PIECE: usize = BLOCK * 16;
 
 /// A street with its lines and the numbers of its houses.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -44,6 +47,103 @@ pub struct Builder {
     waiting: Vec<Waiting>,
     /// Squares that a street goes through beside its own: square, number in `waiting`.
     passing: Vec<(u32, u32)>,
+}
+
+/// Places as a [`Builder`] wants them. Every core can fill one of its own.
+#[derive(Default)]
+pub struct Ready {
+    raw: Vec<u8>,
+    waiting: Vec<Waiting>,
+}
+
+impl Ready {
+    pub fn put(&mut self, p: &Place) {
+        self.add(p, &[]);
+    }
+
+    fn add(&mut self, p: &Place, extra: &[u8]) {
+        if !p.at.0.is_finite() || !p.at.1.is_finite() {
+            return;
+        }
+        let from = self.raw.len();
+        p.write(p.kind.0 as u64, &mut self.raw);
+        self.waiting.push(Waiting {
+            square: square_of(p.at),
+            known: (p.known.clamp(0.0, 1.0) * 255.0) as u8,
+            from: from as u64,
+            length: (self.raw.len() - from) as u32,
+            extra: extra.len() as u32,
+        });
+        self.raw.extend(extra);
+    }
+}
+
+/// Some blocks of places that lie side by side in the index.
+struct Piece {
+    /// The keys begin at 0 here.
+    hot: Vec<u8>,
+    keys: Vec<u8>,
+    ids: Vec<u8>,
+    areas: Vec<u8>,
+    cold: Vec<Vec<u8>>,
+    words: Vec<(Box<str>, Vec<u32>)>,
+}
+
+impl Piece {
+    fn new(from: usize, l: &[u32], waiting: &[Waiting], all: &[u8], list: &[Kind]) -> Result<Self> {
+        let mut o = Self {
+            hot: Vec::with_capacity(20 * l.len()),
+            keys: vec![],
+            ids: Vec::with_capacity(8 * l.len()),
+            areas: vec![],
+            cold: vec![],
+            words: vec![],
+        };
+        let mut words: HashMap<Box<str>, Vec<u32>> = HashMap::new();
+        let mut pack = zstd::bulk::Compressor::new(6)?;
+        for (at, block) in l.chunks(BLOCK).enumerate() {
+            let mut raw = vec![];
+            for (j, &w) in block.iter().enumerate() {
+                let (i, w) = ((from + at * BLOCK + j) as u32, &waiting[w as usize]);
+                let (a, b) = (w.from as usize, w.from as usize + w.length as usize);
+                let p = Place::read(all.get(a..b).unwrap_or(&[]), &mut 0, list)?;
+                let key = key(&p);
+                words_into(&mut words, &key, i);
+                o.hot.extend(((p.at.0 * 1e7).round() as i32).to_le_bytes());
+                o.hot.extend(((p.at.1 * 1e7).round() as i32).to_le_bytes());
+                o.hot.extend((o.keys.len() as u32).to_le_bytes());
+                o.hot.extend(p.flags.to_le_bytes());
+                o.hot.extend(p.kind.0.to_le_bytes());
+                o.hot.extend([w.known, 0]);
+                o.keys.extend(key.as_bytes());
+                o.ids.extend(p.id.to_le_bytes());
+                let about = kinds().about(p.kind);
+                if about.group == "area" && about.id != "street" {
+                    o.areas.extend(i.to_le_bytes());
+                }
+                write_cold(&p, all.get(b..b + w.extra as usize).unwrap_or(&[]), &mut raw);
+            }
+            o.cold.push(pack.compress(&raw)?);
+        }
+        o.words = words.into_iter().collect();
+        Ok(o)
+    }
+}
+
+/// Adds the words of a place to a list of words.
+fn words_into(all: &mut HashMap<Box<str>, Vec<u32>>, key: &str, place: u32) {
+    for w in words_of(key) {
+        // Longer than any word that somebody types.
+        let end = w.char_indices().nth(40).map_or(w.len(), |c| c.0);
+        match all.get_mut(&w[..end]) {
+            Some(l) => {
+                if l.last() != Some(&place) {
+                    l.push(place);
+                }
+            }
+            None => drop(all.insert(w[..end].into(), vec![place])),
+        }
+    }
 }
 
 pub(crate) fn square_of(at: Point) -> u32 {
@@ -81,21 +181,22 @@ impl Builder {
     }
 
     fn add(&mut self, p: &Place, extra: &[u8]) -> Result<()> {
-        if !p.at.0.is_finite() || !p.at.1.is_finite() || self.waiting.len() >= u32::MAX as usize - 1 {
+        let mut r = Ready::default();
+        r.add(p, extra);
+        self.take(r)
+    }
+
+    /// Takes places that were made ready somewhere else.
+    pub fn take(&mut self, r: Ready) -> Result<()> {
+        if self.waiting.len() + r.waiting.len() >= u32::MAX as usize {
             return Ok(());
         }
-        let mut b = vec![];
-        p.write(p.kind.0 as u64, &mut b);
-        self.spill.write_all(&b)?;
-        self.spill.write_all(extra)?;
-        self.waiting.push(Waiting {
-            square: square_of(p.at),
-            known: (p.known.clamp(0.0, 1.0) * 255.0) as u8,
-            from: self.end,
-            length: b.len() as u32,
-            extra: extra.len() as u32,
-        });
-        self.end += (b.len() + extra.len()) as u64;
+        self.spill.write_all(&r.raw)?;
+        self.waiting.extend(r.waiting.into_iter().map(|w| Waiting {
+            from: w.from + self.end,
+            ..w
+        }));
+        self.end += r.raw.len() as u64;
         Ok(())
     }
 
@@ -181,59 +282,54 @@ impl Builder {
         let mut words = Words::new(&self.to);
         let mut squares: Vec<u8> = vec![];
         let mut last_square = None;
+        for (i, &w) in order.iter().enumerate() {
+            let q = self.waiting[w as usize].square;
+            if last_square != Some(q) {
+                squares.extend(q.to_le_bytes());
+                squares.extend((i as u32).to_le_bytes());
+                last_square = Some(q);
+            }
+        }
         let mut areas: Vec<u8> = vec![];
         let (mut keys, mut cold) = (Side::new(&self.to, "keys")?, Side::new(&self.to, "cold")?);
         let mut cold_at: Vec<u8> = vec![];
         let mut ids = Side::new(&self.to, "ids")?;
-        let mut block = vec![];
-        let mut hot = Vec::with_capacity(20 * 4096);
         out.begin();
-        for (i, &w) in order.iter().enumerate() {
-            if i % 256 == 0 && stop.stopped() {
+        // Every core makes some blocks, and this one puts them side by side.
+        let pieces: Vec<(usize, &[u32])> = (0..).step_by(PIECE).zip(order.chunks(PIECE)).collect();
+        for l in pieces.chunks(threads() * 4) {
+            if stop.stopped() {
                 return Err(Error::Stopped);
             }
-            let w = &self.waiting[w as usize];
-            if last_square != Some(w.square) {
-                squares.extend(w.square.to_le_bytes());
-                squares.extend((i as u32).to_le_bytes());
-                last_square = Some(w.square);
-            }
-            let (a, b) = (w.from as usize, w.from as usize + w.length as usize);
-            let p = Place::read(all.get(a..b).unwrap_or(&[]), &mut 0, &list)?;
-            let key = key(&p);
-            words.put(&key, i as u32)?;
-            hot.extend(((p.at.0 * 1e7).round() as i32).to_le_bytes());
-            hot.extend(((p.at.1 * 1e7).round() as i32).to_le_bytes());
-            hot.extend((keys.end as u32).to_le_bytes());
-            hot.extend(p.flags.to_le_bytes());
-            hot.extend(p.kind.0.to_le_bytes());
-            hot.extend([w.known, 0]);
-            if hot.len() >= 20 * 4096 {
-                out.more(&hot)?;
-                hot.clear();
-            }
-            keys.put(key.as_bytes())?;
-            ids.put(&p.id.to_le_bytes())?;
-            if kinds().about(p.kind).group == "area" && kinds().about(p.kind).id != "street" {
-                areas.extend((i as u32).to_le_bytes());
-            }
-            write_cold(&p, all.get(b..b + w.extra as usize).unwrap_or(&[]), &mut block);
-            if (i + 1) % BLOCK == 0 || i + 1 == n {
-                cold_at.extend((cold.end as u32).to_le_bytes());
-                cold.put(&zstd::bulk::compress(&block, 6)?)?;
-                block.clear();
+            for p in many(l, |(from, l)| Piece::new(*from, l, &self.waiting, all, &list)) {
+                let mut p = p?;
+                for h in p.hot.as_chunks_mut::<20>().0 {
+                    let at = u32::from_le_bytes([h[8], h[9], h[10], h[11]]) as u64 + keys.end;
+                    h[8..12].copy_from_slice(&(at as u32).to_le_bytes());
+                }
+                out.more(&p.hot)?;
+                keys.put(&p.keys)?;
+                ids.put(&p.ids)?;
+                areas.extend(p.areas);
+                for b in p.cold {
+                    cold_at.extend((cold.end as u32).to_le_bytes());
+                    cold.put(&b)?;
+                }
+                for (w, l) in p.words {
+                    words.add(w, l);
+                }
+                words.rest()?;
             }
         }
         if keys.end > u32::MAX as u64 || cold.end > u32::MAX as u64 {
             return Err(Error::Broken("the region has too many places for one index".into()));
         }
         // One more, so that the end of the last key is known.
-        hot.extend([0; 8]);
+        let mut hot = vec![0; 8];
         hot.extend((keys.end as u32).to_le_bytes());
         hot.extend([0; 8]);
         out.more(&hot)?;
         out.end(1)?;
-        drop(hot);
         squares.extend(u32::MAX.to_le_bytes());
         squares.extend((n as u32).to_le_bytes());
         out.part(2, &squares)?;
@@ -490,23 +586,20 @@ impl Words {
         }
     }
 
-    fn put(&mut self, key: &str, place: u32) -> Result<()> {
-        for w in words_of(key) {
-            // Longer than any word that somebody types.
-            let end = w.char_indices().nth(40).map_or(w.len(), |c| c.0);
-            match self.now.get_mut(&w[..end]) {
-                Some(l) => {
-                    if l.last() != Some(&place) {
-                        l.push(place);
-                        self.size += 4;
-                    }
-                }
-                None => {
-                    self.size += end + 72;
-                    self.now.insert(w[..end].into(), vec![place]);
-                }
+    /// A word with its places. They come after all that are here already.
+    fn add(&mut self, w: Box<str>, mut places: Vec<u32>) {
+        self.size += places.len() * 4;
+        match self.now.get_mut(&w) {
+            Some(l) => l.append(&mut places),
+            None => {
+                self.size += w.len() + 68;
+                self.now.insert(w, places);
             }
         }
+    }
+
+    /// Goes to disk when it is too much for the memory.
+    fn rest(&mut self) -> Result<()> {
         if self.size > WORDS {
             self.spill()?;
         }
@@ -539,7 +632,8 @@ impl Words {
         }
         let known = |i: u32| waiting[order[i as usize] as usize].known;
         // Sounds are kept in memory: there are only as many as different words.
-        let mut dictionary: BTreeMap<Vec<u8>, u64> = BTreeMap::new();
+        let mut dictionary: Vec<(Vec<u8>, u64)> = vec![];
+        let mut sounds: Vec<(Vec<u8>, u64)> = vec![];
         let mut at = 0u64;
         out.begin();
         let mut one = |out: &mut Parts, w: &str, ids: &[u32]| -> Result<()> {
@@ -552,13 +646,13 @@ impl Words {
                 at += b.len() as u64;
                 v
             };
-            dictionary.insert(w.as_bytes().to_vec(), value);
+            dictionary.push((w.as_bytes().to_vec(), value));
             if w.len() > 2 && w.bytes().all(|b| b.is_ascii_lowercase()) {
                 let mut k = vec![1];
                 k.extend(sound(w).as_bytes());
                 k.push(0);
                 k.extend(w.as_bytes());
-                dictionary.insert(k, value);
+                sounds.push((k, value));
             }
             Ok(())
         };
@@ -592,7 +686,9 @@ impl Words {
         }
         out.end(7)?;
         let mut b = fst::MapBuilder::memory();
-        for (k, v) in dictionary {
+        // They begin with a 1, so they come before all words.
+        sounds.sort_unstable();
+        for (k, v) in sounds.into_iter().chain(dictionary) {
             b.insert(k, v).map_err(|e| Error::Broken(e.to_string()))?;
         }
         let b = b.into_inner().map_err(|e| Error::Broken(e.to_string()))?;
@@ -698,7 +794,9 @@ pub(crate) mod tests {
         order.sort_by_key(|p| (square_of(p.at), 255 - (p.known.clamp(0.0, 1.0) * 255.0) as u8, p.id));
         let mut w = Words::new(to);
         for (i, p) in order.iter().enumerate() {
-            w.put(&key(p), i as u32).unwrap();
+            let mut l = HashMap::new();
+            words_into(&mut l, &key(p), i as u32);
+            l.into_iter().for_each(|(k, v)| w.add(k, v));
             if i % each == each - 1 {
                 w.spill().unwrap();
             }

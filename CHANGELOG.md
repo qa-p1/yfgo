@@ -36,6 +36,8 @@ What changed in yfgo, newest first.
 - More with free keys of your own: street photos of Mapillary, rain, clouds, wind and heat all over the world, the air as real stations measure it, and
   cameras that show how it looks there now. Each key has its place under "Keys", with a link to get it.
 - Widgets for the home screen of Android: search, what matters now, a list, and a small map.
+- The places of a new city are ready about twice as fast, because all cores of the phone work on them.
+- Guidance spares the battery: half the pictures on straight roads, all of them at turns. Android phones with 90 or 120 pictures a second use them.
 - Read a sign, a menu or a timetable with the camera and see it in your language, on the phone itself.
 - Turns on your watch and on the lock screen: a quiet notice before each one, one knock for left and two for right.
 - Nearest help, chargers and everything around you now work anywhere in the world without saving a map first.

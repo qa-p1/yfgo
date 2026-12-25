@@ -54,3 +54,13 @@
 - Tests in `rust/world/tests/world.rs` for the two faults of the first run: a place on the edge of a degree, and a writer that gives up.
 - `yfgo-world shrink` makes the small world fit. `assets/world-small` has 25.6 MB.
 - Seen in the app with nothing saved: the map streams from the release, and search finds places around after some seconds.
+
+## Speed, measured on 25 December 2026 on four cores
+
+- From the start of the program to the first frame: 0.08 s. A second start shows the whole map in less than 0.7 s, without a question to the
+  net. On an empty device with internet the map is complete after 2 to 3 seconds.
+- A frame takes 0.4 ms of the app while the map moves, 0.9 ms while the sheet moves. A map that stands still draws nothing.
+- Guidance draws 30 pictures of the map a second on straight stretches (`MapHands.rate`), 60 in the last seconds before a turn.
+- The index of the places of an area is made on all cores (`rust/core/src/many.rs`): Paris, 600 000 places, 6.1 s before and 2.8 s now. Berlin
+  2.1 s and 1.2 s.
+- `YFGO_TIMES=1` writes the steps of the start, and `tool/smooth.sh` measures the frames.

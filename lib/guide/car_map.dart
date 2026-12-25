@@ -104,7 +104,7 @@ class CarMapState extends ConsumerState<CarMapApp> {
     final near = _line(_view['near']);
     hands
       ..put('route', collection([if (near.length > 1) lineOf(near, const {})]))
-      ..glide(at, zoom: _n('zoom') + _closer, bearing: _n('turn'), pitch: _n('tilt'), time: 1000);
+      ..glide(at, zoom: _n('zoom') + _closer, bearing: _n('turn'), pitch: _n('tilt'), time: 1000, pictures: 30);
   }
 
   @override

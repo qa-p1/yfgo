@@ -24,8 +24,19 @@ class MainActivity : FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Engines.window = WeakReference(this)
+        smooth()
         // After a turn of the phone or a new start by the system the same intent comes again.
         if (savedInstanceState == null) take(intent)
+    }
+
+    /** Some phones show an app with 60 pictures a second until it asks for all that the screen can do. */
+    private fun smooth() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        val now = display?.mode ?: return
+        val best = display?.supportedModes
+            ?.filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }
+            ?.maxByOrNull { it.refreshRate } ?: return
+        if (best.refreshRate > now.refreshRate) window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
     }
 
     override fun provideFlutterEngine(context: Context): FlutterEngine = Engines.main(context)
