@@ -37,14 +37,13 @@ abstract final class CarGone {
   /// Takes a place that was written down while yfgo was closed.
   static Future<void> take(WidgetRef ref) async {
     if (!Platform.isAndroid) return;
+    final parked = ref.read(parkedProvider.notifier), before = ref.read(parkedProvider)?.when ?? 0;
     try {
       final m = await _native.invokeMapMethod<String, Object?>('left');
       if (m == null) return;
       final when = (m['when']! as num).toInt();
-      if ((ref.read(parkedProvider)?.when ?? 0) >= when) return;
-      ref
-          .read(parkedProvider.notifier)
-          .here(((m['lon']! as num).toDouble(), (m['lat']! as num).toDouble()), byItself: true, when: when);
+      if (before >= when) return;
+      parked.here(((m['lon']! as num).toDouble(), (m['lat']! as num).toDouble()), byItself: true, when: when);
     } on Object catch (e) {
       Log.warn('parked', e);
     }

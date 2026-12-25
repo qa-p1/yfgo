@@ -590,11 +590,12 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
 
 /// Asks where home or work is and keeps it. Gives back whether it is known now.
 Future<bool> setRole(BuildContext context, WidgetRef ref, String role) async {
+  final yours = ref.read(yourPlaces);
   final s = await context.push<Spot>(
     '/pick?title=${Uri.encodeQueryComponent(role == 'home' ? w('Where is home?') : w('Where do you work?'))}',
   );
   if (s == null) return false;
-  await ref.read(yourPlaces).role(s, role);
+  await yours.role(s, role);
   return true;
 }
 

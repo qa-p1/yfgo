@@ -68,8 +68,28 @@ final _helpers = RegExp(
 );
 
 List<String> leftTooEarly(String path, String text) {
-  if (!text.contains('ConsumerState')) return const [];
+  if (!text.contains('ConsumerState') && !text.contains('WidgetRef')) return const [];
   final out = <String>[];
+  // The small functions of buttons, and those that get the `ref` of a page.
+  for (final m in RegExp(r'\) async \{').allMatches(text)) {
+    var deep = 0, end = m.end - 1;
+    for (; end < text.length; end++) {
+      if (text[end] == '{') deep++;
+      if (text[end] == '}' && --deep == 0) break;
+    }
+    var waited = false;
+    for (final (i, l) in text.substring(m.end, end).split('\n').indexed) {
+      if (l.contains('mounted')) {
+        waited = false;
+      } else if (waited && _uses.hasMatch(l)) {
+        final line = '\n'.allMatches(text.substring(0, m.end)).length + 1 + i;
+        out.add('$path:$line uses the page after a wait. Look at `mounted`, or take what is needed before.');
+        break;
+      } else if (_wait.hasMatch(l)) {
+        waited = true;
+      }
+    }
+  }
   // Helpers of the page that use it at once: calling one after a wait is the same.
   final own = {
     for (final m in _helpers.allMatches(text))

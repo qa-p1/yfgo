@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
@@ -191,6 +192,18 @@ class YfClient {
     return gone.future;
   }
 
+  int _wrote = 0;
+
+  /// The kept answers take no more than [most] bytes: the ones that were loaded longest ago go first.
+  Future<void> tidy([int most = 250 << 20]) async {
+    final path = (_folder ?? Folder.folder('kept')).path;
+    try {
+      await Isolate.run(() => _tidy(path, most));
+    } on Object catch (e) {
+      Log.warn('net', e);
+    }
+  }
+
   /// Sends something. Never kept, never sent twice.
   Future<Answer> send(
     String how,
@@ -242,9 +255,12 @@ class YfClient {
       if (old != null) return old;
       rethrow;
     }
+    // A page to read is never what was asked for: it is the word of a Wi-Fi or of a server in trouble.
+    if (a.type == 'text/html') return old ?? a;
     if (a.status == 200 || a.status == 206) {
       final head = utf8.encode('${jsonEncode({'name': name, 'type': a.type, 'when': Clock.unix})}\n');
       unawaited(Folder.write(f, [...head, ...a.bytes]).catchError((Object e) => Log.warn('net', e)));
+      if (++_wrote % 100 == 50) unawaited(tidy());
       return a;
     }
     return old != null && a.status >= 500 ? old : a;
@@ -453,4 +469,23 @@ class _Shared {
   late final Future<Answer> answer;
   final Completer<void> nobody = Completer();
   int wanted = 0;
+}
+
+/// Down to four fifths, so that it is not done again for every new answer.
+void _tidy(String path, int most) {
+  final d = Directory(path);
+  if (!d.existsSync()) return;
+  final l = [for (final f in d.listSync().whereType<File>()) (f, f.statSync())]
+    ..sort((a, b) => a.$2.modified.compareTo(b.$2.modified));
+  var all = l.fold(0, (n, x) => n + x.$2.size);
+  if (all <= most) return;
+  for (final (f, s) in l) {
+    if (all <= most * 4 ~/ 5) return;
+    try {
+      f.deleteSync();
+      all -= s.size;
+    } on FileSystemException {
+      continue; // gone already
+    }
+  }
 }

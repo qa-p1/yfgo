@@ -127,6 +127,28 @@ void main() {
     expect((await c.get(v, why: Why.map).timeout(const Duration(seconds: 3))).text, 'x');
   });
 
+  test('what is kept has an end, and the page of a Wi-Fi is not kept', () async {
+    final net = FakeNet({
+      'a.b/': List<int>.filled(10000, 7),
+      'c.b/': (FakeAsk _) => (200, utf8.encode('<html>Sign in</html>'), {'content-type': 'text/html'}),
+    });
+    final c = net.client(d);
+    Future<Answer> piece(int n) => c.get(Uri.parse('https://a.b/$n'), why: Why.layer, keep: const Duration(days: 9));
+    for (var n = 0; n < 10; n++) {
+      await piece(n);
+      await Future<void>.delayed(const Duration(milliseconds: 15));
+    }
+    expect(d.listSync().length, 10);
+    await c.tidy(60000);
+    expect(d.listSync().length, inInclusiveRange(3, 5));
+    expect((await piece(9)).kept, isTrue, reason: 'the newest stays');
+    expect((await piece(0)).kept, isFalse, reason: 'the oldest went');
+    final page = Uri.parse('https://c.b/x');
+    await c.get(page, why: Why.layer, keep: const Duration(days: 9));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect((await c.get(page, why: Why.layer, keep: const Duration(days: 9))).kept, isFalse);
+  });
+
   test('a redirect that is not followed says where it leads', () async {
     final net = FakeNet({
       'a.b/': (302, <int>[], {'location': 'https://x.y/z'}),

@@ -38,8 +38,10 @@ class RainFrames {
 final rainProvider = FutureProvider.autoDispose<RainFrames>((ref) async {
   final a = await ref.watch(clientProvider).get(RainFrames.about, why: Why.layer, keep: const Duration(minutes: 5));
   if (a.status != 200) throw AppFailure('rain', w('The rain radar cannot be reached now.'));
-  final t = Timer(const Duration(minutes: 5), ref.invalidateSelf);
-  ref.onDispose(t.cancel);
+  if (ref.mounted) {
+    final t = Timer(const Duration(minutes: 5), ref.invalidateSelf);
+    ref.onDispose(t.cancel);
+  }
   return RainFrames.read(a.json);
 });
 

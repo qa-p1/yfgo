@@ -270,11 +270,12 @@ class _ChooseFolder extends ConsumerWidget {
 
 /// Lets the person choose a folder on another disk. Null when they went back, or nothing can be written there.
 Future<String?> addFolder(WidgetRef ref) async {
+  final s = ref.read(settingsProvider.notifier);
   final d = await FilePicker.getDirectoryPath();
   if (d == null) return null;
   final to = Directory('$d/yfgo maps');
   await to.create(recursive: true);
-  final s = ref.read(settingsProvider.notifier), l = s.get(regionFolders);
+  final l = s.get(regionFolders);
   if (!l.contains(to.path)) s.put(regionFolders, [...l, to.path]);
   return to.path;
 }
@@ -310,8 +311,8 @@ class FoldersPage extends ConsumerWidget {
             label: w('Add a folder on another disk'),
             onPage: true,
             onTap: () async {
-              if (await fromDevice(context, () => addFolder(ref)) != null)
-                await ref.read(regionsProvider.notifier).again();
+              final regions = ref.read(regionsProvider.notifier);
+              if (await fromDevice(context, () => addFolder(ref)) != null) await regions.again();
             },
           ),
         if (Platform.isAndroid && folders.length == 1)

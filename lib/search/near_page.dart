@@ -137,6 +137,7 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
   Widget build(BuildContext context) {
     final l = _all, k = Kinds.of(widget.kind), more = _only.flags.length + (_only.open ? 1 : 0);
     void change(YfFilter f) {
+      if (!mounted) return; // the filters lie over this page and may outlive it
       setState(() => _only = f);
       _ask();
     }

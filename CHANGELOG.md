@@ -13,6 +13,7 @@ What changed in yfgo, newest first.
 - The air on the map is one smooth picture at every zoom, with a scale that says what the colours mean.
 - Layers such as trails and railways fill the whole screen soon after you zoom out, the metro is seen from far too, and an old map shows no shops of today.
 - Whether a place is open is known at once, also for places that never close: they took up to a second each.
+- What was loaded for layers, weather and photos takes 250 MB at most, and the oldest goes first.
 - The start page, pulled up, shows what is good near you and where you were last.
 - Steadier: a double tap keeps one thing, leaving a page early never loses what you did, and bad connections are said in plain words.
 - Not there yet: diary, sharing, outdoors, sky, tools and languages. See `HANDOFF.md`.

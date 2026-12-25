@@ -49,10 +49,10 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      final g = widget.going;
+      final g = widget.going, guide = ref.read(guideProvider.notifier), runs = ref.read(guideProvider) != null;
       if (g != null) {
-        await ref.read(guideProvider.notifier).start(g);
-      } else if (ref.read(guideProvider) == null && !await ref.read(guideProvider.notifier).goOn()) {
+        await guide.start(g);
+      } else if (!runs && !await guide.goOn()) {
         if (mounted) leave(context);
       }
     });
