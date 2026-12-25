@@ -11,6 +11,7 @@ import 'package:yfgo/router.dart';
 import 'package:yfgo/world/download.dart';
 import 'package:yfgo/world/draw_page.dart';
 import 'package:yfgo/world/far.dart';
+import 'package:yfgo/world/keep.dart';
 import 'package:yfgo/world/offline_page.dart';
 import 'package:yfgo/world/regions.dart';
 import 'package:yfgo/world/save_page.dart';
@@ -170,9 +171,16 @@ void main() {
     await untilTrue(tester, () => Tell.kept!.isNotEmpty);
     expect(Tell.kept!.single.$3, contains('Goa'));
     expect(box.read(downloadsProvider), isEmpty, reason: 'nothing before a yes');
+    // More has to stay free than any disk has: then it waits, whatever this machine has left.
+    final s = box.read(settingsProvider.notifier)..put(keepFree, 1 << 30);
     box.read(routerProvider).push('/offline/before');
     await until(tester, find.text('Goa'));
     await tester.tap(find.text('Where you are going'));
+    await settle(tester, rounds: 40);
+    expect(box.read(downloadsProvider), isEmpty, reason: 'no room');
+    expect(box.read(regionsProvider), isEmpty, reason: 'no room');
+    s.put(keepFree, 0);
+    box.read(keepProvider).look().ignore();
     for (var i = 0; i < 12 && box.read(regionsProvider).isEmpty; i++) {
       await settle(tester, rounds: 20);
     }
