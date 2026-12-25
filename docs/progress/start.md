@@ -45,3 +45,14 @@ stay when the look changes. A layer with tiles of its own registers `MapTiles.gi
   A `Yf…` name must be used once only across all api files.
 - In widget tests, do not `await` a change of the database inside `tester.runAsync` while a page listens to it: the page's question waits
   for the time of the test and holds the database. Start it with `.ignore()` and wait with `untilTrue(t, () => …)`.
+
+## Trying to break it
+
+`test/break_test.dart` opens every page with real and with missing things and presses, holds, pulls, types and goes back without
+sense, in six worlds: nothing found, no connection and no place, a small phone with large words, answers of nonsense on a wide
+screen and on its side, and servers in trouble. Another way of being senseless is `BREAK=12`, one world is `BREAK_PART=1/6`, one
+page is `BREAK_ONLY=/trips`. Eleven rounds were run, and the last one found nothing.
+
+`rust/core/tests/nonsense.rs` does the same to the core: what nobody types, and places where nobody stands.
+
+What a test cannot see was looked at in pictures: every layer of the map from a street to a continent.

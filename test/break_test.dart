@@ -21,6 +21,7 @@ import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/yours.dart';
 import 'package:yfgo/directions/directions.dart';
+import 'package:yfgo/guide/voice.dart';
 import 'package:yfgo/router.dart';
 import 'package:yfgo/search/search.dart';
 import 'package:yfgo/transit/tickets.dart';
@@ -38,6 +39,9 @@ import 'net.dart';
 ///
 /// `BREAK=7` is another way of being senseless, `BREAK_PART=0/4` one quarter of it, `BREAK_ONLY=/trips` one page.
 void main() {
+  // This machine has no system for sounds. What is said is written down.
+  setUp(() => Voice.kept = []);
+  tearDown(() => Voice.kept = null);
   final env = Platform.environment;
   final seed = int.parse(env['BREAK'] ?? '1'), steps = int.parse(env['BREAK_STEPS'] ?? '7'), only = env['BREAK_ONLY'];
   final part = (env['BREAK_PART'] ?? '0/1').split('/').map(int.parse).toList();
