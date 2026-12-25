@@ -291,7 +291,7 @@ pub fn write(heap: &Heap, views: &Views, to: &Path, part: u64, made: i64, thread
                 let start = std::time::Instant::now();
                 // A thread that ends without an answer would let the others wait for ever.
                 let made = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(d)))
-                    .unwrap_or_else(|_| Err(fail(&format!("degree {d} cannot be joined"))));
+                    .unwrap_or_else(|_| Err(fail(format!("degree {d} cannot be joined"))));
                 if start.elapsed().as_secs() > 60 {
                     eprintln!("degree {d} took {} s", start.elapsed().as_secs());
                 }
