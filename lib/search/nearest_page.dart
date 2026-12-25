@@ -153,7 +153,7 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
 
   @override
   Widget build(BuildContext context) {
-    final a = ref.watch(amountsProvider), me = ref.watch(meProvider), l = _all;
+    final a = ref.watch(amountsProvider), here = ref.watch(meProvider.select((m) => m.at)), l = _all;
     // A new place is asked for when the person walked on.
     ref.listen(meProvider, (_, n) {
       if (n.at != null && _for != null && metresBetween(n.at!, _for!) > 120) _ask();
@@ -182,7 +182,7 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
       ),
       children: [
         if (_failure != null) CalmCard(_failure!.say, icon: Ph.info, action: w('Try again'), onAction: _ask),
-        if (me.at == null && l != null)
+        if (here == null && l != null)
           CalmCard(
             w('This is around the middle of the map.'),
             icon: Ph.gpsFix,
@@ -218,13 +218,7 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
                         spacing: 8,
                         children: [
                           Text(a.time(h.seconds), style: YfType.strong.copyWith(color: context.yf.ink)),
-                          Transform.rotate(
-                            angle:
-                                (bearingTo(_for!, (h.place!.lon, h.place!.lat)) - (me.compass >= 0 ? me.compass : 0)) *
-                                math.pi /
-                                180,
-                            child: Icon(Ph.arrowUp, size: 18, color: context.yf.accentText),
-                          ),
+                          _Points(bearingTo(_for!, (h.place!.lon, h.place!.lat))),
                         ],
                       ),
                       onTap: () => Directions.open(context, Spot.of(h.place!), by: YfBy.walk),
@@ -237,6 +231,20 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
             lines: 3,
           ),
       ],
+    );
+  }
+}
+
+/// An arrow that points there while the phone turns. Only it is drawn again when the compass moves.
+class _Points extends ConsumerWidget {
+  const _Points(this.bearing);
+  final double bearing;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final north = ref.watch(meProvider.select((m) => m.compass >= 0 ? m.compass : 0.0));
+    return Transform.rotate(
+      angle: (bearing - north) * math.pi / 180,
+      child: Icon(Ph.arrowUp, size: 18, color: context.yf.accentText),
     );
   }
 }

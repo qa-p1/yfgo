@@ -100,6 +100,26 @@ impl Place {
         }
     }
 
+    /// Takes over what another entry of the same place knows and this one does not.
+    pub fn learn(&mut self, other: Place) {
+        for (mine, its) in [
+            (&mut self.area, other.area),
+            (&mut self.phone, other.phone),
+            (&mut self.website, other.website),
+            (&mut self.hours, other.hours),
+            (&mut self.wikidata, other.wikidata),
+            (&mut self.postcode, other.postcode),
+        ] {
+            if mine.is_empty() {
+                *mine = its;
+            }
+        }
+        // A house number alone would stand in the wrong street.
+        if self.street.is_empty() && self.house.is_empty() {
+            (self.street, self.house) = (other.street, other.house);
+        }
+    }
+
     /// Whether it is from OpenStreetMap (or Overture only).
     pub fn is_osm(&self) -> bool {
         self.id >> 63 == 0

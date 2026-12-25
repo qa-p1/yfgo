@@ -51,7 +51,7 @@ class RemindPage extends ConsumerWidget {
                 onTap: () => context.push('/remind/new', extra: r.id),
               ),
           ]),
-        if (ref.watch(meProvider).no != NoHere.none)
+        if (ref.watch(meProvider.select((m) => m.no)) != NoHere.none)
           CalmCard(
             w('yfgo needs to know where you are for this.'),
             icon: Ph.gpsSlash,

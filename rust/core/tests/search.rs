@@ -635,3 +635,77 @@ fn a_name_that_sounds_like_a_sentence_is_a_name() {
         );
     }
 }
+
+#[test]
+fn of_two_entries_of_one_place_the_better_known_stays() {
+    let gate = |known: f32, at: Point, id: u64| Place {
+        known,
+        id,
+        ..Place::new("India Gate", "sight", at)
+    };
+    let mut near = gate(0.1, (ME.0 + 0.001, ME.1), 7);
+    near.phone = "+91 11 2336 5358".into();
+    let files: Vec<_> = [near, gate(0.76, (ME.0 + 0.0014, ME.1), 8)]
+        .iter()
+        .enumerate()
+        .map(|(n, p)| {
+            let d = std::env::temp_dir().join(format!("yfgo-two-{n}-{}.yfs", std::process::id()));
+            let mut b = yfgo_core::search::Builder::new(&d).unwrap();
+            b.put(p).unwrap();
+            b.finish(0, &Stop::new()).unwrap();
+            d
+        })
+        .collect();
+    let l = yfgo_core::search::Index::open(&files).unwrap().near(ME, &[], 1000.0, 5);
+    assert_eq!(l.len(), 1);
+    assert!(
+        (l[0].known - 0.76).abs() < 0.01 && l[0].id == 8 && l[0].phone.starts_with("+91"),
+        "{l:?}"
+    );
+}
+
+#[test]
+fn the_map_shows_sure_shops_first_and_the_others_when_it_is_close() {
+    use yfgo_core::search::{other_id, place::flag};
+    let shop = |n: usize, weak: bool, phone: bool| Place {
+        id: other_id(&format!("shop {n}")),
+        flags: if weak { flag::WEAK } else { 0 },
+        known: if phone { 0.05 } else { 0.0 },
+        ..Place::new(
+            &format!("Shop {}", ["Asha", "Balaji", "Chandra", "Deepak", "Ekta"][n]),
+            "clothes",
+            (ME.0 + n as f64 * 0.002, ME.1),
+        )
+    };
+    let l = [
+        shop(0, false, true),
+        shop(1, true, true),
+        shop(2, true, false),
+        // The map has those of OpenStreetMap itself.
+        Place {
+            id: 5,
+            ..shop(3, false, true)
+        },
+        Place {
+            name: "_x_".into(),
+            ..shop(4, false, true)
+        },
+    ];
+    let d = std::env::temp_dir().join(format!("yfgo-map-{}.yfs", std::process::id()));
+    let mut b = yfgo_core::search::Builder::new(&d).unwrap();
+    l.iter().for_each(|p| b.put(p).unwrap());
+    b.finish(0, &Stop::new()).unwrap();
+    let i = yfgo_core::search::Index::open(&[d]).unwrap();
+    let on = |zoom: f64| -> Vec<String> {
+        i.on_map(view(ME, 1.0), zoom, &[], 100)
+            .into_iter()
+            .map(|p| p.name)
+            .collect()
+    };
+    assert!(on(14.0).is_empty());
+    assert_eq!(on(15.0), ["Shop Asha"]);
+    assert_eq!(on(16.0), ["Shop Asha", "Shop Balaji"]);
+    assert_eq!(on(17.0).len(), 3);
+    let hide = [kinds().named("clothes").unwrap()];
+    assert!(i.on_map(view(ME, 1.0), 17.0, &hide, 100).is_empty());
+}

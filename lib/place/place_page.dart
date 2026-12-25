@@ -126,7 +126,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
     ref.listen(placeProvider(widget.spot), (_, n) => n.hasValue ? redraw() : null);
     final info = ref.watch(placeProvider(widget.spot)).value, s = info?.spot ?? widget.spot;
     final mine = ref.watch(yourPlaceProvider(s)), saved = mine?.saved ?? false;
-    final place = s.about, a = ref.watch(amountsProvider), me = ref.watch(meProvider).at;
+    final place = s.about, a = ref.watch(amountsProvider), me = ref.watch(meProvider.select((m) => m.at));
     final kind = Kinds.of(s.kind), point = s.name.isEmpty && s.kind == 'place';
     final trip = ref.watch(wayThereProvider(s)).value;
     final title = mine != null && mine.own.isNotEmpty

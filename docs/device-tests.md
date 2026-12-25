@@ -86,3 +86,10 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
 
 - Make a reminder for a pharmacy, lock the phone, and walk past one. It rings within 150 m, once.
 - The same after yfgo was closed by the system.
+
+## Trips and smoothness
+
+- Add a real boarding pass, a hotel mail as PDF and a train ticket: day, times and code are read, and a wrong one can be corrected.
+- Pull the sheet up and down for half a minute over a dense city: it stays at the rate of the screen, and the map does not jump.
+- Open a place: the turn around it is smooth. Touch the map: it stops at once.
+- Go through the five places of the bottom bar quickly.

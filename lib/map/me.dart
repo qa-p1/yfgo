@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/location.dart';
+import '../core/sheet/covered.dart';
 import 'geo.dart';
 import 'hands.dart';
 import 'steady.dart';
@@ -19,6 +20,7 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
     ..addListener(_draw);
   Point? _from, _to;
   double _bearing = 0;
+  (Point, double, double)? _drawn;
   final _steady = Steady();
 
   /// Guidance draws the sign itself, on the way.
@@ -28,12 +30,14 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
   void initState() {
     super.initState();
     widget.hands.follow.addListener(_follow);
+    Covered.rest.addListener(_follow);
     WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _new(null, ref.read(meProvider)) : null);
   }
 
   @override
   void dispose() {
     widget.hands.follow.removeListener(_follow);
+    Covered.rest.removeListener(_follow);
     _go.dispose();
     super.dispose();
   }
@@ -62,10 +66,14 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
 
   void _draw() {
     final p = _now, me = ref.read(meProvider);
+    if (byOther) _drawn = null;
     if (p == null || byOther) return;
     final turn = me.compass >= 0 ? me.compass : (me.here?.heading ?? -1);
     final off = me.here?.off ?? 0;
     if (turn >= 0) _bearing = _steady.take(turn, moving: (me.here?.speed ?? 0) > 1);
+    // The compass speaks many times a second, also when nothing turns.
+    if (_drawn == (p, _bearing, off)) return;
+    _drawn = (p, _bearing, off);
     widget.hands.put(
       'me',
       collection([

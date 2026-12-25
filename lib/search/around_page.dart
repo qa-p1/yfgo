@@ -264,7 +264,7 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
 
   @override
   Widget build(BuildContext context) {
-    final a = ref.watch(amountsProvider), me = ref.watch(meProvider), at = me.at ?? hands.middle;
+    final a = ref.watch(amountsProvider), here = ref.watch(meProvider.select((m) => m.at)), at = here ?? hands.middle;
     final weather = ref.watch(weatherProvider(weatherAt(at)));
     ref.listen(meProvider, (_, n) {
       if (n.at != null && (_for == null || metresBetween(n.at!, _for!) > 400)) _ask();
@@ -300,7 +300,7 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
             ),
           ),
         ),
-        if (me.at == null)
+        if (here == null)
           CalmCard(
             w('This is around the middle of the map.'),
             icon: Ph.gpsFix,

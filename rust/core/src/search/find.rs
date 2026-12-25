@@ -352,14 +352,16 @@ impl Index {
             words = w;
             exact = exact || is;
         }
-        // Weak ones are kept for those who type their name.
-        if hot.flags & flag::WEAK > 0 && words < 0.9 {
-            return None;
-        }
         let d = metres(from, hot.at);
         // "park" asks for parks, and only here. Hotels with that name come after them.
         let asked = wanted.iter().position(|k| *k == hot.kind).filter(|_| d <= FAR);
+        // Weak ones are for those who type their name. Who asks for all cafes sees them too, after the others.
+        let weak = hot.flags & flag::WEAK > 0 && words < 0.9;
+        if weak && (asked.is_none() || hot.known <= 0.025) {
+            return None;
+        }
         match asked {
+            _ if weak => words = words.max(0.82),
             Some(0) => words = words.max(0.95),
             Some(_) => words = words.max(0.86),
             None => {}
@@ -879,14 +881,23 @@ impl Index {
                 continue;
             }
             let Some(p) = self.files[n].place(i) else { continue };
-            let twin = self.files.len() > 1
-                && out.iter().any(|(_, o)| {
+            let twin = (self.files.len() > 1).then(|| {
+                out.iter_mut().find(|(_, o)| {
                     metres(o.at, p.at) < 60.0 && o.kind == p.kind && (o.id == p.id || plain(&o.name) == plain(&p.name))
-                });
-            if !twin {
-                out.push((d, p));
+                })
+            });
+            match twin.flatten() {
+                // Of a place that is there twice the better known one stays, with what only the other one knows.
+                Some((far, o)) if p.known > o.known => {
+                    let less = std::mem::replace(o, p);
+                    o.learn(less);
+                    *far = d;
+                }
+                Some((_, o)) => o.learn(p),
+                None => out.push((d, p)),
             }
         }
+        out.sort_by(|a, b| a.0.total_cmp(&b.0));
         out
     }
 
@@ -933,6 +944,68 @@ impl Index {
             .filter(|(_, f, i)| seen.insert(self.files[*f].id(*i)))
             .take(most)
             .filter_map(|(_, f, i)| self.files[f].place(i))
+            .collect()
+    }
+
+    /// What the map shows between the signs that it has itself: businesses of the lists, spread over the box, those one can be
+    /// surest of first. The closer the map, the less sure they may be. Gives the best first.
+    pub fn on_map(&self, b: crate::Bounds, zoom: f64, hide: &[Kind], most: usize) -> Vec<Place> {
+        if zoom < 14.6 || b.east <= b.west || b.north <= b.south {
+            return vec![];
+        }
+        const WIDE: usize = 9;
+        const HIGH: usize = 14;
+        let each = (most * 2).div_ceil(WIDE * HIGH).max(2);
+        let shape = Shape::square(b.west, b.south, b.east, b.north);
+        let mut cells: Vec<Vec<(f32, usize, u32)>> = vec![vec![]; WIDE * HIGH];
+        for (f, file) in self.files.iter().enumerate() {
+            for i in file.inside(&shape).into_iter().flatten() {
+                // The map has those of OpenStreetMap.
+                if file.id(i) >> 63 == 0 {
+                    continue;
+                }
+                let h = file.hot(i);
+                let kind = kinds().about(h.kind);
+                if h.kind == kinds().other()
+                    || matches!(kind.group.as_str(), "area" | "noise")
+                    || hide.contains(&h.kind)
+                    || !shape.has(h.at)
+                {
+                    continue;
+                }
+                let weak = h.flags & flag::WEAK > 0;
+                // A phone or a website says that somebody keeps the entry.
+                let kept = h.known > 0.025;
+                if weak && zoom < if kept { 15.6 } else { 16.8 } {
+                    continue;
+                }
+                let wanted = match kind.group.as_str() {
+                    "sight" | "stay" => 0.08,
+                    "food" => 0.06,
+                    "shop" | "health" => 0.03,
+                    _ => 0.0,
+                };
+                let score = h.known + wanted + if weak { 0.0 } else { 0.1 };
+                let x = ((h.at.0 - b.west) / (b.east - b.west) * WIDE as f64) as usize;
+                let y = ((h.at.1 - b.south) / (b.north - b.south) * HIGH as f64) as usize;
+                let c = &mut cells[y.min(HIGH - 1) * WIDE + x.min(WIDE - 1)];
+                let at = c.partition_point(|o| o.0 >= score);
+                if at < each {
+                    c.insert(at, (score, f, i));
+                    c.truncate(each);
+                }
+            }
+        }
+        // The best of each part of the box before the second best of one.
+        let mut l: Vec<(usize, (f32, usize, u32))> =
+            cells.into_iter().flat_map(|c| c.into_iter().enumerate()).collect();
+        l.sort_by(|a, b| a.0.cmp(&b.0).then(b.1 .0.total_cmp(&a.1 .0)));
+        let mut seen = std::collections::HashSet::new();
+        l.into_iter()
+            .filter(|(_, (_, f, i))| seen.insert(self.files[*f].id(*i)))
+            .filter_map(|(_, (_, f, i))| self.files[f].place(i))
+            .filter(|p| p.name.chars().filter(|c| c.is_alphabetic()).count() > 2 && !p.name.contains('_'))
+            .take(most)
             .collect()
     }
 

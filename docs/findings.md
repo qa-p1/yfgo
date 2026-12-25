@@ -22,7 +22,8 @@ What was tried, what answered and what did not. Tested on 24 December 2026. Add 
 - In the same part of Delhi, Overture has 42,912 places and OpenStreetMap 5,743. Of Overture's, 35,058 have a phone number and
   21,415 a website.
 - Many are weak. With a confidence above 0.7, and joined with OpenStreetMap by name and distance, 12,159 new ones were left and
-  2,602 were the same as one that was there. The prototype has 7,296 of them, only the kinds that people look for. The rest are kept in the pack but shown only when somebody types their name.
+  2,602 were the same as one that was there. The rest are kept in the pack too. The map shows them from close by, those with a phone or a
+  website first, and a list of a kind has them after the sure ones (`on_map` in the core, `world/shops.dart`).
 - Foursquare's open places are not in their public bucket any more. They are not needed.
 - QRank, `https://qrank.toolforge.org/download/qrank.csv.gz`, 77 MB, says how often each Wikidata item is read. It is the best open
   sign for how known a place is.
@@ -183,3 +184,19 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 The size of the map is exact. That of the places is a guess and the page says "about": it was up to 19 percent too small in large regions, and too
 large where few people live.
 
+## Smoothness
+
+Measured with `tool/smooth.sh` on a machine that draws without a graphics card, so the times are long and only good for comparing.
+
+- A sheet that is pulled made the map draw itself anew in every frame, because its padding followed. It takes the padding once the sheet rests
+  (`Covered.rest`), and keeps its picture: 5 pictures for four pulls and not one for each frame.
+- Houses that stand up take a third of the time of the map (24 ms against 17.7 ms for half of the pictures), and an opacity under 1 costs a second
+  picture of the whole screen. They are shown only while the map is tilted, and are not see-through.
+- A `symbol-sort-key` makes the engine draw each sign by itself: 171 parts for a picture and not 78. What is sorted already needs none.
+- The compass speaks many times a second. Only what really changed goes to the map, and pages do not listen to it.
+
+## Words of files
+
+- `pdf-extract` 0.12.1, MIT, reads the words of a PDF for bookings (`files/text.rs`). A scanned page has none, and the app says so.
+- Facts about countries (`assets/countries.json.gz`, made by `tool/countries.py`) are from Wikidata, CC0, and Wikivoyage, CC BY-SA 4.0. The dumps of
+  Wikivoyage are used, because its address for programs refuses many questions in a row.

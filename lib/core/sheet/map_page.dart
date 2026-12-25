@@ -46,9 +46,12 @@ class MapPage extends StatefulWidget {
   State<MapPage> createState() => MapPageState();
 }
 
-class MapPageState extends State<MapPage> {
+class MapPageState extends State<MapPage> with SingleTickerProviderStateMixin {
   late final MapSheetController sheet = widget.controller ?? (MapSheetController()..rest.value = widget.rest);
-  bool _side = false;
+  bool _side = false, _top = false;
+
+  /// What is on the page comes in softly, one block after the other.
+  late final AnimationController _come = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
 
   @override
   void initState() {
@@ -61,7 +64,14 @@ class MapPageState extends State<MapPage> {
     super.didChangeDependencies();
     _side = MapPage.atSide(MediaQuery.sizeOf(context));
     // Only the page on top says what is covered. When it comes back to the top it says it again.
-    if (ModalRoute.isCurrentOf(context) ?? true) {
+    final top = ModalRoute.isCurrentOf(context) ?? true;
+    if (top && !_top) {
+      final before = Covered.now.value.bottom, calm = MediaQuery.disableAnimationsOf(context);
+      if (!_side && before > 0) sheet.comeFrom(before);
+      calm ? _come.value = 1 : _come.forward(from: 0);
+    }
+    _top = top;
+    if (top) {
       Covered.take(this);
       WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _tell() : null);
     }
@@ -86,6 +96,7 @@ class MapPageState extends State<MapPage> {
 
   @override
   void dispose() {
+    _come.dispose();
     sheet.height.removeListener(_tell);
     Covered.leave(this);
     if (widget.controller == null) sheet.dispose();
@@ -103,10 +114,20 @@ class MapPageState extends State<MapPage> {
       for (final (i, c) in widget.children.indexed)
         Padding(
           padding: side,
-          child: GapAbove(gap: i == 0 ? 0 : widget.gap, child: c),
+          child: _Comes(
+            _come,
+            i,
+            child: GapAbove(
+              gap: i == 0 ? 0 : widget.gap,
+              child: _Grows(child: c),
+            ),
+          ),
         ),
     ];
-    final head = Padding(padding: side.copyWith(bottom: 14), child: widget.head);
+    final head = Padding(
+      padding: side.copyWith(bottom: 14),
+      child: _Comes(_come, 0, up: 0, child: widget.head),
+    );
     // A tap beside the field closes the keyboard, and so does the return key.
     return Listener(
       behavior: HitTestBehavior.translucent,
@@ -152,6 +173,49 @@ class MapPageState extends State<MapPage> {
       ),
     );
   }
+}
+
+/// Comes in when its page opens: fades and moves up a little, later for those further down. Costs nothing once it is there.
+class _Comes extends StatelessWidget {
+  const _Comes(this.come, this.index, {this.up = 14, required this.child});
+  final Animation<double> come;
+  final int index;
+  final double up;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final from = index.clamp(0, 7) * 0.07;
+    final c = CurveTween(curve: Interval(from, from + 0.5, curve: Curves.easeOutCubic));
+    return AnimatedBuilder(
+      animation: come,
+      child: child,
+      builder: (context, child) {
+        final t = c.evaluate(come);
+        return Opacity(
+          opacity: t,
+          alwaysIncludeSemantics: true,
+          child: Transform.translate(offset: Offset(0, up * (1 - t)), child: child),
+        );
+      },
+    );
+  }
+}
+
+/// A block that gets taller or shorter does it softly: a list that arrived, a row that went.
+class _Grows extends StatelessWidget {
+  const _Grows({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
+      ? child
+      : AnimatedSize(
+          duration: YfMotion.standard,
+          curve: YfMotion.curve,
+          alignment: Alignment.topCenter,
+          clipBehavior: Clip.none,
+          child: child,
+        );
 }
 
 /// Room above a block, and none when the block has nothing to show now.

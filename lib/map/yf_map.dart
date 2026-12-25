@@ -8,6 +8,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/codes.dart';
 import '../core/bridge/api/sky.dart';
 import '../core/clock.dart';
+import '../core/frames.dart';
 import '../core/location.dart';
 import '../core/log.dart';
 import '../core/settings.dart';
@@ -174,9 +175,12 @@ class YfMap extends ConsumerStatefulWidget {
 
 class _YfMapState extends ConsumerState<YfMap> {
   late final MapHands hands = widget.hands ?? ref.read(mapProvider);
-  Timer? _keep;
+  Timer? _keep, _soon;
   String? _made;
   StyleWish? _wish;
+
+  /// The map was moved by somebody, or it stands for a while: from then on its picture stays where it is.
+  bool _seen = false;
 
   static const start = Cam((77.21795, 28.63165), 3);
 
@@ -184,6 +188,7 @@ class _YfMapState extends ConsumerState<YfMap> {
   void initState() {
     super.initState();
     MapTiles.install();
+    _soon = Timer(const Duration(seconds: 2), () => _seen = true);
     if (hands.cam.value == null) {
       final at = ref.read(meProvider).at;
       hands.cam.value = at == null ? start : Cam(at, 15.2);
@@ -193,12 +198,14 @@ class _YfMapState extends ConsumerState<YfMap> {
   @override
   void dispose() {
     _keep?.cancel();
+    _soon?.cancel();
     final m = hands.engine;
     if (m != null) hands.detach(m);
     super.dispose();
   }
 
   void _moved(ml.CameraPosition c) {
+    Frames.count('camera');
     hands.cam.value = Cam((c.center.lon, c.center.lat), c.zoom, bearing: c.bearing, pitch: c.pitch);
     if (widget.hands != null) return;
     _keep?.cancel();
@@ -251,7 +258,7 @@ class _YfMapState extends ConsumerState<YfMap> {
     return Semantics(
       label: w('Map'),
       child: ValueListenableBuilder(
-        valueListenable: widget.hands == null ? Covered.now : hands.covered,
+        valueListenable: widget.hands == null ? Covered.rest : hands.covered,
         builder: (context, cover, _) => ml.MapLibreMap(
           options: ml.MapOptions(
             style: ml.MapStyle.json(_made!),
@@ -264,6 +271,8 @@ class _YfMapState extends ConsumerState<YfMap> {
             maxZoom: 21,
             maxPitch: const ml.PitchLimit.fixed(68),
             padding: cover,
+            // Once somebody saw the map, a sheet slides over it and nothing jumps.
+            paddingKeep: _seen ? ml.PaddingKeep.picture : ml.PaddingKeep.center,
             loadColor: colourOf(wish.look.land),
             gestures: widget.gestures ? const ml.MapGestures() : const ml.MapGestures.none(),
             fallbackFonts: mapFonts,
@@ -275,6 +284,7 @@ class _YfMapState extends ConsumerState<YfMap> {
           resolveStyleImage: Signs.resolve,
           onCameraMoveStart: (e) {
             hands.byHand.value = e.reason == ml.CameraChangeReason.gesture;
+            if (hands.byHand.value) _seen = true;
             if (hands.byHand.value && hands.follow.value != Follow.off) hands.follow.value = Follow.off;
           },
           onCameraMove: (e) => _moved(e.camera),
@@ -285,6 +295,13 @@ class _YfMapState extends ConsumerState<YfMap> {
           onClick: (e) => _tap(e.point, e.screenPoint),
           onLongClick: (e) => _tap(e.point, e.screenPoint, long: true),
           onSecondaryClick: (e) => _tap(e.point, e.screenPoint, long: true),
+          onRenderFrame: Frames.on
+              ? (e) => Frames.drew(
+                  (e.stats?.encodingTime.inMicroseconds ?? 0) / 1000 +
+                      (e.stats?.renderingTime.inMicroseconds ?? 0) / 1000,
+                  e.stats?.drawCalls ?? 0,
+                )
+              : null,
           onError: (e) => Log.say('map', e.kind.name),
           children: [if (!widget.still) MeOnMap(hands: hands)],
         ),

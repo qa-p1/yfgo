@@ -32,6 +32,9 @@ class MapSheetController {
     }
   }
 
+  /// Starts at the height of the sheet that was there before and goes to its own place, so that pages are one sheet that changes.
+  void comeFrom(double height) => _sheet?._comeFrom(height);
+
   void dispose() {
     height.dispose();
     rest.dispose();
@@ -114,6 +117,22 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
     super.dispose();
   }
 
+  double? _before;
+  void _comeFrom(double height) {
+    if (!_laid) {
+      _before = height;
+      return;
+    }
+    _before = null;
+    final to = widget.controller.rest.value;
+    if (height < 40 || (height - _rests[to.index]).abs() < 2 || _pulling || MediaQuery.disableAnimationsOf(context))
+      return;
+    _at.value = _placeOf(height.clamp(_rests[0] - 40, _rests[2]));
+    _settle(to, 0);
+  }
+
+  bool _laid = false;
+
   double _heightAt(double t) {
     if (t <= 0) return _rests[0] + t * (_rests[1] - _rests[0]);
     if (t >= 2) return _rests[2] + (t - 2) * (_rests[2] - _rests[1]);
@@ -126,7 +145,11 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
     return i + (height - _rests[i]) / (_rests[i + 1] - _rests[i]);
   }
 
-  void _tell() => widget.controller.height.value = _heightAt(_at.value);
+  /// While it is laid out nobody may hear of it.
+  bool _quiet = false;
+  void _tell() {
+    if (!_quiet) widget.controller.height.value = _heightAt(_at.value);
+  }
 
   /// A finger caught it while it moved, and nobody has sent it anywhere since.
   bool _held = false;
@@ -275,7 +298,27 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
         final next = [low, half, full];
         if (next[0] != _rests[0] || next[1] != _rests[1] || next[2] != _rests[2]) {
           _rests = next;
-          WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _tell() : null);
+          final before = _before;
+          _laid = true;
+          if (before != null && before >= 40 && !MediaQuery.disableAnimationsOf(context)) {
+            // This very frame already stands where the page before stood.
+            _quiet = true;
+            _at.value = _placeOf(before.clamp(low - 40, full).toDouble());
+            _quiet = false;
+          }
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            _tell();
+            if (_before == null) return;
+            // The head says its height only after the first frame, so it sets out one later.
+            WidgetsBinding.instance
+              ..addPostFrameCallback((_) {
+                if (!mounted || _before == null) return;
+                _before = null;
+                _settle(widget.controller.rest.value, 0);
+              })
+              ..scheduleFrame();
+          });
         }
         final colors = Theme.of(context).colorScheme;
         return AnimatedBuilder(

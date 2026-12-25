@@ -64,6 +64,7 @@ const overlays = [
   'lines',
   'fog',
   'rain',
+  'shops',
   'known',
   'dots',
   'pins',
@@ -408,8 +409,9 @@ String mapStyle(
       'fill',
       'buildings',
       {
-        'fill-color': c.build,
-        'fill-outline-color': c.edge,
+        // The colour that they have when they stand up, so nothing changes when the map tilts.
+        'fill-color': s.three && !c.satellite ? c.top : c.build,
+        'fill-outline-color': s.three && !c.satellite ? c.build : c.edge,
         'fill-opacity': c.satellite ? 0 : _zoom([13.5, 0, 14.5, 1]),
       },
       {
@@ -635,10 +637,13 @@ String mapStyle(
             ['get', 'min_height'],
             0,
           ],
-          'fill-extrusion-opacity': c.satellite ? 0.6 : 0.94,
+          // Anything under 1 costs a second picture of the whole screen in every frame.
+          'fill-extrusion-opacity': c.satellite ? 0.6 : 1,
         },
         {
           'minzoom': 14,
+          // Seen from straight above they are flat, and cost nothing: [MapHands] shows them as soon as the map tilts.
+          'layout': {'visibility': 'none'},
           'filter': [
             'all',
             [
@@ -821,6 +826,32 @@ String mapStyle(
           'text-size': 11 * big,
         },
       }),
+    // Businesses of the open lists, under the places of the map: `world/shops.dart` puts them here when the map rests.
+    {
+      'id': 'shops',
+      'type': 'symbol',
+      'source': 'shops',
+      'minzoom': 14.5,
+      'layout': {
+        'icon-image': [
+          'concat',
+          'k-',
+          ['get', 'kind'],
+        ],
+        'icon-size': _zoom([15, 0.62, 17, 0.8]),
+        // They come sorted. A key would make the map draw each one by itself.
+        'text-field': ['get', 'n'],
+        'text-font': font,
+        'text-size': _zoom([15, 10.5 * big, 18, 12.5 * big]),
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+        'text-radial-offset': 1.1,
+        'text-justify': 'auto',
+        'text-max-width': 8,
+        'text-optional': true,
+        'icon-padding': 6,
+      },
+      'paint': text(['get', if (dark) 'night' else 'day'], 1.9),
+    },
     v('places-of-interest', 'symbol', 'pois', text(byKind((k) => hex(kindText(k.colour, dark: dark)), c.text), 1.7), {
       'minzoom': 12,
       'filter': [
@@ -888,7 +919,6 @@ String mapStyle(
           ['get', 'kind'],
         ],
         'icon-size': _zoom([10, 0.7, 16, 1]),
-        'symbol-sort-key': ['get', 'k'],
         'text-field': ['get', 'n'],
         'text-font': font,
         'text-size': _zoom([10, 11.5 * big, 16, 14.5 * big]),

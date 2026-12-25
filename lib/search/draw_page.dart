@@ -89,7 +89,7 @@ class _DrawSearchPageState extends ConsumerState<DrawSearchPage> with OnMap {
 
   @override
   Widget build(BuildContext context) {
-    final a = ref.watch(amountsProvider), me = ref.watch(meProvider).at, l = _found;
+    final a = ref.watch(amountsProvider), me = ref.watch(meProvider.select((m) => m.at)), l = _found;
     return MapPage(
       onMap: _drawing
           ? FingerLine(

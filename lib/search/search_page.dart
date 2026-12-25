@@ -222,7 +222,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
 
   /// Before the first letter: yours, what was searched last, and what can be typed.
   List<Widget> _before() {
-    final all = ref.watch(recentsProvider), me = ref.watch(meProvider).at;
+    final all = ref.watch(recentsProvider), me = ref.watch(meProvider.select((m) => m.at));
     final home = ref.watch(roleProvider('home')), work = ref.watch(roleProvider('work'));
     final shown = all.where((r) => !_picks || r.spot != null).take(12).toList();
     Widget row(Recent r) {
@@ -603,7 +603,9 @@ class _Action extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final role = what == 'parked' ? 'car' : what;
-    final there = ref.watch(roleProvider(role)), me = ref.watch(meProvider).at, a = ref.watch(amountsProvider);
+    final there = ref.watch(roleProvider(role)),
+        me = ref.watch(meProvider.select((m) => m.at)),
+        a = ref.watch(amountsProvider);
     final title = switch (role) {
       'home' => w('Go home'),
       'work' => w('Go to work'),

@@ -179,15 +179,15 @@ class _Compass extends StatelessWidget {
   final MapHands hands;
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: hands.cam,
-    builder: (context, cam, _) {
-      final b = cam?.bearing ?? 0;
+    valueListenable: hands.bearing,
+    builder: (context, b, _) {
       return RoundButton(
         icon: Ph.compass,
         label: w('Turn the map to the north'),
         turn: -b * 3.14159265 / 180,
         onTap: () {
           hands.follow.value = Follow.off;
+          final cam = hands.cam.value;
           if (cam != null) hands.glide(cam.at, bearing: 0, pitch: 0, time: 320);
         },
       );
@@ -288,7 +288,7 @@ class NoMapHere extends StatelessWidget {
   final MapHands hands;
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([MapTiles.missing, hands.cam]),
+    listenable: Listenable.merge([MapTiles.missing, hands.resting]),
     builder: (context, _) => MapTiles.missing.value != null && MapTiles.holds(MapTiles.missing.value!, hands.middle)
         ? FloatingCard(
             radius: 18,

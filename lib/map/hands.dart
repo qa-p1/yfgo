@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 
+import '../core/frames.dart';
 import '../core/log.dart';
 import '../core/sheet/covered.dart';
 import '../core/spot.dart';
@@ -68,6 +69,9 @@ class Pin {
 
 /// Everything a page may do with the map. What is put on it stays there when the look changes, until it is wiped.
 class MapHands extends ChangeNotifier {
+  MapHands() {
+    cam.addListener(_moves);
+  }
   ml.MapController? _map;
   ml.StyleController? _style;
   final Map<String, Map<String, Object?>> _drawn = {};
@@ -76,6 +80,36 @@ class MapHands extends ChangeNotifier {
 
   /// Where the map looks, on every frame in which it moves.
   final ValueNotifier<Cam?> cam = ValueNotifier(null);
+
+  /// Only its turn, whole degrees: a map that is pulled does not turn.
+  final ValueNotifier<double> bearing = ValueNotifier(0);
+
+  /// Where it looks once it rests.
+  final ValueNotifier<Cam?> resting = ValueNotifier(null);
+  Timer? _rests;
+
+  void _moves() {
+    final c = cam.value;
+    bearing.value = (c?.bearing ?? 0).roundToDouble();
+    if ((c?.pitch ?? 0) > 1) _tall(true);
+    _rests?.cancel();
+    _rests = Timer(const Duration(milliseconds: 120), () {
+      resting.value = c;
+      if ((c?.pitch ?? 0) <= 1) _tall(false);
+    });
+  }
+
+  /// Houses stand up when the map is tilted. From straight above they would look the same and cost a third of the work.
+  bool _isTall = false;
+  void _tall(bool on, {bool anew = false}) {
+    if (_isTall == on && !anew) return;
+    _isTall = on;
+    try {
+      _style?.layers['buildings-3d']?.visible = on;
+    } on Object catch (e) {
+      Log.warn('map', e);
+    }
+  }
 
   /// It moves because of a finger, and not by itself.
   final ValueNotifier<bool> byHand = ValueNotifier(false);
@@ -109,6 +143,7 @@ class MapHands extends ChangeNotifier {
   void styleIs(ml.StyleController? style) {
     _style = style;
     if (style != null) {
+      _tall(_isTall, anew: true);
       // What was put or taken while the style was loading.
       final was = _made;
       for (final e in {..._drawn, for (final x in _sources.entries) x.key: ?_data(x.value)}.entries) {
@@ -147,6 +182,7 @@ class MapHands extends ChangeNotifier {
   Future<void> fly(Point to, {double? zoom, double? bearing, double? pitch, bool quick = false}) async {
     final m = _map;
     final now = cam.value;
+    if ((pitch ?? 0) > 1) _tall(true);
     cam.value = Cam(
       to,
       zoom ?? now?.zoom ?? 15,
@@ -195,11 +231,9 @@ class MapHands extends ChangeNotifier {
   /// A sheet that is still on its way covers another part of the map than it will: a flight waits until it rests, half a
   /// second at most.
   Future<void> _calm() async {
-    var last = Covered.now.value;
-    for (var i = 0, same = 0; i < 30 && same < 2; i++) {
+    for (var i = 0, same = 0; i < 40 && same < 2; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 16));
-      same = Covered.now.value == last ? same + 1 : 0;
-      last = Covered.now.value;
+      same = Covered.now.value == Covered.rest.value ? same + 1 : 0;
     }
   }
 
@@ -293,6 +327,7 @@ class MapHands extends ChangeNotifier {
   }
 
   Future<void> _send(String overlay, Map<String, Object?> data) async {
+    Frames.count('sent $overlay');
     try {
       await _style?.sources.updateGeoJsonData(overlay, ml.GeoJsonData.json(data));
     } on Object catch (e) {
@@ -460,7 +495,10 @@ class MapHands extends ChangeNotifier {
 
   @override
   void dispose() {
+    _rests?.cancel();
     _taps.close();
+    bearing.dispose();
+    resting.dispose();
     cam.dispose();
     byHand.dispose();
     follow.dispose();

@@ -115,6 +115,7 @@ void main() {
       box.read(routerProvider).push('/rain', extra: a);
       await until(tester, find.text('Try again'));
       net.dead = false;
+      await settle(tester); // the page has come in
       await tester.tap(find.text('Try again'));
       await until(tester, find.text('It stays dry on the way.'));
       await tester.pumpWidget(const SizedBox());

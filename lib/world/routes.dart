@@ -19,6 +19,7 @@ import 'online.dart';
 import 'region_page.dart';
 import 'save_page.dart';
 import 'shelf.dart';
+import 'shops.dart';
 import 'trip_page.dart';
 import 'update.dart';
 
@@ -30,6 +31,7 @@ final worldPart = PartOfApp(
     void live(ProviderListenable<Object?> p) => ref.listenManual(p, (_, _) {});
     live(picturesProvider);
     live(knownProvider);
+    live(shopsProvider);
     live(aheadProvider);
     live(shelfProvider);
     live(downloadsProvider);

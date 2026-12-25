@@ -64,12 +64,11 @@ final knownProvider = Provider<void>((ref) {
       ..put(
         'known',
         collection([
-          for (final (p, k) in spots)
+          for (final (p, _) in spots)
             pointAt(p.at, {
               'id': 'n${p.id}',
               'n': _shown(p.about!)!,
               'kind': p.kind,
-              'k': -k,
               'day': hex(kindText(Kinds.of(p.kind).colour, dark: false)),
               'night': hex(kindText(Kinds.of(p.kind).colour, dark: true)),
             }),

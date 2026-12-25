@@ -69,13 +69,37 @@ class BottomBar extends StatelessWidget {
     color: context.yf.bg,
     child: Padding(
       padding: EdgeInsets.fromLTRB(14, 4, 14, 8 + MediaQuery.paddingOf(context).bottom),
-      child: Row(
-        spacing: 4,
+      child: Stack(
         children: [
-          for (final (i, x) in _icons.indexed)
-            Expanded(
-              child: _Item(icon: x, on: i == index, onTap: () => goRoot(context, i)),
+          // The light behind the open place slides to the next one.
+          Positioned.fill(
+            child: AnimatedAlign(
+              alignment: AlignmentDirectional(-1 + index * 2 / (_icons.length - 1), 0),
+              duration: context.yfCalm ? Duration.zero : const Duration(milliseconds: 320),
+              curve: YfMotion.spring,
+              child: FractionallySizedBox(
+                widthFactor: 1 / _icons.length,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: context.yf.accentSoft, borderRadius: BorderRadius.circular(17)),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ),
             ),
+          ),
+          Row(
+            children: [
+              for (final (i, x) in _icons.indexed)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: _Item(icon: x, on: i == index, bare: true, onTap: () => goRoot(context, i)),
+                  ),
+                ),
+            ],
+          ),
         ],
       ),
     ),
@@ -83,9 +107,12 @@ class BottomBar extends StatelessWidget {
 }
 
 class _Item extends StatelessWidget {
-  const _Item({required this.icon, required this.on, required this.onTap});
+  const _Item({required this.icon, required this.on, required this.onTap, this.bare = false});
   final (IconData, IconData, String) icon;
   final bool on;
+
+  /// The light behind it is drawn by the bar.
+  final bool bare;
   final VoidCallback onTap;
 
   @override
@@ -97,10 +124,21 @@ class _Item extends StatelessWidget {
         onTap: onTap,
         label: w(icon.$3),
         radius: 17,
-        color: on ? p.accentSoft : null,
+        color: on && !bare ? p.accentSoft : null,
+        haptic: true,
         child: SizedBox(
           height: 46,
-          child: Center(child: Icon(on ? icon.$2 : icon.$1, size: 24, color: on ? p.accentText : p.inkSoft)),
+          child: Center(
+            child: TweenAnimationBuilder(
+              // The sign that was chosen grows a little and comes back.
+              key: ValueKey(on),
+              tween: Tween<double>(begin: on ? 0.8 : 1, end: 1),
+              duration: context.yfCalm ? Duration.zero : const Duration(milliseconds: 300),
+              curve: YfMotion.spring,
+              builder: (context, s, child) => Transform.scale(scale: s, child: child),
+              child: Icon(on ? icon.$2 : icon.$1, size: 24, color: on ? p.accentText : p.inkSoft),
+            ),
+          ),
         ),
       ),
     );
