@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../core/bridge/api/area.dart';
@@ -263,6 +264,22 @@ class RegionMaker {
   // Loading.
 
   /// Loads all ranges, two at a time. What fails because of the connection is thrown at the end, after the others are in.
+  /// Up to so many bytes in one request where somebody looks at the map meanwhile: between two of them it goes first, and a
+  /// weak line loses little.
+  static const bite = 1 << 20;
+
+  Future<Uint8List> _whole(FarFile far, YfRange r) async {
+    const limit = Duration(minutes: 4);
+    if (calm == null || r.to - r.from <= bite) return far.read(r.from, r.to, cancelled: _off.future, limit: limit);
+    final out = BytesBuilder(copy: false);
+    for (var a = r.from; a < r.to; a += bite) {
+      await calm!();
+      _check();
+      out.add(await far.read(a, math.min(a + bite, r.to), cancelled: _off.future, limit: limit));
+    }
+    return out.takeBytes();
+  }
+
   Future<void> _ranges(FarFile far, List<YfRange> l, Future<void> Function(int from, Uint8List b) give) async {
     final it = l.iterator;
     Object? bad;
@@ -272,7 +289,7 @@ class RegionMaker {
         try {
           await calm?.call();
           for (var round = 0; ; round++) {
-            final b = await far.read(r.from, r.to, cancelled: _off.future, limit: const Duration(minutes: 4));
+            final b = await _whole(far, r);
             try {
               await give(r.from, b);
               break;

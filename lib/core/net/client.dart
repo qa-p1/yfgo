@@ -118,7 +118,7 @@ class YfClient {
   int _day = 0;
   final Map<String, int> _next = {};
   final Map<String, int> _open = {};
-  final Map<String, List<Completer<void>>> _waiting = {};
+  final Map<String, List<(bool, Completer<void>)>> _waiting = {};
   final Map<String, _Shared> _same = {};
   final Set<HttpClientRequest> _running = {};
 
@@ -287,12 +287,13 @@ class YfClient {
       _note(host, why, b.length, false);
       return Answer(200, b, from: Clock.unix);
     }
-    await _turn(host, cancelled, limit);
+    await _turn(host, cancelled, limit, first: why == Why.map);
     HttpClientRequest? request;
     try {
       if (offline()) throw OnlyOffline();
       final http = _http ??= _make()
         ..connectionTimeout = const Duration(seconds: 12)
+        ..idleTimeout = const Duration(seconds: 60)
         ..userAgent = agent
         ..autoUncompress = true
         ..maxConnectionsPerHost = 8;
@@ -356,18 +357,22 @@ class YfClient {
   static int get _now => DateTime.now().millisecondsSinceEpoch;
 
   /// Waits until this host may be asked again. What nobody wants any more leaves the row, and the next one moves up.
-  Future<void> _turn(String host, Future<void>? cancelled, Duration limit) async {
-    final s = Sources.of(host);
+  /// The map on the screen goes [first]: large files never take the last places of a server from it.
+  Future<void> _turn(String host, Future<void>? cancelled, Duration limit, {bool first = false}) async {
+    final s = Sources.of(host), most = first || s.atOnce < 6 ? s.atOnce : s.atOnce - 3;
     var gone = false;
     Completer<void>? waits;
     cancelled?.then((_) {
       gone = true;
-      if (_waiting[host]?.remove(waits) ?? false) waits!.complete();
+      final row = _waiting[host], i = row?.indexWhere((x) => identical(x.$2, waits)) ?? -1;
+      if (i >= 0) row!.removeAt(i).$2.complete();
     });
-    while ((_open[host] ?? 0) >= s.atOnce) {
+    while ((_open[host] ?? 0) >= most) {
       final c = waits = Completer<void>();
       final row = _waiting[host] ??= [];
-      row.add(c);
+      // Behind the others of its kind.
+      final i = first ? row.indexWhere((x) => !x.$1) : -1;
+      i < 0 ? row.add((first, c)) : row.insert(i, (first, c));
       await c.future;
       if (gone) break;
     }
@@ -404,7 +409,7 @@ class YfClient {
 
   void _wake(String host) {
     final l = _waiting[host];
-    if (l != null && l.isNotEmpty) l.removeAt(0).complete();
+    if (l != null && l.isNotEmpty) l.removeAt(0).$2.complete();
   }
 
   /// What was asked today before the app was closed.

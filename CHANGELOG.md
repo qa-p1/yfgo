@@ -7,6 +7,8 @@ What changed in yfgo, newest first.
 - The map, search, places, directions, guidance, walking, cycling, public transport, vehicles and offline maps.
 - Saved places, lists, reminders and all settings.
 - Trips: a plan by day, a day that fills itself, bookings read from a file, shared money, a packing list and what is good to know.
+- A piece of the map that could not be loaded is tried again until it is there, and the map goes before all other downloads.
+- The page of the sun opens in the last minutes of a day too.
 - What is on the map is found by any part of its name, in any order, without spaces or with a wrong letter, the closest first.
 - The places of the whole town are loaded at once, search says when they are still coming, and far results from the internet show only when nothing here fits.
 - The map shows shops, restaurants, hotels and doctors from the open lists, the best known first.

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/bridge/api/stop.dart';
@@ -326,6 +327,29 @@ class FarPlanet {
 final farPlanetProvider = FutureProvider<FarPlanet>((ref) async {
   final list = await ref.watch(worldListProvider.future);
   final p = await FarPlanet.open(ref.watch(clientProvider), list.map);
+  ref.onDispose(p.close);
+  return p;
+});
+
+/// The planet that the map on the screen starts with. The list that came with the app is good for two months, so nobody waits for
+/// a slow server before the first piece. As soon as the newest list is there, its planet is taken.
+final firstPlanetProvider = FutureProvider<FarPlanet>((ref) async {
+  final l = ref.watch(worldListProvider);
+  if (l.hasValue) return ref.watch(farPlanetProvider.future);
+  if (!l.hasError) {
+    final late = Completer<WorldList?>(), t = Timer(const Duration(seconds: 2), () => late.complete(null));
+    ref.onDispose(t.cancel);
+    try {
+      final v = await Future.any([ref.read(worldListProvider.future), late.future]);
+      if (v != null) return await ref.read(farPlanetProvider.future);
+    } on Object catch (e) {
+      Log.say('far', '$e');
+    } finally {
+      t.cancel();
+    }
+  }
+  final own = readWorldList(await rootBundle.loadString('assets/world.json'));
+  final p = await FarPlanet.open(ref.read(clientProvider), own.map);
   ref.onDispose(p.close);
   return p;
 });

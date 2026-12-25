@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -209,7 +210,7 @@ class _SunPageState extends ConsumerState<SunPage> {
       ),
       children: [
         Slider(
-          value: _minute.toDouble(),
+          value: math.min(_minute, 1435).toDouble(),
           max: 1435,
           divisions: 287,
           semanticFormatterCallback: (v) => hour(_day * 86400 + v.round() * 60 - _zone.offset),

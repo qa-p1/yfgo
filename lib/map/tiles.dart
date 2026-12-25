@@ -93,8 +93,7 @@ abstract final class MapTiles {
     if (give == null || p.length != 3) return const ml.ResourceResponse.noContent();
     try {
       final z = int.parse(p[0]), x = int.parse(p[1]), y = int.parse(p[2].split('.').first);
-      final a = await give(z, x, y, r.cancelled);
-      if (u.host == 'map') _count(z, x, y, a);
+      final a = await answer(u.host, z, x, y, r.cancelled);
       return switch (a) {
         Piece(:final bytes) => ml.ResourceResponse.bytes(bytes),
         NoPiece() => const ml.ResourceResponse.noContent(),
@@ -103,6 +102,39 @@ abstract final class MapTiles {
     } on Object catch (e) {
       Log.warn('map', e);
       return const ml.ResourceResponse.error('later');
+    }
+  }
+
+  /// Waits between two tries of a piece that could not be had, in seconds.
+  static List<int> waits = const [1, 2, 3, 5, 8, 12, 20, 30];
+  static Completer<void> _awake = Completer();
+
+  /// The connection is better, or something was saved: what waits is tried again at once.
+  static void wake() {
+    final a = _awake;
+    _awake = Completer();
+    a.complete();
+  }
+
+  /// The engine never asks twice for a piece that failed: the hole would stay until the person looks elsewhere and comes back.
+  /// So a piece that cannot be had now is tried again here, as long as it is on the screen.
+  static Future<PieceAnswer> answer(String kind, int z, int x, int y, Future<void> cancelled) async {
+    var gone = false;
+    final left = cancelled.then((_) => gone = true);
+    for (var i = 0; ; i++) {
+      PieceAnswer a;
+      try {
+        a = await _by[kind]?.call(z, x, y, cancelled) ?? const NoPiece();
+      } on Object catch (e) {
+        Log.warn('map', e);
+        a = const LaterPiece();
+      }
+      if (kind == 'map') _count(z, x, y, a);
+      if (a is! LaterPiece || gone || i > 200) return a;
+      final wait = Completer<void>(), t = Timer(Duration(seconds: waits[math.min(i, waits.length - 1)]), wait.complete);
+      await Future.any([wait.future, _awake.future, left]);
+      t.cancel();
+      if (gone) return const LaterPiece();
     }
   }
 
@@ -122,5 +154,8 @@ final piecesProvider = NotifierProvider<PiecesNew, int>(PiecesNew.new);
 class PiecesNew extends Notifier<int> {
   @override
   int build() => 0;
-  void again() => state++;
+  void again() {
+    state++;
+    MapTiles.wake();
+  }
 }

@@ -14,6 +14,7 @@ import '../core/point.dart';
 import '../core/settings.dart';
 import 'far.dart';
 import 'maker.dart';
+import 'online.dart';
 import 'regions.dart';
 
 /// Search and streets around a point where no region is saved: small parts of our world files, loaded when somebody searches
@@ -123,6 +124,13 @@ class AreaOnline {
         planet: () => _ref.read(farPlanetProvider.future),
         tell: (_, _, _) {},
         why: part == Part.places ? Why.search : Why.way,
+        // The map that is looked at comes first. Somebody who waits for a way or a search waits for this too, so not for long.
+        calm: () async {
+          final open = _ref.read(onlinePiecesProvider).open;
+          for (var i = 0; i < 60 && open.value > 0; i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 50));
+          }
+        },
       );
       final r = Region(
         folder: wish.folder,

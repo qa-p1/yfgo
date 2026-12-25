@@ -338,8 +338,19 @@ final pieceCacheProvider = FutureProvider<YfCache?>((ref) async {
 });
 
 final onlinePiecesProvider = Provider<OnlinePieces>((ref) {
+  var asked = 0;
   final o = OnlinePieces(
-    sources: [OwnPieces(() => ref.read(farPlanetProvider.future)), OpenPieces(ref.watch(clientProvider))],
+    sources: [
+      OwnPieces(() {
+        // A list that could not be had is asked for again while somebody looks at the map.
+        if (ref.read(worldListProvider).hasError && Clock.unix - asked > 30) {
+          asked = Clock.unix;
+          ref.invalidate(worldListProvider);
+        }
+        return ref.read(firstPlanetProvider.future);
+      }),
+      OpenPieces(ref.watch(clientProvider)),
+    ],
     cache: ref.watch(pieceCacheProvider.future),
   );
   ref.onDispose(o.close);
