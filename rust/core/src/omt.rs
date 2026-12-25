@@ -629,10 +629,11 @@ mod tests {
         for k in ["secondary", "residential", "service", "footway"] {
             assert!(has(k), "no {k} in {all:?}");
         }
-        assert!(r
-            .features
-            .iter()
-            .any(|f| r.text(f, "name:en").is_some_and(|n| n.contains("Janpath"))));
+        // Most streets of Delhi have only their plain name, which is in Latin letters there.
+        assert!(
+            r.features.iter().any(|f| r.text(f, "name") == Some("Janpath")),
+            "no Janpath"
+        );
         // Our own map of the same place, from the other maker, has mostly the same signs.
         let own = crate::tiles::Tiles::open(&[crate::testing::file("cp.pmtiles")]).unwrap();
         let mine = mvt::read(&own.get(14, 11706, 6831).unwrap(), 14, 11706, 6831, &["pois"]).unwrap();
