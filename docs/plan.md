@@ -172,7 +172,7 @@ or points are left out.
 
 # O: offline
 
-### [ ] O1: Any shape, any size
+### [x] O1: Any shape, any size
 
 **Files:** `rust/core/src/area/`, `lib/world/draw_page.dart`, `lib/world/size.dart` **Features:** offline-1, offline-2, offline-3,
 offline-4
@@ -182,7 +182,7 @@ offline-4
 **Tests:** the size changes in under 100 ms while a finger draws; the size said is within 3 percent of the size on disk; a shape that
 crosses itself; a shape over 180 degrees.
 
-### [ ] O2: Making a region
+### [x] O2: Making a region
 
 **Files:** `rust/core/src/pack/`, `rust/core/src/area/write.rs` **Features:** smart-12, fast-6
 
@@ -235,7 +235,7 @@ smart-15, local-4
 **Tests:** 60 sentences in English, Hindi and mixed words, with the chips they must give; every code there and back at 1,000 places; 40 real
 links of Google Maps, Apple Maps, OpenStreetMap, WhatsApp and geo:, also short ones; "39J-49L-L8T4" is the DIGIPIN of its place.
 
-### [ ] S4: The search page
+### [x] S4: The search page
 
 **Files:** `lib/search/{search,search_page,result_row}.dart` **Features:** find-1, find-14, find-15, smart-7, smart-14, smart-16
 
@@ -259,7 +259,7 @@ more in the first three, and none of the 300 leads with another country by mista
 
 **Files:** `lib/place/{place,place_page,facts}.dart` **Features:** place-1, place-3, place-9, place-11, place-14, private-4, private-6
 
-### [ ] P2: Hours
+### [x] P2: Hours
 
 **Files:** `rust/core/src/hours.rs`, `lib/place/hours.dart` **Features:** place-2, smart-9, smart-11
 

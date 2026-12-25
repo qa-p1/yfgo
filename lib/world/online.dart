@@ -9,6 +9,7 @@ import '../core/bridge/api/tiles.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/location.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
 import '../core/net/line.dart';
@@ -374,6 +375,35 @@ List<(int, int, int)> nextPieces(Cam cam, Size view, {int deepest = 15}) {
   return out;
 }
 
+/// The pieces under the next [metres] of a way, from where somebody is on it: those of the streets first.
+List<(int, int, int)> piecesOnWay(List<Point> line, Point at, {double metres = 8000}) {
+  if (line.isEmpty) return const [];
+  var start = 0, best = double.infinity;
+  for (var i = 0; i < line.length; i++) {
+    final d = metresBetween(line[i], at);
+    if (d < best) (start, best) = (i, d);
+  }
+  final out = <(int, int, int)>{};
+  void put(Point p) {
+    for (final z in const [15, 14]) {
+      out.add((z, tileOf(p, z).$1, tileOf(p, z).$2));
+    }
+  }
+
+  put(line[start]);
+  var left = metres;
+  for (var i = start; i + 1 < line.length && left > 0; i++) {
+    final a = line[i], d = metresBetween(a, line[i + 1]), way = bearingTo(a, line[i + 1]);
+    // A long straight part has points only at its ends.
+    for (var m = 400.0; m < d && m < left; m += 400) {
+      put(goFrom(a, way, m));
+    }
+    left -= d;
+    if (left > 0) put(line[i + 1]);
+  }
+  return out.toList();
+}
+
 /// Loads ahead while nothing else is wanted, and only when the connection costs nothing.
 final aheadProvider = Provider<Ahead>((ref) {
   final a = Ahead(ref);
@@ -397,10 +427,37 @@ class Ahead {
   OnlinePieces get _pieces => _ref.read(onlinePiecesProvider);
   MapHands get _hands => _ref.read(mapProvider);
 
-  /// The way that is being driven: its next kilometres are loaded too.
+  /// The way that is being driven: its next kilometres are loaded early, also on mobile data, because they will be needed. Without
+  /// points it ends.
   void along(List<Point> line) {
     _way = line;
-    _change();
+    _had.clear();
+    _drive?.cancel();
+    _drive = null;
+    if (YfMap.plain || line.length < 2) return;
+    _drive = Timer.periodic(const Duration(seconds: 10), (_) => _next());
+    _next();
+  }
+
+  Timer? _drive;
+  final Set<(int, int, int)> _had = {};
+  bool _busy = false;
+
+  Future<void> _next() async {
+    final at = _ref.read(meProvider).at ?? _way.firstOrNull;
+    if (_busy || at == null) return;
+    _busy = true;
+    try {
+      final tiles = (await _ref.read(engineProvider.future)).tiles;
+      for (final t in piecesOnWay(_way, at)) {
+        if (!_had.add(t) || await tiles?.get_(z: t.$1, x: t.$2, y: t.$3) != null) continue;
+        if (await _pieces.ahead(t.$1, t.$2, t.$3, Completer<void>().future)) continue;
+        _had.remove(t); // no connection now: the next look tries again
+        return;
+      }
+    } finally {
+      _busy = false;
+    }
   }
 
   void _change() {
@@ -413,19 +470,15 @@ class Ahead {
   Future<void> _go() async {
     final cam = _hands.cam.value;
     if (cam == null || _pieces.open.value > 0) return;
-    if (_way.isEmpty && !_ref.read(mayLoadProvider)) return;
+    if (!_ref.read(mayLoadProvider)) return;
     final stop = _stop = Completer<void>();
     final v = PlatformDispatcher.instance.views.firstOrNull;
     final size = v == null ? const Size(400, 800) : v.physicalSize / v.devicePixelRatio;
-    final along = <(int, int, int)>{
-      for (final p in _way)
-        for (final z in const [14, 15]) (z, tileOf(p, z).$1, tileOf(p, z).$2),
-    };
-    final list = {...along.take(40), if (_ref.read(mayLoadProvider)) ...nextPieces(cam, size)};
+    final list = nextPieces(cam, size);
     final tiles = (await _ref.read(engineProvider.future)).tiles;
     var count = 0;
     Future<void> one(Iterator<(int, int, int)> it) async {
-      while (!stop.isCompleted && count < most + along.length && it.moveNext()) {
+      while (!stop.isCompleted && count < most && it.moveNext()) {
         final (z, x, y) = it.current;
         if (await tiles?.get_(z: z, x: x, y: y) != null) continue;
         count++;
@@ -439,6 +492,7 @@ class Ahead {
 
   void close() {
     _soon?.cancel();
+    _drive?.cancel();
     if (!_stop.isCompleted) _stop.complete();
   }
 }

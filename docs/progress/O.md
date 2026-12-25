@@ -35,3 +35,16 @@
 - Protomaps, brouter.de and QRank could not be reached from this machine, so those three steps ran only against the local server.
 - Next: start the workflow by hand once and look at `world.json` before the app relies on it. Places that lie on both sides of a
   whole degree are not compared with each other, so a few there can show twice.
+
+## O1 to O5 in the app, streaming, last commit b9c46fd
+
+- `world/online.dart`: pieces come from the regions, then from the 512 MB store, then from the quicker one of our own world files (by byte ranges)
+  and OpenFreeMap, whose pieces `core/src/omt.rs` turns into ours. The second source is asked too when the first one is late.
+- `world/auto.dart`: when streaming is slow (docs/findings.md says when), the connection costs nothing and the location is known, an area of 25 km
+  around the person is loaded quietly. One line with a switch and its size in Offline maps.
+- `world/maker.dart` makes a region in the order map, places, routes, times, heights, stories, photos, satellite, and goes on after a stop.
+  `world/download.dart` runs them, also in the background. `world/update.dart` loads only what changed. `world/hand.dart` gives a region to another
+  device over Wi-Fi. `world/keep.dart` asks once before a trip.
+- Real run with release `world-202612`: 5 km of Delhi, map 4.2 MB in 3.5 s, places from the map 0.7 MB in 0.16 s, routes 2.9 MB in 2.3 s.
+- For the trips: `keep.dart` reads rows of table `trips` with `name`, `start`, `end` (Unix seconds) and `stops` ([[lon, lat], ...]).
+- Gaps: downloads in the background, the night work and giving a region by Wi-Fi were not tried on phones.

@@ -10,7 +10,7 @@ import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/kinds.dart';
 import '../map/looks/kind_colours.dart';
-import '../map/style.dart' show hex;
+import '../map/style.dart' show hex, latinReader;
 import '../map/yf_map.dart';
 import 'regions.dart';
 
@@ -21,6 +21,13 @@ double knownFrom(double zoom) => switch (zoom) {
   < 14.2 => 0.42,
   _ => 0.36,
 };
+
+/// The name for the reader. One in letters that they do not read is left to the sign of the map, which writes it in Latin ones.
+String? _shown(YfPlace p) {
+  final own = p.names.where((n) => n.$1 == Words.language).firstOrNull?.$2 ?? p.name;
+  if (own.isEmpty || latinReader(Words.language) && !own.contains(RegExp('[A-Za-z0-9]'))) return null;
+  return own;
+}
 
 /// Lifts the places that many people read about over the hundredth shop, two steps of the zoom before the others come.
 final knownProvider = Provider<void>((ref) {
@@ -47,7 +54,7 @@ final knownProvider = Provider<void>((ref) {
     );
     final spots = [
       for (final p in l)
-        if (p.name.isNotEmpty && !hide.contains(p.group)) (Spot.of(p), p.known),
+        if (_shown(p) != null && !hide.contains(p.group)) (Spot.of(p), p.known),
     ];
     final key = '${Words.language}${[for (final (p, _) in spots) p.id].join(',')}';
     if (!ref.mounted || key == last) return;
@@ -60,7 +67,7 @@ final knownProvider = Provider<void>((ref) {
           for (final (p, k) in spots)
             pointAt(p.at, {
               'id': 'n${p.id}',
-              'n': p.names[Words.language] ?? p.name,
+              'n': _shown(p.about!)!,
               'kind': p.kind,
               'k': -k,
               'day': hex(kindText(Kinds.of(p.kind).colour, dark: false)),

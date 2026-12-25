@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -44,12 +45,30 @@ abstract final class MapTiles {
   /// Counts what the engine asked for that is not ours. Must stay 0: a test looks.
   static int strange = 0;
 
-  /// Nobody can give the map of what is looked at: no saved area, and no way to load it. The screen says so.
-  static final ValueNotifier<bool> missing = ValueNotifier(false);
-  static int _late = 0;
-  static void _count(PieceAnswer a) {
-    _late = a is LaterPiece ? _late + 1 : 0;
-    missing.value = _late >= 4;
+  /// The piece under the middle of the map that nobody could give: no saved area, and no way to load it. The screen says so.
+  static final ValueNotifier<(int, int, int)?> missing = ValueNotifier(null);
+
+  /// Where the map of the app looks.
+  static (double, double) Function()? middle;
+
+  static (int, int, int)? _have;
+  static void _count(int z, int x, int y, PieceAnswer a) {
+    final at = middle?.call();
+    if (at == null || !holds((z, x, y), at)) return;
+    if (a is! LaterPiece) {
+      if (a is Piece) _have = (z, x, y);
+      missing.value = null;
+    } else if (_have == null || _have!.$1 < z || !holds(_have!, at)) {
+      missing.value = (z, x, y);
+    }
+  }
+
+  /// Whether a point lies in a piece.
+  static bool holds((int, int, int) piece, (double, double) at) {
+    final n = 1 << piece.$1, la = at.$2.clamp(-85.05, 85.05) * math.pi / 180;
+    final x = ((at.$1 + 180) / 360 * n).floor() % n;
+    final y = ((1 - math.log(math.tan(la) + 1 / math.cos(la)) / math.pi) / 2 * n).floor();
+    return x == piece.$2 && y == piece.$3;
   }
 
   static void install() {
@@ -73,8 +92,9 @@ abstract final class MapTiles {
     if (u.host == 'letters') return _letters(p.last);
     if (give == null || p.length != 3) return const ml.ResourceResponse.noContent();
     try {
-      final a = await give(int.parse(p[0]), int.parse(p[1]), int.parse(p[2].split('.').first), r.cancelled);
-      if (u.host == 'map') _count(a);
+      final z = int.parse(p[0]), x = int.parse(p[1]), y = int.parse(p[2].split('.').first);
+      final a = await give(z, x, y, r.cancelled);
+      if (u.host == 'map') _count(z, x, y, a);
       return switch (a) {
         Piece(:final bytes) => ml.ResourceResponse.bytes(bytes),
         NoPiece() => const ml.ResourceResponse.noContent(),

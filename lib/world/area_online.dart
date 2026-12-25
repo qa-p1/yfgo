@@ -34,9 +34,10 @@ class AreaOnline {
   Future<YfIndex?> index(Point at) async {
     final e = await _ref.read(engineProvider.future);
     if (e.covers(at)) return e.index;
-    // Squares of a quarter of a degree: a point near the edge takes the next one too.
-    final shape = YfShape.circle(lon: at.$1, lat: at.$2, metres: 3000);
-    final id = 'p${(at.$1 * 20).round()}_${(at.$2 * 20).round()}';
+    // A net of 2 km: every point of a mesh has 3 km around it, so an area that is there is never made again while it is open.
+    final x = (at.$1 * 50).round(), y = (at.$2 * 50).round();
+    final shape = YfShape.circle(lon: x / 50, lat: y / 50, metres: 4700);
+    final id = 'p${x}_$y';
     if (!await _once(id, () => _make(id, shape, Part.places, (m, to) => m.placesAlone(to)))) return null;
     return (await _ref.read(engineProvider.future)).index;
   }

@@ -19,7 +19,7 @@ Every request has the user agent `yfgo/<version> (+https://github.com/qa-p1/yfgo
 Each has a limit, a time to keep answers, and a second choice.
 
 - **Online map:** our own world files, then OpenFreeMap.
-- **Heights:** Mapterhorn, then the terrarium tiles on AWS. Keep 90 days.
+- **Heights:** Mapterhorn (its planet file by ranges for a region), then the terrarium tiles on AWS. Keep 90 days.
 - **Satellite:** Sentinel-2 cloudless by EOX, the 2016 set (CC BY 4.0, credit on the map while seen). Zoom to 14.
 - **Search online:** Photon, 1 request a second, only 400 ms after the last letter, added below. Nominatim only for a whole address
   after return is pressed, 1 a second, never while typing, as its terms ask.
@@ -27,7 +27,8 @@ Each has a limit, a time to keep answers, and a second choice.
 - **Words:** Wikipedia summaries, in the person's language, then English (CC BY-SA, with a link).
 - **Street pictures:** Panoramax (licence is shown for each).
 - **Reviews:** Mangrove, read and written (CC BY 4.0). The key is made on the device.
-- **Weather, air, sea:** Open-Meteo (CC BY 4.0, free for apps that earn nothing), with the place rounded to 10 km. Then met.no.
+- **Weather, air, sea:** Open-Meteo (CC BY 4.0, free for apps that earn nothing), with the place rounded to 10 km. Then met.no. The air layer
+  asks for points of a coarse net over the map.
 - **Rain:** RainViewer, past two hours. Credit while seen.
 - **Ways without a saved region:** Valhalla of FOSSGIS, 1 request a second, a name in the user agent, and its name beside the way. Only the
   stops and the kind of travel are sent.
@@ -37,6 +38,7 @@ Each has a limit, a time to keep answers, and a second choice.
 - **Warnings:** GDACS and USGS (public). Fires: NASA GIBS pictures. Storms: NOAA.
 - **Northern lights:** NOAA. **Darkness of the sky:** a small picture made once from VIIRS, in the app.
 - **Planes:** adsb.lol (ODbL), every 10 s, only while the page is open.
+- **One day from space:** NASA GIBS, only while two maps are compared. Keep 30 days.
 - **Old maps:** OpenHistoricalMap (CC0 and others, credit while seen).
 - **Trails, sea marks, railways:** Waymarked Trails, OpenSeaMap, OpenRailwayMap. Only while the layer is on. Keep 30 days.
 - **Changes to the map:** the OpenStreetMap API with the person's own OpenStreetMap account, asked for only when they fix

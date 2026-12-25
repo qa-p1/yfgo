@@ -12,3 +12,15 @@
   `codes/` reads and writes plus codes, geohash, MGRS, UTM, links of other map apps and more.
 - All cases of docs/spec.md under "Smart search" are tests in `rust/core/tests`: 29 tests, all pass.
 - Next: `YfIndex.open` takes a list of files, so one index for each region. The app gives the time, the place and the language in.
+
+## S4 and S5 the search page and what hangs on it, last commit b56b1b7
+
+- One field for places, streets, house numbers, kinds, coordinates, links, own names, settings and tools. Answers of the index first, Photon
+  below them, never above. Around me, filters, along the way, nearest help, a drawn circle, pictures, voice, links, `/near/:kind`, `/pick`.
+- `test/data/searches.json`: 310 searches in ten cities (`test/data/cities`, cut from the world files), all cities in one index. 302 of 310
+  have the right place among the first three, and no other city leads. Median 20 ms, 95 of 100 under 50 ms on the test machine. The test
+  fails under 97 percent. The set was written by hand from the names that are in the data.
+- Short forms are written out in `search/rank.rs` (`hbf`, `stn`, `rly`, `sbi`).
+- Whisper tiny understood two English recordings on Linux. A microphone was not tried.
+- Gaps: phone numbers in a picture are not looked up. Text in Devanagari in a picture needs a second ML Kit package. Pictures cannot be read on
+  Windows and Linux.

@@ -102,9 +102,10 @@ Future<List<AroundPart>> aroundParts(
     return (any.where((n) => !closedNow(n.place, when: now)).toList(), false);
   }
 
-  final seen = <int>{};
+  // The nearest one of a chain stands for all.
+  final seen = <String>{};
   List<YfNear> first(List<YfNear> l, int n) =>
-      l.where((x) => x.place.name.isNotEmpty && seen.add(x.place.id)).take(n).toList();
+      l.where((x) => x.place.name.isNotEmpty && seen.add(x.place.name.toLowerCase())).take(n).toList();
   // Known things first, with nearer ones worth more.
   List<YfNear> known(List<YfNear> l) =>
       l..sort((a, b) => (b.place.known - b.metres / 9000).compareTo(a.place.known - a.metres / 9000));

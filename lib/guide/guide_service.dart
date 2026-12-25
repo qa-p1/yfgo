@@ -24,6 +24,7 @@ import '../core/steps.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../world/landmarks.dart';
+import '../world/online.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
 import 'parked.dart';
@@ -165,6 +166,7 @@ class GuideNow extends Notifier<GuideView?> {
     if (state?.way.travel == Travel.walk) ref.read(stepLearnerProvider).start();
     _clock?.cancel();
     _clock = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    ref.read(aheadProvider).along(state!.way.line);
     unawaited(_landmarks());
     unawaited(_foreground());
     unawaited(_traffic());
@@ -324,6 +326,7 @@ class GuideNow extends Notifier<GuideView?> {
 
   void _take(YfGuide g, Way way, Going going, {required List<Spot> stops, Spot? to, Spot? then}) {
     g.newWay(way: way.core);
+    ref.read(aheadProvider).along(way.line);
     _metres.clear();
     _when.clear();
     final v = state!;
@@ -379,6 +382,7 @@ class GuideNow extends Notifier<GuideView?> {
   void _arrived() {
     final v = state!;
     ref.read(meProvider.notifier).done(this);
+    ref.read(aheadProvider).along(const []);
     _clock?.cancel();
     _learn(v.way);
     if (v.way.about.by.motor && _get(noticeParked)) {
@@ -416,6 +420,7 @@ class GuideNow extends Notifier<GuideView?> {
     _heard = 0;
     _told = '';
     ref.read(meProvider.notifier).done(this);
+    ref.read(aheadProvider).along(const []);
     unawaited(ref.read(voiceProvider).stop());
     await Running.off(this);
     if (!keepFiles) await _forgetFiles();

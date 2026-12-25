@@ -61,7 +61,7 @@ class MapChrome extends ConsumerWidget {
               PositionedDirectional(
                 start: c.left + 12,
                 bottom: c.bottom + (wide ? 12 + safe.bottom : 8) + 32,
-                child: const NoMapHere(),
+                child: NoMapHere(hands: hands),
               ),
             if (!own) ...[
               Positioned(
@@ -284,11 +284,12 @@ void showNoHere(BuildContext context, WidgetRef ref, NoHere no) => showYfToast(
 
 /// Stands on the map while nobody can give it: what is wrong, and one thing that helps.
 class NoMapHere extends StatelessWidget {
-  const NoMapHere({super.key});
+  const NoMapHere({super.key, required this.hands});
+  final MapHands hands;
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: MapTiles.missing,
-    builder: (context, missing, _) => missing
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([MapTiles.missing, hands.cam]),
+    builder: (context, _) => MapTiles.missing.value != null && MapTiles.holds(MapTiles.missing.value!, hands.middle)
         ? FloatingCard(
             radius: 18,
             child: YfPress(

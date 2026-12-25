@@ -158,15 +158,17 @@ long way never holds up a letter. Large answers go over as bytes.
   page over the map is. It picks the sheet or the side panel.
 - `map/yf_map.dart`: `YfMap` and `mapProvider` with `MapHands`: `fly`, `fit`, `mark`, `line`, `shape`, `follow`, `look`, `layer`,
   `picture`. It pads itself with `MapSheetController.height`.
-- `map/layers/layer.dart`: `abstract class MapLayer { String get id; Future<void> on(MapHands m); Future<void> off(MapHands m); }`.
-  One file for each layer, listed in `layers.dart`.
+- `map/layers/layer.dart`: `MapLayer(id, title, icon, sources, layers, start, control)`. A new one is one object, given to `MapLayers.add` in the
+  `start` of a part. `layersProvider` puts it on and takes it off.
 - `tools/tool.dart`: `abstract class MapTool` with `start`, `tap`, `end`, `head`, `body`. The page of a tool ends its marks.
 - `search/search.dart`: `searchProvider`, `Search.ask(String)`, `Search.near(Kind)`, `Search.pick({required String title})`.
 - `directions/directions.dart`: `Directions.open(to, {from, by, wish, stops})`, `waysProvider`.
 - `guide/guide_service.dart`: runs as a foreground service on Android and with background location on iOS, owns `Guide`, voice
   and lock screen. It lives without a page.
-- `world/world.dart`: `World.size(Shape, Set<Part>)` (a stream, answers in under 100 ms while a finger draws), `World.save`,
-  `World.update`, `World.regions`.
+- `world/regions.dart`: `regionsProvider`, `engineProvider` (one index, one road net and one map over all regions). `world/download.dart`:
+  `downloadsProvider`. `world/sizes.dart`: the size of a shape while a finger draws. `world/area_online.dart`: places and streets of an area that is
+  not saved, as small regions beside the real ones. Files of a region have their version in the name, so a newer one never goes over one that is open.
+- `world/online.dart`: `farPiecesProvider`, and `aheadProvider` with `along(line)` for the way that is being driven.
 
 ## How the hard parts work
 

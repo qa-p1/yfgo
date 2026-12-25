@@ -96,7 +96,8 @@
  {
   "name": "Mapterhorn",
   "hosts": [
-   "tiles.mapterhorn.com"
+   "tiles.mapterhorn.com",
+   "download.mapterhorn.com"
   ],
   "what": "Heights",
   "licence": "See the list on their page",
