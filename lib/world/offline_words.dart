@@ -20,6 +20,8 @@ const shownParts = [
   Part.heights => (w('Heights'), w('Climbs, contour lines and mountains'), Ph.mountains),
   Part.stories => (w('Stories'), w('What Wikipedia says about known places'), Ph.bookOpen),
   Part.photos => (w('Photos'), w('One picture of each known place'), Ph.image),
+  // Never shown on its own.
+  Part.limits => (w('Ways'), w('Lanes and low bridges'), Ph.path),
   Part.satellite => (w('Satellite'), w('Pictures from space, 10 m to a point'), Ph.planet),
 };
 

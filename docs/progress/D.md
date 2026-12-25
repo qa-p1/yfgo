@@ -30,3 +30,16 @@ What was done for driving on the Rust side. The service, the voices and the page
 - **Limits without a sign** come from a small list of 47 countries in `laws.rs`, the general numbers for cars, written from
   memory and not checked against a source here. They are marked `limit_is_usual`. Camera warnings are off in Switzerland, Cyprus, Germany,
   France and North Macedonia. Somebody should check both lists before the release.
+
+## D5: Android Auto (drive-9)
+
+- **Where:** `lib/guide/car_link.dart` (guidance to the car and back), `lib/guide/car_map.dart` (the map there), and in Kotlin
+  `android/.../car/` with `CarLink`, `CarMap`, `Screens`, `Signs` and `YfgoCarService`.
+- **What the car shows:** the map with the way in its own engine, the next turn with its sign, the turn after it, lanes where the data
+  has them, arrival and what is left, and three buttons: quiet, where to, end. Without guidance the map and "Where to?": home, work,
+  what was looked for last, and search by the keyboard or the microphone of the car. "Navigate to" of the assistant sets off at once.
+- **One engine for the process** (`Engines.kt`): guidance, a record or a ride go on when the window is swiped away, and the car can start
+  yfgo without a window. The window is `singleTask` now, because two windows cannot share an engine.
+- **Tests:** `test/guide/car_test.dart` (3), and guidance with the screen off, when nothing is drawn, in `test/guide/drive_test.dart`.
+- **Gaps:** nothing of this was seen in a car or in the desktop head unit, see `docs/device-tests.md`. Android Auto shows apps that do not
+  come from its store only when "Unknown sources" is on. The friends of a convoy (drive-12) need the link between devices.

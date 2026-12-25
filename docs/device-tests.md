@@ -49,3 +49,13 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
   home the first time.
 - **G6, iPhone.** Say "Take me home with yfgo". Seen: the app opens and guidance starts. The five shortcuts are in the Shortcuts app.
 - **G2, time to leave.** Plan a trip for in 20 minutes, put the phone away, start it again. Seen: the notice comes at the planned moment.
+
+## The car
+
+- **D5, Android Auto.** On the phone: Android Auto, tap its version ten times, developer settings, "Unknown sources" on. Connect the car, or
+  the desktop head unit of the Android tools. Open yfgo there. Seen: the map with the place of the car. "Where to?", Home. Seen: the way
+  on the map, the next turn with its sign, the voice from the speakers of the car, arrival and what is left. "Quiet", then "End".
+- **D5, without the phone.** Close yfgo on the phone first, then open it in the car. Seen: the same, without touching the phone.
+- **D5, assistant.** Say "Navigate to India Gate with yfgo". Seen: guidance starts.
+- **D1, window swiped away.** Start guidance, swipe yfgo out of the list of apps. Seen: the notice stays and the voice goes on. Open yfgo.
+  Seen: the guidance as it runs.

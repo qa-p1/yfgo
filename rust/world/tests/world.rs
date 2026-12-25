@@ -14,7 +14,7 @@ use yfgo_core::Stop;
 use yfgo_world::places::{Heap, Views};
 use yfgo_world::release::To;
 use yfgo_world::source::Far;
-use yfgo_world::{copy, list, overture, places, plan, planet, routes, small};
+use yfgo_world::{copy, limits, list, overture, places, plan, planet, routes, small};
 
 fn folder(name: &str) -> PathBuf {
     // Before anything is asked for.
@@ -561,7 +561,17 @@ fn a_whole_month() {
         .collect();
     names.iter().for_each(|n| to.remove(n).unwrap());
     to.put_bytes("places.000", raw).unwrap();
+    // A world from before there were limits is whole, and one with half of them is not.
     let w = list::list(&to, &p, "2026-12-24").unwrap();
+    assert!(w["sets"]["limits"].is_null());
+    little_streets(&dir.join("streets.osm.pbf"));
+    let streets = Far::open(dir.join("streets.osm.pbf").to_str().unwrap()).unwrap();
+    limits::make(&streets, &work, &out, part, 2).unwrap();
+    to.put_file("limits.list", &out.join("limits.list")).unwrap();
+    assert!(list::list(&to, &p, "2026-12-24").is_err());
+    to.put_file("limits.000", &out.join("limits.000")).unwrap();
+    let w = list::list(&to, &p, "2026-12-24").unwrap();
+    assert_eq!(w["sets"]["limits"]["parts"].as_array().unwrap().len(), 1);
     assert_eq!(w["sets"]["map"]["parts"].as_array().unwrap().len(), 5);
     assert_eq!(w["sets"]["map"]["size"], whole.len());
     assert_eq!(w["sets"]["map"]["sums"].as_array().unwrap().len(), 5);
@@ -590,7 +600,7 @@ fn a_whole_month() {
             .list()
             .unwrap()
             .keys()
-            .filter(|n| n.starts_with("places.") || n.starts_with("map.sums."))
+            .filter(|n| n.starts_with("places.") || n.starts_with("limits.") || n.starts_with("map.sums."))
         {
             std::fs::write(Path::new(&keep).join(n), to.read(n).unwrap().unwrap()).unwrap();
         }
@@ -656,4 +666,93 @@ fn a_file_that_is_missing_or_broken_says_so() {
     assert!(copy::pieces(&Far::open(p.to_str().unwrap()).unwrap(), 0, 5000).is_err());
     std::fs::write(&p, b"no csv").unwrap();
     assert!(Views::read(&Far::open(p.to_str().unwrap()).unwrap()).is_err());
+}
+
+/// Streets of Connaught Place with arrows, a town on a sign, a low bridge and a bar over the road.
+fn little_streets(p: &Path) {
+    let mut b = block("OSMHeader", b"");
+    let at = |id: i64, x: f64, y: f64| (id, x, y, vec![]);
+    b.extend(data(&Group::Points(vec![
+        at(1, 77.2167, 28.6290),
+        at(2, 77.2167, 28.6300),
+        at(3, 77.2167, 28.6310),
+        at(4, 77.2499, 28.6300),
+        at(5, 77.2501, 28.6300),
+        (
+            6,
+            77.2200,
+            28.6300,
+            vec![("barrier", "height_restrictor"), ("maxheight", "2.1")],
+        ),
+        (7, 77.2200, 28.6310, vec![("highway", "stop"), ("destination", "Agra")]),
+    ])));
+    // Points that nobody needs, so that several threads have work.
+    for k in 0..20i64 {
+        let l = (0..8000).map(|i| (100 + k * 8000 + i, 77.0 + i as f64 * 1e-5, 28.0, vec![]));
+        b.extend(data(&Group::Points(l.collect())));
+    }
+    b.extend(data(&Group::Lines(vec![
+        (
+            11,
+            vec![1, 2, 3],
+            vec![
+                ("highway", "primary"),
+                ("oneway", "yes"),
+                ("turn:lanes", "left|through"),
+                ("destination", "Agra;Jaipur"),
+            ],
+        ),
+        // Over the border between two squares.
+        (
+            12,
+            vec![4, 5],
+            vec![("highway", "service"), ("maxheight", "3.8"), ("maxweight", "7.5")],
+        ),
+        // The next three say nothing for a car, or have no place.
+        (13, vec![1, 2], vec![("highway", "footway"), ("maxwidth", "1")]),
+        (14, vec![1, 2], vec![("waterway", "river"), ("maxheight", "4")]),
+        (
+            15,
+            vec![1, 999_999_999],
+            vec![("highway", "primary"), ("maxheight", "4")],
+        ),
+        (16, vec![1, 2], vec![("highway", "primary"), ("maxheight", "none")]),
+    ])));
+    std::fs::write(p, b).unwrap();
+}
+
+#[test]
+fn lanes_towns_and_limits_come_out_of_the_planet() {
+    use yfgo_core::route::limits::{read_list, write_region, Limits};
+    let dir = folder("limits");
+    let planet = dir.join("planet.osm.pbf");
+    little_streets(&planet);
+    let far = Far::open(planet.to_str().unwrap()).unwrap();
+    let out = dir.join("out");
+    let mut before = None;
+    for threads in [1, 4] {
+        let n = limits::make(&far, &dir.join("work"), &out, 100, threads).unwrap();
+        assert_eq!(n, 3);
+        let whole: Vec<u8> = (0..)
+            .map_while(|i| std::fs::read(out.join(format!("limits.{i:03}"))).ok())
+            .flatten()
+            .collect();
+        // The same file, however many threads made it.
+        assert!(before.replace(whole.clone()).is_none_or(|b| b == whole));
+        let list = read_list(&std::fs::read(out.join("limits.list")).unwrap()).unwrap();
+        let mut want = vec![cell_of((77.2167, 28.63)), cell_of((77.2501, 28.63))];
+        want.sort_unstable();
+        want.dedup();
+        assert_eq!(list.iter().map(|c| c.0).collect::<Vec<_>>(), want);
+        assert_eq!(list.last().unwrap().1.end, whole.len() as u64);
+        let cells: Vec<_> = list
+            .iter()
+            .map(|(c, r)| (*c, whole[r.start as usize..r.end as usize].to_vec()))
+            .collect();
+        let file = dir.join("limits.yfl");
+        write_region(&cells, &file).unwrap();
+        assert!(!Limits::open(&[file]).is_empty());
+    }
+    let list = std::fs::read(out.join("limits.list")).unwrap();
+    assert!(read_list(&list[..list.len() - 1]).is_err());
 }

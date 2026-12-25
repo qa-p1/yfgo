@@ -73,7 +73,7 @@ void main() {
     await ended(b);
     expect(seen, [Part.map, Part.places, Part.routes]);
     final r = b.read(regionsProvider).single;
-    expect(r.parts.keys.toSet(), {Part.map, Part.places, Part.routes});
+    expect(r.parts.keys.toSet(), {Part.map, Part.places, Part.routes, Part.limits});
     expect(r.made, DateTime.utc(2026, 12, 24).millisecondsSinceEpoch ~/ 1000);
     for (final p in r.parts.keys) {
       expect(await File(r.file(p)).length(), r.parts[p]);
@@ -93,7 +93,7 @@ void main() {
     expect(l, isNotEmpty);
     expect(e.roads, isNotNull);
     expect(r.folder.listSync().map((f) => f.path.split('/').last).toSet(), {
-      'region.json', 'map.pmtiles', 'places.yfs', 'routes.rd5s', //
+      'region.json', 'map.pmtiles', 'places.yfs', 'routes.rd5s', 'limits.yfl', //
     });
   });
 
@@ -239,7 +239,9 @@ void main() {
     await near.index((delhi.$1 + 0.001, delhi.$2));
     expect(net.asked, isEmpty, reason: 'it is there now');
     expect(await near.roads([delhi, (delhi.$1 + 0.004, delhi.$2 + 0.002)]), isTrue);
-    expect((await b.read(engineProvider.future)).covers(delhi, Part.routes), isTrue);
+    final e = await b.read(engineProvider.future);
+    expect(e.covers(delhi, Part.routes), isTrue);
+    expect(e.roads!.knowsLimits(), isTrue, reason: 'lanes and low bridges come with the ways');
     expect(b.read(regionsProvider), isEmpty, reason: 'nobody saved a region');
   });
 

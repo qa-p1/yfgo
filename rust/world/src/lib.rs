@@ -1,5 +1,6 @@
 //! Makes the monthly world files, on GitHub Actions. See "The world files" in `docs/architecture.md`.
 pub mod copy;
+pub mod limits;
 pub mod list;
 pub mod overture;
 pub mod pbf;

@@ -21,6 +21,9 @@ import workmanager_apple
     if let own = engineBridge.pluginRegistry.registrar(forPlugin: "yfgo") {
       Opened.shared.attach(own.messenger())
       SystemCalls.shared.attach(own.messenger())
+      #if YFGO_CARPLAY
+        CarLink.shared.attach(own.messenger())
+      #endif
     }
   }
 }

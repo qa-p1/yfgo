@@ -57,14 +57,20 @@ class FarSet {
 
 /// `world.json`: the newest map, routes and places of the world.
 class WorldList {
-  const WorldList({required this.made, required this.map, this.routes, this.places});
+  const WorldList({required this.made, required this.map, this.routes, this.places, this.limits});
 
   factory WorldList.fromJson(Map<String, Object?> j) {
     if ((j['v'] as num?)?.toInt() != 1)
       throw AppFailure('new', w('This map is from a newer yfgo. Update the app first.'));
     final s = (j['sets']! as Map).cast<String, Object?>();
     FarSet? of(String n) => s[n] is Map ? FarSet.fromJson((s[n]! as Map).cast<String, Object?>()) : null;
-    return WorldList(made: _day('${j['made']}'), map: of('map')!, routes: of('routes'), places: of('places'));
+    return WorldList(
+      made: _day('${j['made']}'),
+      map: of('map')!,
+      routes: of('routes'),
+      places: of('places'),
+      limits: of('limits'),
+    );
   }
 
   static DateTime _day(String t) {
@@ -74,7 +80,7 @@ class WorldList {
 
   final DateTime made;
   final FarSet map;
-  final FarSet? routes, places;
+  final FarSet? routes, places, limits;
 }
 
 /// The list of the world files, asked for once a day. Without a connection the last one is used.

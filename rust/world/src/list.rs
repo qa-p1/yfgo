@@ -70,7 +70,7 @@ pub fn list(to: &To, plan: &Value, made: &str) -> Result<Value> {
         return Err(fail("the places are not whole"));
     }
     let per = |n: u64| (n as f64 / LAND * 10.0).round() / 10.0;
-    Ok(json!({
+    let mut v = json!({
         "v": 1,
         "made": made,
         "sets": {
@@ -79,5 +79,15 @@ pub fn list(to: &To, plan: &Value, made: &str) -> Result<Value> {
             "places": {"part": part, "size": places_size, "parts": places, "list": url("places.list")?, "per_km2": per(places_size)},
         },
         "small": {"map": url("world-small.pmtiles")?, "places": url("world-small.yfs")?},
-    }))
+    });
+    // An app without them shows no lanes and says that heights are not known, so a world without them is still whole.
+    if let Some(l) = to.read("limits.list")? {
+        let (limits, size) = parts(&there, "limits", part)?;
+        if yfgo_core::route::limits::read_list(&l)?.last().map_or(0, |c| c.1.end) != size {
+            return Err(fail("the limits are not whole"));
+        }
+        v["sets"]["limits"] =
+            json!({"part": part, "size": size, "parts": limits, "list": url("limits.list")?, "per_km2": per(size)});
+    }
+    Ok(v)
 }

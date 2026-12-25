@@ -26,9 +26,12 @@ Map<String, Object> littleWorld({String id = '20261224', String made = '2026-12-
   cut('map', map);
   cut('routes', routes);
   cut('places', places);
+  final limits = file('test/data/world/limits.000');
+  cut('limits', limits);
   for (var i = 0; i < 5; i++) {
     sets['map.sums.00$i'] = file('test/data/world/map.sums.00$i');
   }
+  sets['limits.list'] = file('test/data/world/limits.list');
   sets['places.list'] = file('test/data/world/places.list');
   sets['routes.list'] = utf8.encode(
     jsonEncode({
@@ -70,6 +73,13 @@ Map<String, Object> littleWorld({String id = '20261224', String made = '2026-12-
           'list': '$base/$month/places.list',
           'per_km2': 60,
         },
+        'limits': {
+          'part': part,
+          'size': limits.length,
+          'parts': parts('limits'),
+          'list': '$base/$month/limits.list',
+          'per_km2': 1,
+        },
       },
     }),
     'github.com/qa-p1/yfgo/releases/download/$month/': (FakeAsk a) => (
@@ -79,6 +89,7 @@ Map<String, Object> littleWorld({String id = '20261224', String made = '2026-12-
     ),
     // Small lists are asked for whole, and the client follows them by itself.
     'github.com/qa-p1/yfgo/releases/download/$month/places.list': sets['places.list']!,
+    'github.com/qa-p1/yfgo/releases/download/$month/limits.list': sets['limits.list']!,
     'github.com/qa-p1/yfgo/releases/download/$month/routes.list': sets['routes.list']!,
     for (final e in sets.entries) 'objects.githubusercontent.com/$month/${e.key}': e.value,
   };

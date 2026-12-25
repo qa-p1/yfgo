@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
+import 'finder.dart';
 
 /// What is looked for on a way. [line] is what is left of it.
 class AlongAsk {
@@ -33,6 +35,22 @@ abstract final class Search {
 
   /// Places on a way, sorted by the minutes that they really add. With `pick` the chosen one comes back.
   static Future<Spot?> along(BuildContext context, AlongAsk ask) => context.push<Spot>('/along', extra: ask);
+
+  /// The best places for some words, without a page: for the screen of a car.
+  static Future<List<Spot>> find(ProviderContainer box, String words, {int most = 6}) async {
+    final f = Finder(box, pick: true);
+    try {
+      await f.type(words, entered: true);
+      final a = f.answer, seen = <String>{};
+      return [
+        if (a?.target case final t?) Spot(at: t, name: words),
+        for (final h in [?a?.lead, ...?a?.near, ...?a?.far]) Spot.of(h.place),
+        ...f.online,
+      ].where((s) => seen.add('${s.id ?? s.at}')).take(most).toList();
+    } finally {
+      f.dispose();
+    }
+  }
 
   /// Lets the person choose a place, by name or on the map. Null when they went back.
   static Future<Spot?> pick(BuildContext context, {required String title}) =>

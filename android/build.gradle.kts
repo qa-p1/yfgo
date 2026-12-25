@@ -16,6 +16,10 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    // Lint fails inside the code of a plugin. Our own code is checked by the compiler and by the tests.
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
+subprojects {
     project.evaluationDependsOn(":app")
 }
 

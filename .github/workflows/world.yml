@@ -90,8 +90,18 @@ jobs:
           df -h /
       - run: chmod +x yfgo-world && ./yfgo-world places --work work --to "$GH_REPO@${{ needs.plan.outputs.tag }}"
 
+  limits:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: yfgo-world
+      - run: chmod +x yfgo-world && ./yfgo-world limits --work work --to "$GH_REPO@${{ needs.plan.outputs.tag }}"
+
   list:
-    needs: [plan, map, routes, places]
+    needs: [plan, map, routes, places, limits]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
