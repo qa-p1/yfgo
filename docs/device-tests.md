@@ -21,8 +21,8 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
 
 ## Walking
 
-- **W1, knocks.** Walk with the phone in the pocket and the screen off, "Knocks" on. Seen: two short before a left turn, three before a
-  right one, one long for a wrong way. On the iPhone all knocks have one length, a long one is two that touch.
+- **W1, knocks.** Walk with the phone in the pocket and the screen off, "Knocks" on. Seen: one knock before a left turn, two before a
+  right one, one long for a wrong way and at the end. On the iPhone all knocks have one length, a long one is two that touch.
 - **W1, step length.** Walk 500 m with location on, then look at Walking. Seen: a length of a step between 60 and 90 cm.
 - **W2, arrow.** Open the arrow to a place 300 m away and turn around on the spot. Seen: the arrow stays on the place, the phone knocks
   once when it points right.

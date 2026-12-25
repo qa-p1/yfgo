@@ -148,6 +148,10 @@ class Recorder extends Notifier<RecorderView> {
     _next?.cancel();
     final c = state.camera;
     if (c == null) return;
+    // A film that is just changed ends first.
+    for (var i = 0; _busy && i < 50; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
     await _turn(last: true);
     for (final x in state.clips) {
       await _drop(x);

@@ -79,3 +79,17 @@ pages and the garage are not in it.
 - **Tests:** `lanes_towns_and_limits_come_out_of_the_planet` with a small made planet, also as part of `a_whole_month`; in Dart the region
   tests load it from the little world.
 - **Not run:** the workflow with the real planet. The memory of that run is a guess: 16 bytes for each of about 60 million points.
+
+## G2, G3, G4: Directions, wishes and stops (pages)
+
+- **Pages:** `/directions` (the choices, the ways, steps, heights, cost), `/directions/avoid`, `/when`, `/stops`, `/fare`, `/files`, and the
+  garage in `lib/vehicle`. `DirectionsAsk` opens them, `go: true` sets off at once.
+- **Kinds of travel** are all worked out side by side and shown as they come. Up to three ways of a kind, each with one reason that is
+  checked against the numbers. The line follows the finger, and where it is let go becomes a silent stop.
+- **Without a saved region** the streets around the way come from the world files. When that takes more than five seconds an open router
+  answers (Valhalla of FOSSGIS), and the page says who. "Only offline" never asks.
+- **Time to leave:** by the timetable or the way, and a notice before it with the minutes that one is usually late.
+- **Up to 25 stops** by the core's order, with stops that are held. Files of six kinds in and out.
+- **Tests:** `test/directions` 32. All kinds of travel in the test region stand there in less than 400 ms, and each pull in less than 60 ms.
+- **Gaps:** go-9 takes you to the side of the street and to the numbered exit of a metro station, but not yet to the best gate of a large
+  park or hospital. What a toll costs is not in the open data: the page says the price of the fuel "and toll".
