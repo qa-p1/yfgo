@@ -13,6 +13,7 @@ import '../core/log.dart';
 import '../core/opened.dart';
 import '../core/point.dart';
 import '../core/sheet/covered.dart';
+import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
 import '../map/yf_map.dart';
@@ -213,7 +214,8 @@ class _DeskState extends ConsumerState<Desk> {
   @override
   Widget build(BuildContext context) {
     final tabs = ref.watch(tabsProvider), child = widget.child;
-    final page = tabs.all.isEmpty || widget.at.startsWith('/guide') || widget.at == '/car'
+    final none = tabs.all.isEmpty || !MapPage.atSide(MediaQuery.sizeOf(context));
+    final page = none || widget.at.startsWith('/guide') || widget.at == '/car'
         ? child
         : Stack(
             children: [

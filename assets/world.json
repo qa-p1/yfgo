@@ -176,8 +176,8 @@
         "https://github.com/qa-p1/yfgo/releases/download/world-202612/places.002",
         "https://github.com/qa-p1/yfgo/releases/download/world-202612/places.003"
       ],
-      "per_km2": 44.7,
-      "size": 6658366186
+      "per_km2": 50.9,
+      "size": 7585937215
     },
     "routes": {
       "list": "https://github.com/qa-p1/yfgo/releases/download/world-202612/routes.list",

@@ -24,6 +24,8 @@ What changed in yfgo, newest first.
 - Paste a hundred addresses and see all of them on the map. The ones that are not sure ask you.
 - Print any part of the map with street names, a true scale and the north, as a PDF. Posters can have the names, too.
 - Send a place or a trip from one of your devices to the others with one tap. It waits there on the start page.
+- Places know much more: tips, prices and hours from travellers (Wikivoyage), plugs and power of chargers, and Instagram, Facebook, WhatsApp and
+  mail where a place has them. The files of the world were made again with GeoNames, Open Charge Map and Wikivoyage in them.
 - For fun: "take me anywhere" with one good place you have not seen, a city to guess every day from its streets alone, treasure hunts that go as a
   code, a slow flight along the border of any country, the longest straight walk, who a street is named after, and now and then one card with
   something you have not tried.

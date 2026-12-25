@@ -19,6 +19,7 @@ import 'package:yfgo/map/ui/qr.dart';
 import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/place/best_time.dart';
 import 'package:yfgo/place/facts.dart';
+import 'package:yfgo/place/place_page.dart';
 import 'package:yfgo/place/mine.dart';
 import 'package:yfgo/place/reviews.dart';
 import 'package:yfgo/place/share_page.dart';
@@ -30,35 +31,38 @@ import '../app.dart';
 import '../net.dart';
 
 /// A place with everything, as the world files give it.
-YfPlace full({String hours = 'Mo-Su 10:00-17:30; PH off', String kind = 'sight'}) => YfPlace(
-  id: (1 << 44) | 4711,
-  name: 'India Gate',
-  names: const [('hi', 'इंडिया गेट'), ('fr', "Porte de l'Inde")],
-  kind: kind,
-  icon: 'camera',
-  group: 'sight',
-  lon: 77.2295,
-  lat: 28.6129,
-  known: 0.9,
-  flags: const ['wheelchair', 'free', 'card', 'outdoor'],
-  area: 'New Delhi',
-  street: 'Kartavya Path',
-  house: '1',
-  postcode: '110001',
-  phone: '+91 11 2336 5358',
-  website: 'https://www.delhitourism.gov.in/',
-  hours: hours,
-  brand: '',
-  wikidata: 'Q206568',
-  more: const [
-    ('height', '42'),
-    ('architect', 'Edwin Lutyens'),
-    ('start_date', '1931'),
-    ('cuisine', 'indian;coffee_shop'),
-  ],
-  source: 'openstreetmap',
-  fromOverture: const ['phone'],
-);
+YfPlace full({String hours = 'Mo-Su 10:00-17:30; PH off', String kind = 'sight', List<(String, String)>? more}) =>
+    YfPlace(
+      id: (1 << 44) | 4711,
+      name: 'India Gate',
+      names: const [('hi', 'इंडिया गेट'), ('fr', "Porte de l'Inde")],
+      kind: kind,
+      icon: 'camera',
+      group: 'sight',
+      lon: 77.2295,
+      lat: 28.6129,
+      known: 0.9,
+      flags: const ['wheelchair', 'free', 'card', 'outdoor'],
+      area: 'New Delhi',
+      street: 'Kartavya Path',
+      house: '1',
+      postcode: '110001',
+      phone: '+91 11 2336 5358',
+      website: 'https://www.delhitourism.gov.in/',
+      hours: hours,
+      brand: '',
+      wikidata: 'Q206568',
+      more:
+          more ??
+          const [
+            ('height', '42'),
+            ('architect', 'Edwin Lutyens'),
+            ('start_date', '1931'),
+            ('cuisine', 'indian;coffee_shop'),
+          ],
+      source: 'openstreetmap',
+      fromOverture: const ['phone'],
+    );
 
 final answers = <String, Object>{
   'www.wikidata.org': {
@@ -369,6 +373,42 @@ void main() {
   test('ShareForms', () {
     const s = Spot(at: (77.2295, 28.6129), name: 'India Gate');
     expect(ShareForms.geo(s), 'geo:28.612900,77.229500?q=28.612900,77.229500(India%20Gate)');
+  });
+
+  test('links are whole addresses, whatever was written', () {
+    final l = linksOf(const {
+      'contact:instagram': '@sharma.tea',
+      'contact:facebook': 'https://www.facebook.com/sharma',
+      'email': 'chai@example.org;two@example.org',
+      'contact:whatsapp': '+91 98100 00000',
+    });
+    expect(l.instagram, 'https://www.instagram.com/sharma.tea');
+    expect(l.facebook, 'https://www.facebook.com/sharma');
+    expect(l.mail, 'chai@example.org');
+    expect(l.whatsapp, 'https://wa.me/919810000000');
+    final no = linksOf(const {'contact:instagram': 'our page; ask us', 'email': 'none', 'whatsapp': 'yes'});
+    expect('${no.instagram}${no.mail}${no.whatsapp}', isEmpty);
+  });
+
+  testWidgets('what travellers wrote stands on the card, with its page and licence', (t) async {
+    final s = Spot.of(
+      full(
+        more: const [
+          ('voyage', 'A Mughal fort. Go early.'),
+          ('voyage:price', '35 INR'),
+          ('voyage:page', 'Delhi/North'),
+          ('socket:type2', '2'),
+          ('charging_station:output', '22 kW'),
+        ],
+      ),
+    );
+    await pumpApp(t, route: '/place', extra: s, size: const Size(390, 5000), overrides: [FakeNet().override]);
+    await settle(t);
+    expect(find.text('A Mughal fort. Go early.'), findsOneWidget);
+    expect(find.text('35 INR'), findsOneWidget);
+    expect(find.textContaining('Delhi/North (CC BY-SA 4.0)'), findsOneWidget);
+    expect(find.text('Type 2 × 2'), findsOneWidget);
+    expect(find.text('22 kW'), findsOneWidget);
   });
 
   test('photos without a licence are left out, names have no tags', () {

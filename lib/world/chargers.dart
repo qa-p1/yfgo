@@ -74,9 +74,12 @@ class Charger {
     return Charger(
       spot: Spot.of(p),
       plugs: [
-        if (has('socket:type2')) 'type2',
+        if (has('socket:type2') || has('socket:type2_cable')) 'type2',
         if (has('socket:ccs') || has('socket:type2_combo')) 'ccs',
         if (has('socket:chademo')) 'chademo',
+        if (has('socket:type1')) 'type1',
+        if (has('socket:tesla_supercharger') || has('socket:tesla_destination') || has('socket:nacs')) 'tesla',
+        if (has('socket:gb_dc') || has('socket:bharat_dc')) 'bharat',
       ],
       kw: kw.lastOrNull,
       price: f['charge'] ?? (f['fee'] == 'no' ? w('free') : ''),

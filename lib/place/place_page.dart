@@ -286,6 +286,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         _chips(s, place, mine, saved, save),
         if (place != null) LateCard(spot: s, trip: trip),
         if (point) CodesCard(at: s.at) else StoryCard(spot: s),
+        if (!point) TravelCard(spot: s),
         if (info?.door != null)
           PlainRow(
             lead: const YfBadge(Ph.door),
@@ -310,6 +311,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
     final menu = more['website:menu'] ?? more['menu'] ?? '';
     final book = more['website:booking'] ?? more['reservation:website'] ?? more['booking'] ?? '';
     Future<void> open(String uri) => openOut(context, uri);
+    final said = linksOf(more);
 
     final chips = [
       MapChip(
@@ -325,10 +327,16 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         ),
       if (web.isNotEmpty) MapChip(icon: Ph.globe, label: w('Website'), onTap: () => open(web)),
       if (menu.startsWith('http')) MapChip(icon: Ph.bookOpenText, label: w('Menu'), onTap: () => open(menu)),
+      if (said.whatsapp.isNotEmpty) MapChip(icon: Ph.whatsappLogo, label: 'WhatsApp', onTap: () => open(said.whatsapp)),
       if (book.startsWith('http')) MapChip(icon: Ph.calendarCheck, label: w('Book'), onTap: () => open(book)),
       MapChip(icon: Ph.shareNetwork, label: w('Share'), onTap: () => Place.share(context, s)),
       MapChip(icon: Ph.pencilSimple, label: w('Your name for it'), onTap: () => nameIt(context, ref, s)),
       MapChip(icon: Ph.money, label: w('Cash near here'), onTap: () => Search.nearSpot(context, 'atm', s)),
+      if (said.instagram.isNotEmpty)
+        MapChip(icon: Ph.instagramLogo, label: 'Instagram', onTap: () => open(said.instagram)),
+      if (said.facebook.isNotEmpty) MapChip(icon: Ph.facebookLogo, label: 'Facebook', onTap: () => open(said.facebook)),
+      if (said.mail.isNotEmpty)
+        MapChip(icon: Ph.envelopeSimple, label: w('Write a mail'), onTap: () => open('mailto:${said.mail}')),
       MapChip(
         icon: Ph.camera,
         label: w('Street photos'),
@@ -370,6 +378,90 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         ),
     ];
     return l.isEmpty ? const SizedBox.shrink() : Wrap(spacing: 8, runSpacing: 8, children: l);
+  }
+}
+
+/// Links out of the facts of a place: whole addresses, or only names, as people write both.
+({String mail, String instagram, String facebook, String whatsapp}) linksOf(Map<String, String> more) {
+  String first(List<String> keys) =>
+      keys.map((k) => (more[k] ?? '').split(';').first.trim()).firstWhere((v) => v.isNotEmpty, orElse: () => '');
+  String page(String v, String host) => v.isEmpty
+      ? ''
+      : v.startsWith('http')
+      ? v
+      : v.contains('$host/')
+      ? 'https://$v'
+      : RegExp(r'^@?[\w.\-]+$').hasMatch(v)
+      ? 'https://www.$host/${v.replaceFirst('@', '')}'
+      : '';
+  final mail = first(['email', 'contact:email']), wa = first(['contact:whatsapp', 'whatsapp']);
+  return (
+    mail: RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(mail) ? mail : '',
+    instagram: page(first(['contact:instagram', 'instagram']), 'instagram.com'),
+    facebook: page(first(['contact:facebook', 'facebook']), 'facebook.com'),
+    whatsapp: wa.startsWith('http')
+        ? wa
+        : wa.replaceAll(RegExp(r'\D'), '').length > 8
+        ? 'https://wa.me/${wa.replaceAll(RegExp(r'\D'), '')}'
+        : '',
+  );
+}
+
+/// What travellers wrote about it for Wikivoyage: it lies in the world files, so it is there without internet, too.
+class TravelCard extends StatelessWidget {
+  const TravelCard({super.key, required this.spot});
+  final Spot spot;
+
+  @override
+  Widget build(BuildContext context) {
+    final more = {for (final (k, v) in spot.about?.more ?? const <(String, String)>[]) k: v};
+    final text = more['voyage'] ?? '', page = more['voyage:page'] ?? '';
+    final rows = [
+      (Ph.money, more['voyage:price'], w('Price')),
+      (Ph.clock, more['voyage:hours'], w('Hours, as travellers say')),
+      (Ph.signpost, more['voyage:way'], w('How to find it')),
+    ].where((r) => r.$2?.isNotEmpty ?? false).toList();
+    if (page.isEmpty || (text.isEmpty && rows.isEmpty)) return const SizedBox.shrink();
+    final p = context.yf;
+    return YfCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: [
+          Text(w('What travellers say'), style: YfType.heading.copyWith(color: p.ink)),
+          if (text.isNotEmpty) Text(text, style: YfType.body.copyWith(color: p.ink)),
+          for (final (icon, what, about) in rows)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(icon, size: 18, color: p.inkSoft, semanticLabel: about),
+                ),
+                Expanded(
+                  child: Text(what!, style: YfType.body.copyWith(color: p.ink)),
+                ),
+              ],
+            ),
+          Semantics(
+            link: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () =>
+                  openOut(context, Uri.https('en.wikivoyage.org', '/wiki/${page.replaceAll(' ', '_')}').toString()),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  w('From Wikivoyage, {page} (CC BY-SA 4.0)', {'page': page}),
+                  style: YfType.caption.copyWith(color: p.inkSoft, decoration: TextDecoration.underline),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

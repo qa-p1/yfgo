@@ -134,6 +134,46 @@ List<Fact> factsOf(Spot s, PlaceInfo? info, Amounts a, {double? height}) {
   if (more['operator'] case final v? when v != s.name) add(Ph.buildings, v, under: w('Who runs it'), key: 'operator');
   if (more['capacity'] case final v?) add(Ph.users, w('Room for {n}', {'n': v}), key: 'capacity');
   if (more['maxstay'] case final v?) add(Ph.timer, v, under: w('Longest stay'), key: 'maxstay');
+  // Chargers: which plugs, how many of each, how strong.
+  final plugs = [
+    for (final (k, name) in const [
+      ('type2', 'Type 2'),
+      ('type2_cable', 'Type 2'),
+      ('type2_combo', 'CCS'),
+      ('chademo', 'CHAdeMO'),
+      ('type1', 'Type 1'),
+      ('tesla_supercharger', 'Tesla'),
+      ('type1_combo', 'CCS 1'),
+      ('nacs', 'NACS'),
+      ('schuko', 'Schuko'),
+      ('gb_ac', 'GB/T AC'),
+      ('gb_dc', 'GB/T DC'),
+      ('bharat_ac', 'Bharat AC'),
+      ('bharat_dc', 'Bharat DC'),
+      ('socket', 'Wall plug'),
+    ])
+      if (more['socket:$k'] case final n? when n != 'no' && n != '0')
+        int.tryParse(n) == null ? w(name) : '${w(name)} × $n',
+  ];
+  if (plugs.isNotEmpty) {
+    add(
+      Ph.plug,
+      plugs.toSet().join(', '),
+      under: more['charging_station:output']?.replaceAll('_', ' ') ?? w('Plugs'),
+      key: 'socket',
+    );
+  }
+  if (more['rooms'] case final v? when int.tryParse(v) != null) {
+    add(Ph.bed, wn(int.parse(v), 'One room', '{n} rooms'), key: 'rooms');
+  }
+  if (more['toilets:wheelchair'] == 'yes') add(Ph.toilet, w('A toilet for wheelchairs'), key: 'toilets:wheelchair');
+  if (more['drive_through'] == 'yes') add(Ph.car, w('Drive through'), key: 'drive_through');
+  if (more['emergency'] == 'yes') add(Ph.siren, w('Takes emergencies'), key: 'emergency');
+  if (more['min_age'] case final v? when int.tryParse(v) != null) {
+    add(Ph.identificationCard, w('From {n} years on', {'n': v}), key: 'min_age');
+  }
+  if (more['description'] case final v? when v.length > 3)
+    add(Ph.textAlignLeft, v, under: w('In short'), key: 'description');
   if (more['population'] case final v? when int.tryParse(v) != null) {
     add(Ph.users, w('{n} people', {'n': a.number(int.parse(v))}), key: 'population');
   }
