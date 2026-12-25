@@ -66,7 +66,10 @@ class LayersPage extends ConsumerWidget {
               spacing: 10,
               runSpacing: 12,
               children: [
-                for (final l in Look.all)
+                for (final l in [
+                  ...Look.all,
+                  if (ref.watch(setting(ownLook)) case final own when own.isNotEmpty) Look.fromJson(own),
+                ])
                   SizedBox(
                     width: side,
                     child: _LookTile(look: l, on: l.name == look, onTap: () => s.put(lookSetting, l.name)),
@@ -75,6 +78,13 @@ class LayersPage extends ConsumerWidget {
             );
           },
         ),
+        if (hasPage(ref, '/make/look'))
+          YfQuietButton(
+            label: w('Make your own look'),
+            icon: Ph.palette,
+            onPage: true,
+            onTap: () => context.push('/make/look'),
+          ),
         RowsCard([
           toggle(Ph.moon, w('Night by itself'), nightByItself, w('When the sun is down, or the app is dark')),
           toggle(Ph.cube, w('Buildings stand up'), threeSetting, w('When you tilt the map')),

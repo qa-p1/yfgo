@@ -11,7 +11,7 @@ import 'search.dart';
 import 'sky.dart';
 import 'stop.dart';
 
-// These functions are ignored because they are not marked as `pub`: `model`
+// These functions are ignored because they are not marked as `pub`: `buildings`, `model`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Flat`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `at`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`
 
@@ -43,6 +43,10 @@ List<List<(double, double)>> yfMoved({
 /// A line with fewer points, nowhere more than `off` metres beside the old one.
 Future<List<(double, double)>> yfSimplify({required List<(double, double)> line, required double off}) =>
     RustLib.instance.api.crateApiViewYfSimplify(line: line, off: off);
+
+/// `pieces` are vector pieces of the map, each unpacked. `off`: how far a line may be from the real one, 1 for the width.
+Future<YfDrawing> yfDrawing({required List<YfPieceAt> pieces, required YfBounds bounds, required double off}) =>
+    RustLib.instance.api.crateApiViewYfDrawing(pieces: pieces, bounds: bounds, off: off);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfHeights>>
 abstract class YfHeights implements RustOpaqueInterface {
@@ -94,12 +98,9 @@ abstract class YfHeights implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfModel>>
 abstract class YfModel implements RustOpaqueInterface {
-  /// From buildings, on flat ground.
-  static Future<YfModel> flat({
-    required YfBounds bounds,
-    required List<YfBuilding> buildings,
-    required YfModelWish wish,
-  }) => RustLib.instance.api.crateApiViewYfModelFlat(bounds: bounds, buildings: buildings, wish: wish);
+  /// From the buildings in pieces of the map, on flat ground.
+  static Future<YfModel> flat({required YfBounds bounds, required List<YfPieceAt> pieces, required YfModelWish wish}) =>
+      RustLib.instance.api.crateApiViewYfModelFlat(bounds: bounds, pieces: pieces, wish: wish);
 
   PlatformInt64 sides();
 
@@ -133,6 +134,42 @@ class YfClimb {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is YfClimb && runtimeType == other.runtimeType && up == other.up && down == other.down;
+}
+
+/// The map as plain shapes, to draw in any colour and any size.
+class YfDrawing {
+  /// Height of the picture for a width of 1.
+  final double high;
+  final List<YfDrawnGroup> groups;
+
+  const YfDrawing({required this.high, required this.groups});
+
+  @override
+  int get hashCode => high.hashCode ^ groups.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfDrawing && runtimeType == other.runtimeType && high == other.high && groups == other.groups;
+}
+
+/// All shapes of one part of the map: green, water, rivers, buildings, paths, rails, small, middle and big roads, in this order.
+class YfDrawnGroup {
+  /// `x, y` for each point: 1 is the width of the picture, y goes down.
+  final Float32List points;
+
+  /// Where each line or ring ends, counted in points.
+  final Uint32List ends;
+
+  const YfDrawnGroup({required this.points, required this.ends});
+
+  @override
+  int get hashCode => points.hashCode ^ ends.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is YfDrawnGroup && runtimeType == other.runtimeType && points == other.points && ends == other.ends;
 }
 
 /// Metres along a line, and the height there.

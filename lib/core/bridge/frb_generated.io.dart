@@ -654,6 +654,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfDayPart> dco_decode_list_yf_day_part(dynamic raw);
 
   @protected
+  List<YfDrawnGroup> dco_decode_list_yf_drawn_group(dynamic raw);
+
+  @protected
   List<YfFileLine> dco_decode_list_yf_file_line(dynamic raw);
 
   @protected
@@ -1038,7 +1041,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfDrawForm dco_decode_yf_draw_form(dynamic raw);
 
   @protected
+  YfDrawing dco_decode_yf_drawing(dynamic raw);
+
+  @protected
   YfDrawn dco_decode_yf_drawn(dynamic raw);
+
+  @protected
+  YfDrawnGroup dco_decode_yf_drawn_group(dynamic raw);
 
   @protected
   YfError dco_decode_yf_error(dynamic raw);
@@ -2017,6 +2026,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<YfDayPart> sse_decode_list_yf_day_part(SseDeserializer deserializer);
 
   @protected
+  List<YfDrawnGroup> sse_decode_list_yf_drawn_group(SseDeserializer deserializer);
+
+  @protected
   List<YfFileLine> sse_decode_list_yf_file_line(SseDeserializer deserializer);
 
   @protected
@@ -2403,7 +2415,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   YfDrawForm sse_decode_yf_draw_form(SseDeserializer deserializer);
 
   @protected
+  YfDrawing sse_decode_yf_drawing(SseDeserializer deserializer);
+
+  @protected
   YfDrawn sse_decode_yf_drawn(SseDeserializer deserializer);
+
+  @protected
+  YfDrawnGroup sse_decode_yf_drawn_group(SseDeserializer deserializer);
 
   @protected
   YfError sse_decode_yf_error(SseDeserializer deserializer);
@@ -3486,6 +3504,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_yf_day_part(List<YfDayPart> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_yf_drawn_group(List<YfDrawnGroup> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_yf_file_line(List<YfFileLine> self, SseSerializer serializer);
 
   @protected
@@ -3879,7 +3900,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_yf_draw_form(YfDrawForm self, SseSerializer serializer);
 
   @protected
+  void sse_encode_yf_drawing(YfDrawing self, SseSerializer serializer);
+
+  @protected
   void sse_encode_yf_drawn(YfDrawn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_yf_drawn_group(YfDrawnGroup self, SseSerializer serializer);
 
   @protected
   void sse_encode_yf_error(YfError self, SseSerializer serializer);

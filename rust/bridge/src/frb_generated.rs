@@ -53,7 +53,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -117006498;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1213660115;
 
 // Section: executor
 
@@ -3603,12 +3603,12 @@ fn wire__crate__api__view__YfModel_flat_impl(
             };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_bounds = <crate::api::search::YfBounds>::sse_decode(&mut deserializer);
-            let api_buildings = <Vec<crate::api::sky::YfBuilding>>::sse_decode(&mut deserializer);
+            let api_pieces = <Vec<crate::api::sky::YfPieceAt>>::sse_decode(&mut deserializer);
             let api_wish = <crate::api::view::YfModelWish>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::stop::YfError>((move || {
-                    let output_ok = crate::api::view::YfModel::flat(api_bounds, api_buildings, api_wish)?;
+                    let output_ok = crate::api::view::YfModel::flat(api_bounds, api_pieces, api_wish)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -8670,6 +8670,36 @@ fn wire__crate__api__visits__yf_day_impl(
         },
     )
 }
+fn wire__crate__api__view__yf_drawing_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "yf_drawing",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_pieces = <Vec<crate::api::sky::YfPieceAt>>::sse_decode(&mut deserializer);
+            let api_bounds = <crate::api::search::YfBounds>::sse_decode(&mut deserializer);
+            let api_off = <f64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::stop::YfError>((move || {
+                    let output_ok = crate::api::view::yf_drawing(api_pieces, api_bounds, api_off)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__area__yf_drop_job_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -10851,6 +10881,18 @@ impl SseDecode for Vec<crate::api::visits::YfDayPart> {
     }
 }
 
+impl SseDecode for Vec<crate::api::view::YfDrawnGroup> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::view::YfDrawnGroup>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::files::YfFileLine> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -12401,6 +12443,18 @@ impl SseDecode for crate::api::route::YfDrawForm {
     }
 }
 
+impl SseDecode for crate::api::view::YfDrawing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_high = <f64>::sse_decode(deserializer);
+        let mut var_groups = <Vec<crate::api::view::YfDrawnGroup>>::sse_decode(deserializer);
+        return crate::api::view::YfDrawing {
+            high: var_high,
+            groups: var_groups,
+        };
+    }
+}
+
 impl SseDecode for crate::api::route::YfDrawn {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -12411,6 +12465,18 @@ impl SseDecode for crate::api::route::YfDrawn {
             way: var_way,
             wanted: var_wanted,
             off: var_off,
+        };
+    }
+}
+
+impl SseDecode for crate::api::view::YfDrawnGroup {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_points = <Vec<f32>>::sse_decode(deserializer);
+        let mut var_ends = <Vec<u32>>::sse_decode(deserializer);
+        return crate::api::view::YfDrawnGroup {
+            points: var_points,
+            ends: var_ends,
         };
     }
 }
@@ -14407,19 +14473,20 @@ fn pde_ffi_dispatcher_primary_impl(
         210 => wire__crate__api__search__yf_check_index_impl(port, ptr, rust_vec_len, data_len),
         211 => wire__crate__api__area__yf_check_map_impl(port, ptr, rust_vec_len, data_len),
         214 => wire__crate__api__visits__yf_day_impl(port, ptr, rust_vec_len, data_len),
-        215 => wire__crate__api__area__yf_drop_job_impl(port, ptr, rust_vec_len, data_len),
-        218 => wire__crate__api__search__yf_filter_default_impl(port, ptr, rust_vec_len, data_len),
-        223 => wire__crate__api__area__yf_join_maps_impl(port, ptr, rust_vec_len, data_len),
-        225 => wire__crate__api__tiles__yf_latin_impl(port, ptr, rust_vec_len, data_len),
-        227 => wire__crate__api__pack__yf_make_index_impl(port, ptr, rust_vec_len, data_len),
-        228 => wire__crate__api__pack__yf_make_places_impl(port, ptr, rust_vec_len, data_len),
-        229 => wire__crate__api__area__yf_map_size_impl(port, ptr, rust_vec_len, data_len),
-        230 => wire__crate__api__files__yf_mark_default_impl(port, ptr, rust_vec_len, data_len),
-        236 => wire__crate__api__tiles__yf_omt_impl(port, ptr, rust_vec_len, data_len),
-        238 => wire__crate__api__area__yf_pieces_impl(port, ptr, rust_vec_len, data_len),
-        246 => wire__crate__api__sky__yf_shade_shape_impl(port, ptr, rust_vec_len, data_len),
-        248 => wire__crate__api__view__yf_simplify_impl(port, ptr, rust_vec_len, data_len),
-        253 => wire__crate__api__files__yf_words_of_file_impl(port, ptr, rust_vec_len, data_len),
+        215 => wire__crate__api__view__yf_drawing_impl(port, ptr, rust_vec_len, data_len),
+        216 => wire__crate__api__area__yf_drop_job_impl(port, ptr, rust_vec_len, data_len),
+        219 => wire__crate__api__search__yf_filter_default_impl(port, ptr, rust_vec_len, data_len),
+        224 => wire__crate__api__area__yf_join_maps_impl(port, ptr, rust_vec_len, data_len),
+        226 => wire__crate__api__tiles__yf_latin_impl(port, ptr, rust_vec_len, data_len),
+        228 => wire__crate__api__pack__yf_make_index_impl(port, ptr, rust_vec_len, data_len),
+        229 => wire__crate__api__pack__yf_make_places_impl(port, ptr, rust_vec_len, data_len),
+        230 => wire__crate__api__area__yf_map_size_impl(port, ptr, rust_vec_len, data_len),
+        231 => wire__crate__api__files__yf_mark_default_impl(port, ptr, rust_vec_len, data_len),
+        237 => wire__crate__api__tiles__yf_omt_impl(port, ptr, rust_vec_len, data_len),
+        239 => wire__crate__api__area__yf_pieces_impl(port, ptr, rust_vec_len, data_len),
+        247 => wire__crate__api__sky__yf_shade_shape_impl(port, ptr, rust_vec_len, data_len),
+        249 => wire__crate__api__view__yf_simplify_impl(port, ptr, rust_vec_len, data_len),
+        254 => wire__crate__api__files__yf_words_of_file_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -14516,34 +14583,34 @@ fn pde_ffi_dispatcher_sync_impl(
         208 => wire__crate__api__route__yf_avoid_nothing_impl(ptr, rust_vec_len, data_len),
         212 => wire__crate__api__view__yf_climb_impl(ptr, rust_vec_len, data_len),
         213 => wire__crate__api__hours__yf_date_at_impl(ptr, rust_vec_len, data_len),
-        216 => wire__crate__api__files__yf_file_end_impl(ptr, rust_vec_len, data_len),
-        217 => wire__crate__api__files__yf_file_name_impl(ptr, rust_vec_len, data_len),
-        219 => wire__crate__api__search__yf_flags_impl(ptr, rust_vec_len, data_len),
-        220 => wire__crate__api__about__yf_free_space_impl(ptr, rust_vec_len, data_len),
-        221 => wire__crate__api__hours__yf_holiday_impl(ptr, rust_vec_len, data_len),
-        222 => wire__crate__api__view__yf_horizon_impl(ptr, rust_vec_len, data_len),
-        224 => wire__crate__api__search__yf_kinds_impl(ptr, rust_vec_len, data_len),
-        226 => wire__crate__api__sky__yf_line_to_impl(ptr, rust_vec_len, data_len),
-        231 => wire__crate__api__view__yf_middle_impl(ptr, rust_vec_len, data_len),
-        232 => wire__crate__api__sky__yf_moon_impl(ptr, rust_vec_len, data_len),
-        233 => wire__crate__api__sky__yf_moon_day_impl(ptr, rust_vec_len, data_len),
-        234 => wire__crate__api__view__yf_moved_impl(ptr, rust_vec_len, data_len),
-        235 => wire__crate__api__sky__yf_next_moon_impl(ptr, rust_vec_len, data_len),
-        237 => wire__crate__api__tiles__yf_omt_from_impl(ptr, rust_vec_len, data_len),
-        239 => wire__crate__api__sky__yf_prayer_method_impl(ptr, rust_vec_len, data_len),
-        240 => wire__crate__api__sky__yf_prayers_impl(ptr, rust_vec_len, data_len),
-        241 => wire__crate__api__codes__yf_public_key_impl(ptr, rust_vec_len, data_len),
-        242 => wire__crate__api__sky__yf_qibla_impl(ptr, rust_vec_len, data_len),
-        243 => wire__crate__api__codes__yf_read_code_impl(ptr, rust_vec_len, data_len),
-        244 => wire__crate__api__codes__yf_read_link_impl(ptr, rust_vec_len, data_len),
-        245 => wire__crate__api__link__yf_secret_impl(ptr, rust_vec_len, data_len),
-        247 => wire__crate__api__codes__yf_sign_impl(ptr, rust_vec_len, data_len),
-        249 => wire__crate__api__sky__yf_sun_impl(ptr, rust_vec_len, data_len),
-        250 => wire__crate__api__sky__yf_sun_day_impl(ptr, rust_vec_len, data_len),
-        251 => wire__crate__api__sky__yf_tonight_impl(ptr, rust_vec_len, data_len),
-        252 => wire__crate__api__route__yf_trip_simple_impl(ptr, rust_vec_len, data_len),
-        254 => wire__crate__api__codes__yf_write_code_impl(ptr, rust_vec_len, data_len),
-        255 => wire__crate__api__codes__yf_zone_impl(ptr, rust_vec_len, data_len),
+        217 => wire__crate__api__files__yf_file_end_impl(ptr, rust_vec_len, data_len),
+        218 => wire__crate__api__files__yf_file_name_impl(ptr, rust_vec_len, data_len),
+        220 => wire__crate__api__search__yf_flags_impl(ptr, rust_vec_len, data_len),
+        221 => wire__crate__api__about__yf_free_space_impl(ptr, rust_vec_len, data_len),
+        222 => wire__crate__api__hours__yf_holiday_impl(ptr, rust_vec_len, data_len),
+        223 => wire__crate__api__view__yf_horizon_impl(ptr, rust_vec_len, data_len),
+        225 => wire__crate__api__search__yf_kinds_impl(ptr, rust_vec_len, data_len),
+        227 => wire__crate__api__sky__yf_line_to_impl(ptr, rust_vec_len, data_len),
+        232 => wire__crate__api__view__yf_middle_impl(ptr, rust_vec_len, data_len),
+        233 => wire__crate__api__sky__yf_moon_impl(ptr, rust_vec_len, data_len),
+        234 => wire__crate__api__sky__yf_moon_day_impl(ptr, rust_vec_len, data_len),
+        235 => wire__crate__api__view__yf_moved_impl(ptr, rust_vec_len, data_len),
+        236 => wire__crate__api__sky__yf_next_moon_impl(ptr, rust_vec_len, data_len),
+        238 => wire__crate__api__tiles__yf_omt_from_impl(ptr, rust_vec_len, data_len),
+        240 => wire__crate__api__sky__yf_prayer_method_impl(ptr, rust_vec_len, data_len),
+        241 => wire__crate__api__sky__yf_prayers_impl(ptr, rust_vec_len, data_len),
+        242 => wire__crate__api__codes__yf_public_key_impl(ptr, rust_vec_len, data_len),
+        243 => wire__crate__api__sky__yf_qibla_impl(ptr, rust_vec_len, data_len),
+        244 => wire__crate__api__codes__yf_read_code_impl(ptr, rust_vec_len, data_len),
+        245 => wire__crate__api__codes__yf_read_link_impl(ptr, rust_vec_len, data_len),
+        246 => wire__crate__api__link__yf_secret_impl(ptr, rust_vec_len, data_len),
+        248 => wire__crate__api__codes__yf_sign_impl(ptr, rust_vec_len, data_len),
+        250 => wire__crate__api__sky__yf_sun_impl(ptr, rust_vec_len, data_len),
+        251 => wire__crate__api__sky__yf_sun_day_impl(ptr, rust_vec_len, data_len),
+        252 => wire__crate__api__sky__yf_tonight_impl(ptr, rust_vec_len, data_len),
+        253 => wire__crate__api__route__yf_trip_simple_impl(ptr, rust_vec_len, data_len),
+        255 => wire__crate__api__codes__yf_write_code_impl(ptr, rust_vec_len, data_len),
+        256 => wire__crate__api__codes__yf_zone_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -15483,6 +15550,22 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::route::YfDrawForm> for crate:
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::view::YfDrawing {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.high.into_into_dart().into_dart(),
+            self.groups.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::view::YfDrawing {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::view::YfDrawing> for crate::api::view::YfDrawing {
+    fn into_into_dart(self) -> crate::api::view::YfDrawing {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::route::YfDrawn {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -15496,6 +15579,22 @@ impl flutter_rust_bridge::IntoDart for crate::api::route::YfDrawn {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::route::YfDrawn {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::route::YfDrawn> for crate::api::route::YfDrawn {
     fn into_into_dart(self) -> crate::api::route::YfDrawn {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::view::YfDrawnGroup {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.points.into_into_dart().into_dart(),
+            self.ends.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::view::YfDrawnGroup {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::view::YfDrawnGroup> for crate::api::view::YfDrawnGroup {
+    fn into_into_dart(self) -> crate::api::view::YfDrawnGroup {
         self
     }
 }
@@ -18303,6 +18402,16 @@ impl SseEncode for Vec<crate::api::visits::YfDayPart> {
     }
 }
 
+impl SseEncode for Vec<crate::api::view::YfDrawnGroup> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::view::YfDrawnGroup>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::files::YfFileLine> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -19615,12 +19724,28 @@ impl SseEncode for crate::api::route::YfDrawForm {
     }
 }
 
+impl SseEncode for crate::api::view::YfDrawing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <f64>::sse_encode(self.high, serializer);
+        <Vec<crate::api::view::YfDrawnGroup>>::sse_encode(self.groups, serializer);
+    }
+}
+
 impl SseEncode for crate::api::route::YfDrawn {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <YfWay>::sse_encode(self.way, serializer);
         <Vec<f64>>::sse_encode(self.wanted, serializer);
         <f64>::sse_encode(self.off, serializer);
+    }
+}
+
+impl SseEncode for crate::api::view::YfDrawnGroup {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<f32>>::sse_encode(self.points, serializer);
+        <Vec<u32>>::sse_encode(self.ends, serializer);
     }
 }
 

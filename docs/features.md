@@ -279,13 +279,13 @@ the "Only offline" switch on.
 
 ## make: Make something
 
-- [ ] **make-1 Poster of any place.** Choose a place, a look and a size, and print it as large as a wall. *How:* The map is drawn in pieces at 300 dpi, as PNG, SVG or PDF. Offline. In the prototype: `tool:poster`.
-- [ ] **make-2 Draw with your run.** Choose a heart, a star, a letter or your own line, and get a real route in that shape. *How:* The shape is laid on the streets, turned and scaled until it fits best. Offline. In the prototype: `tool:heart`.
-- [ ] **make-3 Your own look.** Pick three colours, or a photo, and the map is made from them. *How:* The style builder gets a new list of colours; it keeps text readable. Offline. In the prototype: `sheet:looks`.
-- [ ] **make-4 Map for a wedding or a party.** A small drawn map with your places and words. *How:* Paper look with labels you place. Offline.
-- [ ] **make-5 City as a model.** Save a piece of the city as a 3D file to print. *How:* Buildings and heights as STL and 3MF. Offline.
-- [ ] **make-6 Live wallpaper.** Your city as a quiet background that follows the light of the day. *How:* Drawn once an hour. Offline.
-- [ ] **make-7 Put it on a website.** A map with your places as one file, no key and no counter. *How:* One page with the map piece inside. Offline.
+- [x] **make-1 Poster of any place.** Choose a place, a look and a size, and print it as large as a wall. *How:* The map is drawn in pieces at 300 dpi, as PNG, SVG or PDF. Offline. In the prototype: `tool:poster`.
+- [x] **make-2 Draw with your run.** Choose a heart, a star, a letter or your own line, and get a real route in that shape. *How:* The shape is laid on the streets, turned and scaled until it fits best. Offline. In the prototype: `tool:heart`.
+- [x] **make-3 Your own look.** Pick three colours, or a photo, and the map is made from them. *How:* The style builder gets a new list of colours; it keeps text readable. Offline. In the prototype: `sheet:looks`.
+- [x] **make-4 Map for a wedding or a party.** A small drawn map with your places and words. *How:* Paper look with labels you place. Offline.
+- [x] **make-5 City as a model.** Save a piece of the city as a 3D file to print. *How:* Buildings and heights as STL and 3MF. Offline.
+- [x] **make-6 Live wallpaper.** Your city as a quiet background that follows the light of the day. *How:* Drawn once an hour. Offline.
+- [x] **make-7 Put it on a website.** A map with your places as one file, no key and no counter. *How:* One page with the map piece inside. Offline.
 
 ## local: Made for here
 

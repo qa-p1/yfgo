@@ -47,6 +47,21 @@ object Engines {
                     knock(app, call.arguments<List<Int>>() ?: emptyList())
                     result.success(null)
                 }
+                "wallpaper" -> {
+                    val path = call.arguments<String>() ?: ""
+                    // A picture for a whole screen takes a moment, so the window does not wait for it.
+                    kotlin.concurrent.thread {
+                        val ok = try {
+                            java.io.File(path).inputStream().use { android.app.WallpaperManager.getInstance(app).setStream(it) }
+                            true
+                        } catch (e: java.io.IOException) {
+                            false
+                        } catch (e: SecurityException) {
+                            false
+                        }
+                        android.os.Handler(android.os.Looper.getMainLooper()).post { result.success(ok) }
+                    }
+                }
                 "paired" -> window.get()?.paired(result) ?: result.success(emptyList<Any>())
                 "car" -> {
                     CarGone.keptOf(app).edit().putString("car", call.arguments<String>() ?: "").apply()

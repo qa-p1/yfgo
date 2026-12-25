@@ -13,6 +13,9 @@ What changed in yfgo, newest first.
   water, huts and camps near you, tides and waves, and a way to record for days on one charge.
 - Fix the map: add a missing place in three taps, correct hours from a photo of the sign, say that a road is closed or one way, or leave a note.
   It is right on your own map at once, and OpenStreetMap is told without a login, so every map gets it.
+- Make something: a poster of any place as large as a wall (picture, PDF or SVG), a run in the shape of a heart, a star or letters, your own map
+  colours from three colours or a photo, a small map for a wedding, a piece of the city for a 3D printer, a wallpaper that follows the light, and a
+  map for a website as one file.
 - Weather: a small badge on the map with the heat and the air, and a page with every hour, ten days, wind, UV and when the rain begins.
 - Share where you are with a link for a time or until you are there. It is sealed on your phone, needs no account and ends by itself.
 - Walk with me: somebody follows your way home, yfgo asks when you stand for long, and tells them when nobody answers.

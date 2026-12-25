@@ -90,7 +90,7 @@ class _SizePageState extends ConsumerState<SizePage> with OnMap {
       collection([
         // Each island is its own shape. As one shape the map would fill the sea between them.
         for (final r in yfMoved(rings: _rings, lon: at.$1, lat: at.$2, turn: _turn))
-          shapeOf([r], const {'o': 0.3, 'w': 2.5}),
+          shapeOf([r], const {'o': 0.3, 'edge': 2.5}),
       ]),
     );
   }

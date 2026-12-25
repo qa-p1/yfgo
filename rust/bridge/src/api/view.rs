@@ -1,7 +1,7 @@
 //! Heights of the ground: contour lines, how steep it is, the climb of a way, and the peaks that eyes can see. Also small
 //! things about shapes on the globe.
 use crate::api::search::YfBounds;
-use crate::api::sky::{YfAngles, YfBuilding, YfPieceAt};
+use crate::api::sky::{YfAngles, YfPieceAt};
 use crate::api::stop::{YfError, YfStop};
 use flutter_rust_bridge::frb;
 use yfgo_core::heights::{self, Ground, Heights};
@@ -154,11 +154,7 @@ impl YfHeights {
 
     /// A piece of a city for a 3D printer. `pieces` are vector pieces of the map, each unpacked.
     pub fn city(&self, bounds: YfBounds, pieces: Vec<YfPieceAt>, wish: YfModelWish) -> Result<YfModel, YfError> {
-        let l: Vec<sky::Building> = pieces
-            .iter()
-            .flat_map(|p| sky::shade::of_piece(&p.bytes, p.z, p.x, p.y).unwrap_or_default())
-            .collect();
-        model(bounds, &l, &self.inner, wish)
+        model(bounds, &buildings(&pieces), &self.inner, wish)
     }
 }
 
@@ -170,6 +166,13 @@ pub struct YfModelWish {
     pub plate: f64,
     /// 1 for real heights.
     pub higher: f64,
+}
+
+fn buildings(pieces: &[YfPieceAt]) -> Vec<sky::Building> {
+    pieces
+        .iter()
+        .flat_map(|p| sky::shade::of_piece(&p.bytes, p.z, p.x, p.y).unwrap_or_default())
+        .collect()
 }
 
 fn model(b: YfBounds, l: &[sky::Building], g: &dyn Ground, w: YfModelWish) -> Result<YfModel, YfError> {
@@ -198,17 +201,9 @@ pub struct YfModel {
 }
 
 impl YfModel {
-    /// From buildings, on flat ground.
-    pub fn flat(bounds: YfBounds, buildings: Vec<YfBuilding>, wish: YfModelWish) -> Result<YfModel, YfError> {
-        let l: Vec<sky::Building> = buildings
-            .into_iter()
-            .map(|b| sky::Building {
-                ring: b.ring,
-                base: b.base,
-                height: b.height,
-            })
-            .collect();
-        model(bounds, &l, &Flat, wish)
+    /// From the buildings in pieces of the map, on flat ground.
+    pub fn flat(bounds: YfBounds, pieces: Vec<YfPieceAt>, wish: YfModelWish) -> Result<YfModel, YfError> {
+        model(bounds, &buildings(&pieces), &Flat, wish)
     }
 
     #[frb(sync)]
@@ -292,4 +287,36 @@ pub fn yf_moved(rings: Vec<Vec<(f64, f64)>>, lon: f64, lat: f64, turn: f64) -> V
 /// A line with fewer points, nowhere more than `off` metres beside the old one.
 pub fn yf_simplify(line: Vec<(f64, f64)>, off: f64) -> Vec<(f64, f64)> {
     geo::simplify(&line, off)
+}
+
+/// All shapes of one part of the map: green, water, rivers, buildings, paths, rails, small, middle and big roads, in this order.
+pub struct YfDrawnGroup {
+    /// `x, y` for each point: 1 is the width of the picture, y goes down.
+    pub points: Vec<f32>,
+    /// Where each line or ring ends, counted in points.
+    pub ends: Vec<u32>,
+}
+
+/// The map as plain shapes, to draw in any colour and any size.
+pub struct YfDrawing {
+    /// Height of the picture for a width of 1.
+    pub high: f64,
+    pub groups: Vec<YfDrawnGroup>,
+}
+
+/// `pieces` are vector pieces of the map, each unpacked. `off`: how far a line may be from the real one, 1 for the width.
+pub fn yf_drawing(pieces: Vec<YfPieceAt>, bounds: YfBounds, off: f64) -> Result<YfDrawing, YfError> {
+    let l: Vec<yfgo_core::drawn::Piece> = pieces.iter().map(|p| (p.z, p.x, p.y, p.bytes.as_slice())).collect();
+    let d = yfgo_core::drawn::drawing(&l, &bounds.into(), off)?;
+    Ok(YfDrawing {
+        high: d.high,
+        groups: d
+            .groups
+            .into_iter()
+            .map(|g| YfDrawnGroup {
+                points: g.points,
+                ends: g.ends,
+            })
+            .collect(),
+    })
 }
