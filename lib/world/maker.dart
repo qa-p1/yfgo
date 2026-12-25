@@ -137,7 +137,15 @@ class RegionMaker {
 
   /// The small and useful ones first: a map, then what to find on it, then the ways.
   static const order = [
-    Part.map, Part.places, Part.routes, Part.limits, Part.times, Part.heights, Part.stories, Part.photos, Part.satellite, //
+    Part.map,
+    Part.places,
+    Part.routes,
+    Part.limits,
+    Part.times,
+    Part.heights,
+    Part.stories,
+    Part.photos,
+    Part.satellite, //
   ];
 
   /// How many ranges come side by side.

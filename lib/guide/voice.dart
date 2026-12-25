@@ -21,6 +21,20 @@ import 'voices.dart';
 /// Who speaks: `natural`, `system`, `sounds` or `silent`.
 const speakerSetting = Setting('guide.voice', 'system');
 
+const _before = Setting('guide.voice.before', 'system');
+
+/// Silent, or again the one who spoke before.
+void hush(Settings s, {required bool on}) {
+  final now = s.get(speakerSetting);
+  if (on && now != 'silent') {
+    s
+      ..put(_before, now)
+      ..put(speakerSetting, 'silent');
+  } else if (!on && now == 'silent') {
+    s.put(speakerSetting, s.get(_before));
+  }
+}
+
 /// How much: `all`, `less`, `alerts` or `nothing`, by the names of [YfLevel].
 const levelSetting = Setting('guide.level', 'all');
 

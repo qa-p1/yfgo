@@ -139,6 +139,33 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('with the screen off, when nothing is drawn, the voice goes on and a wrong turn gives a new way', (
+    tester,
+  ) async {
+    final box = await pumpApp(tester);
+    final g = await way(tester, box);
+    box.read(routerProvider).push('/guide', extra: g);
+    await settle(tester);
+    for (final s in [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]) {
+      tester.binding.handleAppLifecycleStateChanged(s);
+    }
+    Voice.kept!.clear();
+    await tester.runAsync(() async {
+      for (final h in fixes(drive('wrong'), 11, start: clock)) {
+        box.read(meProvider.notifier).hear(h);
+        await Future<void>.delayed(const Duration(milliseconds: 6));
+        if ((box.read(guideProvider)?.version ?? 0) > 0) break;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    expect(Voice.kept, isNotEmpty);
+    expect(box.read(guideProvider)!.version, 1);
+    for (final s in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+      tester.binding.handleAppLifecycleStateChanged(s);
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a wrong turn gives a new way in a second', (tester) async {
     final box = await pumpApp(tester);
     final g = await way(tester, box);

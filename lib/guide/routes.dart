@@ -11,6 +11,7 @@ import '../core/words/words.dart';
 import '../world/ways.dart';
 import 'camera_page.dart';
 import 'car_gone.dart';
+import 'car_link.dart';
 import 'car_page.dart';
 import 'drive_page.dart';
 import 'guide_service.dart';
@@ -27,6 +28,7 @@ final guidePart = PartOfApp(
   start: (ref) {
     CarGone.take(ref);
     watchTraffic(ref);
+    ref.listenManual(carProvider, (_, _) {});
     Speak.chosen = ref.read(voiceProvider).words;
     Speak.tick = ref.read(voiceProvider).tick;
     Speak.ring = ref.read(voiceProvider).ring;

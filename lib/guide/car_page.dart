@@ -105,7 +105,7 @@ class _CarPageState extends ConsumerState<CarPage> with OnMap, GuideMap {
             _Big(
               icon: quiet ? Ph.speakerSlash : Ph.speakerHigh,
               label: quiet ? w('Speak') : w('Quiet'),
-              onTap: () => _speak(quiet),
+              onTap: () => hush(ref.read(settingsProvider.notifier), on: !quiet),
             ),
             _Big(icon: Ph.plus, label: w('Add a stop'), onTap: () => _addStop(v)),
             _Big(icon: Ph.flipHorizontal, label: w('Mirror'), onTap: () => setState(() => _mirror = true)),
@@ -225,20 +225,6 @@ class _CarPageState extends ConsumerState<CarPage> with OnMap, GuideMap {
       ),
     );
   }
-
-  /// Who spoke before comes back.
-  void _speak(bool quiet) {
-    final s = ref.read(settingsProvider.notifier);
-    if (quiet) {
-      s.put(speakerSetting, s.get(_before));
-    } else {
-      s
-        ..put(_before, s.get(speakerSetting))
-        ..put(speakerSetting, 'silent');
-    }
-  }
-
-  static const _before = Setting('guide.voice.before', 'system');
 }
 
 /// 72 px high at least, so it is hit without looking twice.
