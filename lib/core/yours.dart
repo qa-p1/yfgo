@@ -79,8 +79,17 @@ class YourPlaces {
   }
 
   /// Sets some fields of the row of this place, and makes one when there is none. A row in which nothing is left goes. Gives
-  /// its id, or null when it went.
-  Future<String?> set(Spot spot, Map<String, Object?> fields) async {
+  /// its id, or null when it went. Changes wait for one another: two at the same moment would each write what they read, and
+  /// the later one would undo the first.
+  Future<String?> set(Spot spot, Map<String, Object?> fields) {
+    final now = _last.then((_) => _set(spot, fields));
+    _last = now.then((_) {}, onError: (_) {});
+    return now;
+  }
+
+  Future<void> _last = Future.value();
+
+  Future<String?> _set(Spot spot, Map<String, Object?> fields) async {
     final old = await _find(spot);
     final body = <String, Object?>{'spot': spot.toJson(), ...?old?.row.body, ...fields}
       ..removeWhere((_, v) => v == null || v == false || v == '' || v == 0 || (v is List && v.isEmpty));

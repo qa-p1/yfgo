@@ -14,6 +14,7 @@ import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/core/yours.dart';
 import 'package:yfgo/map/hands.dart';
 import 'package:yfgo/map/yf_map.dart';
+import 'package:yfgo/place/mine.dart';
 import 'package:yfgo/place/best_time.dart';
 import 'package:yfgo/place/facts.dart';
 import 'package:yfgo/place/reviews.dart';
@@ -178,6 +179,38 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('what is changed at the same moment all stays, in one row', (t) async {
+    final net = FakeNet(answers), spot = Spot.of(full());
+    final box = await pumpApp(t, size: const Size(390, 5600), overrides: [net.override], route: '/place', extra: spot);
+    final yours = box.read(yourPlaces);
+    await t.runAsync(
+      () => Future.wait([
+        yours.set(spot, {'saved': true}),
+        yours.set(spot, {'note': 'Best table at the window'}),
+        yours.set(spot, {'been': true}),
+        yours.set(spot, {'rating': 4}),
+      ]),
+    );
+    await untilTrue(t, () => box.read(yourPlacesProvider).isNotEmpty);
+    await settle(t);
+    final y = box.read(yourPlacesProvider).single;
+    expect((y.saved, y.note, y.been, y.rating), (true, 'Best table at the window', true, 4));
+  });
+
+  testWidgets('a note stays in its field while it is written down', (t) async {
+    final net = FakeNet(answers), spot = Spot.of(full());
+    final box = await pumpApp(t, size: const Size(390, 5600), overrides: [net.override], route: '/place', extra: spot);
+    await t.enterText(find.byType(TextField), 'Gate code 4711');
+    // The timer has run and the row is not there yet. Whatever builds the page now must not bring the old words back.
+    await t.pump(const Duration(milliseconds: 750));
+    expect(box.read(yourPlacesProvider), isEmpty);
+    t.element(find.byType(MineCard)).markNeedsBuild();
+    await t.pump();
+    expect(find.text('Gate code 4711'), findsOneWidget);
+    await untilTrue(t, () => box.read(yourPlacesProvider).isNotEmpty);
+    expect(box.read(yourPlacesProvider).single.note, 'Gate code 4711');
+  });
+
   testWidgets('saved with one tap, noted, named, and found again', (t) async {
     final net = FakeNet(answers), spot = Spot.of(full());
     final box = await pumpApp(t, size: const Size(390, 5600), overrides: [net.override], route: '/place', extra: spot);
@@ -186,8 +219,7 @@ void main() {
     expect(box.read(yourPlacesProvider).single.saved, isTrue);
     await t.enterText(find.byType(TextField), 'Gate code 4711');
     await t.pump(const Duration(seconds: 1));
-    await settle(t);
-    expect(box.read(yourPlacesProvider).single.note, 'Gate code 4711');
+    await untilTrue(t, () => box.read(yourPlacesProvider).single.note == 'Gate code 4711');
     expect(box.read(yourPlacesProvider).single.saved, isTrue);
     await t.tap(find.text('You were here'));
     await untilTrue(t, () => box.read(yourPlacesProvider).single.been);

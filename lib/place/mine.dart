@@ -25,7 +25,11 @@ class MineCard extends ConsumerStatefulWidget {
 class _MineCardState extends ConsumerState<MineCard> {
   final _note = TextEditingController();
   Timer? _keep;
-  String? _kept;
+
+  /// The note as the row had it last, and what this field wrote itself. A row that is still on its way must not bring old words
+  /// back into the field.
+  String? _seen;
+  final _wrote = <String>[];
   late final YourPlaces _yours = ref.read(yourPlaces);
 
   @override
@@ -39,8 +43,8 @@ class _MineCardState extends ConsumerState<MineCard> {
 
   void _write() {
     final t = _note.text.trim();
-    if (t == (_kept ?? '')) return;
-    _kept = t;
+    if (t == (_wrote.lastOrNull ?? _seen ?? '')) return;
+    _wrote.add(t);
     _yours.set(widget.spot, {'note': t}).ignore();
   }
 
@@ -63,9 +67,15 @@ class _MineCardState extends ConsumerState<MineCard> {
   @override
   Widget build(BuildContext context) {
     final mine = ref.watch(yourPlaceProvider(widget.spot)), note = mine?.note ?? '';
-    if (_kept != note && !(_keep?.isActive ?? false)) {
-      _kept = note;
-      if (_note.text.trim() != note) _note.text = note;
+    if (_seen != note && !(_keep?.isActive ?? false)) {
+      _seen = note;
+      if (!_wrote.contains(note)) {
+        // Changed somewhere else.
+        _wrote.clear();
+        if (_note.text.trim() != note) _note.text = note;
+      } else if (note == _wrote.last) {
+        _wrote.clear();
+      }
     }
     final phone = Platform.isAndroid || Platform.isIOS;
     return YfCard(

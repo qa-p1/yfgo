@@ -15,3 +15,5 @@
 - Each fact has its source and date behind one tap, and what is not known is said.
 - Gaps: entrances (place-9) are not in the world files. Sending by touch (together-7) is not built. Commons, Wikipedia, Panoramax and Mangrove
   were only asked through answers in `test/data/answers`.
+- Changes to one place wait for one another, so a note and a tap at the same moment both stay. A note is not put back to the old words while it is
+  being written down.
