@@ -756,3 +756,54 @@ fn lanes_towns_and_limits_come_out_of_the_planet() {
     let list = std::fs::read(out.join("limits.list")).unwrap();
     assert!(read_list(&list[..list.len() - 1]).is_err());
 }
+
+/// A run of `places::write` that has to end: before, it could wait for ever.
+fn write_in_time(name: &str, l: &[Place], broken: bool) -> yfgo_world::Result<u64> {
+    let work = folder(name);
+    let heap = Heap::new(&work.join("heap"), 1000)?;
+    heap.put('v', l)?;
+    let v = views(&work.join("qrank.csv.gz"));
+    let out = work.join("out");
+    if broken {
+        std::fs::create_dir_all(out.join("places.000"))?; // where a file should be
+    }
+    let (tell, told) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tell.send(places::write(&heap, &v, &out, 1 << 30, 0, 3).map_err(|e| e.to_string()));
+    });
+    told.recv_timeout(std::time::Duration::from_secs(60))
+        .expect("it hangs")
+        .map_err(|e| e.into())
+}
+
+#[test]
+fn a_place_on_the_edge_of_a_degree_does_not_stop_the_world() {
+    // Kept with seven figures after the point, the first one lies in the next degree.
+    let mut l = vec![];
+    for (i, at) in [
+        (10.5, -6.000_000_01),
+        (10.5, -5.5),
+        (11.000_000_01, -5.5),
+        (10.999_999_99, -5.5),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut p = Place::new(&format!("Edge {i}"), "shop", at);
+        p.id = 1 << 63 | i as u64;
+        l.push(p);
+    }
+    assert_eq!(write_in_time("edge", &l, false).unwrap(), 4);
+}
+
+#[test]
+fn a_disk_that_cannot_be_written_ends_the_run() {
+    let l: Vec<Place> = (0..60)
+        .map(|i| {
+            let mut p = Place::new(&format!("Shop {i}"), "shop", (i as f64 + 0.5, 10.5));
+            p.id = 1 << 63 | i as u64;
+            p
+        })
+        .collect();
+    assert!(write_in_time("full", &l, true).is_err());
+}

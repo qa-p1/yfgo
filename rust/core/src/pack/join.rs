@@ -255,8 +255,16 @@ pub fn same(a: &Key, b: &Key) -> bool {
 #[derive(Default)]
 pub struct Grid {
     squares: HashMap<(i32, i32), Vec<Quick>>,
+    /// The same by the whole name, for squares that are full.
+    named: HashMap<(i32, i32, u32), Vec<u32>>,
     keys: Vec<Key>,
 }
+
+/// Lists that know only the town put all of it on one point: hundreds of thousands of shops in the middle of a city. Of so many
+/// in one square, the later ones are found by their whole name only.
+const FULL: usize = 8000;
+/// So many neighbours are compared letter by letter, those with the most similar letters.
+const CLOSE: usize = 48;
 
 /// Enough of a key to see that most of the neighbours are other places. In the middle of a large city there are thousands.
 #[derive(Clone, Copy)]
@@ -303,9 +311,22 @@ impl Quick {
         if self.first == o.first || one(self.same.0, o.same.0) || one(self.same.1, o.same.1) {
             return true;
         }
+        self.most_alike(o) > ALIKE
+    }
+
+    fn most_alike(&self, o: &Quick) -> f32 {
         let long = |a: u16, b: u16| a.max(b) as usize;
-        at_most(self.letters.0, o.letters.0, long(self.long.0, o.long.0)) > ALIKE
-            || at_most(self.letters.1, o.letters.1, long(self.long.1, o.long.1)) > ALIKE
+        at_most(self.letters.0, o.letters.0, long(self.long.0, o.long.0)).max(at_most(
+            self.letters.1,
+            o.letters.1,
+            long(self.long.1, o.long.1),
+        ))
+    }
+
+    /// For the order when there are too many: one phone or website is worth more than any letters.
+    fn alike(&self, o: &Quick) -> f32 {
+        let one = |a: u32, b: u32| (a != 0 && a == b) as u8 as f32;
+        self.most_alike(o) + one(self.same.0, o.same.0) + one(self.same.1, o.same.1)
     }
 }
 
@@ -321,33 +342,43 @@ fn square(at: Point) -> (i32, i32) {
 
 impl Grid {
     pub fn put(&mut self, k: Key) -> usize {
-        let i = self.keys.len();
-        self.squares
-            .entry(square(k.at))
-            .or_default()
-            .push(Quick::of(&k, i as u32));
+        let (i, sq) = (self.keys.len(), square(k.at));
+        let l = self.squares.entry(sq).or_default();
+        if l.len() < FULL {
+            l.push(Quick::of(&k, i as u32));
+        }
+        self.named.entry((sq.0, sq.1, sum(&k.name))).or_default().push(i as u32);
         self.keys.push(k);
         i
     }
 
     /// The nearest one that is the same as this.
     pub fn same(&self, k: &Key) -> Option<usize> {
-        let mut best: Option<(f64, usize)> = None;
         let mine = Quick::of(k, 0);
         let wide = (0.0019 / k.at.1.to_radians().cos().max(0.01)) as f32;
+        let (mut near, mut name): (Vec<&Quick>, Vec<u32>) = (vec![], vec![]);
+        let full_name = sum(&k.name);
         for up in -1..=1 {
             let row = square((k.at.0, k.at.1 + up as f64 * SIDE));
             for x in row.0 - 1..=row.0 + 1 {
-                for q in self.squares.get(&(x, row.1)).into_iter().flatten() {
-                    if !mine.may_be(q, wide) {
-                        continue;
-                    }
-                    let o = &self.keys[q.i as usize];
-                    let d = metres(k.at, o.at);
-                    if best.is_none_or(|b| d < b.0) && same(k, o) {
-                        best = Some((d, q.i as usize));
-                    }
+                let l = self.squares.get(&(x, row.1)).map_or(&[][..], |l| l);
+                near.extend(l.iter().filter(|q| mine.may_be(q, wide)));
+                if l.len() >= FULL {
+                    let there = self.named.get(&(x, row.1, full_name));
+                    name.extend(there.into_iter().flatten().take(CLOSE));
                 }
+            }
+        }
+        if near.len() > CLOSE {
+            near.select_nth_unstable_by(CLOSE, |a, b| mine.alike(b).total_cmp(&mine.alike(a)));
+            near.truncate(CLOSE);
+        }
+        let mut best: Option<(f64, usize)> = None;
+        for i in near.iter().map(|q| q.i).chain(name) {
+            let o = &self.keys[i as usize];
+            let d = metres(k.at, o.at);
+            if best.is_none_or(|b| d < b.0) && same(k, o) {
+                best = Some((d, i as usize));
             }
         }
         best.map(|b| b.1)
@@ -443,5 +474,31 @@ mod tests {
                 all.push(k);
             }
         }
+    }
+
+    #[test]
+    fn a_heap_on_one_point_takes_no_hours() {
+        // As lists of whole countries have them: every shop of a town in its middle.
+        let (first, last) = (
+            ["casa", "taller", "tienda", "salon", "clinica", "bar"],
+            ["maria", "garcia", "lopez", "luna"],
+        );
+        let (mut dice, mut grid) = (Dice(7), Grid::default());
+        let start = std::time::Instant::now();
+        let mut n = 0;
+        for i in 0..30_000 {
+            let (a, b) = (first[dice.below(6) as usize], last[dice.below(4) as usize]);
+            let k = key(&format!("{a} {b} {i}"), "shop", (-99.13, 19.43), "", "");
+            if grid.same(&k).is_none() {
+                grid.put(k);
+                n += 1;
+            }
+        }
+        // The figures say that they are others.
+        assert_eq!(n, 30_000);
+        let late = key("Casa Maria 29999 Norte", "shop", (-99.13, 19.43), "", "");
+        grid.put(late.clone());
+        assert_eq!(grid.same(&late), Some(30_000), "the last one is found by its name");
+        assert!(start.elapsed().as_secs() < 120, "{:?}", start.elapsed());
     }
 }

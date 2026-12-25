@@ -38,7 +38,10 @@ impl Heap {
     pub fn put(&self, from: char, l: &[Place]) -> Result<()> {
         let mut parts: Parts = HashMap::new();
         for p in l {
-            let b = parts.entry((from, cell_of(p.at) / 16)).or_default();
+            // By the position as it is kept, with seven figures: one just beside a whole degree may move over it.
+            let kept = |v: f64| (v * 1e7).round() / 1e7;
+            let at = (kept(p.at.0), kept(p.at.1));
+            let b = parts.entry((from, cell_of(at) / 16)).or_default();
             p.write(p.kind.0 as u64, b);
         }
         let full = {
@@ -285,7 +288,13 @@ pub fn write(heap: &Heap, views: &Views, to: &Path, part: u64, made: i64, thread
                 if let Ok(r) = ready.lock() {
                     drop(turn.wait_while(r, |r| i > r.1 + threads * 2 && r.2.is_none()));
                 }
-                let made = work(d);
+                let start = std::time::Instant::now();
+                // A thread that ends without an answer would let the others wait for ever.
+                let made = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(d)))
+                    .unwrap_or_else(|_| Err(fail(&format!("degree {d} cannot be joined"))));
+                if start.elapsed().as_secs() > 60 {
+                    eprintln!("degree {d} took {} s", start.elapsed().as_secs());
+                }
                 if let Ok(mut r) = ready.lock() {
                     match made {
                         Ok(l) => {
@@ -299,33 +308,44 @@ pub fn write(heap: &Heap, views: &Views, to: &Path, part: u64, made: i64, thread
                 turn.notify_all();
             });
         }
-        for i in 0..degrees.len() {
-            let l = {
-                let r = ready.lock().map_err(|_| fail("a thread failed"))?;
-                let mut r = turn
-                    .wait_while(r, |r| !r.0.contains_key(&i) && r.2.is_none())
-                    .map_err(|_| fail("a thread failed"))?;
-                if let Some(e) = r.2.take() {
-                    r.2 = Some(fail("stopped"));
-                    next.store(degrees.len(), Ordering::Relaxed);
-                    turn.notify_all();
-                    return Err(e);
+        let written = (|| -> Result<()> {
+            for i in 0..degrees.len() {
+                let l = {
+                    let r = ready.lock().map_err(|_| fail("a thread failed"))?;
+                    let mut r = turn
+                        .wait_while(r, |r| !r.0.contains_key(&i) && r.2.is_none())
+                        .map_err(|_| fail("a thread failed"))?;
+                    if let Some(e) = r.2.take() {
+                        r.2 = Some(fail("stopped"));
+                        next.store(degrees.len(), Ordering::Relaxed);
+                        turn.notify_all();
+                        return Err(e);
+                    }
+                    r.1 = i;
+                    r.0.remove(&i).unwrap_or_default()
+                };
+                turn.notify_all();
+                for (cell, frame) in l.0 {
+                    w.put_packed(cell, &frame)?;
                 }
-                r.1 = i;
-                r.0.remove(&i).unwrap_or_default()
-            };
+                famous.extend(l.1);
+                count += l.2;
+                heap.forget(degrees[i]);
+                if i % 500 == 499 {
+                    eprintln!("{} of {} degrees, {count} places", i + 1, degrees.len());
+                }
+            }
+            Ok(())
+        })();
+        if written.is_err() {
+            // The threads wait for the writer. They have to hear that it is over, or this never ends.
+            next.store(degrees.len(), Ordering::Relaxed);
+            if let Ok(mut r) = ready.lock() {
+                r.2.get_or_insert(fail("stopped"));
+            }
             turn.notify_all();
-            for (cell, frame) in l.0 {
-                w.put_packed(cell, &frame)?;
-            }
-            famous.extend(l.1);
-            count += l.2;
-            heap.forget(degrees[i]);
-            if i % 500 == 499 {
-                eprintln!("{} of {} degrees, {count} places", i + 1, degrees.len());
-            }
         }
-        Ok(())
+        written
     })?;
     std::fs::write(to.join("places.list"), w.finish(made)?)?;
     let mut f = BufWriter::new(File::create(to.join("famous"))?);
