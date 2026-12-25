@@ -332,6 +332,14 @@ class _RecordPageState extends ConsumerState<RecordPage> with OnMap {
             value: ref.watch(setting(autoPause)),
             onChanged: (x) => ref.read(settingsProvider.notifier).put(autoPause, x),
           ),
+          if (off)
+            YfSwitchRow(
+              icon: Ph.batteryHigh,
+              title: w('Battery for days'),
+              detail: w('A place every 60 m instead of every second. Best with the screen off'),
+              value: ref.watch(setting(longRecord)),
+              onChanged: (x) => ref.read(settingsProvider.notifier).put(longRecord, x),
+            ),
         ]),
         if (off) const _Kept(),
       ],

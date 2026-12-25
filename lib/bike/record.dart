@@ -22,6 +22,9 @@ import 'sensors.dart';
 /// Whether it pauses when one stands.
 const autoPause = Setting('record.pause', true);
 
+/// Fewer places, so that one charge lasts for days.
+const longRecord = Setting('record.long', false);
+
 /// `bike` or `walk`, as the last time.
 const recordBy = Setting('record.by', 'bike');
 
@@ -173,7 +176,9 @@ class Record extends Notifier<RecordView> {
 
   void _run() {
     _stood = null;
-    ref.read(meProvider.notifier).need(this, Need.guide);
+    // For days on one charge: a place every now and then instead of one each second.
+    final long = ref.read(settingsProvider.notifier).get(longRecord);
+    ref.read(meProvider.notifier).need(this, long ? Need.quiet : Need.guide);
     ref.read(sensorsProvider.notifier).join();
     if (_get(recordBy) == 'walk') ref.read(stepLearnerProvider).start();
     _tell();

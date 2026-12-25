@@ -273,9 +273,8 @@ void main() {
     await settle(t);
     await t.tap(find.textContaining('Forget').first);
     await settle(t);
-    final left = await t.runAsync(
-      () => box.read(diaryDayProvider(dayOf(d1.millisecondsSinceEpoch ~/ 1000 + 43200)).future),
-    );
+    await settle(t, rounds: 20);
+    final left = box.read(diaryDayProvider(dayOf(d1.millisecondsSinceEpoch ~/ 1000 + 43200))).value;
     expect(
       left!.visits.any((v) => metresBetween((v.lon, v.lat), goFrom(delhi, 60, 1400)) < 100 && v.to - v.from > 1800),
       isFalse,

@@ -259,6 +259,45 @@ final _contours = MapLayer(
   },
 );
 
+/// How steep the ground is, for whoever goes into snow or off the path.
+final _slopes = MapLayer(
+  id: 'slopes',
+  title: 'Steep ground',
+  detail: 'From 20 degrees on. Avalanches break loose from 30',
+  icon: Ph.triangle,
+  words: 'slope avalanche angle steepness hiking ski mountain',
+  order: 41,
+  sources: {'slopes': pictures('slopes', deepest: 14, lowest: 9)},
+  layers: (_) => const [
+    {
+      'id': 'slopes',
+      'type': 'raster',
+      'source': 'slopes',
+      'below': 'buildings',
+      'paint': {'raster-opacity': 0.6, 'raster-resampling': 'nearest'},
+    },
+  ],
+  start: (ref, hands) {
+    MapTiles.give('slopes', (z, x, y, _) async {
+      final h = await ref.read(heightsProvider.future), client = ref.read(clientProvider);
+      try {
+        final d = z > 12 ? z - 12 : 0, a = (z - d, x >> d, y >> d);
+        final p = await h.missing(line: [middleOf(z, x, y)]);
+        if (p.isNotEmpty) {
+          final b = await loadHeight(client, a.$1, a.$2, a.$3, why: Why.layer);
+          if (b != null) await h.give(z: a.$1, x: a.$2, y: a.$3, picture: b);
+        }
+        final out = await h.slopes(z: z, x: x, y: y);
+        return out == null ? const NoPiece() : Piece(out);
+      } on Object catch (e) {
+        Log.say('slopes', '${e.runtimeType}');
+        return const LaterPiece();
+      }
+    });
+    return () => MapTiles.stop('slopes');
+  },
+);
+
 /// Dots for places of the index in the part of the map that is seen, again when it moved.
 MapLayer _dots({
   required String id,
@@ -353,6 +392,7 @@ MapLayer _dots({
 final worldLayers = <MapLayer>[
   _metro,
   _contours,
+  _slopes,
   _dots(
     id: 'wheels',
     title: 'Step free places',

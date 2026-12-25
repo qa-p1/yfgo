@@ -14,3 +14,11 @@
 - `make.rs` makes one closed solid of the ground and one of each building, standing 0.6 mm deep in it, as STL or 3MF.
 - The test counts that each edge has two sides, one in each direction, also for a real part of Delhi with 110,400 sides (2 ms) and
   for buildings whose lines cross. No printer and no slicer program has seen them yet.
+
+## The pages, 25 December 2026
+
+- `lib/outdoor/`: every peak you see (`/peaks`), water, huts and camps (`/huts`), the sea (`/sea`). Steep ground is a layer beside the height lines.
+- Seen from Kala Patthar with the real heights and the real places of the open map: Pumori, Lingtren and 30 more stand where they stand.
+- The skyline shows as soon as the ground is there, the names come after. The first look needs about 60 pieces of ground.
+- Tides are turned into high and low water by a curve through three hours. Open-Meteo says itself that it is not for steering a boat, and the page says so.
+- "Battery for days" asks the phone for a place every 60 m. How long a charge lasts then was not measured, no phone here.

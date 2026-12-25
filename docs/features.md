@@ -236,17 +236,17 @@ the "Only offline" switch on.
 
 ## outdoor: Outdoors
 
-- [ ] **outdoor-1 Trails.** Marked hiking, cycling and riding trails, with their signs. *How:* OpenStreetMap relations, drawn by our own style. Offline. In the prototype: `ask:trail`.
-- [ ] **outdoor-2 Record and follow.** Record a walk, or follow one, with a knock when you leave the path. *How:* Distance to the line, checked while you move. Offline. In the prototype: `tool:record`.
-- [ ] **outdoor-3 The way back.** One tap leads you back the way you came, even with no path on the map. *How:* Your own track, turned around. Offline. In the prototype: `tool:record`.
-- [ ] **outdoor-4 Panorama of peaks.** Hold up the phone and every summit gets its name. *How:* Height tiles and named peaks make the skyline on the device. Offline. In the prototype: `tool:point`.
-- [ ] **outdoor-5 Contours and slopes.** Height lines, steepness colours and avalanche angles. *How:* Made on the device from height tiles. Offline.
-- [ ] **outdoor-6 Water, huts and camps.** Springs, shelters, camp sites, toilets, fire places. *How:* Kinds in the index. Offline. In the prototype: `ask:water`.
-- [ ] **outdoor-7 Sea and lakes.** Sea marks, harbours, depth lines, tides and waves. *How:* OpenSeaMap, and marine forecast from Open-Meteo. Online.
-- [ ] **outdoor-8 Snow.** Slopes, lifts and cross country tracks, by difficulty. *How:* OpenStreetMap winter tags. Offline.
+- [x] **outdoor-1 Trails.** Marked hiking, cycling and riding trails, with their signs. *How:* OpenStreetMap relations, drawn by our own style. Offline. In the prototype: `ask:trail`.
+- [x] **outdoor-2 Record and follow.** Record a walk, or follow one, with a knock when you leave the path. *How:* Distance to the line, checked while you move. Offline. In the prototype: `tool:record`.
+- [x] **outdoor-3 The way back.** One tap leads you back the way you came, even with no path on the map. *How:* Your own track, turned around. Offline. In the prototype: `tool:record`.
+- [x] **outdoor-4 Panorama of peaks.** Hold up the phone and every summit gets its name. *How:* Height tiles and named peaks make the skyline on the device. Offline. In the prototype: `tool:point`.
+- [x] **outdoor-5 Contours and slopes.** Height lines, steepness colours and avalanche angles. *How:* Made on the device from height tiles. Offline.
+- [x] **outdoor-6 Water, huts and camps.** Springs, shelters, camp sites, toilets, fire places. *How:* Kinds in the index. Offline. In the prototype: `ask:water`.
+- [x] **outdoor-7 Sea and lakes.** Sea marks, harbours, depth lines, tides and waves. *How:* OpenSeaMap, and marine forecast from Open-Meteo. Online.
+- [x] **outdoor-8 Snow.** Slopes, lifts and cross country tracks, by difficulty. *How:* OpenStreetMap winter tags. Offline.
 - [ ] **outdoor-9 Barometer height.** Height from air pressure, steadier than GPS. *How:* The sensor of the phone, set right by the height of the map. Offline.
 - [x] **outdoor-10 SOS card.** Your place in every form a rescuer may ask for, in large letters, with a light and a whistle. *How:* No internet and no menu needed. Offline. In the prototype: `tool:sos`.
-- [ ] **outdoor-11 Battery for days.** A walking mode that lasts for days on one charge. *How:* Fewer fixes, dark screen, no radio. Offline. In the prototype: `sheet:net`.
+- [x] **outdoor-11 Battery for days.** A walking mode that lasts for days on one charge. *How:* Fewer fixes, dark screen, no radio. Offline. In the prototype: `sheet:net`.
 
 ## sky: Sky and air
 

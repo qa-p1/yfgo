@@ -161,7 +161,7 @@ Future<List<Looked>> _hills(WidgetRef ref, Point at, double heading, List<YfNear
         for (final p in there)
           YfPeak(
             id: p.place.id,
-            name: p.place.name,
+            name: Spot.of(p.place).title,
             lon: p.place.lon,
             lat: p.place.lat,
             height: _ele(p.place),
