@@ -224,7 +224,7 @@ class RegionMaker {
       await r.save();
       await made(r);
     }
-    if (await wish.file.exists()) await wish.file.delete();
+    await Folder.remove(wish.file);
     await tidy(r);
     return r;
   }

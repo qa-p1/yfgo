@@ -344,7 +344,7 @@ class Riding extends Notifier<RidingView?> {
     _told = '';
     ref.read(meProvider.notifier).done(this);
     Running.off(this);
-    if (_file.existsSync()) _file.delete().ignore();
+    Folder.remove(_file).ignore();
   }
 
   Future<void> stop() async {
@@ -386,7 +386,7 @@ class Riding extends Notifier<RidingView?> {
       final ride = r == null ? null : Ride.fromJson(r);
       final old = Clock.now().difference(_file.lastModifiedSync()).inMinutes;
       if ((ride != null && Clock.unix > ride.arrive + 1800) || old > 600) {
-        await _file.delete();
+        await Folder.remove(_file);
         return false;
       }
       if (ride != null) {

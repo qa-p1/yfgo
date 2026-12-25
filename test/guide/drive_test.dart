@@ -209,7 +209,7 @@ void main() {
     expect(v.going.to.title, 'India Gate');
     expect(v.now!.gone, closeTo(gone, 120));
     await tester.runAsync(() => box.read(guideProvider.notifier).stop());
-    expect(File('${Folder.root.path}/guide/going.json').existsSync(), isFalse);
+    await untilTrue(tester, () => !File('${Folder.root.path}/guide/going.json').existsSync());
   });
 
   testWidgets('on foot the phone knocks, and there is no speed', (tester) async {

@@ -183,7 +183,7 @@ class Downloads extends Notifier<List<Loading>> {
     final f = l.wish.folder;
     try {
       if (await File('${f.path}/region.json').exists()) {
-        if (await l.wish.file.exists()) await l.wish.file.delete();
+        await Folder.remove(l.wish.file);
         final r = ref.read(regionsProvider).where((r) => r.id == id).firstOrNull;
         if (r != null) await RegionMaker.tidy(r);
       } else if (await f.exists()) {
@@ -275,7 +275,7 @@ class Downloads extends Notifier<List<Loading>> {
       if (!why.stopped) Log.warn('offline', '${why.code} $e');
     } finally {
       beat.cancel();
-      _mark.delete().ignore();
+      Folder.remove(_mark).ignore();
       _now = null;
       _busy = false;
     }

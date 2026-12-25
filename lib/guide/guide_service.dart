@@ -389,7 +389,7 @@ class GuideNow extends Notifier<GuideView?> {
       ref.read(parkedProvider.notifier).here(ref.read(meProvider).at ?? v.going.to.at, byItself: true);
     }
     unawaited(Running.off(this));
-    unawaited(_forgetFiles());
+    _forgetFiles();
   }
 
   /// How long the streets really took, for the next times.
@@ -423,7 +423,7 @@ class GuideNow extends Notifier<GuideView?> {
     ref.read(aheadProvider).along(const []);
     unawaited(ref.read(voiceProvider).stop());
     await Running.off(this);
-    if (!keepFiles) await _forgetFiles();
+    if (!keepFiles) _forgetFiles();
   }
 
   /// Seconds until the next turn has to be said, for stories that want to be told in between.
@@ -475,9 +475,10 @@ class GuideNow extends Notifier<GuideView?> {
     unawaited(Folder.write(_stateFile, utf8.encode(_guide!.state())).catchError((Object e) => Log.warn('guide', e)));
   }
 
-  static Future<void> _forgetFiles() async {
+  /// All three at once and without waiting: what the next guidance writes comes after it.
+  static void _forgetFiles() {
     for (final f in [_file, _wayFile, _stateFile]) {
-      if (f.existsSync()) await f.delete().catchError((Object _) => f);
+      Folder.remove(f).ignore();
     }
   }
 
@@ -486,7 +487,7 @@ class GuideNow extends Notifier<GuideView?> {
     if (state != null || !_file.existsSync() || !_wayFile.existsSync() || !_stateFile.existsSync()) return false;
     try {
       if (Clock.now().difference(_stateFile.lastModifiedSync()).inMinutes > 60) {
-        await _forgetFiles();
+        _forgetFiles();
         return false;
       }
       final j = jsonDecode(await _file.readAsString()) as Map;
@@ -511,7 +512,7 @@ class GuideNow extends Notifier<GuideView?> {
       return true;
     } on Object catch (e) {
       Log.warn('guide', e);
-      await _forgetFiles();
+      _forgetFiles();
       return false;
     }
   }

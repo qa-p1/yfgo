@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/core/clock.dart';
 import 'package:yfgo/core/errors.dart';
+import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/net/asked.dart';
 import 'package:yfgo/core/net/client.dart';
 
@@ -138,7 +139,11 @@ void main() {
       await piece(n);
       await Future<void>.delayed(const Duration(milliseconds: 15));
     }
-    expect(d.listSync().length, 10);
+    bool ready() => d.listSync().where((f) => !f.path.endsWith('.new')).length == 10;
+    for (var i = 0; i < 100 && !ready(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(ready(), isTrue);
     await c.tidy(60000);
     expect(d.listSync().length, inInclusiveRange(3, 5));
     expect((await piece(9)).kept, isTrue, reason: 'the newest stays');
@@ -147,6 +152,22 @@ void main() {
     await c.get(page, why: Why.layer, keep: const Duration(days: 9));
     await Future<void>.delayed(const Duration(milliseconds: 50));
     expect((await c.get(page, why: Why.layer, keep: const Duration(days: 9))).kept, isFalse);
+  });
+
+  test('a file that is written many times at once is whole, and holds the last', () async {
+    final f = File('${d.path}/some/one.json');
+    await Future.wait([for (var i = 0; i < 40; i++) Folder.write(f, utf8.encode('$i' * 2000))]);
+    expect(await f.readAsString(), '39' * 2000);
+    expect(f.parent.listSync(), hasLength(1));
+    // Taken away while it is written: it does not come back.
+    for (var i = 0; i < 5; i++) {
+      Folder.write(f, utf8.encode('$i')).ignore();
+    }
+    await Folder.remove(f);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(f.parent.listSync(), isEmpty);
+    await Folder.write(f, utf8.encode('new'));
+    expect(await f.readAsString(), 'new');
   });
 
   test('a redirect that is not followed says where it leads', () async {
