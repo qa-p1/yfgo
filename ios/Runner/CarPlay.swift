@@ -1,6 +1,7 @@
 // The screen of the car on an iPhone. Apple gives the right for it only on request, so it is not in the usual build. With the
-// right: add `com.apple.developer.carplay-maps` to the entitlements, `YFGO_CARPLAY` to SWIFT_ACTIVE_COMPILATION_CONDITIONS, and build
-// with `--dart-define=YFGO_CARPLAY=true`, with UIApplicationSupportsMultipleScenes on. See `lib/guide/car_link.dart`: guidance stays there, and here is only what is shown.
+// right: add `com.apple.developer.carplay-maps` to the entitlements, `YFGO_CARPLAY` to SWIFT_ACTIVE_COMPILATION_CONDITIONS, set
+// UIApplicationSupportsMultipleScenes in Info.plist, and build with `--dart-define=YFGO_CARPLAY=true`. Guidance stays in
+// `lib/guide/car_link.dart`, and here is only what is shown.
 #if YFGO_CARPLAY
   import CarPlay
   import Flutter
