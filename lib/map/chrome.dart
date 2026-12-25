@@ -22,6 +22,9 @@ class MapChrome extends ConsumerWidget {
   /// What a page lays over the map and under its buttons: the second map of comparing.
   static final ValueNotifier<Widget?> under = ValueNotifier(null);
 
+  /// How fast you are, at the lower left. Guidance gives it.
+  static Widget? speed;
+
   const MapChrome({super.key, required this.at});
 
   /// The page that is open. Guidance has its own buttons.
@@ -61,7 +64,14 @@ class MapChrome extends ConsumerWidget {
               PositionedDirectional(
                 start: c.left + 12,
                 bottom: c.bottom + (wide ? 12 + safe.bottom : 8) + 32,
-                child: NoMapHere(hands: hands),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10,
+                  children: [
+                    ?speed,
+                    NoMapHere(hands: hands),
+                  ],
+                ),
               ),
             if (!own) ...[
               Positioned(

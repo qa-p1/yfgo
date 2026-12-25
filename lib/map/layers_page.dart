@@ -173,6 +173,12 @@ class LayersPage extends ConsumerWidget {
             detail: w('For when there is no internet'),
             onTap: () => context.push('/offline/save'),
           ),
+          toggle(
+            Ph.gauge,
+            w('My speed on the map'),
+            speedSetting,
+            w('While you ride, with the limit where it is known'),
+          ),
           toggle(Ph.arrowsVertical, w('Zoom at the right edge'), edgeSetting, w('Slide there with one thumb')),
         ]),
       ],

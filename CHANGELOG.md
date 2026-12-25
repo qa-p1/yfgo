@@ -7,6 +7,8 @@ What changed in yfgo, newest first.
 - The map, search, places, directions, guidance, walking, cycling, public transport, vehicles and offline maps.
 - Saved places, lists, reminders and all settings.
 - Trips: a plan by day, a day that fills itself, bookings read from a file, shared money, a packing list and what is good to know.
+- A tap or a hold on your own dot opens your place: share it, park here, save it, make it home or work, record your way, codes.
+- Your speed stands on the map while you ride, with the limit of the street where it is known.
 - The voice of directions is new: the natural voice speaks first and loads by itself on Wi-Fi, each turn is said early and once more right
   before it in few words, exits are counted ("take the second exit"), and nothing is said where the road simply goes on.
 - Villages, postcodes, chargers and the notes of travellers from three more open lists: GeoNames, Open Charge Map, Wikivoyage.

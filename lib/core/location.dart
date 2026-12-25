@@ -39,16 +39,24 @@ enum NoHere { none, notAsked, refused, refusedForGood, off, notHere }
 enum Need { rest, quiet, map, move, guide }
 
 class Me {
-  const Me({this.here, this.no = NoHere.notAsked, this.compass = -1});
+  const Me({this.here, this.no = NoHere.notAsked, this.compass = -1, this.compassOff = -1});
   final Here? here;
   final NoHere no;
 
   /// Where the phone points, in degrees, less than 0 when not known.
   final double compass;
 
+  /// How far the compass may be off, in degrees, less than 0 when not known. From 25 on it wants to be moved once.
+  final double compassOff;
+  bool get compassLost => compassOff >= 25;
+
   Point? get at => here?.at;
-  Me copy({Here? here, NoHere? no, double? compass}) =>
-      Me(here: here ?? this.here, no: no ?? this.no, compass: compass ?? this.compass);
+  Me copy({Here? here, NoHere? no, double? compass, double? compassOff}) => Me(
+    here: here ?? this.here,
+    no: no ?? this.no,
+    compass: compass ?? this.compass,
+    compassOff: compassOff ?? this.compassOff,
+  );
 }
 
 const _last = Setting<List<Object?>>('me.last', []);
@@ -231,6 +239,8 @@ class MeNow extends Notifier<Me> {
   void _turn(CompassEvent e) {
     final v = e.heading;
     if (v == null) return;
+    final off = e.accuracy ?? -1;
+    if ((off - state.compassOff).abs() >= 5) state = state.copy(compassOff: off);
     final old = state.compass;
     if (old < 0) {
       state = state.copy(compass: (v + 360) % 360);

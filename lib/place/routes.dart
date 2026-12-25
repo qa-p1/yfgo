@@ -5,6 +5,7 @@ import '../core/page.dart';
 import '../core/spot.dart';
 import '../map/ui/gone_page.dart';
 import 'cards.dart';
+import 'here_page.dart';
 import 'place_page.dart';
 import 'scan_page.dart';
 import 'share_page.dart';
@@ -18,6 +19,7 @@ const _nowhere = Spot(at: (0, 0));
 final placePart = PartOfApp(
   routes: [
     yfRoute('/place', (context, s) => PlacePage(spot: s.given<Spot>() ?? _nowhere)),
+    yfRoute('/here', (context, s) => const HerePage()),
     yfRoute('/place/share', (context, s) => SharePage(spot: s.given<Spot>() ?? _nowhere)),
     yfRoute(
       '/place/story',

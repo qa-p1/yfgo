@@ -38,6 +38,9 @@ const bordersSetting = Setting('map.borders', true);
 const terrainSetting = Setting('map.terrain', false);
 const eyesSetting = Setting('map.eyes', false);
 
+/// How fast you are while you move, on the map itself, without directions.
+const speedSetting = Setting('map.speed', true);
+
 /// A strip at the right edge zooms.
 const edgeSetting = Setting('map.edge', false);
 const _view = Setting<List<Object?>>('map.view', []);

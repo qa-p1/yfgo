@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/location.dart';
+import '../core/point.dart';
 import '../core/spot.dart';
 import 'hands.dart';
 import 'kinds.dart';
@@ -36,13 +39,28 @@ class _MapTapsState extends ConsumerState<MapTaps> {
   void _tap(MapTap t) {
     if (!mounted || widget.at.startsWith('/guide') || widget.at.startsWith('/car')) return;
     if (t.long) HapticFeedback.mediumImpact();
+    // Your own dot lies over everything else.
+    if (_onMe(t.at)) {
+      if (!t.long) HapticFeedback.selectionClick();
+      if (!widget.at.startsWith('/here')) context.push('/here');
+      return;
+    }
     final s = t.long ? Spot(at: t.at) : spotOf(t);
     if (s != null) context.push('/place', extra: s);
+  }
+
+  /// Whether a finger is on the sign that says where you are.
+  bool _onMe(Point at) {
+    final me = ref.read(meProvider).at, cam = ref.read(mapProvider).cam.value;
+    return me != null && cam != null && metresBetween(me, at) < 26 * metresAPixel(at.$2, cam.zoom);
   }
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
+
+/// How many metres one point of the screen covers.
+double metresAPixel(double lat, double zoom) => 78271.5 * math.cos(lat * math.pi / 180) / math.pow(2, zoom);
 
 /// The place under a finger, or null when there is only street and land.
 Spot? spotOf(MapTap t) {

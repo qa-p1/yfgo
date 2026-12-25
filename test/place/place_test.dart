@@ -8,10 +8,12 @@ import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:yfgo/core/bridge/api/search.dart';
 import 'package:yfgo/core/clock.dart';
 import 'package:yfgo/core/hours.dart';
+import 'package:yfgo/core/location.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/core/yours.dart';
+import 'package:yfgo/guide/parked.dart';
 import 'package:yfgo/map/hands.dart';
 import 'package:yfgo/map/ui/qr.dart';
 import 'package:yfgo/map/yf_map.dart';
@@ -262,6 +264,64 @@ void main() {
     await settle(t, rounds: 20);
     expect(find.text("Wenger's"), findsWidgets);
     expect(box.read(routerProvider).state.uri.path, '/place');
+  });
+
+  testWidgets('your own dot answers a tap and a hold, over everything else that is there', (t) async {
+    final box = await pumpApp(t, size: const Size(390, 2600), overrides: [FakeNet().override]);
+    final hands = box.read(mapProvider)..cam.value = const Cam(delhi, 16);
+    for (final long in [true, false]) {
+      hands.tapped(
+        MapTap(
+          (delhi.$1 + 0.0001, delhi.$2),
+          const Offset(10, 10),
+          long: long,
+          what: [
+            MapThing('places-of-interest', {'name': 'Cafe', 'kind': 'cafe'}, delhi),
+          ],
+        ),
+      );
+      await settle(t, rounds: 20);
+      expect(box.read(routerProvider).state.uri.path, '/here');
+      expect(find.text('You are here'), findsOneWidget);
+      expect(find.text('DIGIPIN'), findsOneWidget);
+      if (long) {
+        box.read(routerProvider).pop();
+        await settle(t);
+      }
+    }
+    await t.tap(find.text('I live here'));
+    await untilTrue(t, () => box.read(yourPlacesProvider).any((y) => y.role == 'home'));
+    await t.tap(find.text('I parked here'));
+    await settle(t, rounds: 20);
+    expect(box.read(parkedProvider)!.at, delhi);
+    expect(box.read(routerProvider).state.uri.path, '/parked');
+    // Far from the dot it is a pin as before.
+    hands.tapped(const MapTap((77.2185, 28.6288), Offset(100, 100), long: true));
+    await settle(t, rounds: 20);
+    expect(box.read(routerProvider).state.uri.path, '/place');
+  });
+
+  testWidgets('your speed is on the map while you ride, and only then', (t) async {
+    final box = await pumpApp(t, overrides: [FakeNet().override]);
+    Future<void> go(double speed, int i) async {
+      box
+          .read(meProvider.notifier)
+          .hear(
+            Here((delhi.$1 + i * 0.0002, delhi.$2), when: Clock.unix + i.toDouble(), off: 6, speed: speed, heading: 90),
+          );
+      await settle(t, rounds: 3);
+    }
+
+    await go(1.3, 1);
+    expect(find.text('km/h'), findsNothing, reason: 'on foot');
+    await go(10, 2);
+    await go(12.5, 3);
+    expect(find.text('45'), findsOneWidget);
+    expect(find.text('km/h'), findsOneWidget);
+    await go(0, 4);
+    await t.pump(const Duration(seconds: 31));
+    await settle(t, rounds: 3);
+    expect(find.text('km/h'), findsNothing);
   });
 
   testWidgets('offline everything opens and says what it lacks', (t) async {
