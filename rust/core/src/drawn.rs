@@ -156,7 +156,7 @@ mod tests {
             1,
             Kind::Line,
             &[vec![a, b]],
-            &vec![("kind", text("major_road")), ("kind_detail", text("primary"))],
+            &[("kind", text("major_road")), ("kind_detail", text("primary"))],
             at,
         );
         m.put(
@@ -164,16 +164,16 @@ mod tests {
             2,
             Kind::Line,
             &[vec![a, b]],
-            &vec![("kind", text("minor_road")), ("kind_detail", text("residential"))],
+            &[("kind", text("minor_road")), ("kind_detail", text("residential"))],
             at,
         );
-        m.put("roads", 3, Kind::Line, &[vec![a, b]], &vec![("kind", text("rail"))], at);
+        m.put("roads", 3, Kind::Line, &[vec![a, b]], &[("kind", text("rail"))], at);
         m.put(
             "water",
             4,
             Kind::Area,
             &[vec![a, (b.0, a.1), b]],
-            &vec![("kind", text("lake"))],
+            &[("kind", text("lake"))],
             at,
         );
         m.finish()
