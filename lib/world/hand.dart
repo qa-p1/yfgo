@@ -45,7 +45,8 @@ Future<LanGive> giveRegion(Region r, {String? host}) async =>
   } on Object {
     throw AppFailure('broken', w('This is no map of yfgo.'));
   }
-  return (r.cast<String, Object?>(), sizes);
+  final name = '${r['name'] ?? ''}'.replaceAll(RegExp(r'[\x00-\x1f]'), ' ').trim();
+  return ({...r.cast<String, Object?>(), 'name': name.length > 80 ? name.substring(0, 80) : name}, sizes);
 }
 
 /// Takes a region from a device beside this one. Everything is looked through before it is used.

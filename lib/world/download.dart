@@ -385,22 +385,28 @@ class Downloads extends Notifier<List<Loading>> {
     }
     final whole = await own(r), folder = Directory('${to.path}/${r.id}');
     await folder.create(recursive: true);
-    var done = 0;
-    for (final p in whole.parts.keys) {
-      final from = File(whole.file(p)), out = File('${folder.path}/${from.path.split('/').last}').openWrite();
-      try {
-        await out.addStream(
-          from.openRead().map((b) {
-            tell((done += b.length) / math.max(1, whole.size));
-            return b;
-          }),
-        );
-        await out.flush();
-      } finally {
-        await out.close();
+    try {
+      var done = 0;
+      for (final p in whole.parts.keys) {
+        final from = File(whole.file(p)), out = File('${folder.path}/${from.path.split('/').last}').openWrite();
+        try {
+          await out.addStream(
+            from.openRead().map((b) {
+              tell((done += b.length) / math.max(1, whole.size));
+              return b;
+            }),
+          );
+          await out.flush();
+        } finally {
+          await out.close();
+        }
       }
+      await Folder.write(File('${folder.path}/region.json'), utf8.encode(jsonEncode(whole.toJson())));
+    } on Object {
+      // The card is full or gone: the region stays where it is.
+      if (await folder.exists()) folder.delete(recursive: true).ignore();
+      rethrow;
     }
-    await Folder.write(File('${folder.path}/region.json'), utf8.encode(jsonEncode(whole.toJson())));
     await File('${whole.folder.path}/region.json').delete();
     await ref.read(regionsProvider.notifier).again();
     try {
