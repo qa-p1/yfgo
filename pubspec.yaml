@@ -30,7 +30,6 @@ dependencies:
   flutter_compass: 0.8.1
   flutter_foreground_task: 11.0.3
   home_widget: 0.11.0
-  live_activities: 2.6.1
   mobile_scanner: ^7.5.1
   google_mlkit_text_recognition: 1.0.3
   flutter_blue_plus: 2.3.17

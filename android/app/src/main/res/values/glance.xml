@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="glance_bg">#FFFFFFFF</color>
+    <color name="glance_raised">#FFEFF0F2</color>
+    <color name="glance_ink">#FF0B0C0E</color>
+    <color name="glance_soft">#FF5E646C</color>
+    <string name="glance_search">Search</string>
+    <string name="glance_now">Now</string>
+    <string name="glance_list">A list</string>
+    <string name="glance_map">Map</string>
+    <string name="glance_hint">Where to?</string>
+    <string name="glance_none">Open yfgo once</string>
+</resources>

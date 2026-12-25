@@ -54,6 +54,11 @@ Each has a limit, a time to keep answers, and a second choice.
   something. Notes work without an account.
 - **Fuel prices:** open lists of Germany (own key), France, Italy, Spain and Austria. Elsewhere the person's own price.
 - **Traffic:** TomTom, only with the person's own free key.
+- **More with an own free key,** read on 25 December 2026. **OpenWeather:** pictures of rain, clouds, wind and heat, 60 questions a minute, ODbL, credit on
+  the map. **World Air Quality Index Project:** measured air, only in apps that cost nothing, always with the names of who measures, nothing passed on.
+  **Windy webcams:** each picture links to its page, "Webcams provided by windy.com", and pictures live ten minutes. **Mapillary:** street photos, CC BY-SA.
+- **Not used, and why:** Google Places may not be shown on another map. Ola Maps may not be used in a product that competes with it. Foursquare asks money
+  for hours, photos and tips, and its free part is in our world files already. HERE wants a credit card.
 - **Natural voice and listening:** Supertonic 3 (OpenRAIL-M) and Whisper tiny (MIT), packed by sherpa-onnx, loaded from its releases only
   when wanted.
 - **Money:** Frankfurter, the rates of the European Central Bank. Keep a day.

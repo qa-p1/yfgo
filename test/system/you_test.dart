@@ -84,7 +84,7 @@ void main() {
   });
 
   testWidgets('leave no trace: nothing is written down until it is off, and the start page says so', (t) async {
-    final box = await pumpApp(t, overrides: [FakeNet().override], route: '/net');
+    final box = await pumpApp(t, size: const Size(390, 2400), overrides: [FakeNet().override], route: '/net');
     await until(t, find.text('Leave no trace'));
     await t.tap(find.text('Leave no trace'));
     await settle(t);
@@ -100,7 +100,10 @@ void main() {
     expect(before, 0);
     box.read(routerProvider).go('/');
     await until(t, find.text('Leaving no trace'));
-    await t.tap(find.byWidgetPredicate((x) => x is YfIconButton && x.label == 'Write down again'));
+    final again = find.byWidgetPredicate((x) => x is YfIconButton && x.label == 'Write down again');
+    await t.ensureVisible(again);
+    await settle(t);
+    await t.tap(again);
     await settle(t);
     expect(find.text('Leaving no trace'), findsNothing);
     await t.runAsync(() async {

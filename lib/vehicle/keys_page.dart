@@ -25,6 +25,25 @@ class _KeysPageState extends ConsumerState<KeysPage> {
       'More chargers, prices and what works',
       'https://openchargemap.org/site/loginprovider/beginlogin',
     ),
+    (
+      mapillaryKey,
+      'Mapillary',
+      'Street photos in many more streets, in India above all',
+      'https://www.mapillary.com/dashboard/developers',
+    ),
+    (
+      openWeatherKey,
+      'OpenWeather',
+      'Rain, clouds, wind and heat on the map, also where no radar is',
+      'https://home.openweathermap.org/users/sign_up',
+    ),
+    (
+      stationsKey,
+      'World Air Quality Index',
+      'The air as real stations measure it, on the map and in the weather',
+      'https://aqicn.org/data-platform/token/',
+    ),
+    (camerasKey, 'Windy', 'Cameras that show how it looks there now', 'https://api.windy.com/keys'),
     (tankerKey, 'Tankerkönig', 'Fuel prices in Germany', 'https://creativecommons.tankerkoenig.de/'),
   ];
   late final _texts = [

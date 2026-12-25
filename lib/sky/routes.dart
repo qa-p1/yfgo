@@ -1,3 +1,6 @@
+import 'cameras_page.dart';
+import 'keyed.dart';
+
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
@@ -13,8 +16,10 @@ import 'weather_page.dart';
 
 /// The pages, tools and settings of this folder.
 final skyPart = PartOfApp(
+  start: watchKeyedLayers,
   routes: [
     yfRoute('/weather', (context, s) => WeatherPage(spot: s.given<Spot>())),
+    yfRoute('/cameras', (context, s) => const CamerasPage()),
     yfRoute('/radar', (context, s) => const RadarPage()),
     yfRoute('/warnings', (context, s) => const WarningsPage()),
     yfRoute('/planes', (context, s) => const PlanesPage()),
@@ -24,6 +29,13 @@ final skyPart = PartOfApp(
   ],
   over: const [WeatherOnMap()],
   entries: const [
+    Entry(
+      'Cameras now',
+      Ph.videoCamera,
+      '/cameras',
+      words: 'webcam camera live view look windy beach mountain snow',
+      order: 43,
+    ),
     Entry(
       'Rain radar',
       Ph.cloudRain,

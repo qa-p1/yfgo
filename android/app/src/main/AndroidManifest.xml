@@ -135,6 +135,31 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
+        <!-- Widgets of the home screen. The app writes what they show, and they never go online. -->
+        <receiver android:name=".SearchGlance" android:exported="true" android:label="@string/glance_search">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_search"/>
+        </receiver>
+        <receiver android:name=".NowGlance" android:exported="true" android:label="@string/glance_now">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_now"/>
+        </receiver>
+        <receiver android:name=".ListGlance" android:exported="true" android:label="@string/glance_list">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_list"/>
+        </receiver>
+        <receiver android:name=".MapGlance" android:exported="true" android:label="@string/glance_map">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_map"/>
+        </receiver>
         <!-- The Bluetooth of the car went away: the place where it stands. Only for a car that the person chose. -->
         <receiver android:name=".CarGone" android:exported="true">
             <intent-filter>

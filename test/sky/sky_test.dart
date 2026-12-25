@@ -1,7 +1,10 @@
-import 'dart:convert';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yfgo/sky/keyed.dart';
+import 'package:yfgo/router.dart';
+import 'package:yfgo/core/settings.dart';
+import 'package:yfgo/map/layers/layer.dart';
+import 'package:yfgo/core/keys.dart';
 import 'package:yfgo/core/clock.dart';
 import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/map/hands.dart';
@@ -215,5 +218,81 @@ void main() {
         await t.pump(const Duration(seconds: 1));
       }
     }
+  });
+
+  test('what a station measures is read with who measures it, and nonsense is nothing', () {
+    final s = AirStation.read({
+      'status': 'ok',
+      'data': {
+        'aqi': 154,
+        'attributions': [
+          {'name': 'Central Board'},
+          {'name': 'WAQI'},
+          7,
+        ],
+        'city': {
+          'geo': [28.6, 77.2],
+          'name': 'Mandir Marg',
+          'url': 'https://aqicn.org/city/delhi',
+        },
+      },
+    })!;
+    expect((s.index, s.name, s.at, s.by), (154, 'Mandir Marg', (77.2, 28.6), ['Central Board', 'WAQI']));
+    for (final x in [
+      null,
+      7,
+      {'status': 'error', 'data': 'Invalid key'},
+      {
+        'status': 'ok',
+        'data': {'aqi': '-', 'city': <String, Object>{}},
+      },
+    ]) {
+      expect(AirStation.read(x), isNull);
+    }
+  });
+
+  test('cameras are read, and those that are off or have no picture are left out', () {
+    Map<String, Object?> cam(String title, {String status = 'active', Object? images}) => {
+      'title': title,
+      'webcamId': 7,
+      'status': status,
+      'lastUpdatedOn': '2026-12-25T10:00:00.000Z',
+      'images':
+          images ??
+          {
+            'current': {'preview': 'https://images-webcams.windy.com/7.jpg'},
+          },
+      'location': {'latitude': 32.2, 'longitude': 77.1, 'city': 'Manali'},
+    };
+    final l = SkyCamera.read({
+      'webcams': [cam('Mall Road'), cam('Off', status: 'inactive'), cam('No picture', images: <String, Object>{}), 3],
+    });
+    expect(l.single.title, 'Mall Road');
+    expect(l.single.page, contains('/webcams/7'));
+    expect(l.single.when, 1798192800);
+    expect(SkyCamera.read(null), isEmpty);
+  });
+
+  testWidgets('layers with a key are there as soon as the key is, and go with it', (t) async {
+    final box = await pumpApp(t, overrides: [FakeNet().override]);
+    bool has(String id) => MapLayers.all.value.any((l) => l.id == id);
+    final s = box.read(settingsProvider.notifier);
+    expect(has('owm-rain') || has('stations'), isFalse);
+    s
+      ..put(openWeatherKey, 'a')
+      ..put(stationsKey, 'b');
+    await settle(t);
+    expect(has('owm-rain') && has('owm-clouds') && has('stations'), isTrue);
+    s.forget(openWeatherKey);
+    await settle(t);
+    expect(has('owm-rain'), isFalse);
+    expect(has('stations'), isTrue);
+    s.forget(stationsKey);
+    await settle(t);
+    // Without a key the page of cameras leads to the keys.
+    box.read(routerProvider).push('/cameras');
+    await until(t, find.text('This needs a free key of Windy.'));
+    await t.tap(find.text('Add a key'));
+    await until(t, find.text('Mapillary'));
   });
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="glance_bg">#FF0B0C0E</color>
+    <color name="glance_raised">#FF1A1C1F</color>
+    <color name="glance_ink">#FFF3F4F6</color>
+    <color name="glance_soft">#FFA4AAB2</color>
+</resources>

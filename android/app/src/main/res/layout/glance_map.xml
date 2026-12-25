@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/frame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/glance_card"
+    android:clipToOutline="true">
+    <ImageView android:id="@+id/map" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@string/glance_map" android:scaleType="centerCrop"/>
+    <TextView android:id="@+id/none" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="@string/glance_none" android:textColor="@color/glance_soft" android:textSize="14sp"/>
+</FrameLayout>

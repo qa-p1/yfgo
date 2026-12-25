@@ -33,6 +33,9 @@ What changed in yfgo, newest first.
 - Fly along any route before you go, and hear about landmarks at turns anywhere, not only in saved maps.
 - "Leave no trace": searches, places, trips and the diary are not written down while it is on.
 - A scale shows on the map while you zoom.
+- More with free keys of your own: street photos of Mapillary, rain, clouds, wind and heat all over the world, the air as real stations measure it, and
+  cameras that show how it looks there now. Each key has its place under "Keys", with a link to get it.
+- Widgets for the home screen of Android: search, what matters now, a list, and a small map.
 - Nearest help, chargers and everything around you now work anywhere in the world without saving a map first.
 - Bring all your places from Google Maps with the ZIP of Google Takeout as it is, and from Organic Maps, OsmAnd and Maps.me. Lists, notes and stars
   come along. Google does not say where the places of its lists are, so yfgo works that out and looks for each one.

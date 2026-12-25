@@ -6,6 +6,7 @@ import 'directions/routes.dart';
 import 'fix/routes.dart';
 import 'fun/routes.dart';
 import 'guide/routes.dart';
+import 'home_screen.dart';
 import 'local/routes.dart';
 import 'make/routes.dart';
 import 'map/routes.dart';
@@ -50,4 +51,5 @@ final parts = <PartOfApp>[
   deskPart,
   systemPart,
   funPart,
+  homeScreenPart,
 ];

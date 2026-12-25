@@ -11,6 +11,7 @@ import '../core/bridge/api/sky.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/point.dart';
 import '../core/sheet/map_page.dart';
@@ -24,6 +25,7 @@ import '../map/looks/inks.dart';
 import '../map/looks/kind_colours.dart';
 import '../map/ui/place_row.dart';
 import '../map/yf_map.dart';
+import 'keyed.dart';
 
 /// The colour of the air by its index.
 Color airColour(double index) => colourOf(Inks.air[(index / 20).floor().clamp(0, Inks.air.length - 1)]);
@@ -107,6 +109,16 @@ class WeatherPage extends ConsumerWidget {
                     height: 14,
                     decoration: BoxDecoration(color: airColour(x), shape: BoxShape.circle),
                   ),
+                ),
+              if (ref.watch(stationProvider(at)).value case final s?)
+                YfRow(
+                  icon: Ph.gauge,
+                  title: w('{n} measured at {place}', {'n': s.index, 'place': s.name}),
+                  detail: w('Index of the USA, {way} away. By {who}', {
+                    'way': a.way(metresBetween(at, s.at)),
+                    'who': s.by.join(', '),
+                  }),
+                  onTap: s.page.isEmpty ? null : () => openOut(context, s.page),
                 ),
               if (now.wind case final x?)
                 YfRow(

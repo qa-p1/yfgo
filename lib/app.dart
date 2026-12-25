@@ -61,6 +61,7 @@ String? shortcut(String text) {
     'search' => '/search',
     'record' => '/record',
     'departures' => '/departures',
+    'diary' => '/diary',
     _ => null,
   };
 }

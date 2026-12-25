@@ -42,7 +42,7 @@ Newest versions that were checked on 24 December 2026. Licences are free for an 
 - **App:** flutter_riverpod 3.5.0, go_router 18.2.1, drift 2.36.0, flutter_rust_bridge 2.13.0, audio_session 0.2.4, app_links
   7.2.2, share_plus 13.3.1, file_picker 13.6.3
 - **Phone:** geolocator 14.2.0, sensors_plus 7.1.1, flutter_compass 0.8.1, flutter_foreground_task 11.0.3, home_widget 0.11.0,
-  live_activities 2.6.1, mobile_scanner 7.5.1, google_mlkit_text_recognition 1.0.3 (phones only), flutter_blue_plus 2.3.17, health
+  mobile_scanner 7.5.1, google_mlkit_text_recognition 1.0.3 (phones only), flutter_blue_plus 2.3.17, health
   14.0.0
 - **Voice:** flutter_tts 4.2.5 for the system's voice, sherpa_onnx 2.0.4 for the natural ones and for listening
 - **Rust:** pmtiles 0.28.1, fast-mvt 0.8.1, opening-hours 2.1.6, digipin 0.0.5, gtfs-structures 0.52.1, raptor 0.2.0, memmap2, zstd,

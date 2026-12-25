@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/keys.dart';
 import '../core/errors.dart';
 import '../core/net/client.dart';
 import '../core/settings.dart';
@@ -16,9 +17,6 @@ import '../map/hands.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
 import '../map/yf_map.dart';
-
-/// The person's own key for Mapillary. Without one only Panoramax is asked.
-const mapillaryKey = Setting('keys.mapillary', '');
 
 /// One photo of a street.
 class StreetPhoto {

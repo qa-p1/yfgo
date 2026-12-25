@@ -543,6 +543,45 @@
   "atOnce": 4
  },
  {
+  "name": "OpenWeather",
+  "hosts": [
+   "tile.openweathermap.org"
+  ],
+  "what": "Rain, clouds, wind and heat on the map, with your key",
+  "licence": "ODbL",
+  "link": "https://openweathermap.org",
+  "credit": "OpenWeather",
+  "gap": 250,
+  "atOnce": 4
+ },
+ {
+  "name": "World Air Quality Index Project",
+  "hosts": [
+   "api.waqi.info",
+   "tiles.waqi.info"
+  ],
+  "what": "Air measured at stations, with your key",
+  "licence": "Free where nothing is paid, with the names of who measures",
+  "link": "https://waqi.info",
+  "credit": "World Air Quality Index Project",
+  "gap": 60,
+  "atOnce": 6
+ },
+ {
+  "name": "Windy webcams",
+  "hosts": [
+   "api.windy.com",
+   "images-webcams.windy.com",
+   "imgproxy.windy.com"
+  ],
+  "what": "Cameras near a place, with your key",
+  "licence": "Shown with a link to each camera",
+  "link": "https://www.windy.com/webcams",
+  "credit": "Webcams provided by windy.com",
+  "gap": 100,
+  "atOnce": 4
+ },
+ {
   "name": "Frankfurter",
   "hosts": [
    "api.frankfurter.dev",
