@@ -654,13 +654,18 @@ impl Index {
             far.retain(|c| c.exact && c.hot.known >= 0.5);
         }
         let exact_here = near.iter().any(|(c, _)| c.exact);
-        let words = |c: &Cand| c.why.words * 0.5 + c.hot.known;
+        // Exactly the name of a known place comes before a more famous one that only sounds like it: Tokyo and Togo.
+        let meant = |c: &Cand| c.exact && c.hot.known >= 0.5;
+        let words = |c: &Cand| c.why.words * 0.5 + c.hot.known + meant(c) as u8 as f32;
         far.sort_by(|a, b| words(b).total_cmp(&words(a)).then(a.metres.total_cmp(&b.metres)));
         let mut far = self.chains(far, &|_| true, ask.most.min(12));
         // Far away leads only with exactly its name, among the most known on earth, and when nothing here has that name.
-        // Or when there is nothing here at all.
+        // A name that is only known does so when what is here merely looks like it. Or when there is nothing here at all.
+        let alike_here = near.iter().any(|(c, _)| c.why.words > 0.9);
         let leads = far.first().is_some_and(|(c, _)| {
-            c.exact && c.hot.known >= FAMOUS && !exact_here || near.is_empty() && c.why.words >= 0.9
+            c.exact && c.hot.known >= FAMOUS && !exact_here
+                || meant(c) && !alike_here
+                || near.is_empty() && c.why.words >= 0.9
         });
         let lead = leads.then(|| far.remove(0));
         answer.lead = lead.and_then(|c| self.hit(c));

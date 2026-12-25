@@ -18,9 +18,11 @@
 - One field for places, streets, house numbers, kinds, coordinates, links, own names, settings and tools. Answers of the index first, Photon
   below them, never above. Around me, filters, along the way, nearest help, a drawn circle, pictures, voice, links, `/near/:kind`, `/pick`.
 - `test/data/searches.json`: 310 searches in ten cities (`test/data/cities`, cut from the world files), all cities in one index. 302 of 310
-  have the right place among the first three, and no other city leads. Median 20 ms, 95 of 100 under 50 ms on the test machine. The test
+  have the right place among the first three, and no other city leads. Median 17 to 20 ms, 95 of 100 under 50 ms on the test machine. The test
   fails under 97 percent. The set was written by hand from the names that are in the data.
 - Short forms are written out in `search/rank.rs` (`hbf`, `stn`, `rly`, `sbi`).
+- A known place with exactly the name typed comes before a more famous one that only sounds alike (Tokyo and Togo, Sydney and Sudan), and leads
+  from anywhere. Tested on the small world inside the app with eleven cities from three places.
 - Whisper tiny understood two English recordings on Linux. A microphone was not tried.
 - Gaps: phone numbers in a picture are not looked up. Text in Devanagari in a picture needs a second ML Kit package. Pictures cannot be read on
   Windows and Linux.

@@ -177,7 +177,7 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
 - The small world inside the app is the map to zoom 5 (15.1 MB) and 21,000 places (10.6 MB). Zoom 6 alone would be 45 MB.
 - Real regions with places, from this machine: Delhi 5 km 12.6 MB in 9 s, Berlin 5 km 46.3 MB in 15 s.
 
-| Region | Map | Places | Said before |
+| Region | Map | Places | By the formula (worked out by hand) |
 |---|--:|--:|--:|
 | Delhi, 5 km | 4.0 MB | 5.7 MB | 5.8 MB |
 | Berlin, 5 km | 16.2 MB | 21.7 MB | 23.4 MB |
