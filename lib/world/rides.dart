@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/bridge/api/route.dart';
+import '../core/bridge/api/search.dart';
 import '../core/bridge/api/transit.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
@@ -111,6 +112,70 @@ class RidePart {
   /// What the operator says about it: works, a lift that does not run.
   final List<String> news;
 
+  Map<String, Object?> toJson() => {
+    'by': by.name,
+    'leave': leave,
+    'arrive': arrive,
+    'planLeave': planLeave,
+    'planArrive': planArrive,
+    'live': live,
+    'metres': metres,
+    'line': packLine(line),
+    if (vehicle case final v?)
+      'vehicle': {'line': v.line, 'long': v.long, 'colour': v.colour, 'class': v.class_.name, 'agency': v.agency},
+    'sign': sign,
+    'stops': [for (final s in stops) s.toJson()],
+    'about': about,
+    'last': last,
+    'door': door,
+  };
+  factory RidePart.fromJson(Map j) {
+    final v = j['vehicle'] as Map?;
+    return RidePart(
+      by: YfBy.values.byName(j['by'] as String),
+      leave: j['leave'] as int,
+      arrive: j['arrive'] as int,
+      planLeave: j['planLeave'] as int,
+      planArrive: j['planArrive'] as int,
+      live: j['live'] == true,
+      metres: (j['metres'] as num).toDouble(),
+      line: unpackLine(j['line'] as String),
+      vehicle: v == null
+          ? null
+          : YfRideVehicle(
+              line: v['line'] as String,
+              long: v['long'] as String,
+              colour: v['colour'] as int?,
+              class_: YfClass.values.byName(v['class'] as String),
+              agency: v['agency'] as String,
+            ),
+      sign: j['sign'] as String,
+      stops: [for (final s in j['stops'] as List) RideStop.fromJson(s as Map)],
+      about: j['about'] as int,
+      last: j['last'] == true,
+      door: j['door'] as String,
+    );
+  }
+
+  RidePart withDoor(String d) => RidePart(
+    by: by,
+    leave: leave,
+    arrive: arrive,
+    planLeave: planLeave,
+    planArrive: planArrive,
+    live: live,
+    metres: metres,
+    line: line,
+    vehicle: vehicle,
+    sign: sign,
+    stops: stops,
+    about: about,
+    last: last,
+    door: d,
+    cancelled: cancelled,
+    news: news,
+  );
+
   bool get rides => vehicle != null;
   int get late => live && planLeave > 0 ? leave - planLeave : 0;
 }
@@ -165,6 +230,27 @@ class Ride {
           ],
         ),
     ],
+  );
+
+  Map<String, Object?> toJson() => {
+    'parts': [for (final p in parts) p.toJson()],
+    'leave': leave,
+    'arrive': arrive,
+    'changes': changes,
+    'walk': walkMetres,
+    'price': price,
+    'currency': currency,
+    'from': from,
+  };
+  factory Ride.fromJson(Map j) => Ride(
+    parts: [for (final p in j['parts'] as List) RidePart.fromJson(p as Map)],
+    leave: j['leave'] as int,
+    arrive: j['arrive'] as int,
+    changes: j['changes'] as int,
+    walkMetres: (j['walk'] as num).toDouble(),
+    price: (j['price'] as num?)?.toDouble(),
+    currency: j['currency'] as String,
+    from: j['from'] as String,
   );
 
   final List<RidePart> parts;
@@ -351,7 +437,7 @@ class RideFinder {
     try {
       final l = roads == null ? await times.plan(ask: q) : await times.planOn(ask: q, roads: roads, stop: stop);
       final fares = await Fares.open();
-      return [for (final r in l) fares.price(Ride.of(r))];
+      return [for (final r in l) await doors(fares.price(Ride.of(r)), a.from, a.to)];
     } on YfError catch (e) {
       throw AppFailure.of(e);
     }
@@ -403,8 +489,62 @@ class RideFinder {
         .get(planUri(a), why: Why.transit, keep: const Duration(seconds: 45), limit: const Duration(seconds: 15));
     if (r.status == 404 || r.status == 400) return const [];
     if (r.status != 200) throw AppFailure('net', w('Transitous does not answer now. Try again in a moment.'));
-    return sorted(readPlan(r.json), a.care);
+    return sorted([for (final x in readPlan(r.json)) await doors(x, a.from, a.to)], a.care);
   }
+
+  /// The entrance and the exit that are nearest to where the person comes from and goes to, by the gates of the saved map. A
+  /// gate that somebody named already stays.
+  Future<Ride> doors(Ride r, Point from, Point to) async {
+    final index = (await ref.read(engineProvider.future)).index;
+    if (index == null || r.rides.isEmpty) return r;
+    final parts = [...r.parts];
+    Future<void> door(int i, RideStop at, Point toward) async {
+      if (i < 0 || i >= parts.length || parts[i].rides || parts[i].door.isNotEmpty) return;
+      final l = await index.near(
+        lon: at.at.$1,
+        lat: at.at.$2,
+        only: const YfFilter(flags: [], open: false, kinds: ['metro_gate']),
+        within: 350,
+        most: 24,
+        when: Clock.unix,
+      );
+      YfPlace? best;
+      var least = double.infinity;
+      for (final n in l) {
+        if (n.place.name.isEmpty) continue;
+        final d = metresBetween((n.place.lon, n.place.lat), toward);
+        if (d < least) {
+          least = d;
+          best = n.place;
+        }
+      }
+      if (best == null) return;
+      final name = gateName(best.name);
+      parts[i] = parts[i].withDoor(best.flags.contains('wheelchair') ? w('{gate} (no steps)', {'gate': name}) : name);
+    }
+
+    final first = parts.indexWhere((p) => p.rides), last = parts.lastIndexWhere((p) => p.rides);
+    await door(first - 1, parts[first].stops.first, from);
+    await door(last + 1, parts[last].stops.last, to);
+    return Ride(
+      parts: parts,
+      leave: r.leave,
+      arrive: r.arrive,
+      changes: r.changes,
+      walkMetres: r.walkMetres,
+      price: r.price,
+      currency: r.currency,
+      from: r.from,
+    );
+  }
+
+  /// "Rajiv Chowk Metro Gate No 6" is 6, and an exit without a number keeps its name.
+  static String gateName(String name) =>
+      RegExp(
+        r'(?:gate|exit|entrance|entry|ausgang|sortie|salida)\s*(?:no\.?|number|#)?\s*([A-Z]?\d+[A-Z]?)\b',
+        caseSensitive: false,
+      ).firstMatch(name)?[1] ??
+      name;
 
   /// The best first, by what the person cares for.
   static List<Ride> sorted(List<Ride> l, YfCare care) {

@@ -52,3 +52,19 @@ pages and the garage are not in it.
 - **Where:** `route/order.rs`. Exact up to 12 stops that may move, above that a search with swaps and kicks.
 - **Tests:** against every possible order on 24 sets with held stops; 25 stops on 20 sets with a known best order, all within 3 percent;
   three sets of 16 against the exact answer. All of them together take under 2 s in a test build.
+
+## G6: Next place
+
+- **Where:** `lib/core/next.dart` (the guess, no widgets), `lib/directions/next_card.dart` (chip, card and `/go`), `android/.../xml/shortcuts.xml`,
+  `ios/Runner/Shortcuts.swift`.
+- **The guess** looks at the trips of the last weeks at the same hour and kind of day, and at how near one already is. A card needs a
+  habit. The chip needs only that home is known. With nothing known the chip asks for home.
+- **The card** stands first on the start page: "Home in 9 min", when one is there, and how often it was so before. The X puts it away for
+  twelve hours, and "Never this place" forgets the trips to that place and never guesses it again.
+- **Your roads (drive-15):** guidance writes the time of each street by hour and kind of day, and every search for a way uses it. The
+  code is `Learn.learnStreets` and `Learn.streets`, tested in `test/guide`.
+- **Shortcuts:** a long press on the Android icon has home, the car, what leaves near, and search. On the iPhone five App Intents (from
+  iOS 16) for Siri and the Shortcuts app. All of them open `yfgo://home`, `work`, `parked`, `departures`, `record` or `search`.
+- **Tests:** `test/core/next_test.dart` 5, `test/directions/next_test.dart` 4, `test/core/opened_test.dart`.
+- **Gaps:** the names of the shortcuts are English only. Neither the shortcuts nor Siri were tried on a device, see
+  `docs/device-tests.md`.

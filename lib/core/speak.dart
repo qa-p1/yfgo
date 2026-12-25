@@ -24,6 +24,9 @@ abstract final class Speak {
   /// A short tick from a side: -1 is left, 1 is right.
   static Future<void> Function(double side)? tick;
 
+  /// Something loud and short: the wake before a stop.
+  static Future<void> Function()? ring;
+
   /// Says something with the chosen voice, else with the one of the system.
   static Future<void> tell(String text) => (chosen ?? say)(text);
 

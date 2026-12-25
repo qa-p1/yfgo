@@ -76,7 +76,7 @@ class Traffic {
     return live == null ? null : (free == null ? s!['trafficDelayInSeconds'] as num? ?? 0 : live - free).toDouble();
   }
 
-  /// The colours of the streets, as pictures for the map.
-  static String tiles(String key) =>
-      'https://api.tomtom.com/traffic/map/4/tile/flow/relative0-dark/{z}/{x}/{y}.png?key=$key';
+  /// The colours of the streets, as a picture for a piece of the map.
+  static Uri tile(String key, int z, int x, int y) =>
+      Uri.https('api.tomtom.com', '/traffic/map/4/tile/flow/relative0/$z/$x/$y.png', {'key': key});
 }

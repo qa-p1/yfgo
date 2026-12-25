@@ -19,3 +19,18 @@ What was done for metro, bus and train on the Rust side. Transitous, live times 
 - **Written by hand** and not with `gtfs-structures` and `raptor`: no new dependency, and the file can be read piece by piece.
 - **What GTFS does not have:** which vehicles are air conditioned, and at which end of the platform the exit is. The page must not
   claim either. The nearest entrance by number is there where a city publishes entrances.
+
+## T1 and T2: Pages, the ride and the wake, 25 December 2026
+
+- **Where:** `lib/transit/`, `lib/world/rides.dart`. Pages `/ride`, `/wake`, `/departures`, `/metro`, `/tickets`.
+- **The ride** (`lib/transit/progress.dart`): time carries it, each good position puts it right. In 200 played rides with tunnels, delays of up to
+  four minutes, slow trains and bad positions it woke at least 33 s before the stop and never late, for one, two and three minutes. A line
+  without exact minutes, or one that starts in a tunnel, needs a tap on "I am on it". The ride is on the disk, and goes on after the app
+  was killed. The system also has a notice for the same moment, in case it puts yfgo to sleep.
+- **Without a timetable** the wake goes by distance only, and the page says that this does not work in a tunnel.
+- **The test region has a timetable now** (`test/region/delhi/times.yft`, made by `tool/test_times.py`): real stations and order, no real
+  minutes. Every line says "every 5 min".
+- **Exits:** the nearest gate by its number, from the timetable or from the gates on the saved map. At which end of the platform it is and
+  which vehicles are air conditioned is in no open source, so neither is claimed.
+- **Tickets:** a QR code by its text, every other code as a picture. They come up in the ride for the station and the day.
+- **Tests:** `test/transit` 16 passed. Not tried on a phone: the notice with the screen off, scanning.

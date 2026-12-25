@@ -18,6 +18,7 @@ import 'directions.dart';
 import 'directions_page.dart';
 import 'fare_page.dart';
 import 'files_page.dart';
+import 'next_card.dart';
 import 'stops_view.dart';
 import 'trip.dart';
 import 'way_page.dart';
@@ -29,6 +30,10 @@ final directionsPart = PartOfApp(
     yfRoute('/directions', (context, state) {
       final ask = state.extra;
       return ask is DirectionsAsk ? DirectionsPage(ask: ask) : const AskTarget();
+    }),
+    yfRoute('/go', (context, state) {
+      final q = state.uri.queryParameters;
+      return GoPage(role: q['to'] == 'work' ? 'work' : 'home', start: q['start'] == '1');
     }),
     yfRoute('/directions/way', (context, state) {
       final x = state.extra;

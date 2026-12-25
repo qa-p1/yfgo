@@ -15,7 +15,10 @@ import 'core/settings.dart';
 import 'core/ui/colours.dart';
 import 'core/words/words.dart';
 import 'guide/guide_service.dart';
+import 'directions/next_card.dart';
 import 'guide/home.dart';
+import 'transit/ride_page.dart';
+import 'transit/riding.dart';
 import 'walk/guide_page.dart';
 import 'home_page.dart';
 import 'map/kinds.dart';
@@ -41,8 +44,8 @@ String? shortcut(String text) {
   final u = Uri.tryParse(text.trim());
   if (u == null || !u.isScheme('yfgo')) return null;
   return switch (u.host) {
-    'home' => '/go?to=home',
-    'work' => '/go?to=work',
+    'home' => '/go?to=home&start=1',
+    'work' => '/go?to=work&start=1',
     'parked' => '/parked',
     'search' => '/search',
     'record' => '/record',
@@ -54,7 +57,8 @@ String? shortcut(String text) {
 /// What the providers of the app start with. Tests add theirs.
 final appOverrides = [
   partsProvider.overrideWithValue(parts),
-  homeCards.overrideWith((ref) => const [GuideRuns(), TalesRun(), RecordRuns()]),
+  nextChip.overrideWith(nextChipOf),
+  homeCards.overrideWith((ref) => const [NextCard(), GuideRuns(), TalesRun(), RecordRuns(), RideRuns()]),
 ];
 
 class YfgoApp extends ConsumerStatefulWidget {
@@ -73,6 +77,11 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
         p.start?.call(ref);
       }
       Opened.listen(_opened);
+      // It rings for a stop: the page with "I am awake" comes to the top.
+      ref.listenManual(ridingProvider.select((v) => v?.ringing ?? ''), (_, stop) {
+        final router = ref.read(routerProvider);
+        if (stop.isNotEmpty && mounted && router.state.uri.path != '/ride') router.push('/ride');
+      });
       // A guidance that ran when the app was killed goes on by itself.
       ref.read(guideProvider.notifier).goOn().then((on) {
         if (on && mounted) ref.read(routerProvider).push('/guide');

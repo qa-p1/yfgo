@@ -251,13 +251,17 @@ class Db extends GeneratedDatabase {
   }
 
   /// Truly gone: from the table, the undo list and the file itself. For the diary and "forget".
-  Future<void> forget(Table t, {String? id}) async {
-    if (id == null) {
+  Future<void> forget(Table t, {String? id, Iterable<String>? ids}) async {
+    final some = [?id, ...?ids];
+    if (id == null && ids == null) {
       await customUpdate('DELETE FROM ${t.name}');
       await customUpdate("DELETE FROM undo WHERE json_extract(body, '\$.table') = ?", variables: [Variable(t.name)]);
     } else {
-      await customUpdate('DELETE FROM ${t.name} WHERE id = ?', variables: [Variable(id)]);
-      await customUpdate("DELETE FROM undo WHERE json_extract(body, '\$.id') = ?", variables: [Variable(id)]);
+      if (some.isEmpty) return;
+      final list = [Variable(jsonEncode(some))];
+      const any = '(SELECT value FROM json_each(?))';
+      await customUpdate('DELETE FROM ${t.name} WHERE id IN $any', variables: list);
+      await customUpdate("DELETE FROM undo WHERE json_extract(body, '\$.id') IN $any", variables: list);
     }
     await customStatement('PRAGMA wal_checkpoint(TRUNCATE)');
     await customStatement('VACUUM');

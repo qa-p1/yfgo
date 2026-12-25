@@ -18,7 +18,7 @@ void main() {
   test('pictures, links and shortcuts', () {
     expect(const Opened(path: '/x', name: 'IMG_1.JPG').isPicture, isTrue);
     expect(const Opened(path: '/x', name: 'ride.gpx').isPicture, isFalse);
-    expect(shortcut('yfgo://home'), '/go?to=home');
+    expect(shortcut('yfgo://home'), '/go?to=home&start=1');
     expect(shortcut('geo:1,2'), isNull);
     expect(shortcut('https://maps.google.com/?q=1,2'), isNull);
   });

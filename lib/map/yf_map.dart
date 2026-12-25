@@ -74,7 +74,8 @@ class SunDown extends Notifier<bool> {
 
 /// The look a style is made from now.
 Look lookNow(WidgetRef ref, bool dark) {
-  final name = ref.watch(setting(lookSetting)), chosen = ref.watch(hourProvider);
+  final page = ref.watch(pageLook), name = page.isEmpty ? ref.watch(setting(lookSetting)) : page;
+  final chosen = ref.watch(hourProvider);
   if (ref.watch(setting(nightByItself)) &&
       (chosen == null ? dark || ref.watch(sunDownProvider) : !chosen) &&
       const {'Calm', 'Bright', 'Paper', 'Metro'}.contains(name))
@@ -84,6 +85,17 @@ Look lookNow(WidgetRef ref, bool dark) {
     if (o.isNotEmpty) return Look.fromJson(o);
   }
   return Look.of(name);
+}
+
+/// The look that a page wants while it is on top, such as the one for the map of the metro. Empty: the one of the person.
+final pageLook = NotifierProvider<PageLook, String>(PageLook.new);
+
+class PageLook extends Notifier<String> {
+  @override
+  String build() => '';
+  void set(String look) {
+    if (ref.mounted) state = look;
+  }
 }
 
 /// A page that wants the dark map whatever the theme is: the screen for the car.
