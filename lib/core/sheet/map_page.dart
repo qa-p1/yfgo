@@ -1,3 +1,4 @@
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
@@ -68,7 +69,8 @@ class MapPageState extends State<MapPage> with SingleTickerProviderStateMixin {
     final top = ModalRoute.isCurrentOf(context) ?? true;
     if (top && !_top) {
       final before = Covered.now.value.bottom, calm = MediaQuery.disableAnimationsOf(context);
-      if (!_side && before > 0) sheet.comeFrom(before);
+      // A small window over this page took nothing from it: the sheet is where it was.
+      if (!_side && before > 0 && !Covered.isOf(this)) sheet.comeFrom(before);
       calm ? _come.value = 1 : _come.forward(from: 0);
     }
     _top = top;
@@ -86,6 +88,11 @@ class MapPageState extends State<MapPage> with SingleTickerProviderStateMixin {
 
   void _tell() {
     if (!mounted) return;
+    // The sheet may be moved while pages are drawn, as when a small window over it closes. Then it is said right after.
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _tell());
+      return;
+    }
     final bars = Bars.of(context);
     Covered.set(
       this,

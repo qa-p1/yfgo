@@ -156,7 +156,7 @@ VoidCallback giveFrom(
     final u = at(z, x, y);
     if (u == null) return const NoPiece();
     try {
-      final a = await client.get(u, why: Why.layer, keep: keep);
+      final a = await client.get(u, why: Why.layer, keep: keep, cancelled: cancelled);
       return switch (a.status) {
         200 => Piece(a.bytes),
         204 || 400 || 403 || 404 => const NoPiece(),

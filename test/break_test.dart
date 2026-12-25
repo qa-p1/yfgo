@@ -1,3 +1,6 @@
+@Tags(['break'])
+library;
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -293,8 +296,11 @@ void main() {
         }
         where = 'the end';
         await step('close', () => t.pumpWidget(const SizedBox()));
-        await t.pump(const Duration(seconds: 40));
-        await settle(t, rounds: 3);
+        // What still waits for a slow server ends too, one question after the other.
+        for (var i = 0; i < 8; i++) {
+          await t.pump(const Duration(seconds: 30));
+          await settle(t, rounds: 2);
+        }
       }, fault);
       FlutterError.onError = old;
       if (wrong.isNotEmpty) fail('${wrong.length} faults with BREAK=$seed:\n\n${wrong.values.join('\n\n')}');

@@ -2,7 +2,11 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yf_kit/yf_kit.dart';
+import 'package:yfgo/core/sheet/covered.dart';
+import 'package:yfgo/core/sheet/map_page.dart';
 import 'package:yfgo/core/sheet/map_sheet.dart';
+import 'package:yfgo/core/ui/colours.dart';
 
 const bar = 64.0;
 
@@ -229,5 +233,51 @@ void main() {
     }
     await t.pumpAndSettle();
     whole(t);
+  });
+
+  testWidgets('a window over a sheet that still moves comes and goes', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final c = MapSheetController();
+    addTearDown(c.dispose);
+    late BuildContext page;
+    await t.pumpWidget(
+      MaterialApp(
+        theme: yfTheme(coloursOf('').$1),
+        home: Stack(
+          children: [
+            ValueListenableBuilder(
+              valueListenable: Covered.now,
+              builder: (_, e, _) => SizedBox(height: e.bottom),
+            ),
+            Builder(
+              builder: (context) {
+                page = context;
+                return MapPage(
+                  controller: c,
+                  head: const SizedBox(height: 60, child: Text('Head')),
+                  children: [for (var i = 0; i < 30; i++) SizedBox(height: 50, child: Text('row $i'))],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    // Many lengths: a height that was counted there and back differs in its last digit only for some of them.
+    for (var i = 0; i < 60; i++) {
+      final by = (i.isEven ? -1 : 1) * (150 + i * 7.3);
+      await t.flingFrom(t.getCenter(find.text('Head')), Offset(0, by), 1500);
+      await t.pump(Duration(milliseconds: 20 + i));
+      showDialog<void>(context: page, builder: (_) => const Text('Window')).ignore();
+      await t.pump(const Duration(milliseconds: 20));
+      Navigator.of(page).pop();
+      await t.pump(const Duration(milliseconds: 20));
+      expect(t.takeException(), isNull, reason: '$by');
+      await t.pumpAndSettle();
+      expect(Covered.now.value.bottom, closeTo(c.height.value, 0.1));
+    }
   });
 }

@@ -68,6 +68,7 @@ class _WalkGuidePageState extends ConsumerState<WalkGuidePage> with OnMap {
         if (!mounted) return;
         if (l.isNotEmpty) setState(() => _tales = l.take(want).toList());
       }
+      if (!mounted) return;
       final all = l.take(want).toList();
       if (chosen != null || all.isEmpty) {
         if (!mounted) return;
@@ -77,17 +78,14 @@ class _WalkGuidePageState extends ConsumerState<WalkGuidePage> with OnMap {
         });
         return redraw();
       }
+      final finder = ref.read(wayFinderProvider), roads = ref.read(engineProvider.future).then((e) => e.roads);
       final (way, order) = await _latest((stop) async {
         final points = [me, for (final t in all) t.spot.at];
-        final order = await _order(points, stop);
-        final way =
-            (await ref
-                    .read(wayFinderProvider)
-                    .find(
-                      WayAsk(stops: [for (final i in order) points[i], me], by: YfBy.walk, wish: YfWish.quiet, most: 1),
-                      stop,
-                    ))
-                .first;
+        final order = await _order(roads, points, stop);
+        final way = (await finder.find(
+          WayAsk(stops: [for (final i in order) points[i], me], by: YfBy.walk, wish: YfWish.quiet, most: 1),
+          stop,
+        )).first;
         return (way, order);
       });
       if (!mounted) return;
@@ -114,9 +112,9 @@ class _WalkGuidePageState extends ConsumerState<WalkGuidePage> with OnMap {
     return [for (final (_, t) in seen.values.toList()..sort((a, b) => a.$1.compareTo(b.$1))) t];
   }
 
-  Future<List<int>> _order(List<Point> l, YfStop stop) async {
+  Future<List<int>> _order(Future<YfRoads?> engine, List<Point> l, YfStop stop) async {
     try {
-      final roads = (await ref.read(engineProvider.future)).roads;
+      final roads = await engine;
       if (roads != null) {
         return await roads.order(
           stops: l,

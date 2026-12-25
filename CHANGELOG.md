@@ -11,6 +11,7 @@ What changed in yfgo, newest first.
 - Pages turn into each other, and the map stays smooth while a sheet moves.
 - Places know more: opening hours from the companies themselves, and more shops, doctors, hotels and offices, from two more open lists.
 - The air on the map is one smooth picture at every zoom, with a scale that says what the colours mean.
+- Layers such as trails and railways fill the whole screen soon after you zoom out, the metro is seen from far too, and an old map shows no shops of today.
 - The start page, pulled up, shows what is good near you and where you were last.
 - Steadier: a double tap keeps one thing, leaving a page early never loses what you did, and bad connections are said in plain words.
 - Not there yet: diary, sharing, outdoors, sky, tools and languages. See `HANDOFF.md`.

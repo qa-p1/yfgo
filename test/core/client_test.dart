@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -57,6 +58,73 @@ void main() {
     expect((two.asked.value.single.host, two.asked.value.single.times), ('a.b', 3));
     await two.get(u, why: Why.map);
     expect(two.asked.value.single.times, 4);
+  });
+
+  test('what nobody wants any more leaves the row, and what is seen comes at once', () async {
+    final net = FakeNet({'a.b/': 'x'})..wait = const Duration(milliseconds: 200), c = net.client(d);
+    final left = Completer<void>();
+    Future<Answer> piece(int n, [Future<void>? gone]) =>
+        c.get(Uri.parse('https://a.b/$n'), why: Why.layer, keep: const Duration(days: 1), cancelled: gone);
+    final old = [for (var n = 0; n < 60; n++) piece(n, left.future).then((_) => 1, onError: (_) => 0)];
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    final watch = Stopwatch()..start();
+    left.complete();
+    await Future.wait([for (var n = 100; n < 106; n++) piece(n)]);
+    // In a row of six at once, the sixty would have taken two seconds.
+    expect(watch.elapsedMilliseconds, lessThan(1200));
+    expect(await Future.wait(old), everyElement(0));
+    expect(net.asked.where((a) => int.parse(a.uri.pathSegments.last) < 60).length, lessThanOrEqualTo(6));
+    // No place in the row was lost.
+    await Future.wait([for (var n = 200; n < 230; n++) piece(n)]).timeout(const Duration(seconds: 5));
+  });
+
+  test('one that gives up does not take it from the others', () async {
+    final net = FakeNet({'a.b/': 'x'})..wait = const Duration(milliseconds: 100), c = net.client(d);
+    final gone = Completer<void>();
+    Future<Answer> ask([Future<void>? stop]) =>
+        c.get(u, why: Why.layer, keep: const Duration(days: 1), cancelled: stop);
+    final one = ask(gone.future), two = ask(Completer<void>().future), three = ask();
+    unawaited(expectLater(one, throwsA(isA<AppFailure>().having((e) => e.code, 'code', 'stopped'))));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    gone.complete();
+    expect([(await two).text, (await three).text], ['x', 'x']);
+    expect(net.asked.length, 1);
+    // All gave up, and somebody comes back: it is asked anew.
+    final last = Completer<void>();
+    final v = Uri.parse('https://a.b/v');
+    final four = c.get(v, why: Why.layer, keep: const Duration(days: 1), cancelled: last.future);
+    unawaited(expectLater(four, throwsA(isA<AppFailure>())));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    last.complete();
+    await Future<void>.delayed(Duration.zero);
+    expect((await c.get(v, why: Why.layer, keep: const Duration(days: 1))).text, 'x');
+  });
+
+  test('a server that wants a long pause is said at once, and a short one is waited for', () async {
+    var n = 0;
+    final net = FakeNet({
+      'a.b/long': (FakeAsk _) => (503, <int>[], {'retry-after': '90'}),
+      'b.b/short': (FakeAsk _) => n++ == 0 ? (503, <int>[], {'retry-after': '1'}) : 'x',
+    });
+    final c = net.client(d);
+    expect((await c.get(Uri.parse('https://a.b/long'), why: Why.map)).status, 503);
+    final watch = Stopwatch()..start();
+    await expectLater(
+      c.get(Uri.parse('https://a.b/long'), why: Why.map),
+      throwsA(isA<AppFailure>().having((e) => e.code, 'code', 'busy')),
+    );
+    expect(watch.elapsedMilliseconds, lessThan(500));
+    final v = Uri.parse('https://b.b/short');
+    await c.get(v, why: Why.map);
+    expect((await c.get(v, why: Why.map)).text, 'x');
+    // Who leaves while it waits does not keep the place.
+    n = 0;
+    await c.get(v, why: Why.map);
+    final gone = Completer<void>(), left = c.get(v, why: Why.map, cancelled: gone.future);
+    unawaited(expectLater(left, throwsA(isA<AppFailure>().having((e) => e.code, 'code', 'stopped'))));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    gone.complete();
+    expect((await c.get(v, why: Why.map).timeout(const Duration(seconds: 3))).text, 'x');
   });
 
   test('a redirect that is not followed says where it leads', () async {

@@ -63,7 +63,7 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
     try {
       final r = await FilePicker.pickFiles(type: FileType.image);
       final p = r.firstOrNull?.path;
-      if (p != null) await _read(p);
+      if (p != null && mounted) await _read(p);
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     }

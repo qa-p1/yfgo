@@ -16,6 +16,7 @@ import '../core/sheet/covered.dart';
 import '../core/ui/colours.dart';
 import '../core/words/words.dart';
 import 'hands.dart';
+import 'layers/layer.dart' show layersProvider;
 import 'looks/kind_colours.dart';
 import 'looks/look.dart';
 import 'me.dart';
@@ -241,6 +242,7 @@ class _YfMapState extends ConsumerState<YfMap> {
       houses: ref.watch(setting(housesSetting)),
       borders: ref.watch(setting(bordersSetting)),
       terrain: ref.watch(setting(terrainSetting)),
+      old: ref.watch(layersProvider).contains('old'),
       hide: ref.watch(setting(hideSetting)),
       colourBlind: ref.watch(setting(eyesSetting)),
     );

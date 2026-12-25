@@ -34,21 +34,26 @@ final picturesProvider = Provider<void>((ref) {
   }
 
   final heights = open(Part.heights), satellite = open(Part.satellite), client = ref.watch(clientProvider);
-  MapTiles.give('heights', (z, x, y, _) async {
+  MapTiles.give('heights', (z, x, y, cancelled) async {
     final own = await (await heights)?.get_(z: z, x: x, y: y);
     if (own != null) return Piece(own);
     try {
-      final b = await loadHeight(client, z, x, y);
+      final b = await loadHeight(client, z, x, y, cancelled: cancelled);
       return b == null ? const NoPiece() : Piece(Uint8List.fromList(b));
     } on Object {
       return const LaterPiece();
     }
   });
-  MapTiles.give('satellite', (z, x, y, _) async {
+  MapTiles.give('satellite', (z, x, y, cancelled) async {
     final own = await (await satellite)?.get_(z: z, x: x, y: y);
     if (own != null) return Piece(own);
     try {
-      final a = await client.get(satelliteAddress(z, x, y), why: Why.layer, keep: const Duration(days: 90));
+      final a = await client.get(
+        satelliteAddress(z, x, y),
+        why: Why.layer,
+        keep: const Duration(days: 90),
+        cancelled: cancelled,
+      );
       return a.status == 200 ? Piece(a.bytes) : const NoPiece();
     } on Object {
       return const LaterPiece();
@@ -63,7 +68,18 @@ final _metro = MapLayer(
   icon: Ph.trainSimple,
   words: 'subway tram train lines network',
   order: 10,
+  credit: 'OpenRailwayMap',
+  sources: {'metro-far': pictures('metro-far', deepest: 13, lowest: 8)},
   layers: (_) => [
+    // The pieces of the map know a metro line only from close by. Further out it comes from here, when there is internet.
+    {
+      'id': 'metro-far',
+      'type': 'raster',
+      'source': 'metro-far',
+      'below': 'metro-edge',
+      'maxzoom': 14,
+      'paint': {'raster-opacity': 0.9},
+    },
     {
       'id': 'metro-tracks',
       'type': 'line',
@@ -121,6 +137,11 @@ final _metro = MapLayer(
     },
   ],
   start: (ref, hands) {
+    final far = giveFrom(
+      ref.read(clientProvider),
+      'metro-far',
+      (z, x, y) => Uri.parse('https://a.tiles.openrailwaymap.org/standard/$z/$x/$y.png'),
+    );
     final sub = ref.listen(timesProvider, (_, t) async {
       final times = t.value;
       if (times == null) return hands.put('metro', collection(const []));
@@ -147,6 +168,7 @@ final _metro = MapLayer(
       }
     }, fireImmediately: true);
     return () {
+      far();
       sub.close();
       hands.put('metro', collection(const []));
     };

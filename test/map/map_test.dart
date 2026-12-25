@@ -82,6 +82,20 @@ void main() {
         colourBlind: eyes,
       );
 
+  test('an old map has none of the shops of today, and keeps every layer that others lie under', () {
+    List<Map<String, Object?>> of(bool old) =>
+        ((jsonDecode(mapStyle(StyleWish(look: Look.calm, accent: '#111111', old: old))) as Map)['layers'] as List)
+            .cast<Map<String, Object?>>();
+    final now = of(false), then = of(true);
+    expect(then.map((l) => l['id']), now.map((l) => l['id']));
+    bool seen(List<Map<String, Object?>> l, String id) =>
+        (l.firstWhere((x) => x['id'] == id)['layout'] as Map?)?['visibility'] != 'none';
+    for (final id in ['shops', 'known', 'places-of-interest', 'road-names']) {
+      expect((seen(now, id), seen(then, id)), (true, false), reason: id);
+    }
+    expect(seen(then, 'area-names'), isTrue);
+  });
+
   test('all looks are styles that the engine takes, also with every wish on', () {
     for (final l in Look.all) {
       for (final names in Names.values) {
@@ -151,7 +165,8 @@ void main() {
           expect(() => ml.StyleLayer.fromJson({...x}..remove('below')), returnsNormally, reason: '${l.id} ${x['id']}');
         }
       }
-      if (l.credit.isNotEmpty) expect(l.online, isTrue, reason: '${l.id} comes from somebody else');
+      // The metro has the tracks of the saved map too: only its far view comes from somebody else.
+      if (l.credit.isNotEmpty) expect(l.online, l.id != 'metro', reason: '${l.id} comes from somebody else');
     }
     expect(
       ids,

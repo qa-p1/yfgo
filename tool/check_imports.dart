@@ -62,14 +62,26 @@ final _waits = RegExp(
 );
 final _uses = RegExp(r'\bref\.(read|watch|listen|invalidate|refresh)|\bsetState\('), _wait = RegExp(r'\bawait\b');
 
+final _helpers = RegExp(
+  r'\n  (?:[A-Z][\w<>?, ]*|void|bool|int|double) (\w+)\([^\n]*\) (?:async )?(?:\{\n(.*?)\n  \}|=>(.*?);)\n',
+  dotAll: true,
+);
+
 List<String> leftTooEarly(String path, String text) {
   if (!text.contains('ConsumerState')) return const [];
   final out = <String>[];
+  // Helpers of the page that use it at once: calling one after a wait is the same.
+  final own = {
+    for (final m in _helpers.allMatches(text))
+      if (m[1] != 'initState' && m[1] != 'dispose' && m[1] != 'build')
+        if (_uses.hasMatch((m[2] ?? m[3]!).split('mounted').first)) m[1]!,
+  };
+  final calls = own.isEmpty ? null : RegExp('(?<![.\\w])(?:${own.join('|')})\\(');
   for (final m in _waits.allMatches(text)) {
     var waited = false;
     for (final (i, l) in m[2]!.split('\n').indexed) {
       final looks = l.contains('mounted');
-      if (waited && !looks && _uses.hasMatch(l)) {
+      if (waited && !looks && (_uses.hasMatch(l) || (calls?.hasMatch(l) ?? false))) {
         final line = '\n'.allMatches(text.substring(0, m.end - m[2]!.length - 5)).length + 1 + i;
         out.add('$path:$line uses the page after a wait. Look at `mounted`, or take what is needed before.');
         break;

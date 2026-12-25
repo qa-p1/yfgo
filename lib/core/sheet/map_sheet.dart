@@ -7,6 +7,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/gestures.dart' show Drag;
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Where the sheet rests. [low] ends exactly after [MapSheet.head], so nothing is ever cut in half.
@@ -178,6 +179,11 @@ class _MapSheetState extends State<MapSheet> with SingleTickerProviderStateMixin
   }
 
   void _cancel() {
+    // A gesture ends too when what it belongs to leaves the tree, and that is in the middle of drawing.
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _cancel() : null);
+      return;
+    }
     _listHold?.cancel();
     // Only a sheet that was caught goes on. A button in it may have sent the sheet somewhere in this very tap.
     if (_held && !_pulling) _rest(0);

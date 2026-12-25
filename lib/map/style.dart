@@ -27,6 +27,7 @@ class StyleWish {
     this.borders = true,
     this.hide = const [],
     this.terrain = false,
+    this.old = false,
     this.colourBlind = false,
   });
   final Look look;
@@ -41,6 +42,9 @@ class StyleWish {
   final String local;
   final bool three, cycle, metro, houses, borders, terrain, colourBlind;
 
+  /// A map of another year lies over it: the shops and stops of today were not there.
+  final bool old;
+
   /// Groups of places that are switched off.
   final List<String> hide;
 
@@ -49,7 +53,7 @@ class StyleWish {
   @override
   int get hashCode => _all.hashCode;
   String get _all =>
-      '${look.name}|${look.land}|${look.road}|$accent|$words|$names|$language|$local|$three|$cycle|$metro|$houses|$borders|$terrain|$colourBlind|$hide';
+      '${look.name}|${look.land}|${look.road}|$accent|$words|$names|$language|$local|$three|$cycle|$metro|$houses|$borders|$terrain|$old|$colourBlind|$hide';
 }
 
 /// The overlays that pages draw on, by name. They are in every style, so what a page put there is still there after the look
@@ -1172,6 +1176,11 @@ String mapStyle(
       'paint': text(c.text, 2),
     },
   ];
+  if (s.old) {
+    for (final l in all) {
+      if (_today.contains(l['id'])) l['layout'] = {...?l['layout'] as Map?, 'visibility': 'none'};
+    }
+  }
   for (final l in layers) {
     final below = l['below'], add = {...l}..remove('below');
     final i = below == null ? -1 : all.indexWhere((x) => x['id'] == below);
@@ -1236,6 +1245,9 @@ String mapStyle(
 }
 
 /// Each name of OpenStreetMap once, with the first kind that has it.
+/// What is there today, and may not have been in another year.
+const _today = {'shops', 'known', 'places-of-interest', 'road-names', 'houses'};
+
 Iterable<(Kind, Object)> _once(List<Kind> kinds) sync* {
   final seen = <String>{};
   for (final k in kinds) {

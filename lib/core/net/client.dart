@@ -118,7 +118,7 @@ class YfClient {
   final Map<String, int> _next = {};
   final Map<String, int> _open = {};
   final Map<String, List<Completer<void>>> _waiting = {};
-  final Map<String, Future<Answer>> _same = {};
+  final Map<String, _Shared> _same = {};
   final Set<HttpClientRequest> _running = {};
 
   /// Answers that were saved with a region: looked at before anybody is asked, also when "Only offline" is on.
@@ -142,19 +142,53 @@ class YfClient {
     if (keep == null || !follow) return _ask('GET', uri, why, range, headers, null, limit, cancelled, follow);
     if (shelf != null && range == null) {
       return shelf!(uri).then((b) {
-        if (b == null) return _once(uri, why, range, keep, headers, limit);
+        if (b == null) return _once(uri, why, range, keep, headers, limit, cancelled);
         _note(uri.host, why, 0, true);
         return Answer(200, b, kept: true);
       });
     }
-    return _once(uri, why, range, keep, headers, limit);
+    return _once(uri, why, range, keep, headers, limit, cancelled);
   }
 
-  Future<Answer> _once(Uri uri, Why why, Range? range, Duration keep, Map<String, String> headers, Duration limit) {
+  /// The same address is asked once for all who want it now. It is given up when nobody of them wants it any more.
+  Future<Answer> _once(
+    Uri uri,
+    Why why,
+    Range? range,
+    Duration keep,
+    Map<String, String> headers,
+    Duration limit,
+    Future<void>? cancelled,
+  ) {
     final name = '$uri|${range?.from}-${range?.to}';
-    return _same[name] ??= _kept(name, uri, why, range, keep, headers, limit).whenComplete(() {
-      _same.remove(name); // in a block: given back, it would wait for itself
+    var one = _same[name];
+    if (one == null) {
+      final mine = one = _Shared();
+      _same[name] = mine;
+      mine.answer = _kept(name, uri, why, range, keep, headers, limit, mine.nobody.future).whenComplete(() {
+        if (identical(_same[name], mine)) _same.remove(name);
+      });
+    }
+    final all = one..wanted += 1;
+    if (cancelled == null) return all.answer;
+    final gone = Completer<Answer>();
+    cancelled.then((_) {
+      all.wanted--;
+      if (!gone.isCompleted) gone.completeError(AppFailure('stopped', w('Stopped.')));
+      if (all.wanted > 0 || all.nobody.isCompleted) return;
+      // Whoever wants it from now on asks anew.
+      if (identical(_same[name], all)) _same.remove(name);
+      all.nobody.complete();
     });
+    all.answer.then(
+      (a) {
+        if (!gone.isCompleted) gone.complete(a);
+      },
+      onError: (Object e, StackTrace t) {
+        if (!gone.isCompleted) gone.completeError(e, t);
+      },
+    );
+    return gone.future;
   }
 
   /// Sends something. Never kept, never sent twice.
@@ -175,6 +209,7 @@ class YfClient {
     Duration keep,
     Map<String, String> headers,
     Duration limit,
+    Future<void> cancelled,
   ) async {
     final f = File('${(_folder ?? Folder.folder('kept')).path}/${_hash(name)}');
     Answer? old;
@@ -202,7 +237,7 @@ class YfClient {
     }
     final Answer a;
     try {
-      a = await _ask('GET', uri, why, range, headers, null, limit, null);
+      a = await _ask('GET', uri, why, range, headers, null, limit, cancelled);
     } on Object {
       if (old != null) return old;
       rethrow;
@@ -236,7 +271,7 @@ class YfClient {
       _note(host, why, b.length, false);
       return Answer(200, b, from: Clock.unix);
     }
-    await _turn(host);
+    await _turn(host, cancelled, limit);
     HttpClientRequest? request;
     try {
       if (offline()) throw OnlyOffline();
@@ -304,23 +339,54 @@ class YfClient {
   static bool _local(String host) => host == 'localhost' || host == '127.0.0.1' || host == '::1';
   static int get _now => DateTime.now().millisecondsSinceEpoch;
 
-  /// Waits until this host may be asked again.
-  Future<void> _turn(String host) async {
+  /// Waits until this host may be asked again. What nobody wants any more leaves the row, and the next one moves up.
+  Future<void> _turn(String host, Future<void>? cancelled, Duration limit) async {
     final s = Sources.of(host);
+    var gone = false;
+    Completer<void>? waits;
+    cancelled?.then((_) {
+      gone = true;
+      if (_waiting[host]?.remove(waits) ?? false) waits!.complete();
+    });
     while ((_open[host] ?? 0) >= s.atOnce) {
-      final c = Completer<void>();
-      (_waiting[host] ??= []).add(c);
+      final c = waits = Completer<void>();
+      final row = _waiting[host] ??= [];
+      row.add(c);
       await c.future;
+      if (gone) break;
     }
-    _open[host] = (_open[host] ?? 0) + 1;
+    if (gone) {
+      // It may have been its turn just now.
+      if ((_open[host] ?? 0) < s.atOnce) _wake(host);
+      throw AppFailure('stopped', w('Stopped.'));
+    }
     final at = _next[host] ?? 0, now = _now;
     final start = at > now ? at : now;
+    if (start - now > limit.inMilliseconds) {
+      _wake(host);
+      throw AppFailure('busy', w('The service is busy. Try again in a minute.'));
+    }
+    _open[host] = (_open[host] ?? 0) + 1;
     _next[host] = start + s.gap.inMilliseconds;
-    if (start > now) await Future<void>.delayed(Duration(milliseconds: start - now));
+    if (start == now) return;
+    final c = Completer<void>();
+    final t = Timer(Duration(milliseconds: start - now), c.complete);
+    cancelled?.then((_) {
+      t.cancel();
+      if (!c.isCompleted) c.complete();
+    });
+    await c.future;
+    if (!gone) return;
+    _done(host);
+    throw AppFailure('stopped', w('Stopped.'));
   }
 
   void _done(String host) {
     _open[host] = (_open[host] ?? 1) - 1;
+    _wake(host);
+  }
+
+  void _wake(String host) {
     final l = _waiting[host];
     if (l != null && l.isNotEmpty) l.removeAt(0).complete();
   }
@@ -381,3 +447,10 @@ class YfClient {
 
 /// A place as coarse as weather needs it: about 10 km. What leaves the device is this, never more.
 (double, double) rounded(double lon, double lat) => ((lon * 10).roundToDouble() / 10, (lat * 10).roundToDouble() / 10);
+
+/// One request that several want.
+class _Shared {
+  late final Future<Answer> answer;
+  final Completer<void> nobody = Completer();
+  int wanted = 0;
+}

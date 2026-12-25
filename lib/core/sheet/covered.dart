@@ -15,6 +15,7 @@ abstract final class Covered {
   /// The page that writes now: only the one on top may.
   static Object? _owner;
   static void take(Object owner) => _owner = owner;
+  static bool isOf(Object owner) => _owner == owner;
   static void leave(Object owner) {
     if (_owner != owner) return;
     _owner = null;

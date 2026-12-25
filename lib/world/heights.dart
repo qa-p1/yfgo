@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/bridge/api/view.dart';
+import '../core/errors.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
 import '../core/point.dart';
@@ -25,13 +26,21 @@ List<Uri> heightAddresses(int z, int x, int y) => [
 ];
 
 /// Loads the bytes of a height picture. Null where there is none.
-Future<List<int>?> loadHeight(YfClient client, int z, int x, int y, {Why why = Why.map}) async {
+Future<List<int>?> loadHeight(
+  YfClient client,
+  int z,
+  int x,
+  int y, {
+  Why why = Why.map,
+  Future<void>? cancelled,
+}) async {
   Object? last;
   for (final u in heightAddresses(z, x, y)) {
     try {
-      final a = await client.get(u, why: why, keep: const Duration(days: 90));
+      final a = await client.get(u, why: why, keep: const Duration(days: 90), cancelled: cancelled);
       if (a.status == 200) return a.bytes;
     } on Object catch (e) {
+      if (AppFailure.of(e).code == 'stopped') rethrow; // nobody wants it: the next address is not asked either
       last = e;
     }
   }

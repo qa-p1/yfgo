@@ -409,7 +409,7 @@
   "licence": "CC BY-SA 3.0",
   "link": "https://waymarkedtrails.org",
   "credit": "Waymarked Trails",
-  "atOnce": 2
+  "atOnce": 4
  },
  {
   "name": "OpenSeaMap",
@@ -421,7 +421,7 @@
   "licence": "CC BY-SA 2.0",
   "link": "https://www.openseamap.org",
   "credit": "OpenSeaMap",
-  "atOnce": 2
+  "atOnce": 4
  },
  {
   "name": "OpenRailwayMap",
@@ -434,7 +434,7 @@
   "licence": "CC BY-SA 2.0",
   "link": "https://www.openrailwaymap.org",
   "credit": "OpenRailwayMap",
-  "atOnce": 2
+  "atOnce": 4
  },
  {
   "name": "OpenStreetMap API",

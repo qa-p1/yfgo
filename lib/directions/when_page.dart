@@ -45,7 +45,7 @@ class _WhenPageState extends ConsumerState<WhenPage> {
         child: child!,
       ),
     );
-    if (got == null) return;
+    if (got == null || !mounted) return;
     var at = DateTime(t.year, t.month, t.day, got.hour, got.minute);
     // A time that is gone today is meant for tomorrow.
     final now = Clock.now();

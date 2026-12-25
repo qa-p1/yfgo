@@ -169,7 +169,8 @@ class _TakePageState extends ConsumerState<TakePage> {
     try {
       _taking?.close();
       final t = await Taking.open(u, ref.read(regionHomeProvider));
-      if (mounted) setState(() => _taking = t);
+      if (!mounted) return t.close();
+      setState(() => _taking = t);
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     } finally {
@@ -178,14 +179,14 @@ class _TakePageState extends ConsumerState<TakePage> {
   }
 
   Future<void> _take() async {
-    final t = _taking!;
+    final t = _taking!, regions = ref.read(regionsProvider.notifier);
     setState(() {
       _busy = true;
       _failure = null;
     });
     try {
       await t.run((d) => mounted ? setState(() => _done = d) : null);
-      await _ended(t.name);
+      await _ended(regions, t.name);
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     } finally {
@@ -193,8 +194,9 @@ class _TakePageState extends ConsumerState<TakePage> {
     }
   }
 
-  Future<void> _ended(String name) async {
-    await ref.read(regionsProvider.notifier).again();
+  /// The region stands on the disk now. The list hears of it also when this page is gone.
+  Future<void> _ended(Regions regions, String name) async {
+    await regions.again();
     if (!mounted) return;
     showYfToast(context, w('{name} is saved.', {'name': name}));
     context.go('/offline');
@@ -206,13 +208,14 @@ class _TakePageState extends ConsumerState<TakePage> {
       () async => (await FilePicker.pickFiles(type: FileType.any)).firstOrNull?.path,
     );
     if (path == null || !mounted) return;
+    final regions = ref.read(regionsProvider.notifier);
     setState(() {
       _busy = true;
       _failure = null;
     });
     try {
       final r = await unpackRegion(File(path), ref.read(regionHomeProvider));
-      await _ended(r.name);
+      await _ended(regions, r.name);
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     } finally {
