@@ -1,0 +1,2290 @@
+{
+"cities": {
+"delhi": [
+77.221,
+28.628
+],
+"mumbai": [
+72.833,
+18.932
+],
+"bengaluru": [
+77.605,
+12.975
+],
+"london": [
+-0.1276,
+51.5072
+],
+"berlin": [
+13.39,
+52.517
+],
+"paris": [
+2.34,
+48.86
+],
+"newyork": [
+-73.9857,
+40.7484
+],
+"tokyo": [
+139.76,
+35.681
+],
+"nairobi": [
+36.8219,
+-1.2864
+],
+"saopaulo": [
+-46.656,
+-23.561
+]
+},
+"searches": [
+{
+"city": "delhi",
+"q": "india gate",
+"names": [
+"India Gate"
+]
+},
+{
+"city": "delhi",
+"q": "indai gate",
+"names": [
+"India Gate"
+]
+},
+{
+"city": "delhi",
+"q": "red fort",
+"names": [
+"Red Fort",
+"Lal Quila"
+]
+},
+{
+"city": "delhi",
+"q": "lal qila",
+"names": [
+"Red Fort",
+"Lal Quila"
+]
+},
+{
+"city": "delhi",
+"q": "jama masjid",
+"names": [
+"Jama Masjid"
+]
+},
+{
+"city": "delhi",
+"q": "jantar mantar",
+"names": [
+"Jantar Mantar"
+]
+},
+{
+"city": "delhi",
+"q": "jantr mantr",
+"names": [
+"Jantar Mantar"
+]
+},
+{
+"city": "delhi",
+"q": "lodhi garden",
+"names": [
+"Lodhi Gardens"
+]
+},
+{
+"city": "delhi",
+"q": "lodi gardens",
+"names": [
+"Lodhi Gardens"
+]
+},
+{
+"city": "delhi",
+"q": "rajiv chowk",
+"names": [
+"Rajiv Chowk"
+]
+},
+{
+"city": "delhi",
+"q": "rajiv chowk metro",
+"names": [
+"Rajiv Chowk"
+]
+},
+{
+"city": "delhi",
+"q": "chandni chowk",
+"names": [
+"Chandni Chowk"
+]
+},
+{
+"city": "delhi",
+"q": "khan market",
+"names": [
+"Khan Market"
+]
+},
+{
+"city": "delhi",
+"q": "karol bagh",
+"names": [
+"Karol Bagh"
+]
+},
+{
+"city": "delhi",
+"q": "karol bag metro",
+"names": [
+"Karol Bagh"
+]
+},
+{
+"city": "delhi",
+"q": "raj ghat",
+"names": [
+"Raj Ghat"
+]
+},
+{
+"city": "delhi",
+"q": "rashtrapati bhavan",
+"names": [
+"Rashtrapati Bhavan"
+]
+},
+{
+"city": "delhi",
+"q": "president house",
+"names": [
+"Rashtrapati Bhavan"
+]
+},
+{
+"city": "delhi",
+"q": "new delhi railway station",
+"names": [
+"New Delhi"
+]
+},
+{
+"city": "delhi",
+"q": "safdarjung tomb",
+"names": [
+"Safdarjung"
+]
+},
+{
+"city": "delhi",
+"q": "safdarjang tomb",
+"names": [
+"Safdarjung"
+]
+},
+{
+"city": "delhi",
+"q": "supreme court",
+"names": [
+"Supreme Court"
+]
+},
+{
+"city": "delhi",
+"q": "bangla sahib",
+"names": [
+"Bangla Sahib"
+]
+},
+{
+"city": "delhi",
+"q": "gurudwara bangla sahib",
+"names": [
+"Bangla Sahib"
+]
+},
+{
+"city": "delhi",
+"q": "agrasen ki baoli",
+"names": [
+"Agrasen"
+]
+},
+{
+"city": "delhi",
+"q": "ugrasen ki baoli",
+"names": [
+"Agrasen"
+]
+},
+{
+"city": "delhi",
+"q": "national museum",
+"names": [
+"National Museum"
+]
+},
+{
+"city": "delhi",
+"q": "patel chowk",
+"names": [
+"Patel Chowk"
+]
+},
+{
+"city": "delhi",
+"q": "mandi house",
+"names": [
+"Mandi House"
+]
+},
+{
+"city": "delhi",
+"q": "purana qila",
+"names": [
+"Purana",
+"पुराना"
+]
+},
+{
+"city": "delhi",
+"q": "national war memorial",
+"names": [
+"National War Memorial"
+]
+},
+{
+"city": "delhi",
+"q": "rml hospital",
+"names": [
+"Ram Manohar Lohia"
+]
+},
+{
+"city": "delhi",
+"q": "kashmere gate",
+"names": [
+"Kashmere Gate",
+"Kashmiri Gate"
+]
+},
+{
+"city": "delhi",
+"q": "इंडिया गेट",
+"names": [
+"India Gate",
+"इंडिया गेट"
+]
+},
+{
+"city": "delhi",
+"q": "hospital",
+"kinds": [
+"hospital"
+]
+},
+{
+"city": "delhi",
+"q": "atm",
+"kinds": [
+"atm",
+"bank"
+]
+},
+{
+"city": "delhi",
+"q": "petrol pump",
+"kinds": [
+"fuel"
+]
+},
+{
+"city": "delhi",
+"q": "metro station",
+"kinds": [
+"metro"
+]
+},
+{
+"city": "mumbai",
+"q": "gateway of india",
+"names": [
+"Gateway of India"
+]
+},
+{
+"city": "mumbai",
+"q": "gatway of india",
+"names": [
+"Gateway of India"
+]
+},
+{
+"city": "mumbai",
+"q": "csmt",
+"names": [
+"CSMT",
+"Chhatrapati Shivaji"
+]
+},
+{
+"city": "mumbai",
+"q": "chhatrapati shivaji terminus",
+"names": [
+"Chhatrapati Shivaji"
+]
+},
+{
+"city": "mumbai",
+"q": "victoria terminus",
+"names": [
+"Chhatrapati Shivaji",
+"CSMT"
+]
+},
+{
+"city": "mumbai",
+"q": "churchgate",
+"names": [
+"Churchgate"
+]
+},
+{
+"city": "mumbai",
+"q": "church gate station",
+"names": [
+"Churchgate"
+]
+},
+{
+"city": "mumbai",
+"q": "wankhede stadium",
+"names": [
+"Wankhede"
+]
+},
+{
+"city": "mumbai",
+"q": "wankhede",
+"names": [
+"Wankhede"
+]
+},
+{
+"city": "mumbai",
+"q": "wankede stadium",
+"names": [
+"Wankhede"
+]
+},
+{
+"city": "mumbai",
+"q": "taj mahal palace",
+"names": [
+"Taj Mahal Palace"
+]
+},
+{
+"city": "mumbai",
+"q": "taj hotel",
+"names": [
+"Taj Mahal Palace"
+]
+},
+{
+"city": "mumbai",
+"q": "crawford market",
+"names": [
+"Crawford Market"
+]
+},
+{
+"city": "mumbai",
+"q": "marine lines",
+"names": [
+"Marine Lines"
+]
+},
+{
+"city": "mumbai",
+"q": "charni road",
+"names": [
+"Charni Road"
+]
+},
+{
+"city": "mumbai",
+"q": "girgaum chowpatty",
+"names": [
+"Girgaum Chowpatty"
+]
+},
+{
+"city": "mumbai",
+"q": "nariman point",
+"names": [
+"Nariman Point"
+]
+},
+{
+"city": "mumbai",
+"q": "azad maidan",
+"names": [
+"Azad Maidan"
+]
+},
+{
+"city": "mumbai",
+"q": "oval maidan",
+"names": [
+"Oval Maidan"
+]
+},
+{
+"city": "mumbai",
+"q": "hanging gardens",
+"names": [
+"Hanging Gardens"
+]
+},
+{
+"city": "mumbai",
+"q": "brabourne stadium",
+"names": [
+"Brabourne"
+]
+},
+{
+"city": "mumbai",
+"q": "kitab khana",
+"names": [
+"Kitab Khana"
+]
+},
+{
+"city": "mumbai",
+"q": "horniman circle",
+"names": [
+"Horniman"
+]
+},
+{
+"city": "mumbai",
+"q": "blue tokai",
+"names": [
+"Blue Tokai"
+]
+},
+{
+"city": "mumbai",
+"q": "kfc",
+"names": [
+"KFC"
+]
+},
+{
+"city": "mumbai",
+"q": "khyber",
+"names": [
+"Khyber"
+]
+},
+{
+"city": "mumbai",
+"q": "state bank of india",
+"names": [
+"State Bank of India"
+]
+},
+{
+"city": "mumbai",
+"q": "sbi",
+"names": [
+"State Bank of India"
+]
+},
+{
+"city": "mumbai",
+"q": "hotel",
+"kinds": [
+"hotel",
+"guest_house",
+"hostel"
+]
+},
+{
+"city": "mumbai",
+"q": "pharmacy",
+"kinds": [
+"pharmacy"
+]
+},
+{
+"city": "bengaluru",
+"q": "cubbon park",
+"names": [
+"Cubbon Park"
+]
+},
+{
+"city": "bengaluru",
+"q": "cubon park",
+"names": [
+"Cubbon Park"
+]
+},
+{
+"city": "bengaluru",
+"q": "vidhana soudha",
+"names": [
+"Vidhana Soudha"
+]
+},
+{
+"city": "bengaluru",
+"q": "vidhan soudha",
+"names": [
+"Vidhana Soudha"
+]
+},
+{
+"city": "bengaluru",
+"q": "lalbagh",
+"names": [
+"Lalbagh"
+]
+},
+{
+"city": "bengaluru",
+"q": "lal bagh",
+"names": [
+"Lalbagh"
+]
+},
+{
+"city": "bengaluru",
+"q": "bangalore palace",
+"names": [
+"Bangalore Palace"
+]
+},
+{
+"city": "bengaluru",
+"q": "ulsoor lake",
+"names": [
+"Ulsoor Lake"
+]
+},
+{
+"city": "bengaluru",
+"q": "halasuru lake",
+"names": [
+"Ulsoor Lake"
+]
+},
+{
+"city": "bengaluru",
+"q": "majestic",
+"names": [
+"Majestic"
+]
+},
+{
+"city": "bengaluru",
+"q": "kempegowda station",
+"names": [
+"Kempegowda"
+]
+},
+{
+"city": "bengaluru",
+"q": "kanteerava stadium",
+"names": [
+"Kanteerava"
+]
+},
+{
+"city": "bengaluru",
+"q": "bangalore cantonment",
+"names": [
+"Cantonment"
+]
+},
+{
+"city": "bengaluru",
+"q": "cantonment railway station",
+"names": [
+"Cantonment"
+]
+},
+{
+"city": "bengaluru",
+"q": "karnataka high court",
+"names": [
+"High Court"
+]
+},
+{
+"city": "bengaluru",
+"q": "high court",
+"names": [
+"High Court"
+]
+},
+{
+"city": "bengaluru",
+"q": "bangalore golf course",
+"names": [
+"Golf Course"
+]
+},
+{
+"city": "bengaluru",
+"q": "race course",
+"names": [
+"Race Course"
+]
+},
+{
+"city": "bengaluru",
+"q": "holy ghost church",
+"names": [
+"Holy Ghost"
+]
+},
+{
+"city": "bengaluru",
+"q": "command hospital",
+"names": [
+"Command Hospital"
+]
+},
+{
+"city": "bengaluru",
+"q": "k c general hospital",
+"names": [
+"General Hospital"
+]
+},
+{
+"city": "bengaluru",
+"q": "kc general hospital",
+"names": [
+"General Hospital"
+]
+},
+{
+"city": "bengaluru",
+"q": "narayana netralaya",
+"names": [
+"Narayana Netralaya"
+]
+},
+{
+"city": "bengaluru",
+"q": "city union bank",
+"names": [
+"City Union Bank"
+]
+},
+{
+"city": "bengaluru",
+"q": "jayamahal palace",
+"names": [
+"Jayamahal"
+]
+},
+{
+"city": "bengaluru",
+"q": "coffee",
+"kinds": [
+"cafe"
+]
+},
+{
+"city": "bengaluru",
+"q": "restaurant",
+"kinds": [
+"restaurant"
+]
+},
+{
+"city": "bengaluru",
+"q": "hospital",
+"kinds": [
+"hospital"
+]
+},
+{
+"city": "bengaluru",
+"q": "park",
+"kinds": [
+"park",
+"garden",
+"playground"
+]
+},
+{
+"city": "bengaluru",
+"q": "bus stop",
+"kinds": [
+"bus_stop",
+"bus_station"
+]
+},
+{
+"city": "london",
+"q": "big ben",
+"names": [
+"Big Ben",
+"Elizabeth Tower"
+]
+},
+{
+"city": "london",
+"q": "elizabeth tower",
+"names": [
+"Elizabeth Tower",
+"Big Ben"
+]
+},
+{
+"city": "london",
+"q": "london eye",
+"names": [
+"London Eye"
+]
+},
+{
+"city": "london",
+"q": "buckingham palace",
+"names": [
+"Buckingham Palace"
+]
+},
+{
+"city": "london",
+"q": "bukingham palace",
+"names": [
+"Buckingham Palace"
+]
+},
+{
+"city": "london",
+"q": "british museum",
+"names": [
+"British Museum"
+]
+},
+{
+"city": "london",
+"q": "tate modern",
+"names": [
+"Tate Modern"
+]
+},
+{
+"city": "london",
+"q": "st pauls cathedral",
+"names": [
+"St Paul's Cathedral"
+]
+},
+{
+"city": "london",
+"q": "st paul's",
+"names": [
+"St Paul's"
+]
+},
+{
+"city": "london",
+"q": "westminster abbey",
+"names": [
+"Westminster Abbey"
+]
+},
+{
+"city": "london",
+"q": "westminister abbey",
+"names": [
+"Westminster Abbey"
+]
+},
+{
+"city": "london",
+"q": "trafalgar square",
+"names": [
+"Trafalgar Square"
+]
+},
+{
+"city": "london",
+"q": "covent garden",
+"names": [
+"Covent Garden"
+]
+},
+{
+"city": "london",
+"q": "piccadilly circus",
+"names": [
+"Piccadilly Circus"
+]
+},
+{
+"city": "london",
+"q": "picadilly circus",
+"names": [
+"Piccadilly Circus"
+]
+},
+{
+"city": "london",
+"q": "hyde park",
+"names": [
+"Hyde Park"
+]
+},
+{
+"city": "london",
+"q": "10 downing street",
+"names": [
+"10 Downing Street"
+]
+},
+{
+"city": "london",
+"q": "downing street",
+"names": [
+"Downing Street"
+]
+},
+{
+"city": "london",
+"q": "waterloo station",
+"names": [
+"Waterloo"
+]
+},
+{
+"city": "london",
+"q": "euston",
+"names": [
+"Euston"
+]
+},
+{
+"city": "london",
+"q": "national gallery",
+"names": [
+"National Gallery"
+]
+},
+{
+"city": "london",
+"q": "nelsons column",
+"names": [
+"Nelson's Column"
+]
+},
+{
+"city": "london",
+"q": "leicester square",
+"names": [
+"Leicester Square"
+]
+},
+{
+"city": "london",
+"q": "lester square",
+"names": [
+"Leicester Square"
+]
+},
+{
+"city": "london",
+"q": "marble arch",
+"names": [
+"Marble Arch"
+]
+},
+{
+"city": "london",
+"q": "horse guards",
+"names": [
+"Horse Guards"
+]
+},
+{
+"city": "london",
+"q": "royal opera house",
+"names": [
+"Royal Opera House"
+]
+},
+{
+"city": "london",
+"q": "bank of england",
+"names": [
+"Bank of England"
+]
+},
+{
+"city": "london",
+"q": "harrods",
+"names": [
+"Harrods"
+]
+},
+{
+"city": "london",
+"q": "pub",
+"kinds": [
+"bar"
+]
+},
+{
+"city": "london",
+"q": "cash machine",
+"kinds": [
+"atm",
+"bank"
+]
+},
+{
+"city": "london",
+"q": "toilet",
+"kinds": [
+"toilets"
+]
+},
+{
+"city": "berlin",
+"q": "brandenburger tor",
+"names": [
+"Brandenburger Tor"
+]
+},
+{
+"city": "berlin",
+"q": "brandenburg gate",
+"names": [
+"Brandenburger Tor",
+"Brandenburg Gate"
+]
+},
+{
+"city": "berlin",
+"q": "reichstag",
+"names": [
+"Reichstag"
+]
+},
+{
+"city": "berlin",
+"q": "fernsehturm",
+"names": [
+"Fernsehturm",
+"Television Tower"
+]
+},
+{
+"city": "berlin",
+"q": "tv tower",
+"names": [
+"Fernsehturm",
+"Television Tower",
+"TV Tower"
+]
+},
+{
+"city": "berlin",
+"q": "checkpoint charlie",
+"names": [
+"Checkpoint Charlie"
+]
+},
+{
+"city": "berlin",
+"q": "berliner dom",
+"names": [
+"Berliner Dom"
+]
+},
+{
+"city": "berlin",
+"q": "berlin cathedral",
+"names": [
+"Berliner Dom",
+"Berlin Cathedral"
+]
+},
+{
+"city": "berlin",
+"q": "museumsinsel",
+"names": [
+"Museumsinsel"
+]
+},
+{
+"city": "berlin",
+"q": "museum island",
+"names": [
+"Museumsinsel",
+"Museum Island"
+]
+},
+{
+"city": "berlin",
+"q": "pergamonmuseum",
+"names": [
+"Pergamon"
+]
+},
+{
+"city": "berlin",
+"q": "pergamon museum",
+"names": [
+"Pergamon"
+]
+},
+{
+"city": "berlin",
+"q": "hauptbahnhof",
+"names": [
+"Hauptbahnhof"
+]
+},
+{
+"city": "berlin",
+"q": "berlin hbf",
+"names": [
+"Hauptbahnhof"
+]
+},
+{
+"city": "berlin",
+"q": "potsdamer platz",
+"names": [
+"Potsdamer Platz"
+]
+},
+{
+"city": "berlin",
+"q": "alexanderplatz",
+"names": [
+"Alexanderplatz"
+]
+},
+{
+"city": "berlin",
+"q": "friedrichstrasse",
+"names": [
+"Friedrichstraße"
+]
+},
+{
+"city": "berlin",
+"q": "friedrichstraße",
+"names": [
+"Friedrichstraße"
+]
+},
+{
+"city": "berlin",
+"q": "gendarmenmarkt",
+"names": [
+"Gendarmenmarkt"
+]
+},
+{
+"city": "berlin",
+"q": "topographie des terrors",
+"names": [
+"Topographie des Terrors"
+]
+},
+{
+"city": "berlin",
+"q": "neues museum",
+"names": [
+"Neues Museum"
+]
+},
+{
+"city": "berlin",
+"q": "grosser tiergarten",
+"names": [
+"Tiergarten"
+]
+},
+{
+"city": "berlin",
+"q": "hackescher markt",
+"names": [
+"Hackescher Markt"
+]
+},
+{
+"city": "berlin",
+"q": "charite",
+"names": [
+"Charité"
+]
+},
+{
+"city": "berlin",
+"q": "mall of berlin",
+"names": [
+"Mall of Berlin"
+]
+},
+{
+"city": "berlin",
+"q": "judisches museum",
+"names": [
+"Jüdisches Museum",
+"Jewish Museum"
+]
+},
+{
+"city": "berlin",
+"q": "nikolaikirche",
+"names": [
+"Nikolaikirche"
+]
+},
+{
+"city": "berlin",
+"q": "apotheke",
+"kinds": [
+"pharmacy"
+]
+},
+{
+"city": "berlin",
+"q": "geldautomat",
+"kinds": [
+"atm",
+"bank"
+]
+},
+{
+"city": "berlin",
+"q": "biergarten",
+"kinds": [
+"bar",
+"restaurant"
+]
+},
+{
+"city": "berlin",
+"q": "supermarkt",
+"kinds": [
+"supermarket",
+"convenience"
+]
+},
+{
+"city": "paris",
+"q": "louvre",
+"names": [
+"Louvre"
+]
+},
+{
+"city": "paris",
+"q": "musee du louvre",
+"names": [
+"Louvre"
+]
+},
+{
+"city": "paris",
+"q": "notre dame",
+"names": [
+"Notre-Dame"
+]
+},
+{
+"city": "paris",
+"q": "notre-dame de paris",
+"names": [
+"Notre-Dame"
+]
+},
+{
+"city": "paris",
+"q": "sainte chapelle",
+"names": [
+"Sainte-Chapelle"
+]
+},
+{
+"city": "paris",
+"q": "musee d'orsay",
+"names": [
+"Orsay"
+]
+},
+{
+"city": "paris",
+"q": "musée d’orsay",
+"names": [
+"Orsay"
+]
+},
+{
+"city": "paris",
+"q": "orsay museum",
+"names": [
+"Orsay"
+]
+},
+{
+"city": "paris",
+"q": "pantheon",
+"names": [
+"Panthéon"
+]
+},
+{
+"city": "paris",
+"q": "centre pompidou",
+"names": [
+"Pompidou"
+]
+},
+{
+"city": "paris",
+"q": "pompidou",
+"names": [
+"Pompidou"
+]
+},
+{
+"city": "paris",
+"q": "pont neuf",
+"names": [
+"Pont Neuf"
+]
+},
+{
+"city": "paris",
+"q": "place vendome",
+"names": [
+"Vendôme"
+]
+},
+{
+"city": "paris",
+"q": "place de la concorde",
+"names": [
+"Concorde"
+]
+},
+{
+"city": "paris",
+"q": "tuileries",
+"names": [
+"Tuileries"
+]
+},
+{
+"city": "paris",
+"q": "jardin du luxembourg",
+"names": [
+"Luxembourg"
+]
+},
+{
+"city": "paris",
+"q": "luxembourg gardens",
+"names": [
+"Luxembourg"
+]
+},
+{
+"city": "paris",
+"q": "gare de l'est",
+"names": [
+"Gare de l'Est"
+]
+},
+{
+"city": "paris",
+"q": "gare saint lazare",
+"names": [
+"Saint-Lazare"
+]
+},
+{
+"city": "paris",
+"q": "chatelet",
+"names": [
+"Châtelet"
+]
+},
+{
+"city": "paris",
+"q": "opera garnier",
+"names": [
+"Garnier"
+]
+},
+{
+"city": "paris",
+"q": "palais royal",
+"names": [
+"Palais Royal"
+]
+},
+{
+"city": "paris",
+"q": "galeries lafayette",
+"names": [
+"Galeries Lafayette"
+]
+},
+{
+"city": "paris",
+"q": "galerie lafayete",
+"names": [
+"Galeries Lafayette"
+]
+},
+{
+"city": "paris",
+"q": "hotel de ville",
+"names": [
+"Hôtel de ville"
+]
+},
+{
+"city": "paris",
+"q": "bastille",
+"names": [
+"Bastille"
+]
+},
+{
+"city": "paris",
+"q": "republique",
+"names": [
+"République"
+]
+},
+{
+"city": "paris",
+"q": "conciergerie",
+"names": [
+"Conciergerie"
+]
+},
+{
+"city": "paris",
+"q": "boulangerie",
+"kinds": [
+"bakery"
+]
+},
+{
+"city": "paris",
+"q": "pharmacie",
+"kinds": [
+"pharmacy"
+]
+},
+{
+"city": "paris",
+"q": "distributeur",
+"kinds": [
+"atm",
+"bank"
+]
+},
+{
+"city": "newyork",
+"q": "empire state building",
+"names": [
+"Empire State Building"
+]
+},
+{
+"city": "newyork",
+"q": "empire state",
+"names": [
+"Empire State"
+]
+},
+{
+"city": "newyork",
+"q": "times square",
+"names": [
+"Times Square"
+]
+},
+{
+"city": "newyork",
+"q": "grand central",
+"names": [
+"Grand Central"
+]
+},
+{
+"city": "newyork",
+"q": "grand central station",
+"names": [
+"Grand Central"
+]
+},
+{
+"city": "newyork",
+"q": "penn station",
+"names": [
+"Penn Station",
+"Pennsylvania Station"
+]
+},
+{
+"city": "newyork",
+"q": "pen station",
+"names": [
+"Penn Station",
+"Pennsylvania Station"
+]
+},
+{
+"city": "newyork",
+"q": "flatiron building",
+"names": [
+"Flatiron"
+]
+},
+{
+"city": "newyork",
+"q": "flat iron",
+"names": [
+"Flatiron"
+]
+},
+{
+"city": "newyork",
+"q": "bryant park",
+"names": [
+"Bryant Park"
+]
+},
+{
+"city": "newyork",
+"q": "madison square garden",
+"names": [
+"Madison Square Garden"
+]
+},
+{
+"city": "newyork",
+"q": "msg",
+"names": [
+"Madison Square Garden"
+]
+},
+{
+"city": "newyork",
+"q": "moma",
+"names": [
+"MoMA",
+"Museum of Modern Art"
+]
+},
+{
+"city": "newyork",
+"q": "museum of modern art",
+"names": [
+"MoMA",
+"Museum of Modern Art"
+]
+},
+{
+"city": "newyork",
+"q": "rockefeller center",
+"names": [
+"Rockefeller"
+]
+},
+{
+"city": "newyork",
+"q": "rockerfeller center",
+"names": [
+"Rockefeller"
+]
+},
+{
+"city": "newyork",
+"q": "high line",
+"names": [
+"High Line"
+]
+},
+{
+"city": "newyork",
+"q": "union square",
+"names": [
+"Union Square"
+]
+},
+{
+"city": "newyork",
+"q": "washington square park",
+"names": [
+"Washington Square Park"
+]
+},
+{
+"city": "newyork",
+"q": "columbus circle",
+"names": [
+"Columbus Circle"
+]
+},
+{
+"city": "newyork",
+"q": "carnegie hall",
+"names": [
+"Carnegie Hall"
+]
+},
+{
+"city": "newyork",
+"q": "radio city",
+"names": [
+"Radio City"
+]
+},
+{
+"city": "newyork",
+"q": "st patricks cathedral",
+"names": [
+"Patrick"
+]
+},
+{
+"city": "newyork",
+"q": "united nations",
+"names": [
+"United Nations"
+]
+},
+{
+"city": "newyork",
+"q": "port authority",
+"names": [
+"Port Authority"
+]
+},
+{
+"city": "newyork",
+"q": "richard rodgers theatre",
+"names": [
+"Richard Rodgers"
+]
+},
+{
+"city": "newyork",
+"q": "little island",
+"names": [
+"Little Island"
+]
+},
+{
+"city": "newyork",
+"q": "stonewall",
+"names": [
+"Stonewall"
+]
+},
+{
+"city": "newyork",
+"q": "drugstore",
+"kinds": [
+"pharmacy"
+]
+},
+{
+"city": "newyork",
+"q": "gas station",
+"kinds": [
+"fuel"
+]
+},
+{
+"city": "newyork",
+"q": "subway station",
+"kinds": [
+"metro",
+"train"
+]
+},
+{
+"city": "tokyo",
+"q": "tokyo station",
+"names": [
+"東京",
+"Tokyo"
+]
+},
+{
+"city": "tokyo",
+"q": "東京駅",
+"names": [
+"東京",
+"Tokyo"
+]
+},
+{
+"city": "tokyo",
+"q": "皇居",
+"names": [
+"皇居",
+"Imperial"
+]
+},
+{
+"city": "tokyo",
+"q": "imperial palace",
+"names": [
+"皇居",
+"Imperial"
+]
+},
+{
+"city": "tokyo",
+"q": "日本橋",
+"names": [
+"日本橋",
+"Nihombashi",
+"Nihonbashi"
+]
+},
+{
+"city": "tokyo",
+"q": "nihonbashi",
+"names": [
+"日本橋",
+"Nihombashi",
+"Nihonbashi"
+]
+},
+{
+"city": "tokyo",
+"q": "有楽町",
+"names": [
+"有楽町",
+"Yurakucho",
+"Yūrakuchō"
+]
+},
+{
+"city": "tokyo",
+"q": "yurakucho",
+"names": [
+"有楽町",
+"Yurakucho",
+"Yūrakuchō"
+]
+},
+{
+"city": "tokyo",
+"q": "銀座",
+"names": [
+"銀座",
+"Ginza"
+]
+},
+{
+"city": "tokyo",
+"q": "ginza",
+"names": [
+"銀座",
+"Ginza"
+]
+},
+{
+"city": "tokyo",
+"q": "ginza station",
+"names": [
+"銀座",
+"Ginza"
+]
+},
+{
+"city": "tokyo",
+"q": "大手町",
+"names": [
+"大手町",
+"Otemachi",
+"Ōtemachi"
+]
+},
+{
+"city": "tokyo",
+"q": "otemachi",
+"names": [
+"大手町",
+"Otemachi",
+"Ōtemachi"
+]
+},
+{
+"city": "tokyo",
+"q": "丸の内",
+"names": [
+"丸の内",
+"Marunouchi"
+]
+},
+{
+"city": "tokyo",
+"q": "marunouchi",
+"names": [
+"丸の内",
+"Marunouchi"
+]
+},
+{
+"city": "tokyo",
+"q": "日比谷公園",
+"names": [
+"日比谷公園",
+"Hibiya Park"
+]
+},
+{
+"city": "tokyo",
+"q": "hibiya park",
+"names": [
+"日比谷公園",
+"Hibiya Park"
+]
+},
+{
+"city": "tokyo",
+"q": "三越",
+"names": [
+"三越",
+"Mitsukoshi"
+]
+},
+{
+"city": "tokyo",
+"q": "歌舞伎座",
+"names": [
+"歌舞伎座",
+"Kabukiza",
+"Kabuki"
+]
+},
+{
+"city": "tokyo",
+"q": "kabukiza",
+"names": [
+"歌舞伎座",
+"Kabukiza",
+"Kabuki"
+]
+},
+{
+"city": "tokyo",
+"q": "starbucks",
+"names": [
+"スターバックス",
+"Starbucks"
+]
+},
+{
+"city": "tokyo",
+"q": "スターバックス",
+"names": [
+"スターバックス",
+"Starbucks"
+]
+},
+{
+"city": "tokyo",
+"q": "セブンイレブン",
+"names": [
+"セブン",
+"7-Eleven"
+]
+},
+{
+"city": "tokyo",
+"q": "7 eleven",
+"names": [
+"セブン",
+"7-Eleven"
+]
+},
+{
+"city": "tokyo",
+"q": "ローソン",
+"names": [
+"ローソン",
+"Lawson"
+]
+},
+{
+"city": "tokyo",
+"q": "kyobashi",
+"names": [
+"京橋",
+"Kyobashi",
+"Kyōbashi"
+]
+},
+{
+"city": "tokyo",
+"q": "京橋",
+"names": [
+"京橋",
+"Kyobashi",
+"Kyōbashi"
+]
+},
+{
+"city": "tokyo",
+"q": "convenience store",
+"kinds": [
+"convenience"
+]
+},
+{
+"city": "tokyo",
+"q": "コンビニ",
+"kinds": [
+"convenience"
+]
+},
+{
+"city": "tokyo",
+"q": "ラーメン",
+"kinds": [
+"restaurant",
+"fast_food"
+]
+},
+{
+"city": "nairobi",
+"q": "uhuru park",
+"names": [
+"Uhuru Park"
+]
+},
+{
+"city": "nairobi",
+"q": "central park",
+"names": [
+"Central Park"
+]
+},
+{
+"city": "nairobi",
+"q": "city park",
+"names": [
+"City Park"
+]
+},
+{
+"city": "nairobi",
+"q": "nairobi national museum",
+"names": [
+"Nairobi National Museum"
+]
+},
+{
+"city": "nairobi",
+"q": "national museum",
+"names": [
+"National Museum"
+]
+},
+{
+"city": "nairobi",
+"q": "kenyatta hospital",
+"names": [
+"Kenyatta National Hospital"
+]
+},
+{
+"city": "nairobi",
+"q": "kenyatta national hospital",
+"names": [
+"Kenyatta National Hospital"
+]
+},
+{
+"city": "nairobi",
+"q": "knh",
+"names": [
+"Kenyatta National Hospital"
+]
+},
+{
+"city": "nairobi",
+"q": "university of nairobi",
+"names": [
+"University of Nairobi"
+]
+},
+{
+"city": "nairobi",
+"q": "uon",
+"names": [
+"University of Nairobi"
+]
+},
+{
+"city": "nairobi",
+"q": "wilson airport",
+"names": [
+"Wilson Airport"
+]
+},
+{
+"city": "nairobi",
+"q": "sarit centre",
+"names": [
+"Sarit"
+]
+},
+{
+"city": "nairobi",
+"q": "sarit center",
+"names": [
+"Sarit"
+]
+},
+{
+"city": "nairobi",
+"q": "holy family basilica",
+"names": [
+"Holy Family"
+]
+},
+{
+"city": "nairobi",
+"q": "aga khan hospital",
+"names": [
+"Aga Khan"
+]
+},
+{
+"city": "nairobi",
+"q": "aga khan university hospital",
+"names": [
+"Aga Khan"
+]
+},
+{
+"city": "nairobi",
+"q": "mp shah hospital",
+"names": [
+"Shah"
+]
+},
+{
+"city": "nairobi",
+"q": "mcmillan library",
+"names": [
+"McMillan"
+]
+},
+{
+"city": "nairobi",
+"q": "mc millan library",
+"names": [
+"McMillan"
+]
+},
+{
+"city": "nairobi",
+"q": "kenya national archives",
+"names": [
+"National Archives"
+]
+},
+{
+"city": "nairobi",
+"q": "national archives",
+"names": [
+"National Archives"
+]
+},
+{
+"city": "nairobi",
+"q": "kenya national theatre",
+"names": [
+"National Theatre"
+]
+},
+{
+"city": "nairobi",
+"q": "nairobi arboretum",
+"names": [
+"Arboretum"
+]
+},
+{
+"city": "nairobi",
+"q": "arboretum",
+"names": [
+"Arboretum"
+]
+},
+{
+"city": "nairobi",
+"q": "royal nairobi golf club",
+"names": [
+"Royal Nairobi Golf"
+]
+},
+{
+"city": "nairobi",
+"q": "jomo kenyatta library",
+"names": [
+"Jomo Kenyatta Memorial Library"
+]
+},
+{
+"city": "nairobi",
+"q": "petrol station",
+"kinds": [
+"fuel"
+]
+},
+{
+"city": "nairobi",
+"q": "supermarket",
+"kinds": [
+"supermarket",
+"convenience"
+]
+},
+{
+"city": "nairobi",
+"q": "matatu",
+"kinds": [
+"bus_stop",
+"bus_station"
+]
+},
+{
+"city": "nairobi",
+"q": "chemist",
+"kinds": [
+"pharmacy"
+]
+},
+{
+"city": "saopaulo",
+"q": "masp",
+"names": [
+"Museu de Arte de São Paulo",
+"MASP"
+]
+},
+{
+"city": "saopaulo",
+"q": "museu de arte de sao paulo",
+"names": [
+"Museu de Arte de São Paulo",
+"MASP"
+]
+},
+{
+"city": "saopaulo",
+"q": "catedral da se",
+"names": [
+"Catedral da Sé"
+]
+},
+{
+"city": "saopaulo",
+"q": "praca da se",
+"names": [
+"Praça da Sé"
+]
+},
+{
+"city": "saopaulo",
+"q": "teatro municipal",
+"names": [
+"Teatro Municipal"
+]
+},
+{
+"city": "saopaulo",
+"q": "theatro municipal",
+"names": [
+"Teatro Municipal"
+]
+},
+{
+"city": "saopaulo",
+"q": "edificio copan",
+"names": [
+"Copan"
+]
+},
+{
+"city": "saopaulo",
+"q": "copan",
+"names": [
+"Copan"
+]
+},
+{
+"city": "saopaulo",
+"q": "edificio italia",
+"names": [
+"Itália"
+]
+},
+{
+"city": "saopaulo",
+"q": "galeria do rock",
+"names": [
+"Galeria do Rock"
+]
+},
+{
+"city": "saopaulo",
+"q": "parque trianon",
+"names": [
+"Trianon"
+]
+},
+{
+"city": "saopaulo",
+"q": "trianon",
+"names": [
+"Trianon"
+]
+},
+{
+"city": "saopaulo",
+"q": "sirio libanes",
+"names": [
+"Sírio"
+]
+},
+{
+"city": "saopaulo",
+"q": "hospital das clinicas",
+"names": [
+"Hospital das Clínicas"
+]
+},
+{
+"city": "saopaulo",
+"q": "albert einstein",
+"names": [
+"Albert Einstein"
+]
+},
+{
+"city": "saopaulo",
+"q": "praca da republica",
+"names": [
+"República"
+]
+},
+{
+"city": "saopaulo",
+"q": "largo do arouche",
+"names": [
+"Largo do Arouche"
+]
+},
+{
+"city": "saopaulo",
+"q": "mackenzie",
+"names": [
+"Mackenzie"
+]
+},
+{
+"city": "saopaulo",
+"q": "itau cultural",
+"names": [
+"Itaú Cultural"
+]
+},
+{
+"city": "saopaulo",
+"q": "beneficencia portuguesa",
+"names": [
+"Beneficência Portuguesa"
+]
+},
+{
+"city": "saopaulo",
+"q": "edificio martinelli",
+"names": [
+"Martinelli"
+]
+},
+{
+"city": "saopaulo",
+"q": "shopping patio paulista",
+"names": [
+"Pátio Paulista"
+]
+},
+{
+"city": "saopaulo",
+"q": "incor",
+"names": [
+"Incor"
+]
+},
+{
+"city": "saopaulo",
+"q": "monumento as bandeiras",
+"names": [
+"Bandeiras"
+]
+},
+{
+"city": "saopaulo",
+"q": "farmacia",
+"kinds": [
+"pharmacy"
+]
+},
+{
+"city": "saopaulo",
+"q": "padaria",
+"kinds": [
+"bakery"
+]
+},
+{
+"city": "saopaulo",
+"q": "posto de gasolina",
+"kinds": [
+"fuel"
+]
+}
+]
+}

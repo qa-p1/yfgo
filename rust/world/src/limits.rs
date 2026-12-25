@@ -15,16 +15,27 @@ use yfgo_core::route::limits::{pack, write_list, Limited};
 
 /// Keys that say something. `Limited::from_tags` decides about the rest.
 fn is_key(k: &str) -> bool {
-    ["turn:lanes", "destination", "maxheight", "maxwidth", "maxlength", "maxweight"]
-        .iter()
-        .any(|w| k.strip_prefix(w).is_some_and(|r| r.is_empty() || r.starts_with(':')))
+    [
+        "turn:lanes",
+        "destination",
+        "maxheight",
+        "maxwidth",
+        "maxlength",
+        "maxweight",
+    ]
+    .iter()
+    .any(|w| k.strip_prefix(w).is_some_and(|r| r.is_empty() || r.starts_with(':')))
         || k == "maxweightrating"
 }
 
 /// Streets that no car takes have limits of their own, for others.
 fn is_street(tags: &[(&str, &str)]) -> bool {
     tags.iter().any(|t| {
-        t.0 == "highway" && !matches!(t.1, "footway" | "path" | "steps" | "pedestrian" | "corridor" | "bridleway")
+        t.0 == "highway"
+            && !matches!(
+                t.1,
+                "footway" | "path" | "steps" | "pedestrian" | "corridor" | "bridleway"
+            )
     })
 }
 
@@ -158,7 +169,12 @@ pub fn make(far: &Far, work: &Path, to: &Path, part: u64, threads: usize) -> Res
         for _ in 0..varint(&b, &mut at).map_err(broken)? {
             let n = varint(&b, &mut at).map_err(broken)?;
             // A piece of the world has streets whose points lie outside of it.
-            if let Some(&(x, y)) = points.binary_search(&n).ok().map(|i| &places[i]).filter(|p| p.0 != i32::MAX) {
+            if let Some(&(x, y)) = points
+                .binary_search(&n)
+                .ok()
+                .map(|i| &places[i])
+                .filter(|p| p.0 != i32::MAX)
+            {
                 v.line.push((x as f64 / 1e7, y as f64 / 1e7));
             }
         }
@@ -168,7 +184,12 @@ pub fn make(far: &Far, work: &Path, to: &Path, part: u64, threads: usize) -> Res
     }
     // A block near the border between two parts of the file is read twice.
     let mut alone = std::mem::take(&mut *lock(&alone));
-    alone.sort_by(|a, b| a.line[0].0.total_cmp(&b.line[0].0).then(a.line[0].1.total_cmp(&b.line[0].1)));
+    alone.sort_by(|a, b| {
+        a.line[0]
+            .0
+            .total_cmp(&b.line[0].0)
+            .then(a.line[0].1.total_cmp(&b.line[0].1))
+    });
     alone.dedup();
     for v in alone {
         put(0, v);
@@ -176,10 +197,7 @@ pub fn make(far: &Far, work: &Path, to: &Path, part: u64, threads: usize) -> Res
     drop((points, places));
     std::fs::remove_file(&file)?;
 
-    let cells: Vec<_> = cells
-        .into_iter()
-        .map(|(c, l)| (c, Mutex::new((l, vec![]))))
-        .collect();
+    let cells: Vec<_> = cells.into_iter().map(|(c, l)| (c, Mutex::new((l, vec![])))).collect();
     let next = AtomicUsize::new(0);
     let failed = Mutex::new(None);
     std::thread::scope(|s| {
@@ -210,6 +228,9 @@ pub fn make(far: &Far, work: &Path, to: &Path, part: u64, threads: usize) -> Res
     }
     out.flush()?;
     std::fs::write(to.join("limits.list"), write_list(&list))?;
-    eprintln!("{count} streets and points with limits, lanes or towns in {} squares", list.len());
+    eprintln!(
+        "{count} streets and points with limits, lanes or towns in {} squares",
+        list.len()
+    );
     Ok(count)
 }

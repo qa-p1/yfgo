@@ -11,7 +11,6 @@ import '../core/bridge/api/sky.dart';
 import '../core/clock.dart';
 import '../core/entries.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/winds.dart';

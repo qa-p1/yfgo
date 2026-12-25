@@ -81,12 +81,16 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     /** Other apps lend a file only for a moment, so it is copied before it is read. */
-    private fun copy(uri: Uri) = thread {
+    private fun copy(uri: Uri) {
+        thread { lend(uri) }
+    }
+
+    private fun lend(uri: Uri) {
         try {
             val name = (nameOf(uri) ?: uri.lastPathSegment ?: "file").substringAfterLast('/').take(120)
             val folder = File(cacheDir, "opened").apply { deleteRecursively(); mkdirs() }
             val to = File(folder, "file")
-            contentResolver.openInputStream(uri)?.use { from -> to.outputStream().use { from.copyTo(it) } } ?: return@thread
+            contentResolver.openInputStream(uri)?.use { from -> to.outputStream().use { from.copyTo(it) } } ?: return
             val type = contentResolver.getType(uri) ?: ""
             Given.tell(mapOf("path" to to.path, "name" to name, "type" to type))
         } catch (e: Exception) {

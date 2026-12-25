@@ -9,6 +9,7 @@ import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/map/chrome.dart';
 import 'package:yfgo/map/layers/layer.dart';
 import 'package:yfgo/map/layers/old_maps.dart';
+import 'package:yfgo/map/tiles.dart';
 import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/tools/sun_page.dart';
 
@@ -154,6 +155,16 @@ void main() {
         await settle(tester, rounds: 2);
       }
     }
+  });
+
+  testWidgets('where nobody can give the map, it is said, and saved maps are one tap away', (tester) async {
+    await pumpApp(tester);
+    expect(find.textContaining('The map cannot be loaded here now'), findsNothing);
+    MapTiles.missing.value = true;
+    addTearDown(() => MapTiles.missing.value = false);
+    await settle(tester, rounds: 2);
+    await tester.tap(find.textContaining('The map cannot be loaded here now'));
+    await until(tester, find.text('Any place, any size.'));
   });
 
   testWidgets('map-14, 15: no permission is said calmly, and the arrow leads back', (tester) async {

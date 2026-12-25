@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/core/bridge/api/area.dart';
 import 'package:yfgo/core/bridge/api/search.dart';
-import 'package:yfgo/core/bridge/api/stop.dart';
 import 'package:yfgo/core/bridge/api/tiles.dart';
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/net/line.dart';

@@ -9,7 +9,6 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/route.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/sheet/map_page.dart';
 import '../core/speak.dart';

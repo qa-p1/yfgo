@@ -288,7 +288,8 @@ String mapStyle(
     {
       'id': 'background',
       'type': 'background',
-      'paint': {'background-color': c.water},
+      // The sea has its own shape in the pieces. What is not loaded yet looks like land without anything on it.
+      'paint': {'background-color': c.land},
     },
     v('earth', 'fill', 'earth', {'fill-color': c.land}),
     v(

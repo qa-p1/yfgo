@@ -678,7 +678,12 @@ fn little_streets(p: &Path) {
         at(3, 77.2167, 28.6310),
         at(4, 77.2499, 28.6300),
         at(5, 77.2501, 28.6300),
-        (6, 77.2200, 28.6300, vec![("barrier", "height_restrictor"), ("maxheight", "2.1")]),
+        (
+            6,
+            77.2200,
+            28.6300,
+            vec![("barrier", "height_restrictor"), ("maxheight", "2.1")],
+        ),
         (7, 77.2200, 28.6310, vec![("highway", "stop"), ("destination", "Agra")]),
     ])));
     // Points that nobody needs, so that several threads have work.
@@ -690,14 +695,27 @@ fn little_streets(p: &Path) {
         (
             11,
             vec![1, 2, 3],
-            vec![("highway", "primary"), ("oneway", "yes"), ("turn:lanes", "left|through"), ("destination", "Agra;Jaipur")],
+            vec![
+                ("highway", "primary"),
+                ("oneway", "yes"),
+                ("turn:lanes", "left|through"),
+                ("destination", "Agra;Jaipur"),
+            ],
         ),
         // Over the border between two squares.
-        (12, vec![4, 5], vec![("highway", "service"), ("maxheight", "3.8"), ("maxweight", "7.5")]),
+        (
+            12,
+            vec![4, 5],
+            vec![("highway", "service"), ("maxheight", "3.8"), ("maxweight", "7.5")],
+        ),
         // The next three say nothing for a car, or have no place.
         (13, vec![1, 2], vec![("highway", "footway"), ("maxwidth", "1")]),
         (14, vec![1, 2], vec![("waterway", "river"), ("maxheight", "4")]),
-        (15, vec![1, 999_999_999], vec![("highway", "primary"), ("maxheight", "4")]),
+        (
+            15,
+            vec![1, 999_999_999],
+            vec![("highway", "primary"), ("maxheight", "4")],
+        ),
         (16, vec![1, 2], vec![("highway", "primary"), ("maxheight", "none")]),
     ])));
     std::fs::write(p, b).unwrap();

@@ -10,7 +10,6 @@ import '../core/bridge/api/stop.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
-import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';

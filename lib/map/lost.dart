@@ -53,7 +53,11 @@ class LostArrows extends ConsumerWidget {
         final free = Rect.fromLTRB(c.left, c.top + safe.top, size.width, size.height - c.bottom);
         Widget? arrow(Point? at, IconData icon, String label, Color colour) {
           if (at == null || free.height < 160) return null;
-          final on = screenOf(h, at, free.center);
+          var on = screenOf(h, at, free.center);
+          // On a tilted map only the engine knows where something near is. Far things keep their direction.
+          if (on != null && (h.cam.value?.pitch ?? 0) > 1 && (on - free.center).distance < size.longestSide * 4) {
+            on = h.onScreen(at) ?? on;
+          }
           final a = on == null ? null : edgeArrow(free, on);
           if (a == null) return null;
           return Positioned(

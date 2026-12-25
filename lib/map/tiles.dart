@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maplibre/maplibre.dart' as ml;
@@ -43,6 +44,14 @@ abstract final class MapTiles {
   /// Counts what the engine asked for that is not ours. Must stay 0: a test looks.
   static int strange = 0;
 
+  /// Nobody can give the map of what is looked at: no saved area, and no way to load it. The screen says so.
+  static final ValueNotifier<bool> missing = ValueNotifier(false);
+  static int _late = 0;
+  static void _count(PieceAnswer a) {
+    _late = a is LaterPiece ? _late + 1 : 0;
+    missing.value = _late >= 4;
+  }
+
   static void install() {
     ml.MapLibreNetwork.resourceProvider = ml.ResourceProvider(
       routes: const [
@@ -65,6 +74,7 @@ abstract final class MapTiles {
     if (give == null || p.length != 3) return const ml.ResourceResponse.noContent();
     try {
       final a = await give(int.parse(p[0]), int.parse(p[1]), int.parse(p[2].split('.').first), r.cancelled);
+      if (u.host == 'map') _count(a);
       return switch (a) {
         Piece(:final bytes) => ml.ResourceResponse.bytes(bytes),
         NoPiece() => const ml.ResourceResponse.noContent(),

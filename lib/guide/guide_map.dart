@@ -7,7 +7,6 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/log.dart';
-import '../core/point.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/me.dart';
