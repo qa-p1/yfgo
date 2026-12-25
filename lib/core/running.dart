@@ -30,8 +30,12 @@ abstract final class Running {
     if (_who.remove(who) != null) await _show();
   }
 
-  static Future<void> _show() async {
-    if (!Platform.isAndroid) return;
+  static Future<void> _line = Future.value();
+
+  /// One after the other: a second text must not come while the service still starts.
+  static Future<void> _show() => Platform.isAndroid ? _line = _line.then((_) => _one()) : Future.value();
+
+  static Future<void> _one() async {
     final next = _who.values.lastOrNull;
     if (next == _shown) return;
     final before = _shown;

@@ -152,7 +152,9 @@ class TripNow extends Notifier<TripView> {
       if (there && state.from == null && _started == null) find();
     });
     ref.listen(engineProvider, (old, e) {
-      if (e.hasValue && old?.value != e.value) find();
+      // Streets came that were not there. A way of this device that is looked at stays as it is.
+      final has = state.now.ways.isNotEmpty && state.now.ways.every((w) => w.from.isEmpty);
+      if (e.hasValue && old?.value != e.value && !has) find();
     });
     return TripView(
       from: ask.from,

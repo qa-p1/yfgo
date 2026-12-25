@@ -248,13 +248,23 @@ class CarLink extends Notifier<bool> {
     final me = ref.read(meProvider);
     if (me.at == null) return w('Your place is not known yet.');
     _way?.stop();
-    final stop = _way = YfStop();
+    final stop = _way = YfStop(), s = ref.read(settingsProvider.notifier), avoid = {...s.get(avoidSetting)};
     try {
       final h = me.here!;
       final l = await ref
           .read(wayFinderProvider)
-          .find(WayAsk(stops: [h.at, to.at], by: YfBy.car, heading: h.heading < 0 ? null : h.heading, most: 1), stop);
-      await ref.read(guideProvider.notifier).start(Going(way: l.first, to: to));
+          .find(
+            WayAsk(
+              stops: [h.at, to.at],
+              by: YfBy.car,
+              heading: h.heading < 0 ? null : h.heading,
+              most: 1,
+              avoid: avoid,
+              blocked: readAreas(s.get(keptAreas)),
+            ),
+            stop,
+          );
+      await ref.read(guideProvider.notifier).start(Going(way: l.first, to: to, avoid: avoid));
       unawaited(ref.read(recents).add(spot: to));
       return null;
     } on AppFailure catch (e) {

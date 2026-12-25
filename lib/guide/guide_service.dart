@@ -290,6 +290,9 @@ class GuideNow extends Notifier<GuideView?> {
     } on AppFailure catch (e) {
       // The old way stays, and the next position asks again.
       if (g == _guide) state = state?.copy(looking: false, failure: () => e);
+    } on Object catch (e) {
+      Log.warn('guide', e);
+      if (g == _guide) state = state?.copy(looking: false);
     }
   }
 
@@ -365,6 +368,9 @@ class GuideNow extends Notifier<GuideView?> {
       _take(g, l.first, v.going, stops: stops, to: target, then: then);
     } on AppFailure catch (e) {
       if (g == _guide) state = state?.copy(looking: false, failure: () => e);
+    } on Object catch (e) {
+      Log.warn('guide', e);
+      if (g == _guide) state = state?.copy(looking: false);
     }
   }
 

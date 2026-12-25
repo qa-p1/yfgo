@@ -341,6 +341,20 @@ class Record extends Notifier<RecordView> {
       await drop();
       return null;
     }
+    // Nothing is written any more, and a second tap does not keep it twice.
+    if (_ending) return null;
+    _ending = true;
+    try {
+      return await _finish(name, v);
+    } finally {
+      _ending = false;
+    }
+  }
+
+  bool _ending = false;
+
+  Future<String?> _finish(String name, RecordView v) async {
+    state = v.copy(now: Recording.held);
     _off();
     final parts = [
       for (final p in v.parts)
