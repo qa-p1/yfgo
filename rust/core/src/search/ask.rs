@@ -785,7 +785,14 @@ pub(crate) fn find(index: &Index, ask: &Ask, stop: &Stop) -> Answer {
         .map(|p| bare(&plain(p)))
         .filter(|p| !p.is_empty())
         .collect();
-    let mut answer = sentence(index, ask, &short.join(" "), me, stop).unwrap_or_else(|| {
+    // A sentence that finds nothing may have been a name after all: "haat mahila" is no market for women.
+    let read = sentence(index, ask, &short.join(" "), me, stop).filter(|a| {
+        !(a.near.is_empty() && ask.without.is_empty() && a.target.is_none() && !stop.stopped()) || {
+            let named = index.names(raw, ask, me, stop);
+            !named.near.iter().any(|h| h.why.words >= 0.75)
+        }
+    });
+    let mut answer = read.unwrap_or_else(|| {
         let mut a = index.names(raw, ask, me, stop);
         if !stop.stopped() {
             address(index, ask, raw, me, stop, &mut a);

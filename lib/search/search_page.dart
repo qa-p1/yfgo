@@ -364,9 +364,8 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
     final pages = [for (final p in a?.pages ?? const <String>[]) ?entries.elementAtOrNull(int.parse(p))]
         .take(3)
         .toList();
-    final nothing =
+    final bare =
         a != null &&
-        !f.busy &&
         places.isEmpty &&
         a.lead == null &&
         far.isEmpty &&
@@ -377,6 +376,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
         a.link == null &&
         f.failure == null &&
         f.missing.isEmpty;
+    final nothing = bare && !f.busy;
     final pagesFirst = pages.isNotEmpty && places.every((p) => p.name.toLowerCase() != typed.toLowerCase());
     final tools = [
       if (pages.isNotEmpty)
@@ -451,7 +451,15 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
             for (final h in far) _far1(h, amounts),
         ]),
       if (!pagesFirst) ...tools,
-      if (nothing) ..._nothing(a),
+      if (bare && (f.coming || f.busy)) ...[
+        PlainRow.underText(
+          context,
+          w('Loading the places around here. They come up as soon as they are there.'),
+          lines: 3,
+        ),
+        const RowsComing(rows: 3),
+      ] else if (nothing)
+        ..._nothing(a),
       if (a == null && f.busy) const RowsComing(rows: 4),
       if (f.online.isNotEmpty) ...[
         YfSection(w('From the internet')),
@@ -460,10 +468,11 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
             PlaceRow(s, fits: typed, metres: metresFrom(f.from, s.at), said: s.area, onTap: () => _take(s)),
         ]),
       ],
+      if (f.coming && a != null && !bare) PlainRow.underText(context, w('More places around here are still loading.')),
       if (f.onlineState == 'asking') const RowsComing(rows: 1),
       if (f.onlineState == 'offline')
         PlainRow.underText(context, w('"Only offline" is on. This is what is saved on this device.'), lines: 3),
-      if (f.onlineState == 'failed')
+      if (f.onlineState == 'failed' && !f.coming && !f.busy)
         PlainRow.underText(context, w('No connection. This is what is saved on this device.'), lines: 3),
       if (a != null && !nothing && !f.busy)
         PlainRow.underText(context, w('Found in {n} ms, on this device.', {'n': f.took < 1 ? 1 : f.took})),

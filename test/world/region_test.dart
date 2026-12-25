@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide Finder;
 import 'package:yfgo/core/bridge/api/area.dart';
 import 'package:yfgo/core/bridge/api/search.dart';
 import 'package:yfgo/core/bridge/api/tiles.dart';
@@ -11,6 +11,7 @@ import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/net/line.dart';
 import 'package:yfgo/core/rust.dart';
 import 'package:yfgo/core/settings.dart';
+import 'package:yfgo/search/finder.dart';
 import 'package:yfgo/world/area_online.dart';
 import 'package:yfgo/world/download.dart';
 import 'package:yfgo/world/far.dart';
@@ -237,12 +238,30 @@ void main() {
     expect(l, isNotEmpty);
     net.asked.clear();
     await near.index((delhi.$1 + 0.001, delhi.$2));
-    expect(net.asked, isEmpty, reason: 'it is there now');
+    await near.index((delhi.$1 - 0.05, delhi.$2 + 0.02));
+    expect(net.asked, isEmpty, reason: 'it is there now, and so is the rest of the town');
+    expect(Directory('${home.path}/near').listSync(recursive: true).where((f) => f.path.contains('.part')), isEmpty);
     expect(await near.roads([delhi, (delhi.$1 + 0.004, delhi.$2 + 0.002)]), isTrue);
     final e = await b.read(engineProvider.future);
     expect(e.covers(delhi, Part.routes), isTrue);
     expect(e.roads!.knowsLimits(), isTrue, reason: 'lanes and low bridges come with the ways');
     expect(b.read(regionsProvider), isEmpty, reason: 'nobody saved a region');
+  });
+
+  test('what is typed before the places around are there is found when they come', () async {
+    final net = FakeNet(littleWorld())..wait = const Duration(milliseconds: 60), b = box(net);
+    final f = Finder(b)..view = (delhi.$1 - 0.01, delhi.$2 - 0.01, delhi.$1 + 0.01, delhi.$2 + 0.01);
+    addTearDown(f.dispose);
+    final came = f.bringAround();
+    await f.type('bakebury');
+    expect(f.coming, isTrue);
+    expect(f.places, isEmpty);
+    await came;
+    for (var i = 0; i < 300 && f.places.isEmpty; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(f.coming, isFalse);
+    expect(f.places.first.name, 'Cafe Bakeburry');
   });
 
   test('offline-5: woken at night, it loads what is new and says when it is ready', () async {

@@ -7,6 +7,7 @@ use crate::search::kinds::kinds;
 use crate::search::{Builder, Place, Street};
 use crate::tiles::File;
 use crate::{metres, Bounds, Error, Point, Result, Stop};
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 
 /// Metres that a line may move when points are left out.
@@ -23,6 +24,8 @@ const BLOCK: u8 = 10;
 pub struct Areas {
     list: Vec<Area>,
     squares: HashMap<(i32, i32), Vec<u32>>,
+    /// What was looked up already, by hundredths of a degree.
+    near: RefCell<HashMap<(i32, i32), Vec<u32>>>,
 }
 
 struct Area {
@@ -51,6 +54,7 @@ impl Areas {
         if p.name.is_empty() {
             return;
         }
+        self.near.get_mut().clear();
         self.squares
             .entry(square(p.at))
             .or_default()
@@ -77,22 +81,36 @@ impl Areas {
         self.both(at, but).1.unwrap_or("").into()
     }
 
-    fn both(&self, at: Point, but: &str) -> (Option<&str>, Option<&str>) {
-        let wide = (45_000.0 / 111_000.0 / at.1.to_radians().cos().max(0.05) * 4.0).ceil() as i32;
+    /// The areas that may reach into a hundredth of a degree. Many places lie in each, so this is looked up once.
+    fn reaching(&self, spot: (i32, i32)) -> Vec<u32> {
+        let at = ((spot.0 as f64 + 0.5) / 100.0, (spot.1 as f64 + 0.5) / 100.0);
+        let wide = (45_000.0 / 111_000.0 / at.1.to_radians().cos().max(0.05) * 4.0).ceil() as i32 + 1;
         let (x, y) = square(at);
-        // Part, whole: how far compared with how far it reaches.
-        let mut best: [Option<(f64, &str)>; 2] = [None, None];
-        for j in y - 2..=y + 2 {
+        let mut out = vec![];
+        for j in y - 3..=y + 3 {
             for i in x - wide..=x + wide {
                 let i = (i + 720).rem_euclid(1440) - 720;
-                for &a in self.squares.get(&(i, j)).into_iter().flatten() {
+                // From the middle of the spot to its corner it is less than 800 m.
+                out.extend(self.squares.get(&(i, j)).into_iter().flatten().copied().filter(|&a| {
                     let a = &self.list[a as usize];
-                    let d = metres(at, a.at) / a.reach;
-                    let b = &mut best[a.whole as usize];
-                    if d < 1.0 && a.name != but && b.is_none_or(|b| d < b.0) {
-                        *b = Some((d, &a.name));
-                    }
-                }
+                    metres(at, a.at) < a.reach + 800.0
+                }));
+            }
+        }
+        out
+    }
+
+    fn both(&self, at: Point, but: &str) -> (Option<&str>, Option<&str>) {
+        // Part, whole: how far compared with how far it reaches.
+        let mut best: [Option<(f64, &str)>; 2] = [None, None];
+        let spot = ((at.0 * 100.0).floor() as i32, (at.1 * 100.0).floor() as i32);
+        let mut near = self.near.borrow_mut();
+        for &a in near.entry(spot).or_insert_with(|| self.reaching(spot)).iter() {
+            let a = &self.list[a as usize];
+            let d = metres(at, a.at) / a.reach;
+            let b = &mut best[a.whole as usize];
+            if d < 1.0 && a.name != but && b.is_none_or(|b| d < b.0) {
+                *b = Some((d, &a.name));
             }
         }
         (best[0].map(|b| b.1), best[1].map(|b| b.1))

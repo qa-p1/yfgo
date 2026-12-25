@@ -190,9 +190,12 @@ class Regions extends Notifier<List<Region>> {
 final nearAreasProvider = NotifierProvider<NearAreas, List<Region>>(NearAreas.new);
 
 class NearAreas extends Notifier<List<Region>> {
+  /// When the folder was looked at for the first time. Before that nobody knows what is there.
+  late Future<void> ready;
+
   @override
   List<Region> build() {
-    _read();
+    ready = _read();
     return const [];
   }
 

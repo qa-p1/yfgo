@@ -109,8 +109,15 @@ fn spelled(text: &str) -> Option<String> {
     any.then(|| l.join(" "))
 }
 
+/// Words that people add to a name, and that say little. A place without them is meant all the same.
+const FILLER: [&str; 22] = [
+    "shop", "store", "showroom", "dukan", "dukaan", "center", "centre", "company", "pvt", "ltd", "limited", "private",
+    "the", "a", "and", "of", "at", "in", "on", "near", "ki", "ka",
+];
+
 struct Token {
     word: String,
+    filler: bool,
     letters: usize,
     mask: u32,
     sound: String,
@@ -188,6 +195,7 @@ impl Query {
                     wrong(w)
                 },
                 ascii: w.is_ascii(),
+                filler: FILLER.contains(&w),
                 word: w.into(),
                 loose,
             })
@@ -214,6 +222,31 @@ impl Query {
         self.open
     }
 
+    /// The same with spaces where they were left out: "rajmahal" is "raj mahal" where both are words. `has` tells whether
+    /// there is such a word, or one that begins like it.
+    pub fn parted(&self, has: &dyn Fn(&str, bool) -> bool) -> Option<Query> {
+        if !self.text.is_ascii() || self.tokens.len() > 3 {
+            return None;
+        }
+        let mut any = false;
+        let last = self.tokens.len().saturating_sub(1);
+        let l: Vec<String> = self
+            .tokens
+            .iter()
+            .enumerate()
+            .map(|(k, t)| {
+                let open = k == last && self.open;
+                if t.letters < 6 || t.letters > 60 || has(&t.word, open) {
+                    return t.word.clone();
+                }
+                let parts = part(&t.word, open, has);
+                any |= parts.is_some();
+                parts.map_or_else(|| t.word.clone(), |p| p.join(" "))
+            })
+            .collect();
+        any.then(|| Self::of(l.join(" "), self.open, false))
+    }
+
     pub fn latin(&self) -> Option<&Query> {
         self.latin.as_deref()
     }
@@ -232,6 +265,19 @@ impl Query {
             best = best.max(l.fit(key) * 0.97);
         }
         best
+    }
+
+    /// Whether every word stands in one of the names as it was typed, not only one that looks or sounds like it.
+    pub fn is_in(&self, key: &str) -> bool {
+        let last = self.tokens.len().saturating_sub(1);
+        let all = |l: &str| {
+            self.tokens.iter().enumerate().all(|(k, t)| {
+                let open = k == last && self.open;
+                t.filler || l.split(' ').any(|w| w == t.word || open && w.starts_with(&t.word))
+            }) || self.joined(l) > 0.0
+                || !self.text.is_ascii() && l.contains(&self.text)
+        };
+        key.split('\n').any(all) || self.latin.as_ref().is_some_and(|l| l.is_in(key))
     }
 
     /// Whether one of the names is exactly what was typed.
@@ -257,6 +303,7 @@ impl Query {
         // Where each word was found, to see whether they stand in a row.
         let (mut row, mut first, mut last) = (true, usize::MAX, usize::MAX);
         let mut whole = true;
+        let real = self.tokens.iter().filter(|t| !t.filler).count();
         for (k, t) in self.tokens.iter().enumerate() {
             let end = k + 1 == n && self.open;
             let (mut best, mut at) = (0.0f32, usize::MAX);
@@ -267,6 +314,12 @@ impl Query {
                 if v > best || v == best && v > 0.0 && goes_on {
                     (best, at) = (v, i);
                 }
+            }
+            if best == 0.0 && t.filler && real > 0 {
+                // It costs a little, so that a name with it comes first.
+                whole = false;
+                letters += t.letters as f32 * 0.3;
+                continue;
             }
             if best < 1.0 {
                 whole = whole && best >= 0.9;
@@ -281,7 +334,7 @@ impl Query {
             letters += t.letters as f32;
         }
         // Of one or two words each must be there somehow; of more, one may be wrong.
-        if weakest == 0.0 && n < 3 {
+        if weakest == 0.0 && real.max(1) < 3 {
             return self.joined(line);
         }
         let mean = sum / letters.max(1.0);
@@ -294,7 +347,12 @@ impl Query {
                 1.0
             }
         } else if row && first == 0 {
-            0.92
+            // A word that only sounds like it, in front, is less than exactly the word further back.
+            if weakest < 1.0 {
+                0.87
+            } else {
+                0.92
+            }
         } else if row {
             0.8
         } else {
@@ -305,29 +363,64 @@ impl Query {
 
     /// "mcdonalds" and "mc donalds", "conn aught" and "connaught".
     fn joined(&self, line: &str) -> f32 {
-        if self.tokens.len() > 3 || !self.text.is_ascii() {
+        if self.tokens.len() > 3 {
             return 0.0;
         }
         let a: String = self.tokens.iter().map(|t| t.word.as_str()).collect();
         if a.len() < 5 {
             return 0.0;
         }
-        let mut words = line.split(' ');
-        let mut b = String::new();
-        while b.len() < a.len() {
-            match words.next() {
-                Some(w) => b.push_str(w),
-                None => break,
+        let words: Vec<&str> = line.split(' ').collect();
+        let mut best = 0.0f32;
+        for from in 0..words.len() {
+            let mut b = String::new();
+            for w in &words[from..] {
+                if b.len() >= a.len() || !a.starts_with(&b) {
+                    break;
+                }
+                b.push_str(w);
+            }
+            let fits = if b == a {
+                0.9
+            } else if b.starts_with(&a) {
+                0.85
+            } else {
+                continue;
+            };
+            best = best.max(if from == 0 { fits } else { fits * 0.88 });
+        }
+        best
+    }
+}
+
+/// A text without spaces as the fewest words that there are, none shorter than two letters. The last one may go on.
+fn part(text: &str, open: bool, has: &dyn Fn(&str, bool) -> bool) -> Option<Vec<String>> {
+    let n = text.len();
+    // For each place in the text: the fewest words up to it, and where the last of them begins.
+    let mut way: Vec<Option<(usize, usize)>> = vec![None; n + 1];
+    way[0] = Some((0, 0));
+    for end in 2..=n {
+        for from in (0..=end - 2).rev() {
+            let Some((many, _)) = way[from] else { continue };
+            if from == 0 && end == n || way[end].is_some_and(|w| w.0 <= many + 1) || end - from > 24 {
+                continue;
+            }
+            // Words of two letters are too many to mean much: they cost as much as two.
+            let cost = many + if end - from < 3 { 2 } else { 1 };
+            if way[end].is_none_or(|w| w.0 > cost) && has(&text[from..end], open && end == n && end - from > 2) {
+                way[end] = Some((cost, from));
             }
         }
-        if b == a {
-            0.9
-        } else if b.starts_with(&a) {
-            0.85
-        } else {
-            0.0
-        }
     }
+    let mut out = vec![];
+    let mut at = n;
+    while at > 0 {
+        let from = way[at]?.1;
+        out.push(text[from..at].to_owned());
+        at = from;
+    }
+    out.reverse();
+    (out.len() < 9).then_some(out)
 }
 
 impl Token {

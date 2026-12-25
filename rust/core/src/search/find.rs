@@ -186,6 +186,8 @@ struct Cand {
     metres: f64,
     /// Exactly the name that was typed.
     exact: bool,
+    /// Its words only look or sound like those that were typed.
+    loose: bool,
     why: Why,
     score: f32,
 }
@@ -201,6 +203,20 @@ const AROUND: usize = 40_000;
 const BEGIN: usize = 1_000;
 /// So many of the wide search are compared.
 const WIDE: usize = 4_000;
+/// From here on the words are in the name and do not only look alike.
+const NAMED: f32 = 0.7;
+/// What a place loses whose words only look or sound like what was typed.
+const LOOSE: f32 = 0.16;
+/// Known enough that its name means it for those who live here.
+const KNOWN_HERE: f32 = 0.35;
+/// A well-known town this near is meant by its name, and so is what is among the most known on earth.
+const SAME_LAND: f64 = 1_500_000.0;
+/// What a place that few people know loses with the distance.
+const AWAY: f32 = 0.12;
+/// So many places with the very words are enough.
+const PLENTY: usize = 8;
+/// What a place loses that only one list knows.
+const UNSURE: f32 = 0.03;
 
 /// Kinds that people also mean with a kind.
 pub(crate) fn family(k: Kind) -> Vec<Kind> {
@@ -231,6 +247,18 @@ fn same_place(a: &Hot, a_key: &str, b: &Hot, b_key: &str) -> bool {
     let first = |k: &str| k.split('\n').next().unwrap_or("").to_owned();
     let area = kinds().about(a.kind).group == "area" && kinds().about(b.kind).group == "area";
     metres(a.at, b.at) < if area { 30_000.0 } else { 1_500.0 } && first(a_key) == first(b_key) && !a_key.is_empty()
+}
+
+/// Whether a name without its spaces begins like this, from its beginning or from one of its words on.
+fn same_squeezed(line: &str, text: &str) -> bool {
+    if line.len() < text.len() {
+        return false;
+    }
+    let starts = std::iter::once(0).chain(line.match_indices(' ').map(|m| m.0 + 1));
+    starts.into_iter().any(|at| {
+        let mut l = line[at..].bytes().filter(|b| *b != b' ');
+        text.bytes().all(|b| l.next() == Some(b))
+    })
 }
 
 impl Index {
@@ -328,7 +356,11 @@ impl Index {
         self.order(&mut answer, found, &q, ask, from, is_kind.is_some(), stop);
         self.own(&mut answer, &q, ask, from);
         if answer.near.is_empty() && answer.far.is_empty() && answer.lead.is_none() {
-            answer.meant = self.spelling(&q);
+            // Offered only when it leads to something: all of its words are known, so this looks no further by itself.
+            answer.meant = self.spelling(&q).filter(|m| {
+                let a = self.names(m, ask, from, stop);
+                a.lead.iter().chain(&a.near).chain(&a.far).any(|h| h.why.words >= 0.75)
+            });
         }
         answer
     }
@@ -355,9 +387,11 @@ impl Index {
         let d = metres(from, hot.at);
         // "park" asks for parks, and only here. Hotels with that name come after them.
         let asked = wanted.iter().position(|k| *k == hot.kind).filter(|_| d <= FAR);
-        // Weak ones are for those who type their name. Who asks for all cafes sees them too, after the others.
-        let weak = hot.flags & flag::WEAK > 0 && words < 0.9;
-        if weak && (asked.is_none() || hot.known <= 0.025) {
+        // What stands in one list alone is seen on the map from close by, so it is found by its name, too, with any of its
+        // words. Who asks for all cafes sees them after the others.
+        let unsure = hot.flags & flag::WEAK > 0;
+        let weak = unsure && asked.is_some() && words < NAMED;
+        if weak && hot.known <= 0.025 {
             return None;
         }
         match asked {
@@ -377,6 +411,20 @@ impl Index {
             now: 0.0,
         };
         let mut score = why.score();
+        // After some kilometres `nearness` is nothing for a shop, and 3 km would be as good as 20.
+        // The first two are left to `nearness`: a street is as long as that.
+        let away = (d - 2_000.0).max(0.0);
+        score -= AWAY * (1.0 - (-away / 8_000.0).exp() as f32) * (1.0 - hot.known);
+        if unsure && words < 0.9 {
+            score -= UNSURE;
+        }
+        // However known something is, it comes after what really has these words.
+        let loose = asked.is_none() && !q.is_in(key) && !q.name_part().is_some_and(|n| n.is_in(key));
+        if loose {
+            // Who writes "lodi" or "conaught place" means what everybody knows, also with a shop of that spelling.
+            let known = if words >= NAMED { hot.known } else { 0.0 };
+            score -= LOOSE * (1.0 - ((known - 0.4) / 0.2).clamp(0.0, 1.0));
+        }
         if asked.is_none() && kinds().about(hot.kind).group == "noise" {
             score -= NOISE;
         }
@@ -386,6 +434,7 @@ impl Index {
             hot,
             metres: d,
             exact,
+            loose,
             why,
             score,
         })
@@ -424,6 +473,38 @@ impl Index {
         });
     }
 
+    /// "rajmahalhotel": names that are the same without their spaces. They begin with a word that the text begins with, so
+    /// only the places with such a word are looked at.
+    #[allow(clippy::too_many_arguments)]
+    fn squeezed(
+        &self,
+        n: usize,
+        file: &File,
+        q: &Query,
+        ask: &Ask,
+        from: Point,
+        wanted: &[Kind],
+        late: &dyn Fn() -> bool,
+        found: &mut Vec<Cand>,
+    ) {
+        let text = q.text.as_str();
+        if text.contains(' ') || !(6..=90).contains(&text.chars().count()) {
+            return;
+        }
+        let mut seen = HashSet::new();
+        for (end, _) in text.char_indices().skip(1).take(24) {
+            let Some(p) = file.word(&text[..end]) else { continue };
+            let mut steps = 0u32;
+            file.each(p, None, &mut |i| {
+                steps += 1;
+                if file.key(i).split('\n').any(|l| same_squeezed(l, text)) && seen.insert(i) {
+                    found.extend(self.cand(n, i, q, ask, from, wanted));
+                }
+                steps < 400_000 && seen.len() < 500 && !(steps.is_multiple_of(256) && late())
+            });
+        }
+    }
+
     /// Finds the words in the dictionary, and with them places that are not around.
     #[allow(clippy::too_many_arguments)]
     fn wide(
@@ -437,9 +518,16 @@ impl Index {
         late: &dyn Fn() -> bool,
         found: &mut Vec<Cand>,
     ) {
+        self.squeezed(n, file, q, ask, from, wanted, late, found);
         let have: HashSet<u32> = found.iter().filter(|c| c.file == n).map(|c| c.i).collect();
         let whole = q;
-        for q in std::iter::once(q).chain(q.latin()).chain(q.name_part()) {
+        let has = |w: &str, open: bool| file.word(w).is_some() || open && !file.beginning(w, 1).is_empty();
+        let parted = q.parted(&has);
+        for q in std::iter::once(q)
+            .chain(q.latin())
+            .chain(q.name_part())
+            .chain(parted.as_ref())
+        {
             if late() {
                 return;
             }
@@ -643,6 +731,12 @@ impl Index {
             near.retain(|c| open.get(&(c.file, c.i)) == Some(&Open::Yes));
         }
         near.sort_by(|a, b| b.score.total_cmp(&a.score));
+        // With enough that really have these words, unknown ones that only sound like them are noise.
+        if near.iter().filter(|c| !c.loose).count() >= PLENTY {
+            near.retain(|c| !c.loose || c.hot.known >= 0.2);
+        } else if near.iter().any(|c| !c.loose && c.why.words >= NAMED) {
+            near.retain(|c| !c.loose || c.hot.known >= 0.2 || c.why.words >= NAMED);
+        }
 
         // Chains: same name and group. The nearest that is open stands for all.
         let is_open = |c: &Cand| open.get(&(c.file, c.i)) != Some(&Open::No);
@@ -651,11 +745,16 @@ impl Index {
         if near.iter().any(|(c, _)| c.why.words >= 0.75) {
             far.retain(|c| c.why.words >= 0.8);
         }
+        // "Cook Islands" is nothing for "book land": far away a wrong letter is fine in a name that everybody knows.
+        let least = if q.words().count() == 1 { 0.85 } else { 0.78 };
+        far.retain(|c| !c.loose || c.exact || c.why.words >= 0.93 || c.hot.known >= 0.6 && c.why.words >= least);
         // The word for a kind means the ones here, not a village in Kansas.
         if is_kind {
             far.retain(|c| c.exact && c.hot.known >= 0.5);
         }
         let exact_here = near.iter().any(|(c, _)| c.exact);
+        // A stall called "Taj Mahal" does not hide the one that everybody means.
+        let known_here = near.iter().any(|(c, _)| c.exact && c.hot.known >= KNOWN_HERE);
         // Exactly the name of a known place comes before a more famous one that only sounds like it: Tokyo and Togo.
         let meant = |c: &Cand| c.exact && c.hot.known >= 0.5;
         let words = |c: &Cand| c.why.words * 0.5 + c.hot.known + meant(c) as u8 as f32;
@@ -664,8 +763,13 @@ impl Index {
         // Far away leads only with exactly its name, among the most known on earth, and when nothing here has that name.
         // A name that is only known does so when what is here merely looks like it. Or when there is nothing here at all.
         let alike_here = near.iter().any(|(c, _)| c.why.words > 0.9);
+        let is_area = |c: &Cand| kinds().about(c.hot.kind).group == "area";
         let leads = far.first().is_some_and(|(c, _)| {
             c.exact && c.hot.known >= FAMOUS && !exact_here
+                || c.exact
+                    && !known_here
+                    && c.metres < SAME_LAND
+                    && (c.hot.known >= FAMOUS || c.hot.known >= 0.6 && is_area(c))
                 || meant(c) && !alike_here
                 || near.is_empty() && c.why.words >= 0.9
         });

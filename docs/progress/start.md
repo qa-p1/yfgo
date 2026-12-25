@@ -56,3 +56,18 @@ page is `BREAK_ONLY=/trips`. Eleven rounds were run, and the last one found noth
 `rust/core/tests/nonsense.rs` does the same to the core: what nobody types, and places where nobody stands.
 
 What a test cannot see was looked at in pictures: every layer of the map from a street to a continent.
+
+## Whether search finds what the map shows
+
+A shop stood on the map and search did not know it. Three things were wrong. Places that one open list alone knows are drawn from
+close by, but were left out of the search unless nearly their whole name was typed. The places around came late, once, for a small
+circle, and the answer was not made again with them. And what the internet gave was shown however far away it was.
+
+- `rust/core/src/search/find.rs`: all that is drawn is searched by any of its words. What only sounds like the words comes after
+  what has them. A place that few people know loses with the distance.
+- `lib/world/area_online.dart`: the places come in whole squares of a quarter of a degree, each loaded once.
+- `lib/search/finder.dart`: the search is made again when places arrive, `coming` says that they are on their way.
+
+`rust/core/tests/found.rs` types the names of real places in four cities in six ways and asks for nearly all of them among the
+first five. To measure any file, or to look at the answers to some words:
+`cargo run --release -p yfgo-core --example recall -- LON,LAT KM HOW_MANY FILE.yfs`, with `ASK="words;other words"` for the answers.

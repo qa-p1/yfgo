@@ -30,7 +30,14 @@ const searchOnline = Setting('search.online', true);
 /// One search with everything it found. The page listens to it. What was found on the device comes first, and what comes later
 /// from the internet is put below, so nothing that is seen moves.
 class Finder extends ChangeNotifier {
-  Finder(this.box, {this.pick = false});
+  Finder(this.box, {this.pick = false}) {
+    // Places that arrive while somebody searches belong to the answer: it is made again with them.
+    _engine = box.listen<AsyncValue<Engine>>(engineProvider, (was, now) {
+      if (now.value == null || identical(was?.value, now.value) || was?.value == null) return;
+      if (!empty && along == null && linked == null && !_gone) unawaited(again().catchError((_) {}));
+    });
+  }
+  late final ProviderSubscription<Object?> _engine;
 
   final ProviderContainer box;
 
@@ -40,8 +47,27 @@ class Finder extends ChangeNotifier {
   String words = '';
   YfAnswer? answer;
 
-  /// From the internet, those that are not in [answer] already.
-  List<Spot> online = const [];
+  /// From the internet, those that are not in [answer] already: the near ones first. What is in another part of the world is
+  /// shown only when nothing here has these words and nothing here is still coming.
+  List<Spot> get online {
+    if (_net.isEmpty) return _net;
+    final at = from;
+    if (at == null) return _net;
+    double far(Spot s) => metresBetween(at, s.at);
+    final here = _net.where((s) => far(s) <= farFrom).toList()..sort((a, b) => far(a).compareTo(far(b)));
+    final fits = here.isNotEmpty || (answer?.near.any((h) => h.why.words >= 0.75) ?? false);
+    return [
+      ...here,
+      if (!fits && !coming)
+        for (final s in _net)
+          if (far(s) > farFrom) s,
+    ];
+  }
+
+  List<Spot> _net = const [];
+
+  /// What is further away is somewhere else, in metres. The core has the same.
+  static const farFrom = 150000.0;
 
   /// `asking`, `failed`, `offline` or empty.
   String onlineState = '';
@@ -66,13 +92,25 @@ class Finder extends ChangeNotifier {
   /// The map alone decides where to rank from, not the person. After "Search this area".
   bool here = false;
 
-  /// Where nothing is saved, the places around are loaded from the world files as soon as somebody wants to search. A list that
-  /// has places near already is not made again: nothing moves under a finger.
+  /// Places around are being loaded, so what is not found yet may still come.
+  bool get coming => _loads > 0;
+  int _loads = 0;
+
+  /// Where nothing is saved, the places around are loaded from the world files as soon as somebody wants to search: around the
+  /// person, and where the map is, because that is what they look at. What arrives makes the answer anew by itself.
   Future<void> bringAround() async {
-    final at = box.read(meProvider).at ?? ((view.$1 + view.$3) / 2, (view.$2 + view.$4) / 2);
-    if ((await box.read(engineProvider.future)).covers(at) || _gone) return;
-    if (await box.read(areaOnlineProvider).index(at) == null || _gone) return;
-    if (!empty && (answer?.near.isEmpty ?? true)) await again();
+    final me = box.read(meProvider).at, wide = (view.$3 - view.$1).abs();
+    final middle = ((view.$1 + view.$3) / 2, (view.$2 + view.$4) / 2);
+    final to = [if (!here) ?me, if (wide < 0.7 || me == null && wide < 3) middle];
+    if (to.isEmpty) return;
+    _loads++;
+    _tell();
+    try {
+      await Future.wait([for (final p in to) box.read(areaOnlineProvider).index(p)]);
+    } finally {
+      _loads--;
+      _tell();
+    }
   }
 
   final _run = Latest(), _wayRun = Latest();
@@ -84,6 +122,7 @@ class Finder extends ChangeNotifier {
   @override
   void dispose() {
     _gone = true;
+    _engine.close();
     _run.stop();
     _wayRun.stop();
     _wait?.cancel();
@@ -135,6 +174,7 @@ class Finder extends ChangeNotifier {
   Future<void> searchHere() {
     view = box.read(mapProvider).seen;
     here = true;
+    unawaited(bringAround().catchError((_) {}));
     return _find(entered: true);
   }
 
@@ -168,7 +208,7 @@ class Finder extends ChangeNotifier {
     if (empty) {
       _run.stop();
       answer = null;
-      online = const [];
+      _net = const [];
       onlineState = missing = '';
       along = null;
       failure = null;
@@ -202,7 +242,7 @@ class Finder extends ChangeNotifier {
       failure = null;
       missing = '';
       along = null;
-      online = const [];
+      _net = const [];
       onlineState = '';
       busy = false;
       _tell();
@@ -261,7 +301,7 @@ class Finder extends ChangeNotifier {
         final known = [
           for (final p in [...places, ?answer?.lead?.place]) Spot.of(p),
         ];
-        online = [
+        _net = [
           for (final s in l)
             if (!known.any((k) => k.same(s) || (k.title == s.title && metresBetween(k.at, s.at) < 300))) s,
         ];

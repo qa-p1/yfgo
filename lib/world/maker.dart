@@ -432,14 +432,14 @@ class RegionMaker {
   }
 
   /// Only the places around a point, without a map: for [Wish]es of `area_online.dart`.
-  Future<int> placesAlone(String to) async {
+  Future<int> placesAlone(String to, YfShape shape) async {
     await wish.folder.create(recursive: true);
     final set = world.places;
     if (set?.list == null) return 0;
     final load = await YfPlacesLoad.begin(
       folder: _path('places.part'),
       world: await worldPlaces(client, set!, why: why),
-      shape: _shape,
+      shape: shape,
     );
     await _placesInto(set, load);
     _check();
