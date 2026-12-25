@@ -43,3 +43,20 @@ What was done for driving on the Rust side. The service, the voices and the page
 - **Tests:** `test/guide/car_test.dart` (3), and guidance with the screen off, when nothing is drawn, in `test/guide/drive_test.dart`.
 - **Gaps:** nothing of this was seen in a car or in the desktop head unit, see `docs/device-tests.md`. Android Auto shows apps that do not
   come from its store only when "Unknown sources" is on. The friends of a convoy (drive-12) need the link between devices.
+
+## D1, D3, D4: Pages of the drive
+
+- **Guidance** (`/guide`): the next turn and the one after it, lanes, speed and limit, arrival below, nothing else. The camera is the
+  engine's own and glides for a second to each position, so nothing is worked out for a frame. It is a service of the app and not of the
+  page: it goes on under other pages, with the screen off, when the window is swiped away, and after the app was killed.
+- **A wrong turn** has its new way in less than a second in the test region, tested with a drive that turns wrong.
+- **Voice:** the system's, a natural one (Supertonic 3, one model of 128 MB for 17 languages with ten voices, loaded when asked for),
+  sounds only, or silent. Three levels, and only alerts while music plays. The natural voice needs about 5 steps; with 3 it was not
+  understood by a speech reader. A sentence that takes longer than 5 s is said by the system.
+- **Car screen** (`/car`), mirrored too, **parked** (`/parked`) with floor, photo and meter, **parking** (`/parking`), **rain on the way**
+  (`/rain`), a **break** after two hours at a nice place near the way, **recorder** (`/recorder`) and **camera** (`/guide/camera`) on phones.
+- **Live traffic** only with your own TomTom key: colours on the roads as a layer, and minutes that jams add. Without it yfgo says that it
+  knows no traffic.
+- **Tests:** `test/guide` 25.
+- **Gaps:** arrows in the camera use the compass and not ARKit or ARCore, so they shake a little. The price of a car park is there only when
+  OpenStreetMap has it. The time of a frame was not measured on a phone.
