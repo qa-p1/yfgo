@@ -59,3 +59,25 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
 - **D5, assistant.** Say "Navigate to India Gate with yfgo". Seen: guidance starts.
 - **D1, window swiped away.** Start guidance, swipe yfgo out of the list of apps. Seen: the notice stays and the voice goes on. Open yfgo.
   Seen: the guidance as it runs.
+
+## The map, search and places
+
+- **M2, hands.** Double tap, hold and slide with one thumb. Seen: the map zooms and does not move away. Two fingers turn and tilt without
+  zooming by accident. Settings of the map, "Zoom at the right edge" on, slide there. Seen: zoom, and the list under it does not move.
+- **M2, compass.** Stand still, tap the round button twice. Seen: the map turns the way you look and stays quiet. Refuse the location once, then for
+  good, then switch it off. Seen: one calm sentence each time, and a button to the settings for the last two.
+- **M4, find-16.** "What is that over there?", point the phone at a known tower. Seen: its name within a second.
+- **S5, voice.** Hold the microphone with the model loaded and without. Seen: the words in the field, also with no connection.
+- **S5, picture.** Share a screenshot with an address to yfgo. Seen: the place.
+- **P4, code.** Share a place as a code, scan it with a second phone in flight mode. Seen: the same place.
+- **P3, camera.** Add a photo to a place. Seen: it is there after a restart, and nobody asked for it on the internet.
+
+## Offline maps
+
+- **O3, background.** Start a region of 500 MB, lock the phone for ten minutes. Seen: a notice with the progress, and it went on. Kill the app, open it.
+  Seen: it goes on where it was.
+- **O3, area by itself.** New install, location allowed, Wi-Fi with a limit of 0.5 Mbit/s. Seen: after a while one line "The area around you" in
+  Offline maps, and the map never waits for it. With mobile data only: nothing is loaded.
+- **O4, night.** Charger and Wi-Fi over night with an old region. Seen: the date of the region is new in the morning.
+- **O5, hand to hand.** Two phones in one Wi-Fi without internet, "Give it to a friend", scan. Seen: the region works on the second one.
+- **O5, card.** Android with a memory card: add its folder, move a region. Seen: the map works, and says calmly when the card is out.

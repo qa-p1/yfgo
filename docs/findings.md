@@ -142,3 +142,14 @@ in Delhi, Berlin, Tokyo, São Paulo and Nairobi, 40 each, eight at once and then
   said, with five it could, so it takes five. Where it is late or makes nothing, the voice of the system speaks.
 - `flutter_blue_plus` 2 has a licence of its own: free for persons and for those who earn nothing with it, paid for companies. yfgo uses
   it as `License.nonprofit`. Whoever sells a copy of yfgo needs their own licence for it.
+
+## The map and what lies over it, 25 December 2026
+
+- Route files are 9 to 17 percent of the map with 10 km around it (Delhi, Berlin, Nairobi, Shimla, Kansas). `world/sizes.dart` says 13 percent.
+- The pieces of Protomaps have no rooms, floors or entrances. Floors (map-6) need our own small file from the planet file, made in `rust/world`.
+- MapLibre 0.5 draws relief from Mapterhorn or AWS pictures in 3D with the buildings on it. Tried with AWS in Shimla.
+- EOX gives only its 2016 pictures for free use by all. So two dates are compared with one day from space by NASA (250 m) or with an old map.
+- A style that is just loading loses what is put on it. `MapHands` keeps it and puts it on again when the style is there.
+- `mobile_scanner` 7.5.1 (BSD-3) reads square codes on Android, iOS and macOS.
+- Vermillion and blue (`#D55E00`, `#0072B2`) keep apart for all three kinds of colour blindness. Pink and blue did not for red blindness.
+- The lint of the Android Gradle plugin crashes on the comments of `camera_android_camerax`, so release builds skip it.

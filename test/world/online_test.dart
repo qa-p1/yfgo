@@ -229,4 +229,15 @@ void main() {
       ('objects.githubusercontent.com', Why.map),
     });
   });
+
+  test('fast-4: the pieces of the next kilometres of a way, from where you are on it', () {
+    const line = [(77.20, 28.60), (77.30, 28.60), (77.30, 28.70)];
+    final all = piecesOnWay(line, (77.20, 28.60), metres: 5000);
+    expect(all.where((t) => t.$1 == 15).length, inInclusiveRange(4, 7));
+    expect(all.first, (15, tileOf((77.20, 28.60), 15).$1, tileOf((77.20, 28.60), 15).$2));
+    final later = piecesOnWay(line, (77.301, 28.60), metres: 5000);
+    expect(later.any((t) => t.$1 == 15 && t.$3 < all.first.$3), isTrue, reason: 'it goes north now');
+    expect(later, isNot(contains(all.first)));
+    expect(piecesOnWay(const [], (0, 0)), isEmpty);
+  });
 }
