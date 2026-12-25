@@ -370,8 +370,10 @@ class MeSign extends StatelessWidget {
             width: 54,
             height: 54,
             decoration: BoxDecoration(
-              color: signWhite,
+              // The accent is black on a light map and white on a dark one: what lies on it is always its opposite.
+              color: p.accent,
               shape: BoxShape.circle,
+              border: Border.all(color: p.onAccent, width: 3),
               boxShadow: [
                 BoxShadow(color: mirrorBlack.withValues(alpha: 0.3), blurRadius: 14, offset: const Offset(0, 5)),
               ],
@@ -379,7 +381,11 @@ class MeSign extends StatelessWidget {
             // The sign points to the upper left. Turned by an eighth it points ahead.
             child: Transform.rotate(
               angle: math.pi / 4,
-              child: Icon(PhFill.navigationArrow, size: 33, color: pale ? p.inkFaint : p.accent),
+              child: Icon(
+                PhFill.navigationArrow,
+                size: 30,
+                color: pale ? p.onAccent.withValues(alpha: 0.4) : p.onAccent,
+              ),
             ),
           ),
         ),

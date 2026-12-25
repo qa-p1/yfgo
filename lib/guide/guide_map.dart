@@ -20,7 +20,13 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
   final ValueNotifier<bool> following = ValueNotifier(true);
   Timer? _back;
   int _version = -1;
+
+  /// Where the map was sent last: place, zoom, bearing.
+  (Point, double, double)? _at;
   double _from = -1;
+
+  /// The way as it was drawn last: which one, and from how many metres on.
+  (int, int)? _drawn;
 
   static const _near = 9000.0;
 
@@ -54,6 +60,7 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
   void leave() {
     _back?.cancel();
     following.value = false;
+    _at = null;
     drawMeElsewhere(false);
   }
 
@@ -77,6 +84,8 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
   @override
   void drawOnMap() {
     _version = -1;
+    _drawn = null;
+    _at = null;
     hands.follow.value = Follow.off;
     if (following.value) {
       drawMeElsewhere(true);
@@ -101,7 +110,10 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
           if (v.going.then case final t?) Pin(t.at, icon: t.kind, id: 'then', spot: t),
         ]);
     }
-    hands.put('route', collection([_line(v.way, gone, _from + _near)]));
+    if (_drawn != (v.version, gone.round())) {
+      _drawn = (v.version, gone.round());
+      hands.put('route', collection([_line(v.way, gone, _from + _near)]));
+    }
     if (following.value) _move(v);
   }
 
@@ -140,6 +152,11 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
     final n = v.now;
     final Point at = n == null ? v.way.line.first : (n.lon, n.lat);
     final double turn = n?.heading ?? (v.way.line.length > 1 ? bearingTo(v.way.line[0], v.way.line[1]) : 0.0);
+    // At a red light nothing moves, so nothing is drawn.
+    final to = (at, zoomOf(v), turn);
+    if (quick && _at != null && metresBetween(_at!.$1, at) < 0.5 && _at!.$2 == to.$2 && (_at!.$3 - turn).abs() < 1)
+      return;
+    _at = to;
     hands.glide(
       at,
       zoom: zoomOf(v),

@@ -1,4 +1,4 @@
-<img src="assets/icon/icon.png" width="96" alt="The yfgo icon: a white road on blue">
+<img src="assets/icon/icon.png" width="96" alt="The yfgo icon: a white road on black">
 
 # yfgo
 
@@ -7,13 +7,41 @@ size, in one app. No account, no ads, nothing sold.
 
 Free. Android, iOS, Windows, macOS and Linux.
 
+<p>
+  <img src="docs/pictures/map.png" width="24%" alt="The map with shops, stations and sights around you">
+  <img src="docs/pictures/place.png" width="24%" alt="A place with directions, photos, address and hours">
+  <img src="docs/pictures/directions.png" width="24%" alt="Directions with the time by car, motorbike, metro, cycle and on foot">
+  <img src="docs/pictures/guidance.png" width="24%" alt="Guidance with the next turn, the speed limit and the arrival time">
+</p>
+
 ## What it does
 
-- **Finds things the way you say them,** and shows what is near you first.
-- **Takes you there** by car, motorbike, metro, cycle or on foot, with a voice, lanes and a new way in under a second.
-- **Works offline** for a country, a city, or a shape you draw with a finger.
-- **Does much more:** shade on the street, how far you can get, a fair place to meet, your diary, peaks, posters. The full
-  list is in [docs/features.md](docs/features.md).
+- **Finds things the way you say them,** and shows what is near you first: "cafes within 5 minutes walk of a metro", "pharmacy open now".
+- **Takes you there** by car, motorbike, metro, cycle or on foot, with a natural voice, lanes, speed limits and a new way in under a second.
+- **Works offline** for a country, a city, or a shape you draw with a finger. Search, directions and guidance need no internet then.
+- **Plans trips** day by day with opening hours, bookings, shared money, a film and a printed book.
+- **Knows what is around you:** weather, rain radar, air, warnings, sun and shade, stations floor by floor, street photos, chargers, cool places.
+- **Keeps you safe:** walk with me, share your way sealed, help now, a call that is none.
+- **Does much more:** diary, hiking, cycling, posters, games, tools. All 272 features are in [docs/features.md](docs/features.md).
+
+## Get it
+
+Open [Releases](https://github.com/qa-p1/yfgo/releases) and take the file for your system.
+
+- **iPhone and iPad:** `yfgo-<version>-ios.ipa`. It is not signed, so it goes on with LiveContainer, SideStore, AltStore or Sideloadly.
+- **Android:** `android-arm64.apk` for nearly every phone, `arm32` for old ones, `x64` for emulators and Chromebooks.
+- **Windows:** the installer, or the ZIP that needs no installing.
+- **macOS:** the DMG. The first time, allow it under System Settings, Privacy and Security.
+- **Linux:** the AppImage, the DEB or the archive.
+
+## How it works
+
+The map of the whole world is built once a month from open data and lies as plain files beside this repository. The app reads only the pieces
+it needs, or a whole region when you save one. Search, routes and guidance are worked out on your device by a core in Rust; the pages are
+Flutter. More in [docs/architecture.md](docs/architecture.md).
+
+Some things need live answers, such as weather or departures. They come from open services without a key, all named in
+[docs/sources.md](docs/sources.md). A few more, such as live traffic, work when you add your own free key.
 
 ## Privacy
 
@@ -22,7 +50,15 @@ asked, and one switch stops them all.
 
 ## Build it
 
-Start with [AGENTS.md](AGENTS.md).
+You need Flutter 3.50 and Rust 1.97.
+
+```sh
+flutter pub get
+flutter run
+```
+
+`YFGO_FAKE=1 flutter run` starts it on recorded answers and a small test region, without the net. The rules for working on it are in
+[AGENTS.md](AGENTS.md).
 
 ## Where things are
 

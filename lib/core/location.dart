@@ -92,16 +92,16 @@ class MeNow extends Notifier<Me> {
         here: Here(testAt!, when: Clock.unix.toDouble(), off: 8),
         no: NoHere.none,
       );
+    if (_file != null) {
+      Future.microtask(_play);
+      return const Me(no: NoHere.none);
+    }
     final at = _at?.split(',').map(double.tryParse).toList();
     if (at != null && at.length == 2 && !at.contains(null)) {
       return Me(
         here: Here((at[1]!, at[0]!), when: Clock.unix.toDouble(), off: 8),
         no: NoHere.none,
       );
-    }
-    if (_file != null) {
-      Future.microtask(_play);
-      return const Me(no: NoHere.none);
     }
     // Where you were last: the map opens there at once, and it is said that it is old.
     final l = Settings.early(_last);

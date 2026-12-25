@@ -39,6 +39,9 @@ What changed in yfgo, newest first.
 - The places of a new city are ready about twice as fast, because all cores of the phone work on them.
 - Guidance spares the battery: half the pictures on straight roads, all of them at turns. Android phones with 90 or 120 pictures a second use them.
 - The main pages speak 25 languages, among them Hindi, Punjabi, Tamil and Arabic, also from right to left.
+- Your own marker in guidance is clear to see on light and dark maps, and at a red light the map rests and spares the battery.
+- Messages such as "Saved. Undo" go away by themselves. All branches of a chain open. A place whose hours are only a note is no longer called
+  open all day. Search says when places are still loading or could not be loaded, and shows the nearest first.
 - Read a sign, a menu or a timetable with the camera and see it in your language, on the phone itself.
 - Turns on your watch and on the lock screen: a quiet notice before each one, one knock for left and two for right.
 - Nearest help, chargers and everything around you now work anywhere in the world without saving a map first.
