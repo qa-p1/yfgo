@@ -34,9 +34,9 @@ the "Only offline" switch on.
 - [ ] **smart-5 Speaks the way you do.** chai, dawai, petrol pump, mandir, kirana. Mixed languages are fine. *How:* A word list for each language and its everyday spelling, open for everyone to improve. Offline. In the prototype: `ask:chai`.
 - [ ] **smart-6 One row for a chain.** Nine branches of the same cafe take one row, with the nearest first. *How:* Same name and kind are joined; the row opens to all of them. Offline. In the prototype: `ask:starbucks`.
 - [x] **smart-7 Search this area.** Move the map while results are open and one tap searches again there. *How:* The button comes after the map moved by more than a third of the screen. Offline. In the prototype: `ask:museum`.
-- [ ] **smart-8 Knows where you go next.** At five it shows the way home with the time, before you ask. *How:* Your own trips by weekday and hour, on the device. One card at most. Offline. In the prototype: `go:map`.
+- [x] **smart-8 Knows where you go next.** At five it shows the way home with the time, before you ask. *How:* Your own trips by weekday and hour, on the device. One card at most. Offline. In the prototype: `go:map`.
 - [x] **smart-9 Warns before you go.** "Closes at 17:30, you arrive at 17:41", with something open close by. *How:* Hours compared with the arrival, for every route. Offline. In the prototype: `route:Agrasen ki Baoli:walk`.
-- [ ] **smart-10 Says which way is wiser.** "The metro takes 3 minutes more and you need no parking." One line, only if it matters. *How:* The kinds of travel are compared by time, money, parking, heat, rain and air. Offline. In the prototype: `route:Khan Market:car`.
+- [x] **smart-10 Says which way is wiser.** "The metro takes 3 minutes more and you need no parking." One line, only if it matters. *How:* The kinds of travel are compared by time, money, parking, heat, rain and air. Offline. In the prototype: `route:Khan Market:car`.
 - [x] **smart-11 Knows the hour.** Breakfast in the morning, chemists that are open at night, no parks after dark. *How:* Kind and hour change the score a little, and closed places go down. Offline.
 - [x] **smart-12 The same place once.** Three sources, one card. *How:* Places of OpenStreetMap, Overture and Wikidata are joined by distance, name and phone, once, when the region is built. Offline.
 - [x] **smart-13 Famous things are bigger.** The sights that matter stand out on the map before the hundredth shop. *How:* Public Wikipedia page views (QRank) and size decide which name shows first. Offline.
@@ -91,62 +91,62 @@ the "Only offline" switch on.
 
 ## go: Getting there
 
-- [ ] **go-1 Side by side.** Car, motorbike, metro and bus, cycle and walk on one screen, with time, cost, climb and breath of air. *How:* All kinds are worked out at once on the device. Offline. In the prototype: `route:India Gate`.
-- [ ] **go-2 Three real choices.** Fastest, calmest and shortest, with one line that says why you would take each. *How:* The same graph with different costs, and only shown when they really differ. Offline. In the prototype: `route:India Gate`.
-- [ ] **go-3 Many stops, best order.** Add up to 25 stops, and it finds the shortest order. Lock the ones that must stay. *How:* Travel times between all, then a nearest start improved by swapping. Exact up to 9 stops. Offline. In the prototype: `tool:stops`.
-- [ ] **go-4 Drag the line.** Pull the route where you want it and it bends that way. *How:* The point under the finger becomes a silent stop. Offline. In the prototype: `route:Red Fort`.
-- [ ] **go-5 Avoid what you hate.** Tolls, motorways, ferries, tunnels, unpaved roads, U turns, steep hills, or an area you draw. *How:* Costs on tags, and shapes that block. Offline. In the prototype: `sheet:avoid`.
+- [x] **go-1 Side by side.** Car, motorbike, metro and bus, cycle and walk on one screen, with time, cost, climb and breath of air. *How:* All kinds are worked out at once on the device. Offline. In the prototype: `route:India Gate`.
+- [x] **go-2 Three real choices.** Fastest, calmest and shortest, with one line that says why you would take each. *How:* The same graph with different costs, and only shown when they really differ. Offline. In the prototype: `route:India Gate`.
+- [x] **go-3 Many stops, best order.** Add up to 25 stops, and it finds the shortest order. Lock the ones that must stay. *How:* Travel times between all, then a nearest start improved by swapping. Exact up to 9 stops. Offline. In the prototype: `tool:stops`.
+- [x] **go-4 Drag the line.** Pull the route where you want it and it bends that way. *How:* The point under the finger becomes a silent stop. Offline. In the prototype: `route:Red Fort`.
+- [x] **go-5 Avoid what you hate.** Tolls, motorways, ferries, tunnels, unpaved roads, U turns, steep hills, or an area you draw. *How:* Costs on tags, and shapes that block. Offline. In the prototype: `sheet:avoid`.
 - [ ] **go-6 Leave at, arrive by.** Tells you when to go, and reminds you with time to put shoes on. *How:* Timetable or travel time backwards from the arrival, plus your own usual delay. Offline. In the prototype: `sheet:when`.
-- [ ] **go-7 Works with no signal.** New routes and new targets without any internet. *How:* Own routing engine over BRouter's open files for the whole planet. Offline.
-- [ ] **go-8 Instant new route.** Miss a turn and the next one is there in under a second. *How:* The search starts from the old tree, not from nothing. Offline. In the prototype: `drive`.
+- [x] **go-7 Works with no signal.** New routes and new targets without any internet. *How:* Own routing engine over BRouter's open files for the whole planet. Offline.
+- [x] **go-8 Instant new route.** Miss a turn and the next one is there in under a second. *How:* The search starts from the old tree, not from nothing. Offline. In the prototype: `drive`.
 - [ ] **go-9 The last metres.** Shows the gate, the stairs and the side of the road, then switches to walking when you park. *How:* Entrance, side of the road and a second walking route from the parking place. Offline.
 - [ ] **go-10 Any vehicle.** Set width, height, weight and top speed for a truck, van, bus, auto rickshaw or caravan. *How:* Limits from OpenStreetMap against the size of your vehicle. Offline. In the prototype: `sheet:vehicle`.
-- [ ] **go-11 What it costs.** Fuel or charge, tolls and parking for each choice. *How:* Distance and climb times your vehicle's use and a price you set. Offline. In the prototype: `route:Humayun's Tomb`.
-- [ ] **go-12 Compare with a taxi.** A fair price for a taxi or auto here, so you know before you ask. *How:* Fare rules by city in a file anyone can improve. Offline. In the prototype: `tool:fare`.
+- [x] **go-11 What it costs.** Fuel or charge, tolls and parking for each choice. *How:* Distance and climb times your vehicle's use and a price you set. Offline. In the prototype: `route:Humayun's Tomb`.
+- [x] **go-12 Compare with a taxi.** A fair price for a taxi or auto here, so you know before you ask. *How:* Fare rules by city in a file anyone can improve. Offline. In the prototype: `tool:fare`.
 - [ ] **go-13 Send to another device.** Plan on the computer, and the phone already has it. *How:* Your own devices talk to each other directly. Offline, and better online.
-- [ ] **go-14 Take a file.** Open and save GPX, KML, KMZ, GeoJSON, TCX and FIT. *How:* Readers in the engine; opening one from another app shows it on the map. Offline. In the prototype: `sheet:files`.
+- [x] **go-14 Take a file.** Open and save GPX, KML, KMZ, GeoJSON, TCX and FIT. *How:* Readers in the engine; opening one from another app shows it on the map. Offline. In the prototype: `sheet:files`.
 
 ## drive: Driving
 
-- [ ] **drive-1 Turn by turn.** Big arrow, big words, the next two turns, and a voice that talks at the right moment for your speed. *How:* Instructions from the shape of the crossing, road names and lanes. Offline. In the prototype: `drive`.
+- [x] **drive-1 Turn by turn.** Big arrow, big words, the next two turns, and a voice that talks at the right moment for your speed. *How:* Instructions from the shape of the crossing, road names and lanes. Offline. In the prototype: `drive`.
 - [ ] **drive-2 Lanes.** Shows which lanes go your way before you must choose. *How:* turn:lanes tags on the road before a crossing. Offline. In the prototype: `drive`.
-- [ ] **drive-3 Speed and limit.** Your speed beside the limit. It turns red and can knock softly. *How:* maxspeed tags, with the country's usual limits where a sign is not mapped. Offline. In the prototype: `drive`.
-- [ ] **drive-4 Cameras, bumps, schools, crossings.** A quiet word before speed cameras, speed bumps, school zones, sharp bends and railway crossings. *How:* Points from OpenStreetMap along the next 800 m. Camera warnings are off where the law forbids them. Offline. In the prototype: `drive`.
-- [ ] **drive-5 Map match.** You stay on the road, also under a bridge or in a tunnel. *How:* Hidden Markov matching; in a tunnel your last speed carries on. Offline.
+- [x] **drive-3 Speed and limit.** Your speed beside the limit. It turns red and can knock softly. *How:* maxspeed tags, with the country's usual limits where a sign is not mapped. Offline. In the prototype: `drive`.
+- [x] **drive-4 Cameras, bumps, schools, crossings.** A quiet word before speed cameras, speed bumps, school zones, sharp bends and railway crossings. *How:* Points from OpenStreetMap along the next 800 m. Camera warnings are off where the law forbids them. Offline. In the prototype: `drive`.
+- [x] **drive-5 Map match.** You stay on the road, also under a bridge or in a tunnel. *How:* Hidden Markov matching; in a tunnel your last speed carries on. Offline.
 - [ ] **drive-6 Speak less.** Three levels of talking, and only alerts while music plays. *How:* The voice lowers the music and does not stop it. Offline. In the prototype: `sheet:voice`.
 - [ ] **drive-7 Voices that sound human.** Natural voices in many languages, made on the device. *How:* Voice model on the device with the system voice as a fallback. Offline. In the prototype: `sheet:voice`.
-- [ ] **drive-8 Car screen.** A dark screen with four large buttons for a phone in a holder, also sideways. *How:* Own layout above 1.6 wide, at least 72 px for each button. Offline. In the prototype: `car`.
+- [x] **drive-8 Car screen.** A dark screen with four large buttons for a phone in a holder, also sideways. *How:* Own layout above 1.6 wide, at least 72 px for each button. Offline. In the prototype: `car`.
 - [ ] **drive-9 Android Auto.** The same map and turns on the screen of the car. *How:* Car App Library. CarPlay needs Apple's own yes, so its code is ready behind a switch. Offline.
 - [ ] **drive-10 Where I parked.** Notices when you leave the car, keeps the place, the floor, a photo and the meter. *How:* Bluetooth of the car going away, or driving that becomes walking. Offline. In the prototype: `tool:parked`.
 - [ ] **drive-11 Parking near the target.** Car parks and streets where you may stop, with price and walk. *How:* Parking tags in OpenStreetMap. Offline.
 - [ ] **drive-12 Convoy.** Friends in several cars see each other and wait at the right turn. *How:* Live places between devices with no server. Online. In the prototype: `tool:convoy`.
-- [ ] **drive-13 Take a break.** After two hours it proposes a nice stop, not just a fuel station. *How:* Viewpoints, cafes and parks within three minutes of the route. Offline.
+- [x] **drive-13 Take a break.** After two hours it proposes a nice stop, not just a fuel station. *How:* Viewpoints, cafes and parks within three minutes of the route. Offline.
 - [ ] **drive-14 Live traffic, with your own key.** Colours on the roads and times that know about jams, if you add a free TomTom key. *How:* TomTom flow tiles with a key that stays on the device. Without one yfgo says that it knows no traffic. Online. In the prototype: `sheet:keys`.
-- [ ] **drive-15 Learns your roads.** After some trips it knows how long your own way really takes at that hour. *How:* Your own times by street and hour. They never leave your devices. Offline.
+- [x] **drive-15 Learns your roads.** After some trips it knows how long your own way really takes at that hour. *How:* Your own times by street and hour. They never leave your devices. Offline.
 - [ ] **drive-16 Rain on the way.** Shows where on the route it will rain when you get there. *How:* Forecast at each point for the minute you pass it. Online. In the prototype: `tool:rain`.
 - [ ] **drive-17 Dash recorder.** Keeps the last minutes of the road on request, with speed and place. *How:* The camera writes a ring of short files; a tap keeps them. Offline.
 
 ## walk: Walking
 
-- [ ] **walk-1 The shady side.** In summer it takes the side of the street with shade, at this hour. *How:* Shadow shapes over the pavement edges change their cost by the minute. Offline. In the prototype: `route:Lodhi Garden:shade`.
-- [ ] **walk-2 The lit way home.** At night it prefers lit streets with open shops and people. *How:* lit tags, street kind and opening hours in the cost. Offline. In the prototype: `route:Jangpura:lit`.
-- [ ] **walk-3 The quiet way.** Parks and small lanes instead of a loud road. *How:* Noise, green and traffic classes that BRouter keeps for every road. Offline. In the prototype: `route:Humayun's Tomb:quiet`.
+- [x] **walk-1 The shady side.** In summer it takes the side of the street with shade, at this hour. *How:* Shadow shapes over the pavement edges change their cost by the minute. Offline. In the prototype: `route:Lodhi Garden:shade`.
+- [x] **walk-2 The lit way home.** At night it prefers lit streets with open shops and people. *How:* lit tags, street kind and opening hours in the cost. Offline. In the prototype: `route:Jangpura:lit`.
+- [x] **walk-3 The quiet way.** Parks and small lanes instead of a loud road. *How:* Noise, green and traffic classes that BRouter keeps for every road. Offline. In the prototype: `route:Humayun's Tomb:quiet`.
 - [ ] **walk-4 No stairs.** For wheels, prams, suitcases and bad knees, with kerbs and lifts. *How:* steps, kerb, incline, width and surface tags with your own limits. Offline. In the prototype: `route:Khan Market:steps`.
-- [ ] **walk-5 Round trip.** "I have 40 minutes": a loop that starts and ends here, different each time. *How:* Points on a ring of the right size, joined and scored by green, quiet and no repeats. Offline. In the prototype: `tool:loop`.
-- [ ] **walk-6 Surprise me.** Leads you through streets where you have never been. *How:* The loop maker prefers streets missing in your diary. Offline. In the prototype: `tool:loop`.
+- [x] **walk-5 Round trip.** "I have 40 minutes": a loop that starts and ends here, different each time. *How:* Points on a ring of the right size, joined and scored by green, quiet and no repeats. Offline. In the prototype: `tool:loop`.
+- [x] **walk-6 Surprise me.** Leads you through streets where you have never been. *How:* The loop maker prefers streets missing in your diary. Offline. In the prototype: `tool:loop`.
 - [ ] **walk-7 Walking guide.** Put the phone away: it tells you stories as you pass old houses, statues and markets. *How:* Wikipedia and OpenStreetMap facts within 60 m, read aloud once each. Offline. In the prototype: `tool:guide`.
 - [ ] **walk-8 Just an arrow.** No route, only the direction and the distance, for wandering. *How:* Compass and position. Offline. In the prototype: `tool:arrow`.
 - [ ] **walk-9 Feel the way.** The phone knocks once for left and twice for right. *How:* Haptics at each turn, for a phone in a pocket. Offline.
 - [ ] **walk-10 Look through the camera.** Arrows on the street in front of you when you come out of the metro. *How:* ARKit and ARCore with the compass; hidden where the phone cannot do it. Offline.
-- [ ] **walk-11 Steps, not minutes.** Shows walks in steps or in songs, if you like that more. *How:* Your own step length, learnt from walks. Offline. In the prototype: `sheet:units`.
+- [x] **walk-11 Steps, not minutes.** Shows walks in steps or in songs, if you like that more. *How:* Your own step length, learnt from walks. Offline. In the prototype: `sheet:units`.
 
 ## bike: Cycling
 
-- [ ] **bike-1 Four riders.** City, road, gravel and mountain, each with its own idea of a good way. *How:* BRouter profiles, tuned and named in plain words. Offline. In the prototype: `route:Purana Qila:bike`.
-- [ ] **bike-2 Height of the ride.** The climb as a picture. Slide along it and a dot runs on the map. *How:* Heights along the route from the height tiles. Offline. In the prototype: `route:Purana Qila:bike`.
-- [ ] **bike-3 Hard or easy.** Colours for steepness, surface and traffic along the line. *How:* Tags by piece of road. Offline.
+- [x] **bike-1 Four riders.** City, road, gravel and mountain, each with its own idea of a good way. *How:* BRouter profiles, tuned and named in plain words. Offline. In the prototype: `route:Purana Qila:bike`.
+- [x] **bike-2 Height of the ride.** The climb as a picture. Slide along it and a dot runs on the map. *How:* Heights along the route from the height tiles. Offline. In the prototype: `route:Purana Qila:bike`.
+- [x] **bike-3 Hard or easy.** Colours for steepness, surface and traffic along the line. *How:* Tags by piece of road. Offline.
 - [ ] **bike-4 Shared bikes.** Free bikes and free docks in cities that say so. *How:* Open GBFS feeds. Online.
-- [ ] **bike-5 Repair and air.** Pumps, repair stands, shops and water on the way. *How:* OpenStreetMap kinds in the index. Offline. In the prototype: `ask:bicycle`.
+- [x] **bike-5 Repair and air.** Pumps, repair stands, shops and water on the way. *How:* OpenStreetMap kinds in the index. Offline. In the prototype: `ask:bicycle`.
 - [ ] **bike-6 Ride recorder.** Speed, climb, map and splits, with a pause that comes by itself. *How:* Location in the background, saved every few seconds so nothing is lost. Offline. In the prototype: `tool:record`.
 - [ ] **bike-7 Heart rate and power.** Joins Bluetooth sensors and writes them into the file. *How:* Standard Bluetooth profiles. Offline.
 
@@ -154,11 +154,11 @@ the "Only offline" switch on.
 
 - [ ] **transit-1 Door to door.** Walk, metro, bus and train as one trip, with the right exit and the right end of the platform. *How:* Transitous (MOTIS) online; saved city timetables on the device offline. Offline, and better online. In the prototype: `route:Jama Masjid:metro`.
 - [ ] **transit-2 Live departures.** What leaves near you now, sorted by how fast you must walk. *How:* Live data where a city gives it, and it says when it is only the timetable. Offline, and better online. In the prototype: `tool:depart`.
-- [ ] **transit-3 Metro map.** The whole network as a clean map you can tap, offline. *How:* Lines and stations from OpenStreetMap, drawn by a style of its own. Offline. In the prototype: `tool:metro`.
+- [x] **transit-3 Metro map.** The whole network as a clean map you can tap, offline. *How:* Lines and stations from OpenStreetMap, drawn by a style of its own. Offline. In the prototype: `tool:metro`.
 - [ ] **transit-4 Wake me before my stop.** A knock and a sound before you must get off, also with the screen off. *How:* Distance and timetable together. In tunnels it counts the time. Offline. In the prototype: `tool:wake`.
-- [ ] **transit-5 First and last.** The first and last train of the day, and a warning when the last one is near. *How:* Timetable of the day. Offline. In the prototype: `tool:depart`.
-- [ ] **transit-6 Which exit.** Gate number, lift, and which side of the road it comes out. *How:* Entrances with their numbers. Offline. In the prototype: `route:Khan Market:metro`.
-- [ ] **transit-7 Fewer changes, less walking.** Choose what matters: time, changes, walking, price or air condition. *How:* Several best answers at once, not only the fastest. Offline, and better online.
+- [x] **transit-5 First and last.** The first and last train of the day, and a warning when the last one is near. *How:* Timetable of the day. Offline. In the prototype: `tool:depart`.
+- [x] **transit-6 Which exit.** Gate number, lift, and which side of the road it comes out. *How:* Entrances with their numbers. Offline. In the prototype: `route:Khan Market:metro`.
+- [x] **transit-7 Fewer changes, less walking.** Choose what matters: time, changes, walking, price or air condition. *How:* Several best answers at once, not only the fastest. Offline, and better online.
 - [ ] **transit-8 Fares.** The price of the ticket, where the fare is public. *How:* GTFS fares and a file of fare rules by city. Offline, and better online. In the prototype: `route:Jama Masjid:metro`.
 - [ ] **transit-9 Trains far away.** Long distance trains and night buses with changes across borders. *How:* Transitous. Online.
 - [ ] **transit-10 Ticket in one place.** Keep the picture or code of a ticket on the trip. It comes up when you are at the gate. *How:* Stored in the trip and shown by place. Offline.
@@ -167,11 +167,11 @@ the "Only offline" switch on.
 ## vehicle: Fuel and charging
 
 - [ ] **vehicle-1 Chargers.** Plugs, speed, price and who runs it. *How:* OpenStreetMap, and Open Charge Map with a key that a person adds. Offline, and better online. In the prototype: `ask:charging`.
-- [ ] **vehicle-2 Trip with charging.** Knows your car, the climb, the cold and the load, and plans short stops. *How:* Use per kilometre from weight, speed, climb and temperature, then the best stops. Offline. In the prototype: `sheet:vehicle`.
+- [x] **vehicle-2 Trip with charging.** Knows your car, the climb, the cold and the load, and plans short stops. *How:* Use per kilometre from weight, speed, climb and temperature, then the best stops. Offline. In the prototype: `sheet:vehicle`.
 - [ ] **vehicle-3 Fuel prices.** Cheapest near your route in countries that publish prices. *How:* Official open feeds by country, listed in a file. Online.
-- [ ] **vehicle-4 Your garage.** Several vehicles, with size, use, plug and the date of the next service. *How:* Local data. Offline. In the prototype: `sheet:vehicle`.
-- [ ] **vehicle-5 Fuel book.** Tap once when you fill up. It knows the use and the cost over time. *How:* Local data with a small chart. Offline.
-- [ ] **vehicle-6 Range on the map.** A soft edge shows how far today's charge or tank goes, there and back. *How:* Reach over the road graph with energy as the cost. Offline. In the prototype: `tool:reach`.
+- [x] **vehicle-4 Your garage.** Several vehicles, with size, use, plug and the date of the next service. *How:* Local data. Offline. In the prototype: `sheet:vehicle`.
+- [x] **vehicle-5 Fuel book.** Tap once when you fill up. It knows the use and the cost over time. *How:* Local data with a small chart. Offline.
+- [x] **vehicle-6 Range on the map.** A soft edge shows how far today's charge or tank goes, there and back. *How:* Reach over the road graph with energy as the cost. Offline. In the prototype: `tool:reach`.
 
 ## offline: Offline maps
 
