@@ -117,6 +117,13 @@ void main() {
     await until(t, find.textContaining('Greenland'));
   });
 
+  testWidgets('tools-12: the words of a sign are there to read, to copy and to find', (t) async {
+    await pumpApp(t, route: '/sign', extra: 'Ausfahrt freihalten', overrides: [FakeNet().override]);
+    await until(t, find.text('Ausfahrt freihalten'));
+    expect(find.text('Find it on the map'), findsOneWidget);
+    expect(find.text('Copy'), findsOneWidget);
+  });
+
   testWidgets('every tool opens on the smallest phone with large words, and wide', (t) async {
     for (final (size, words) in const [(Size(320, 568), 1.6), (Size(1280, 820), 1.0)]) {
       for (final r in [
@@ -130,6 +137,7 @@ void main() {
         '/other',
         '/convert',
         '/count',
+        '/sign',
       ]) {
         await pumpApp(
           t,

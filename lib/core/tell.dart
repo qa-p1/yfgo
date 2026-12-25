@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -104,6 +105,45 @@ abstract final class Tell {
     windows: const WindowsNotificationDetails(),
   );
 
+  /// A turn on the lock screen and on a watch: one knock for left, two for right. Each takes the place of the one before, without a sound.
+  static Future<void> turn(String title, String text, {bool? left}) async {
+    if (kept != null) return kept!.add((TellId.turn, null, title, text));
+    if (!await _open()) return;
+    try {
+      final knocks = Int64List.fromList(left == null ? [0, 60] : (left ? [0, 220] : [0, 130, 130, 130]));
+      await _plugin.show(
+        id: TellId.turn,
+        title: title,
+        body: text,
+        payload: '/guide',
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            // The knock belongs to the channel, so each has its own.
+            left == null ? 'turn' : (left ? 'turn-left' : 'turn-right'),
+            left == null ? w('Turns') : (left ? w('Turns to the left') : w('Turns to the right')),
+            importance: Importance.high,
+            priority: Priority.high,
+            category: AndroidNotificationCategory.navigation,
+            visibility: NotificationVisibility.public,
+            playSound: false,
+            enableVibration: true,
+            vibrationPattern: knocks,
+            timeoutAfter: 40000,
+          ),
+          iOS: const DarwinNotificationDetails(
+            presentSound: false,
+            presentAlert: false,
+            presentBanner: false,
+            presentList: true,
+            interruptionLevel: InterruptionLevel.active,
+          ),
+        ),
+      );
+    } on Object catch (e) {
+      Log.warn('tell', e);
+    }
+  }
+
   /// Shows a notice now. [route] is the page that a tap opens. A notice with the same [id] is replaced.
   static Future<void> now(int id, String title, String text, {String? route, bool loud = false}) async {
     if (kept != null) return kept!.add((id, null, title, text));
@@ -156,7 +196,7 @@ abstract final class Tell {
 
 /// The numbers of the notices, so that none takes the place of another by accident. Rows of the database use [of].
 abstract final class TellId {
-  static const leave = 1, meter = 2, stop = 3, pause = 4, record = 5, ticket = 6, lastTrain = 7, service = 8;
+  static const leave = 1, meter = 2, stop = 3, pause = 4, record = 5, ticket = 6, lastTrain = 7, service = 8, turn = 9;
 
   /// A number of its own for something with an id, above 1000.
   static int of(String id) => 1000 + (id.hashCode & 0x3fffffff);

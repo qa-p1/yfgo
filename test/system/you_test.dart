@@ -84,7 +84,7 @@ void main() {
   });
 
   testWidgets('leave no trace: nothing is written down until it is off, and the start page says so', (t) async {
-    final box = await pumpApp(t, size: const Size(390, 2400), overrides: [FakeNet().override], route: '/net');
+    final box = await pumpApp(t, size: const Size(1200, 1600), overrides: [FakeNet().override], route: '/net');
     await until(t, find.text('Leave no trace'));
     await t.tap(find.text('Leave no trace'));
     await settle(t);

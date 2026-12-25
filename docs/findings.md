@@ -113,6 +113,8 @@ try them again. Open Charge Map wants a key: take chargers from OpenStreetMap an
   GStreamer.
 - `flutter_local_notifications` 23.2.0 (BSD-3) and `timezone` 0.11.2 (BSD-2) say when it is time to leave while yfgo is closed.
 - `wakelock_plus` 1.8.0 (BSD-3) keeps the screen on in guidance. 1.8.2 does not go together with `geolocator` 14.2.0.
+- `google_mlkit_translation` and `google_mlkit_language_id` 1.0.3 (MIT, the kit of Google under its own terms, free) read signs in your
+  language on the phone. Like the reader of pictures they are for phones only. `live_activities` went: it needs a second program.
 - `camera` 0.12.2 (BSD-3) is for the dash recorder and for the arrows in the picture of the camera.
 - The open router for places without a saved region is the Valhalla of FOSSGIS, `valhalla1.openstreetmap.de`. It could not be asked from the
   machine where the app was made. Its answers in the tests are written by hand after its documentation.

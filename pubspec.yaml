@@ -32,6 +32,8 @@ dependencies:
   home_widget: 0.11.0
   mobile_scanner: ^7.5.1
   google_mlkit_text_recognition: 1.0.3
+  google_mlkit_translation: 1.0.3
+  google_mlkit_language_id: 1.0.3
   flutter_blue_plus: 2.3.17
   health: 14.0.0
   flutter_tts: 4.2.5

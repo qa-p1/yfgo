@@ -99,3 +99,10 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
 - Tap "Keep it", "Remove" and "Back" twice, as quickly as you can, on a trip, a list, a reminder and a car. One thing is kept, one page
   closes, and the app never stands without a page.
 - Switch on "Air now", and go from a street out to the whole world and back: one smooth colour, no spots and no circles.
+
+## Widgets, watch and signs
+
+- Android: hold an empty place of the home screen, Widgets, yfgo. Put all four there, open yfgo once and leave it. Seen: the way home, the first list,
+  the small map. A tap on a row opens it.
+- Voice, "Turns on the watch and the lock screen" on, phone locked, walk or drive. Seen: a notice at each turn on the phone and on a paired watch.
+- Read a sign, photo of a sign in another language. Seen: its words, "Load it" once, then the same in your language, also in flight mode after that.

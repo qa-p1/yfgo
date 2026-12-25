@@ -99,7 +99,7 @@ the "Only offline" switch on.
 - [x] **go-6 Leave at, arrive by.** Tells you when to go, and reminds you with time to put shoes on. *How:* Timetable or travel time backwards from the arrival, plus your own usual delay. Offline. In the prototype: `sheet:when`.
 - [x] **go-7 Works with no signal.** New routes and new targets without any internet. *How:* Own routing engine over BRouter's open files for the whole planet. Offline.
 - [x] **go-8 Instant new route.** Miss a turn and the next one is there in under a second. *How:* The search starts from the old tree, not from nothing. Offline. In the prototype: `drive`.
-- [ ] **go-9 The last metres.** Shows the gate, the stairs and the side of the road, then switches to walking when you park. *How:* Entrance, side of the road and a second walking route from the parking place. Offline.
+- [x] **go-9 The last metres.** Shows the gate, the stairs and the side of the road, then switches to walking when you park. *How:* Entrance, side of the road and a second walking route from the parking place. Offline.
 - [x] **go-10 Any vehicle.** Set width, height, weight and top speed for a truck, van, bus, auto rickshaw or caravan. *How:* Limits from OpenStreetMap against the size of your vehicle. Offline. In the prototype: `sheet:vehicle`.
 - [x] **go-11 What it costs.** Fuel or charge, tolls and parking for each choice. *How:* Distance and climb times your vehicle's use and a price you set. Offline. In the prototype: `route:Humayun's Tomb`.
 - [x] **go-12 Compare with a taxi.** A fair price for a taxi or auto here, so you know before you ask. *How:* Fare rules by city in a file anyone can improve. Offline. In the prototype: `tool:fare`.
@@ -274,7 +274,7 @@ the "Only offline" switch on.
 - [x] **tools-9 Compass, level, light.** A real compass, a spirit level, and a torch. *How:* Sensors of the phone. Offline. In the prototype: `tool:arrow`.
 - [x] **tools-10 Time zones.** The clock at any place, and a good hour to call. *How:* Time zone shapes in the app. Offline. In the prototype: `here`.
 - [x] **tools-11 Count and compare.** "How many pharmacies per 10,000 people here and there?" *How:* Counts over the index. Offline.
-- [ ] **tools-12 Read the road signs.** Point the camera at a sign and read it in your language. *How:* Text recognition and translation on the device. Offline.
+- [x] **tools-12 Read the road signs.** Point the camera at a sign and read it in your language. *How:* Text recognition and translation on the phone, each language loaded once. A computer reads the words, without the translation. Offline.
 - [x] **tools-13 Money and units.** Turns prices, miles, feet and degrees into yours. *How:* Rates of the day, kept for offline. Offline, and better online. In the prototype: `sheet:units`.
 
 ## make: Make something
@@ -291,7 +291,7 @@ the "Only offline" switch on.
 
 - [x] **local-1 Show the driver.** The address in large local letters, to hold up in a taxi or auto. *How:* Local names and address order of the country. Offline. In the prototype: `tool:driver`.
 - [x] **local-2 Is he taking the long way?.** Quietly compares the ride with the best way, and tells only you. *How:* Ride against route while moving. Offline. In the prototype: `tool:fare`.
-- [ ] **local-3 Landmark directions.** "Left after the temple, before the petrol pump", the way people really say it. *How:* Named, visible places near each turn. Offline. In the prototype: `drive`.
+- [x] **local-3 Landmark directions.** "Left after the temple, before the petrol pump", the way people really say it. *How:* Named, visible places near each turn. Offline. In the prototype: `drive`.
 - [x] **local-4 DIGIPIN.** India's own address code, for every 4 metre square. *How:* India Post's open grid. Offline. In the prototype: `here`.
 - [x] **local-5 Festival and rally days.** Streets that close on known days. *How:* Conditional tags and an open list by city. Offline, and better online.
 - [x] **local-6 Prayer times and direction.** Mosque, temple, gurdwara and church hours, and the direction to pray. *How:* Sun position and the great circle. Offline.
@@ -312,11 +312,11 @@ the "Only offline" switch on.
 - [x] **safe-1 Walk with me.** Someone you trust follows your way home. If you stop for long, it asks you, then tells them. *How:* Live sharing with a clock on your phone. Online. In the prototype: `tool:live`.
 - [x] **safe-2 Emergency numbers.** The right numbers of the country, offline. *How:* A checked list in the app. Offline. In the prototype: `tool:sos`.
 - [x] **safe-3 Fake call.** Your phone rings when you want to leave. *How:* A call screen of our own. Offline.
-- [ ] **safe-4 For screen readers.** The whole app can be used without seeing the map. *How:* Lists, places and turns with labels and order; the map says what is around you. Offline.
+- [x] **safe-4 For screen readers.** The whole app can be used without seeing the map. *How:* Lists, places and turns with labels and order; the map says what is around you. Offline.
 - [x] **safe-5 Hear what is around.** Turn around and it names what is in front of you. *How:* Compass and index with sound from the side. Offline. In the prototype: `tool:guide`.
 - [x] **safe-6 Step free.** Lifts, ramps, wide doors and accessible toilets on the map and in routes. *How:* wheelchair tags, and it says when it does not know. Offline. In the prototype: `sheet:filters`.
 - [x] **safe-7 Colours for every eye.** Looks that work with every kind of colour blindness. *How:* Checked pairs, and never colour alone. Offline. In the prototype: `sheet:looks`.
-- [ ] **safe-8 Large buttons, one hand.** Everything important is in reach of a thumb. *How:* The sheet and the main buttons are at the bottom. Offline.
+- [x] **safe-8 Large buttons, one hand.** Everything important is in reach of a thumb. *How:* The sheet and the main buttons are at the bottom. Offline.
 
 ## pc: On the computer
 
@@ -331,8 +331,8 @@ the "Only offline" switch on.
 ## system: Everywhere on your device
 
 - [x] **system-1 Widgets.** The way home now, your car, the next place of a trip, a list, a small map and the day so far. *How:* On Android, drawn by the app when you leave it, with no internet of their own. The iPhone wants a second program for this, which an app that is not from the store cannot bring. Offline. In the prototype: `sheet:widgets`.
-- [ ] **system-2 Lock screen.** Next turn, arrival and the next train on the lock screen. *How:* Live Activity on iPhone, ongoing notification on Android. Offline. In the prototype: `sheet:widgets`.
-- [ ] **system-3 Watch.** Turns on the wrist with a knock for left and right. *How:* The notification mirrors to watches; an own app for Wear OS. Offline. In the prototype: `sheet:widgets`.
+- [x] **system-2 Lock screen.** Next turn and arrival on the lock screen. *How:* The lasting notice of guidance on Android, a quiet notice for each turn on the iPhone. A Live Activity wants a second program, which an app that is not from the store cannot bring. Offline. In the prototype: `sheet:widgets`.
+- [x] **system-3 Watch.** Turns on the wrist with a knock for left and right. *How:* Each turn is a notice of its own, and watches show the notices of the phone. Offline. In the prototype: `sheet:widgets`.
 - [x] **system-4 Shortcuts and voice.** "Take me home", "where did I park". *How:* App Intents on iPhone, shortcuts on Android. Offline.
 - [x] **system-5 Share to yfgo.** Any address or link from any app. *How:* Share target on phones, a system wide hotkey on computers. Offline.
 - [x] **system-6 As your main map.** Opens geo: links and addresses from other apps. *How:* Registered for geo: and map links where the system allows it. Offline.

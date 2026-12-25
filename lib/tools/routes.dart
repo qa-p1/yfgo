@@ -13,12 +13,14 @@ import 'other_page.dart';
 import 'point_page.dart';
 import 'reach_page.dart';
 import 'score_page.dart';
+import 'sign_page.dart';
 import 'size_page.dart';
 import 'sun_page.dart';
 
 /// The pages, tools and settings of this folder.
 final toolsPart = PartOfApp(
   routes: [
+    yfRoute('/sign', (context, s) => SignPage(words: s.given<String>() ?? '')),
     yfRoute('/sun', (context, s) => const SunPage()),
     yfRoute('/point', (context, s) => const PointPage()),
     yfRoute('/measure', (context, s) => MeasurePage(from: s.given<Spot>()?.at)),
@@ -33,6 +35,14 @@ final toolsPart = PartOfApp(
     yfRoute('/count', (context, s) => CountPage(spot: s.given<Spot>())),
   ],
   entries: const [
+    Entry(
+      'Read a sign',
+      Ph.translate,
+      '/sign',
+      words: 'translate sign menu camera language text photo read',
+      order: 42,
+      features: ['tools-12'],
+    ),
     Entry(
       'Measure',
       Ph.ruler,

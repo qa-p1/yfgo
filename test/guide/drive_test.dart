@@ -213,15 +213,24 @@ void main() {
   });
 
   testWidgets('on foot the phone knocks, and there is no speed', (tester) async {
+    Tell.kept = [];
+    addTearDown(() => Tell.kept = null);
     final box = await pumpApp(tester);
+    box.read(settingsProvider.notifier).put(watchSetting, true);
     const cafe = Spot(at: (77.2230, 28.6270), name: 'Cafe', source: 'you');
     final g = await way(tester, box, by: YfBy.walk, to: cafe.at, spot: cafe);
     box.read(routerProvider).push('/guide', extra: g);
     await settle(tester);
-    await play(tester, box, fixes(drive('walk'), 2.4, start: clock));
+    final all = fixes(drive('walk'), 2.4, start: clock);
+    await play(tester, box, all.take(all.length * 2 ~/ 3).toList());
     expect(find.byType(SpeedCard), findsNothing);
     expect(Knock.kept, isNotEmpty);
+    // The watch got the turns as notices, and at the end they are gone.
+    expect(Tell.kept!.map((k) => k.$1).toSet(), {TellId.turn});
+    expect(Tell.kept!.first.$3, isNotEmpty);
+    await play(tester, box, all.skip(all.length * 2 ~/ 3).toList());
     await tester.runAsync(() => box.read(guideProvider.notifier).stop());
+    expect(Tell.kept, isEmpty);
   });
 
   testWidgets('every page of guidance holds in light hands, sideways and with the largest words', (tester) async {

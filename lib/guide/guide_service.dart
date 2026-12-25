@@ -22,6 +22,7 @@ import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/steps.dart';
+import '../core/tell.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../world/area_online.dart';
@@ -267,6 +268,9 @@ class GuideNow extends Notifier<GuideView?> {
     if (n.say case final s?) {
       ref.read(voiceProvider).say(s);
       if (!v.way.about.by.motor || _get(knockSetting)) _knock(s.knock);
+      if (_get(watchSetting) && (s.knock == YfKnock.left || s.knock == YfKnock.right)) {
+        unawaited(Tell.turn(s.text, _left(n), left: s.knock == YfKnock.left));
+      }
     }
     if (n.say != null || before?.turn.index != n.turn.index || _seconds - _prepared > 12) {
       _prepared = _seconds;
@@ -409,6 +413,7 @@ class GuideNow extends Notifier<GuideView?> {
       ref.read(parkedProvider.notifier).here(ref.read(meProvider).at ?? v.going.to.at, byItself: true);
     }
     unawaited(Running.off(this));
+    if (_get(watchSetting)) unawaited(Tell.cancel(TellId.turn));
     _forgetFiles();
   }
 
@@ -443,6 +448,7 @@ class GuideNow extends Notifier<GuideView?> {
     ref.read(aheadProvider).along(const []);
     unawaited(ref.read(voiceProvider).stop());
     await Running.off(this);
+    if (_get(watchSetting)) await Tell.cancel(TellId.turn);
     if (!keepFiles) _forgetFiles();
   }
 
@@ -545,16 +551,17 @@ class GuideNow extends Notifier<GuideView?> {
     text: w('yfgo tells you each turn'),
   );
 
+  String _left(YfNow n) {
+    final m = ref.read(amountsProvider);
+    return w('There at {time}, {way} left', {'time': m.hour(state?.arrive ?? 0), 'way': m.way(n.left)});
+  }
+
   Future<void> _tell(YfNow n) async {
     final m = ref.read(amountsProvider);
     final title = '${m.way(n.turn.metres)}, ${n.turn.text}';
     if (title == _told) return;
     _told = title;
-    await Running.say(
-      this,
-      title: title,
-      text: w('There at {time}, {way} left', {'time': m.hour(state?.arrive ?? 0), 'way': m.way(n.left)}),
-    );
+    await Running.say(this, title: title, text: _left(n));
   }
 
   // Jams, with the person's own key.
@@ -577,3 +584,6 @@ extension Motor on YfBy {
 
 /// Knocks also in a car or on a motorbike. On foot and by bicycle they always come.
 const knockSetting = Setting('guide.knock', false);
+
+/// Each turn as a notice of its own, which a watch shows, and the lock screen of an iPhone.
+const watchSetting = Setting('guide.watch', false);

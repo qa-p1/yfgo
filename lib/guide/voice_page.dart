@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,7 @@ import '../core/errors.dart';
 import '../core/net/client.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
+import '../core/tell.dart';
 import '../core/words/words.dart';
 import 'guide_service.dart';
 import 'pause.dart';
@@ -186,6 +189,17 @@ class _VoicePageState extends ConsumerState<VoicePage> {
             value: ref.watch(setting(knockSetting)),
             onChanged: (x) => s.put(knockSetting, x),
           ),
+          if (Platform.isAndroid || Platform.isIOS)
+            YfSwitchRow(
+              icon: Ph.watch,
+              title: w('Turns on the watch and the lock screen'),
+              detail: w('A quiet notice before each turn, one knock for left and two for right'),
+              value: ref.watch(setting(watchSetting)),
+              onChanged: (x) async {
+                if (x && !await Tell.ask()) return;
+                s.put(watchSetting, x);
+              },
+            ),
           YfSwitchRow(
             icon: Ph.coffee,
             title: w('Propose a break after two hours'),
