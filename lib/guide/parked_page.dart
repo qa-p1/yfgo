@@ -18,7 +18,7 @@ import '../directions/directions.dart';
 import '../map/hands.dart';
 import '../map/on_map.dart';
 import 'car_gone.dart';
-import 'parked.dart';
+import '../core/parked.dart';
 
 /// Where the car stands: the way back, the floor, a photo and the meter.
 class ParkedPage extends ConsumerStatefulWidget {

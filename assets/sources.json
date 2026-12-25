@@ -384,7 +384,7 @@
   "hosts": [
    "gibs.earthdata.nasa.gov"
   ],
-  "what": "Fires seen from space",
+  "what": "Fires and the lights of the night, seen from space",
   "licence": "Free with credit",
   "link": "https://earthdata.nasa.gov/gibs",
   "credit": "NASA GIBS",
@@ -413,6 +413,18 @@
   "link": "https://adsb.lol",
   "credit": "adsb.lol",
   "gap": 10000,
+  "atOnce": 1
+ },
+ {
+  "name": "adsb.fi",
+  "hosts": [
+   "opendata.adsb.fi"
+  ],
+  "what": "Planes in the air, when the first service is busy",
+  "licence": "Free for personal use, with credit",
+  "link": "https://adsb.fi",
+  "credit": "adsb.fi",
+  "gap": 5000,
   "atOnce": 1
  },
  {

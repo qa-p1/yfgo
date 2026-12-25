@@ -9,6 +9,9 @@ abstract final class Inks {
   /// Good, fair, moderate, poor, very poor, bad: one for each 20 of the European index.
   static const air = ['#50C9B0', '#8FCB6B', '#F0D04A', '#F0913F', '#D6455C', '#7D3C98'];
 
+  /// One for each person who shares where they are.
+  static const people = ['#E4572E', '#2F6FED', '#2BA24C', '#C2378F', '#F2A02B', '#7D3C98', '#1FA3A3', '#B5542B'];
+
   /// White round a dot, on every look.
   static const halo = '#ffffff';
 

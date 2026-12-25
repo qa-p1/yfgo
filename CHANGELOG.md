@@ -7,6 +7,17 @@ What changed in yfgo, newest first.
 - The map, search, places, directions, guidance, walking, cycling, public transport, vehicles and offline maps.
 - Saved places, lists, reminders and all settings.
 - Trips: a plan by day, a day that fills itself, bookings read from a file, shared money, a packing list and what is good to know.
+- Weather: a small badge on the map with the heat and the air, and a page with every hour, ten days, wind, UV and when the rain begins.
+- Share where you are with a link for a time or until you are there. It is sealed on your phone, needs no account and ends by itself.
+- Walk with me: somebody follows your way home, yfgo asks when you stand for long, and tells them when nobody answers.
+- Meet somewhere at a time and see who is late, meet in the middle by real travel time, draw together, and an arrow to a friend.
+- Help now: the emergency numbers of the country, your place in every form, a whistle, a light, and a message to somebody you trust.
+- Planes above you, the stars tonight with northern lights, the best places for the sunset and when to leave, cool places on hot days.
+- A word when an earthquake, a storm, a flood or a fire is near you, and all of them on the map.
+- Tools: measure ways, areas and corners, how far you get in a time, a 15 minute check of any address, where to live, compass with level and torch,
+  world clock, money and units, count and compare, the true size of countries, a tunnel through the world.
+- Show the driver the address in large local letters, or let the phone say it. Prayer times, street food by the hour, water and toilets, holidays.
+- A call that is none, for when you want to leave.
 - A tap or a hold on your own dot opens your place: share it, park here, save it, make it home or work, record your way, codes.
 - Your speed stands on the map while you ride, with the limit of the street where it is known.
 - The voice of directions is new: the natural voice speaks first and loads by itself on Wi-Fi, each turn is said early and once more right
@@ -26,4 +37,4 @@ What changed in yfgo, newest first.
 - A ride, a guidance or a download that was ended does not come back at the next start.
 - The start page, pulled up, shows what is good near you and where you were last.
 - Steadier: a double tap keeps one thing, leaving a page early never loses what you did, and bad connections are said in plain words.
-- Not there yet: diary, sharing, outdoors, sky, tools and languages. See `HANDOFF.md`.
+- Not there yet: diary, outdoors and languages. See `HANDOFF.md`.

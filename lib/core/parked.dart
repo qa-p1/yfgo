@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/clock.dart';
-import '../core/point.dart';
-import '../core/settings.dart';
-import '../core/spot.dart';
-import '../core/tell.dart';
-import '../core/words/words.dart';
-import '../core/yours.dart';
+import 'clock.dart';
+import 'point.dart';
+import 'settings.dart';
+import 'spot.dart';
+import 'tell.dart';
+import 'words/words.dart';
+import 'yours.dart';
 
 /// Keep the place by itself when the car is left.
 const noticeParked = Setting('parked.notice', true);

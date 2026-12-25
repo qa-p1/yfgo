@@ -8,6 +8,7 @@ pub mod guide;
 pub mod heights;
 pub mod holidays;
 pub mod hours;
+pub mod link;
 pub mod make;
 #[path = "match/mod.rs"]
 pub mod matching;

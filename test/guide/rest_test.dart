@@ -17,7 +17,7 @@ import 'package:yfgo/core/tell.dart';
 import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/directions/directions_page.dart';
 import 'package:yfgo/guide/guide_service.dart';
-import 'package:yfgo/guide/parked.dart';
+import 'package:yfgo/core/parked.dart';
 import 'package:yfgo/guide/parking_page.dart';
 import 'package:yfgo/guide/pause.dart';
 import 'package:yfgo/guide/rain_page.dart';

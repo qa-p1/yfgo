@@ -4,6 +4,7 @@ pub mod codes;
 pub mod files;
 pub mod guide;
 pub mod hours;
+pub mod link;
 pub mod pack;
 pub mod route;
 pub mod search;

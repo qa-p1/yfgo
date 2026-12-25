@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/link/live.dart';
 import '../core/bridge/api/search.dart';
 import '../core/entries.dart';
 import '../core/hours.dart';
@@ -109,6 +110,13 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
   // What the hands do.
 
   void _type(String s) {
+    // A link of somebody who shares where they are.
+    if (secretOf(s) != null) {
+      _text.clear();
+      _focus.unfocus();
+      unawaited(context.push('/live', extra: s));
+      return;
+    }
     _open.clear();
     _far = false;
     _find.here = false;

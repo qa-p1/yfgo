@@ -44,7 +44,7 @@ Each has a limit, a time to keep answers, and a second choice.
 - **Shared bikes:** GBFS files listed by MobilityData.
 - **Warnings:** GDACS and USGS (public). Fires: NASA GIBS pictures. Storms: NOAA.
 - **Northern lights:** NOAA. **Darkness of the sky:** a small picture made once from VIIRS, in the app.
-- **Planes:** adsb.lol (ODbL), every 10 s, only while the page is open.
+- **Planes:** adsb.lol (ODbL), and adsb.fi when the first one is busy (personal use, with credit). Every 15 s, only while the page is open.
 - **One day from space:** NASA GIBS, only while two maps are compared. Keep 30 days.
 - **Old maps:** OpenHistoricalMap (CC0 and others, credit while seen).
 - **Trails, sea marks, railways:** Waymarked Trails, OpenSeaMap, OpenRailwayMap. Only while the layer is on. Keep 30 days.

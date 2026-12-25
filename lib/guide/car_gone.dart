@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/log.dart';
 import '../core/settings.dart';
-import 'parked.dart';
+import '../core/parked.dart';
 
 /// The Bluetooth of the car: `{'address': …, 'name': …}`. Empty without one.
 const carBluetooth = Setting<Map<String, Object?>>('parked.bluetooth', {});

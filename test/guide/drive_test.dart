@@ -17,7 +17,7 @@ import 'package:yfgo/core/tell.dart';
 import 'package:yfgo/core/ui/colours.dart';
 import 'package:yfgo/guide/drive_page.dart';
 import 'package:yfgo/guide/guide_service.dart';
-import 'package:yfgo/guide/parked.dart';
+import 'package:yfgo/core/parked.dart';
 import 'package:yfgo/guide/parts.dart';
 import 'package:yfgo/guide/voice.dart';
 import 'package:yfgo/map/yf_map.dart';

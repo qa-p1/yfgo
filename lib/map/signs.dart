@@ -26,8 +26,8 @@ abstract final class Signs {
         return _paint(style, id, 60, 60, _arrow);
       case 'plane':
         return _paint(style, id, 36, 36, (c) {
-          _icon(c, PhFill.airplane, 28, signEdge, const Offset(18, 18), stroke: 5);
-          _icon(c, PhFill.airplane, 28, signInk, const Offset(18, 18));
+          _icon(c, PhFill.airplane, 28, signInk, const Offset(18, 18), stroke: 4);
+          _icon(c, PhFill.airplane, 28, signEdge, const Offset(18, 18));
         });
     }
   }

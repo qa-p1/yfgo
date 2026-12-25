@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/link/live.dart';
 import '../core/bridge/api/guide.dart';
 import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
@@ -27,7 +28,7 @@ import '../world/landmarks.dart';
 import '../world/online.dart';
 import '../world/regions.dart';
 import '../world/ways.dart';
-import 'parked.dart';
+import '../core/parked.dart';
 import 'traffic.dart';
 import 'voice.dart';
 
@@ -133,6 +134,13 @@ class GuideNow extends Notifier<GuideView?> {
       g.set_(ways: _ways());
     });
     ref.onDispose(() => _clock?.cancel());
+    // Whoever follows the way sees where it goes and when it is done. A new minute is worth a word, a second is not.
+    listenSelf((_, v) {
+      final old = ref.read(goalProvider), g = v == null || v.arrived ? null : Goal(v.going.to, v.arrive);
+      if (g == null ? old != null : old?.to != g.to || (old!.arrive - g.arrive).abs() > 45) {
+        Future.microtask(() => ref.mounted ? ref.read(goalProvider.notifier).put(g) : null);
+      }
+    });
     return null;
   }
 

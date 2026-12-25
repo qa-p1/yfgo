@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>yfgo, together</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<style>
+:root { color-scheme: light dark; --ground: #fff; --ink: #0b0c0e; --soft: #5b6066; --card: #f2f3f5; }
+@media (prefers-color-scheme: dark) { :root { --ground: #0b0c0e; --ink: #f4f5f7; --soft: #9aa0a8; --card: #17191c; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+#map { position: fixed; inset: 0; }
+#card { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 420px; margin: 0 auto;
+  background: var(--ground); border-radius: 22px; padding: 16px 18px; box-shadow: 0 6px 30px #0004; max-height: 46vh; overflow: auto; }
+h1 { font-size: 18px; margin: 0 0 4px; }
+p { margin: 0; color: var(--soft); font-size: 14px; }
+button { display: flex; width: 100%; gap: 12px; align-items: center; text-align: start; border: 0; background: var(--card); color: inherit;
+  border-radius: 16px; padding: 12px 14px; margin-top: 10px; font: inherit; cursor: pointer; }
+button b { display: block; } button span { color: var(--soft); font-size: 14px; }
+i { flex: none; width: 14px; height: 14px; border-radius: 50%; }
+.alarm b { color: #d6455c; }
+.pin { width: 24px; height: 24px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 1px 8px #0006; }
+.flag { font-size: 28px; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<main id="card" aria-live="polite"><h1 id="title">yfgo</h1><p id="says">Connecting …</p><div id="people"></div></main>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script>
+// Reads the sealed messages of one room with the key from the part of the link after #, which a browser sends to nobody.
+// The format is that of rust/core/src/link.rs and lib/core/link/live.dart.
+'use strict';
+const relays = ['relay.damus.io', 'nos.lol', 'relay.primal.net', 'nostr.mom'];
+const colours = ['#E4572E', '#2F6FED', '#2BA24C', '#C2378F', '#F2A02B', '#7D3C98', '#1FA3A3', '#B5542B'];
+const $ = (id) => document.getElementById(id), people = new Map(), pins = new Map(), heard = new Set();
+let room = null, key, tag, fitted = false, flag = null, open = 0;
+const text = new TextEncoder();
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const join = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+const sha = async (word, secret) => new Uint8Array(await crypto.subtle.digest('SHA-256', join(text.encode(word), secret)));
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const map = new maplibregl.Map({ container: 'map', center: [20, 20], zoom: 1.4, attributionControl: { compact: true },
+  style: 'https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'liberty') });
+
+async function start() {
+  const secret = bytes(location.hash.slice(1));
+  if (secret.length < 16) throw 0;
+  key = await crypto.subtle.importKey('raw', await sha('yfgo key 1', secret), 'AES-GCM', false, ['decrypt']);
+  tag = [...(await sha('yfgo room 1', secret)).slice(0, 16)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  relays.forEach((h) => connect(h, 2));
+  setInterval(show, 10000);
+}
+
+function connect(host, wait) {
+  const s = new WebSocket('wss://' + host);
+  let was = false;
+  s.onopen = () => { was = true; open++; s.send(JSON.stringify(['REQ', tag, { kinds: [30078], '#d': [tag] }])); show(); };
+  s.onmessage = (m) => { try { const l = JSON.parse(m.data); if (l[0] === 'EVENT') hear(l[2]); } catch { /* no message of ours */ } };
+  s.onclose = () => { if (was) open--; setTimeout(() => connect(host, Math.min(wait * 2, 60)), wait * 1000); };
+}
+
+async function hear(e) {
+  if (heard.has(e.id)) return;
+  heard.add(e.id);
+  let j;
+  try {
+    const b = bytes(e.content);
+    j = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))));
+  } catch { return; }
+  const old = people.get(e.pubkey);
+  if (old && old.t > j.t) return;
+  if (j.r) room = j.r;
+  people.set(e.pubkey, j);
+  show();
+}
+
+const ago = (t) => { const s = Math.max(0, Date.now() / 1000 - t); return s < 45 ? 'now' : s < 3600 ? Math.round(s / 60) + ' min ago' : Math.round(s / 3600) + ' h ago'; };
+const hour = (t) => new Date(t * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+function show() {
+  const all = [...people], here = all.filter(([, x]) => !x.end), over = all.length > 0 && !here.length || room && room.u < Date.now() / 1000;
+  $('title').textContent = room?.t || room?.p?.name || (room?.f === 'walk' ? 'Walk with me' : 'yfgo, together');
+  $('says').textContent = over ? 'This has ended.' : here.length ? (room?.i ? 'You meet at ' + hour(room.i) : room ? 'Until ' + hour(room.u) : '') : open ? 'Nobody shares here now.' : 'Connecting …';
+  $('people').replaceChildren(...here.map(([id, x]) => {
+    const b = document.createElement('button'), dot = document.createElement('i'), d = document.createElement('div');
+    const name = document.createElement('b'), about = document.createElement('span');
+    dot.style.background = colour(id);
+    name.textContent = x.n || 'Somebody';
+    about.textContent = [x.st === 'no answer' ? 'did not answer, call now' : x.st === 'asked' ? 'was asked whether all is well' : '',
+      x.to && x.e ? 'to ' + x.to + ', there at ' + hour(x.e) : '', x.s > 2 ? Math.round(x.s * 3.6) + ' km/h' : '', x.p ? ago(x.t) : 'shares no place'].filter(Boolean).join(', ');
+    if (x.st === 'no answer') b.className = 'alarm';
+    d.append(name, about); b.append(dot, d);
+    b.onclick = () => x.p && map.flyTo({ center: x.p, zoom: 15.5 });
+    return b;
+  }));
+  for (const [id, x] of all) {
+    let m = pins.get(id);
+    if (!x.p || x.end) { m?.remove(); pins.delete(id); continue; }
+    if (!m) {
+      const el = document.createElement('div');
+      el.className = 'pin'; el.style.background = colour(id); el.title = x.n || '';
+      pins.set(id, m = new maplibregl.Marker({ element: el }).setLngLat(x.p).addTo(map));
+    }
+    m.setLngLat(x.p);
+  }
+  if (room?.p && !flag) {
+    const el = document.createElement('div'); el.className = 'flag'; el.textContent = '⚑';
+    flag = new maplibregl.Marker({ element: el, anchor: 'bottom-left' }).setLngLat([room.p.lon, room.p.lat]).addTo(map);
+  }
+  const at = here.filter(([, x]) => x.p).map(([, x]) => x.p).concat(room?.p ? [[room.p.lon, room.p.lat]] : []);
+  if (at.length && !fitted) {
+    fitted = true;
+    const b = at.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(at[0], at[0]));
+    map.fitBounds(b, { padding: { top: 60, left: 50, right: 50, bottom: 240 }, maxZoom: 15.5, duration: 0 });
+  }
+  draw(here);
+}
+
+const colour = (id) => colours[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % colours.length];
+
+function draw(here) {
+  if (!map.isStyleLoaded()) return map.once('idle', () => draw(here));
+  const data = { type: 'FeatureCollection', features: here.flatMap(([id, x]) => (x.d || []).map((l) => ({ type: 'Feature', properties: { c: colour(id) }, geometry: { type: 'LineString', coordinates: l } }))) };
+  const s = map.getSource('lines');
+  if (s) return s.setData(data);
+  map.addSource('lines', { type: 'geojson', data });
+  map.addLayer({ id: 'lines', type: 'line', source: 'lines', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 5 } });
+}
+
+start().catch(() => { $('says').textContent = 'This link is not whole. Ask for it again.'; });
+</script>
+</body>
+</html>

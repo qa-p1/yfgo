@@ -69,6 +69,55 @@ class Forecast {
   }
 
   WeatherHour? get now => at(Clock.unix);
+
+  /// Day by day, at a place whose clock is [offset] seconds before UTC. Only days of which at least a third is known.
+  List<WeatherDay> days(int offset) {
+    final by = <int, List<WeatherHour>>{};
+    for (final h in hours) {
+      (by[(h.when + offset) ~/ 86400] ??= []).add(h);
+    }
+    return [
+      for (final MapEntry(:key, :value) in by.entries)
+        if (value.length >= 8) WeatherDay(key * 86400 - offset, value),
+    ];
+  }
+
+  /// When it begins to rain, or when it ends if it rains now, within [within] hours. Null when nothing changes.
+  (int when, bool begins)? turnOfRain({int within = 12}) {
+    final here = now;
+    if (here == null) return null;
+    for (final h in hours) {
+      if (h.when <= here.when || h.when > here.when + within * 3600) continue;
+      if (h.wet != here.wet) return (h.when, h.wet);
+    }
+    return null;
+  }
+}
+
+/// One day of a forecast, made from its hours.
+class WeatherDay {
+  WeatherDay(this.begins, this.hours);
+
+  /// Midnight there, in Unix seconds.
+  final int begins;
+  final List<WeatherHour> hours;
+
+  Iterable<double> get _heat => hours.map((h) => h.heat).nonNulls;
+  double? get high => _heat.isEmpty ? null : _heat.reduce((a, b) => a > b ? a : b);
+  double? get low => _heat.isEmpty ? null : _heat.reduce((a, b) => a < b ? a : b);
+  double get rain => hours.fold(0, (a, h) => a + (h.rain ?? 0));
+  double get chance => hours.fold(0, (a, h) => (h.chance ?? 0) > a ? h.chance! : a);
+
+  /// What the day is like: thunder or snow when there is some, rain when it is worth an umbrella, else the usual sky of the light hours.
+  int? get code {
+    final codes = hours.map((h) => h.code).nonNulls.toList();
+    if (codes.isEmpty) return rain >= 1 ? 61 : null;
+    final most = codes.reduce((a, b) => a > b ? a : b);
+    if (most >= 95 || (most >= 71 && most <= 77)) return most;
+    if (rain >= 1) return 61;
+    final light = [for (final h in hours.skip(8).take(10)) ?h.code].where((c) => c < 50).toList()..sort();
+    return light.isEmpty ? codes.first : light[light.length ~/ 2];
+  }
 }
 
 /// The forecast of a place. Only its place to 10 km leaves the device.
@@ -105,7 +154,7 @@ Future<Forecast> askWeather(YfClient client, Point near) async {
         'wind_speed_unit': 'ms',
         'timeformat': 'unixtime',
         'timezone': 'UTC',
-        'forecast_days': '3',
+        'forecast_days': '10',
       }),
       why: Why.weather,
       keep: const Duration(minutes: 40),
@@ -121,7 +170,7 @@ Future<Forecast> askWeather(YfClient client, Point near) async {
           'hourly': 'european_aqi',
           'timeformat': 'unixtime',
           'timezone': 'UTC',
-          'forecast_days': '3',
+          'forecast_days': '10',
         }),
         why: Why.weather,
         keep: const Duration(hours: 2),
@@ -186,23 +235,49 @@ Forecast readOpenMeteo(Object? json, Map<int, double> air, int asked) {
 }
 
 Forecast readMetNo(Object? json, int asked) {
-  final l = (((json as Map)['properties'] as Map)['timeseries'] as List).cast<Map>();
-  return Forecast(
-    [
-      for (final x in l)
-        if (((x['data'] as Map)['next_1_hours'] as Map?) case final Map next)
-          WeatherHour(
-            when: DateTime.parse(x['time'] as String).millisecondsSinceEpoch ~/ 1000,
-            heat: _n(((x['data'] as Map)['instant'] as Map)['details']['air_temperature']),
-            wind: _n(((x['data'] as Map)['instant'] as Map)['details']['wind_speed']),
-            windFrom: _n(((x['data'] as Map)['instant'] as Map)['details']['wind_from_direction']),
-            clouds: _n(((x['data'] as Map)['instant'] as Map)['details']['cloud_area_fraction']),
-            rain: _n((next['details'] as Map?)?['precipitation_amount']),
-          ),
-    ],
-    from: 'MET Norway',
-    asked: asked,
-  );
+  final l = (((json as Map)['properties'] as Map)['timeseries'] as List).cast<Map>(), hours = <WeatherHour>[];
+  for (final (i, x) in l.indexed) {
+    final data = x['data'] as Map, now = (data['instant'] as Map)['details'] as Map;
+    final when = DateTime.parse(x['time'] as String).millisecondsSinceEpoch ~/ 1000;
+    // Hour by hour for two and a half days, then in steps of six hours, which are told as six hours each.
+    final one = data['next_1_hours'] as Map?, six = data['next_6_hours'] as Map?, next = one ?? six;
+    if (next == null) continue;
+    final many = one != null ? 1 : 6, heat = _n(now['air_temperature']);
+    final after = i + 1 < l.length
+        ? _n((((l[i + 1]['data'] as Map)['instant'] as Map)['details'] as Map)['air_temperature'])
+        : null;
+    final rain = _n((next['details'] as Map?)?['precipitation_amount']);
+    for (var h = 0; h < many; h++) {
+      hours.add(
+        WeatherHour(
+          when: when + h * 3600,
+          heat: heat == null || after == null ? heat : heat + (after - heat) * h / many,
+          wind: _n(now['wind_speed']),
+          windFrom: _n(now['wind_from_direction']),
+          clouds: _n(now['cloud_area_fraction']),
+          rain: rain == null ? null : rain / many,
+          code: codeOfSymbol('${(next['summary'] as Map?)?['symbol_code'] ?? ''}'),
+        ),
+      );
+    }
+  }
+  return Forecast(hours, from: 'MET Norway', asked: asked);
+}
+
+/// The number that Open-Meteo has for the sky, from the word that MET Norway has.
+int? codeOfSymbol(String symbol) {
+  final s = symbol.split('_').first;
+  if (s.isEmpty) return null;
+  if (s.contains('thunder')) return 95;
+  if (s.contains('snow') || s.contains('sleet')) return 73;
+  if (s.contains('rain')) return s.startsWith('light') ? 51 : 63;
+  return switch (s) {
+    'clearsky' => 0,
+    'fair' => 1,
+    'partlycloudy' => 2,
+    'fog' => 45,
+    _ => 3,
+  };
 }
 
 /// The sky in words and as a sign, by its WMO code.

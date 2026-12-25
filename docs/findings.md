@@ -220,3 +220,13 @@ Measured with `tool/smooth.sh` on a machine that draws without a graphics card, 
 - `pdf-extract` 0.12.1, MIT, reads the words of a PDF for bookings (`files/text.rs`). A scanned page has none, and the app says so.
 - Facts about countries (`assets/countries.json.gz`, made by `tool/countries.py`) are from Wikidata, CC0, and Wikivoyage, CC BY-SA 4.0. The dumps of
   Wikivoyage are used, because its address for programs refuses many questions in a row.
+
+## Sealed messages between devices, 25 December 2026
+
+- Crates `k256` 0.13 (Schnorr, as Nostr signs), `aes-gcm` 0.10 and `sha2` 0.10, all MIT or Apache 2.0, from RustCrypto. The browser reads the
+  same with WebCrypto and nothing else.
+- An event of kind 30078 with a random room name in `d`: a relay keeps only the newest of each writer, so whoever opens the link later
+  still sees the last word. `relay.damus.io`, `nos.lol`, `relay.primal.net` and `nostr.mom` took and gave them without an account.
+- mDNS and WebRTC were not needed: one small message every five seconds at most goes through the relays. Files between two devices in one
+  Wi-Fi go through `core/net/lan.dart`.
+- MET Norway gives hours for two and a half days and steps of six hours after that. Both are read.

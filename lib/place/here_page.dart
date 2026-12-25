@@ -15,7 +15,7 @@ import '../core/ui/chip.dart';
 import '../core/words/winds.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
-import '../guide/parked.dart';
+import '../core/parked.dart';
 import '../map/chrome.dart';
 import '../map/hands.dart';
 import '../map/yf_map.dart';

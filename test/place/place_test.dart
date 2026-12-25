@@ -13,7 +13,7 @@ import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/core/yours.dart';
-import 'package:yfgo/guide/parked.dart';
+import 'package:yfgo/core/parked.dart';
 import 'package:yfgo/map/hands.dart';
 import 'package:yfgo/map/ui/qr.dart';
 import 'package:yfgo/map/yf_map.dart';

@@ -119,7 +119,7 @@ the "Only offline" switch on.
 - [ ] **drive-9 Android Auto.** The same map and turns on the screen of the car. *How:* Car App Library. CarPlay needs Apple's own yes, so its code is ready behind a switch. Offline.
 - [ ] **drive-10 Where I parked.** Notices when you leave the car, keeps the place, the floor, a photo and the meter. *How:* Bluetooth of the car going away, or driving that becomes walking. Offline. In the prototype: `tool:parked`.
 - [ ] **drive-11 Parking near the target.** Car parks and streets where you may stop, with price and walk. *How:* Parking tags in OpenStreetMap. Offline.
-- [ ] **drive-12 Convoy.** Friends in several cars see each other and wait at the right turn. *How:* Live places between devices with no server. Online. In the prototype: `tool:convoy`.
+- [x] **drive-12 Convoy.** Friends in several cars see each other and wait at the right turn. *How:* Live places between devices with no server. Online. In the prototype: `tool:convoy`.
 - [x] **drive-13 Take a break.** After two hours it proposes a nice stop, not just a fuel station. *How:* Viewpoints, cafes and parks within three minutes of the route. Offline.
 - [ ] **drive-14 Live traffic, with your own key.** Colours on the roads and times that know about jams, if you add a free TomTom key. *How:* TomTom flow tiles with a key that stays on the device. Without one yfgo says that it knows no traffic. Online. In the prototype: `sheet:keys`.
 - [x] **drive-15 Learns your roads.** After some trips it knows how long your own way really takes at that hour. *How:* Your own times by street and hour. They never leave your devices. Offline.
@@ -226,12 +226,12 @@ the "Only offline" switch on.
 
 ## together: Together
 
-- [ ] **together-1 Share where I am.** For 15 minutes, until I arrive, or until I stop it. A link works in any browser. *How:* Encrypted between devices. The link holds the key; a free relay only passes bytes it cannot read. Online. In the prototype: `tool:live`.
-- [ ] **together-2 I am home.** Tells one person when you arrive, or when you do not. *How:* A fence and a clock on your phone. Online. In the prototype: `tool:live`.
-- [ ] **together-3 Meet in the middle.** The fairest place for everyone, by real travel time and not by distance. *How:* Reach from each person added up; the best corner, then what is open there. Offline. In the prototype: `tool:middle`.
-- [ ] **together-4 Meet me here.** Drop a pin with a time, and see who is late. *How:* A shared place with live times. Online.
-- [ ] **together-5 Find each other.** At a concert: an arrow and a distance to your friend. *How:* Bluetooth and location between two phones. Offline. In the prototype: `tool:arrow`.
-- [ ] **together-6 Draw together.** Point and draw on the same map while you talk. *How:* Live link between devices. Online.
+- [x] **together-1 Share where I am.** For 15 minutes, until I arrive, or until I stop it. A link works in any browser. *How:* Encrypted between devices. The link holds the key; a free relay only passes bytes it cannot read. Online. In the prototype: `tool:live`.
+- [x] **together-2 I am home.** Tells one person when you arrive, or when you do not. *How:* A fence and a clock on your phone. Online. In the prototype: `tool:live`.
+- [x] **together-3 Meet in the middle.** The fairest place for everyone, by real travel time and not by distance. *How:* Reach from each person added up; the best corner, then what is open there. Offline. In the prototype: `tool:middle`.
+- [x] **together-4 Meet me here.** Drop a pin with a time, and see who is late. *How:* A shared place with live times. Online.
+- [x] **together-5 Find each other.** At a concert: an arrow and a distance to your friend. *How:* Bluetooth and location between two phones. Offline. In the prototype: `tool:arrow`.
+- [x] **together-6 Draw together.** Point and draw on the same map while you talk. *How:* Live link between devices. Online.
 - [ ] **together-7 Send without internet.** A place or route as a code on the screen, or by touch. *How:* QR and near field. Offline. In the prototype: `sheet:share`.
 
 ## outdoor: Outdoors
@@ -245,37 +245,37 @@ the "Only offline" switch on.
 - [ ] **outdoor-7 Sea and lakes.** Sea marks, harbours, depth lines, tides and waves. *How:* OpenSeaMap, and marine forecast from Open-Meteo. Online.
 - [ ] **outdoor-8 Snow.** Slopes, lifts and cross country tracks, by difficulty. *How:* OpenStreetMap winter tags. Offline.
 - [ ] **outdoor-9 Barometer height.** Height from air pressure, steadier than GPS. *How:* The sensor of the phone, set right by the height of the map. Offline.
-- [ ] **outdoor-10 SOS card.** Your place in every form a rescuer may ask for, in large letters, with a light and a whistle. *How:* No internet and no menu needed. Offline. In the prototype: `tool:sos`.
+- [x] **outdoor-10 SOS card.** Your place in every form a rescuer may ask for, in large letters, with a light and a whistle. *How:* No internet and no menu needed. Offline. In the prototype: `tool:sos`.
 - [ ] **outdoor-11 Battery for days.** A walking mode that lasts for days on one charge. *How:* Fewer fixes, dark screen, no radio. Offline. In the prototype: `sheet:net`.
 
 ## sky: Sky and air
 
 - [ ] **sky-1 Rain radar.** Rain of the last two hours and the next one, moving over the map. *How:* RainViewer pictures. Online. In the prototype: `tool:rain`.
-- [ ] **sky-2 Weather anywhere.** Tap any point: now, today and ten days. *How:* MET Norway and Open-Meteo. Online. In the prototype: `here`.
+- [x] **sky-2 Weather anywhere.** Tap any point: now, today and ten days. *How:* MET Norway and Open-Meteo. Online. In the prototype: `here`.
 - [ ] **sky-3 Air quality.** Fine dust by hour, and routes with cleaner air. *How:* Open-Meteo air quality, and distance from large roads. Online. In the prototype: `sheet:layers`.
 - [x] **sky-4 Sun and moon.** Rise, set, golden hour and the exact line where the sun goes down. *How:* Worked out on the device. Offline. In the prototype: `tool:sun`.
-- [ ] **sky-5 Sunset spots.** Where to stand tonight for the best view, and when to leave. *How:* Direction of the sun against buildings and hills, then viewpoints and roofs. Offline. In the prototype: `tool:sunset`.
-- [ ] **sky-6 Stars.** How dark the sky is there, and what is up tonight. *How:* Light map in the region pack and a small star list. Offline.
-- [ ] **sky-7 Northern lights.** The chance tonight, on the map. *How:* NOAA's open model. Online.
-- [ ] **sky-8 Earthquakes, storms, floods, fires.** Live warnings, and a word when one is near you or your trip. *How:* USGS, GDACS and the open warnings of each country. Online. In the prototype: `tool:alerts`.
-- [ ] **sky-9 Planes above you.** Tap a plane and see where it comes from. *How:* Open feed of ADSB.lol. Online. In the prototype: `tool:planes`.
-- [ ] **sky-10 Heat.** Cool places, water and shade when it is over 38 degrees. *How:* Kinds in the index, shade and forecast. Offline, and better online. In the prototype: `go:near`.
+- [x] **sky-5 Sunset spots.** Where to stand tonight for the best view, and when to leave. *How:* Direction of the sun against buildings and hills, then viewpoints and roofs. Offline. In the prototype: `tool:sunset`.
+- [x] **sky-6 Stars.** How dark the sky is there, and what is up tonight. *How:* Light map in the region pack and a small star list. Offline.
+- [x] **sky-7 Northern lights.** The chance tonight, on the map. *How:* NOAA's open model. Online.
+- [x] **sky-8 Earthquakes, storms, floods, fires.** Live warnings, and a word when one is near you or your trip. *How:* USGS, GDACS and the open warnings of each country. Online. In the prototype: `tool:alerts`.
+- [x] **sky-9 Planes above you.** Tap a plane and see where it comes from. *How:* Open feed of ADSB.lol. Online. In the prototype: `tool:planes`.
+- [x] **sky-10 Heat.** Cool places, water and shade when it is over 38 degrees. *How:* Kinds in the index, shade and forecast. Offline, and better online. In the prototype: `go:near`.
 
 ## tools: Tools
 
-- [ ] **tools-1 Measure.** Distance, area, height, direction and angle, by tapping. *How:* On the globe, not on flat paper. Offline. In the prototype: `tool:measure`.
-- [ ] **tools-2 How far can I get?.** Colours every street you can reach in 5, 10 or 20 minutes. *How:* One search over the graph; each street gets the minute it is reached. Offline. In the prototype: `tool:reach`.
-- [ ] **tools-3 15 minute check.** What an address has within a walk: food, school, doctor, park, metro. With a score that explains itself. *How:* Reach plus kinds. Offline. In the prototype: `tool:score`.
-- [ ] **tools-4 Find a flat.** Shows only the areas within your time to work, near a park and away from loud roads. *How:* Several reaches cut with each other. Offline. In the prototype: `tool:flat`.
-- [ ] **tools-5 True size.** Lift a country and drag it over another to see how big it really is. *How:* Moved on the globe and drawn again. Offline.
-- [ ] **tools-6 Dig a tunnel.** What is on the other side of the world? *How:* The opposite point. Offline. In the prototype: `tool:other`.
+- [x] **tools-1 Measure.** Distance, area, height, direction and angle, by tapping. *How:* On the globe, not on flat paper. Offline. In the prototype: `tool:measure`.
+- [x] **tools-2 How far can I get?.** Colours every street you can reach in 5, 10 or 20 minutes. *How:* One search over the graph; each street gets the minute it is reached. Offline. In the prototype: `tool:reach`.
+- [x] **tools-3 15 minute check.** What an address has within a walk: food, school, doctor, park, metro. With a score that explains itself. *How:* Reach plus kinds. Offline. In the prototype: `tool:score`.
+- [x] **tools-4 Find a flat.** Shows only the areas within your time to work, near a park and away from loud roads. *How:* Several reaches cut with each other. Offline. In the prototype: `tool:flat`.
+- [x] **tools-5 True size.** Lift a country and drag it over another to see how big it really is. *How:* Moved on the globe and drawn again. Offline.
+- [x] **tools-6 Dig a tunnel.** What is on the other side of the world? *How:* The opposite point. Offline. In the prototype: `tool:other`.
 - [ ] **tools-7 Ruler of time.** How far is it in walking days, in songs, in football fields. *How:* Plain sums. Offline. In the prototype: `sheet:units`.
 - [ ] **tools-8 Coordinates and codes.** Read, change and copy any form. *How:* On the device. Offline. In the prototype: `here`.
-- [ ] **tools-9 Compass, level, light.** A real compass, a spirit level, and a torch. *How:* Sensors of the phone. Offline. In the prototype: `tool:arrow`.
-- [ ] **tools-10 Time zones.** The clock at any place, and a good hour to call. *How:* Time zone shapes in the app. Offline. In the prototype: `here`.
-- [ ] **tools-11 Count and compare.** "How many pharmacies per 10,000 people here and there?" *How:* Counts over the index. Offline.
+- [x] **tools-9 Compass, level, light.** A real compass, a spirit level, and a torch. *How:* Sensors of the phone. Offline. In the prototype: `tool:arrow`.
+- [x] **tools-10 Time zones.** The clock at any place, and a good hour to call. *How:* Time zone shapes in the app. Offline. In the prototype: `here`.
+- [x] **tools-11 Count and compare.** "How many pharmacies per 10,000 people here and there?" *How:* Counts over the index. Offline.
 - [ ] **tools-12 Read the road signs.** Point the camera at a sign and read it in your language. *How:* Text recognition and translation on the device. Offline.
-- [ ] **tools-13 Money and units.** Turns prices, miles, feet and degrees into yours. *How:* Rates of the day, kept for offline. Offline, and better online. In the prototype: `sheet:units`.
+- [x] **tools-13 Money and units.** Turns prices, miles, feet and degrees into yours. *How:* Rates of the day, kept for offline. Offline, and better online. In the prototype: `sheet:units`.
 
 ## make: Make something
 
@@ -289,14 +289,14 @@ the "Only offline" switch on.
 
 ## local: Made for here
 
-- [ ] **local-1 Show the driver.** The address in large local letters, to hold up in a taxi or auto. *How:* Local names and address order of the country. Offline. In the prototype: `tool:driver`.
-- [ ] **local-2 Is he taking the long way?.** Quietly compares the ride with the best way, and tells only you. *How:* Ride against route while moving. Offline. In the prototype: `tool:fare`.
+- [x] **local-1 Show the driver.** The address in large local letters, to hold up in a taxi or auto. *How:* Local names and address order of the country. Offline. In the prototype: `tool:driver`.
+- [x] **local-2 Is he taking the long way?.** Quietly compares the ride with the best way, and tells only you. *How:* Ride against route while moving. Offline. In the prototype: `tool:fare`.
 - [ ] **local-3 Landmark directions.** "Left after the temple, before the petrol pump", the way people really say it. *How:* Named, visible places near each turn. Offline. In the prototype: `drive`.
-- [ ] **local-4 DIGIPIN.** India's own address code, for every 4 metre square. *How:* India Post's open grid. Offline. In the prototype: `here`.
+- [x] **local-4 DIGIPIN.** India's own address code, for every 4 metre square. *How:* India Post's open grid. Offline. In the prototype: `here`.
 - [ ] **local-5 Festival and rally days.** Streets that close on known days. *How:* Conditional tags and an open list by city. Offline, and better online.
-- [ ] **local-6 Prayer times and direction.** Mosque, temple, gurdwara and church hours, and the direction to pray. *How:* Sun position and the great circle. Offline.
-- [ ] **local-7 Street food by the hour.** Markets and stalls by the time they come alive. *How:* Hours and market days in OpenStreetMap. Offline. In the prototype: `go:around`.
-- [ ] **local-8 Water you can drink.** Free water, clean toilets and a cool place to sit. *How:* Kinds and tags in the index. Offline. In the prototype: `go:near`.
+- [x] **local-6 Prayer times and direction.** Mosque, temple, gurdwara and church hours, and the direction to pray. *How:* Sun position and the great circle. Offline.
+- [x] **local-7 Street food by the hour.** Markets and stalls by the time they come alive. *How:* Hours and market days in OpenStreetMap. Offline. In the prototype: `go:around`.
+- [x] **local-8 Water you can drink.** Free water, clean toilets and a cool place to sit. *How:* Kinds and tags in the index. Offline. In the prototype: `go:near`.
 
 ## fix: Fix the map
 
@@ -309,9 +309,9 @@ the "Only offline" switch on.
 
 ## safe: Safety and access
 
-- [ ] **safe-1 Walk with me.** Someone you trust follows your way home. If you stop for long, it asks you, then tells them. *How:* Live sharing with a clock on your phone. Online. In the prototype: `tool:live`.
-- [ ] **safe-2 Emergency numbers.** The right numbers of the country, offline. *How:* A checked list in the app. Offline. In the prototype: `tool:sos`.
-- [ ] **safe-3 Fake call.** Your phone rings when you want to leave. *How:* A call screen of our own. Offline.
+- [x] **safe-1 Walk with me.** Someone you trust follows your way home. If you stop for long, it asks you, then tells them. *How:* Live sharing with a clock on your phone. Online. In the prototype: `tool:live`.
+- [x] **safe-2 Emergency numbers.** The right numbers of the country, offline. *How:* A checked list in the app. Offline. In the prototype: `tool:sos`.
+- [x] **safe-3 Fake call.** Your phone rings when you want to leave. *How:* A call screen of our own. Offline.
 - [ ] **safe-4 For screen readers.** The whole app can be used without seeing the map. *How:* Lists, places and turns with labels and order; the map says what is around you. Offline.
 - [ ] **safe-5 Hear what is around.** Turn around and it names what is in front of you. *How:* Compass and index with sound from the side. Offline. In the prototype: `tool:guide`.
 - [ ] **safe-6 Step free.** Lifts, ramps, wide doors and accessible toilets on the map and in routes. *How:* wheelchair tags, and it says when it does not know. Offline. In the prototype: `sheet:filters`.

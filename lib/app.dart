@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +9,7 @@ import 'core/entries.dart';
 import 'core/fake.dart';
 import 'core/folder.dart';
 import 'core/net/sources.dart';
+import 'core/link/live.dart';
 import 'core/opened.dart';
 import 'core/rust.dart';
 import 'core/settings.dart';
@@ -22,6 +24,8 @@ import 'map/yf_map.dart';
 import 'parts.dart';
 import 'router.dart';
 import 'search/home_near.dart';
+import 'sky/warnings_page.dart';
+import 'together/share_page.dart';
 import 'transit/ride_page.dart';
 import 'transit/riding.dart';
 import 'walk/guide_page.dart';
@@ -59,7 +63,18 @@ String? shortcut(String text) {
 final appOverrides = [
   partsProvider.overrideWithValue(parts),
   nextChip.overrideWith(nextChipOf),
-  homeCards.overrideWith((ref) => const [NextCard(), GuideRuns(), TalesRun(), RecordRuns(), RideRuns(), HomeNear()]),
+  homeCards.overrideWith(
+    (ref) => const [
+      WarningNear(),
+      NextCard(),
+      LiveRuns(),
+      GuideRuns(),
+      TalesRun(),
+      RecordRuns(),
+      RideRuns(),
+      HomeNear(),
+    ],
+  ),
 ];
 
 class YfgoApp extends ConsumerStatefulWidget {
@@ -100,6 +115,7 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
   void _opened(Opened x) {
     if (!mounted) return;
     final router = ref.read(routerProvider);
+    if (secretOf(x.text) != null) return unawaited(router.push('/live', extra: x.text));
     if (!x.isFile) {
       router.push(shortcut(x.text) ?? '/search?q=${Uri.encodeQueryComponent(x.text)}');
       return;

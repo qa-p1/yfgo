@@ -67,6 +67,13 @@ class Amounts {
     return '${minus ? '-' : ''}$whole${p.length > 1 ? '${comma ? ',' : '.'}${p[1]}' : ''}';
   }
 
+  /// A radius to choose, without a nought behind it: 500 m, 2 km.
+  String within(double metres) => miles
+      ? w('{n} mi', {'n': number(metres / 1609.344, 1)})
+      : metres < 1000
+      ? w('{n} m', {'n': number(metres)})
+      : w('{n} km', {'n': number(metres / 1000)});
+
   /// 80 m, 1.4 km, 12 km. Miles with feet or yards where people use them.
   String way(double metres) {
     if (miles) {
@@ -131,11 +138,11 @@ class Amounts {
       final acres = m2 / 4046.856;
       return acres < 640
           ? w('{n} acres', {'n': number(acres, acres < 10 ? 1 : 0)})
-          : w('{n} sq mi', {'n': number(acres / 640, 1)});
+          : w('{n} sq mi', {'n': number(acres / 640, acres < 640000 ? 1 : 0)});
     }
     if (m2 < 10000) return w('{n} m²', {'n': number(m2)});
     if (m2 < 1e6) return w('{n} ha', {'n': number(m2 / 1e4, 1)});
-    return w('{n} km²', {'n': number(m2 / 1e6, 1)});
+    return w('{n} km²', {'n': number(m2 / 1e6, m2 < 1e9 ? 1 : 0)});
   }
 
   Map<String, Object> toJson() => {'mi': miles, 'yd': yards, '12': halfDay, ',': comma, 'F': fahrenheit};

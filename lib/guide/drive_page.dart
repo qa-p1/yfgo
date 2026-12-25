@@ -25,7 +25,7 @@ import '../world/tales.dart';
 import '../world/ways.dart';
 import 'guide_map.dart';
 import 'guide_service.dart';
-import 'parked.dart';
+import '../core/parked.dart';
 import 'parts.dart';
 import 'pause.dart';
 import 'traffic.dart';
@@ -312,7 +312,7 @@ class _Actions extends ConsumerWidget {
       if (hasPage(ref, '/rain')) (Ph.cloudRain, w('Rain'), () => context.push('/rain', extra: view.way)),
       if (motor) (Ph.carProfile, w('Car screen'), () => context.push('/car')),
       if (motor && (Platform.isAndroid || Platform.isIOS)) (Ph.record, w('Recorder'), () => context.push('/recorder')),
-      if (hasPage(ref, '/live')) (Ph.broadcast, w('Share trip'), () => context.push('/live')),
+      if (hasPage(ref, '/share')) (Ph.broadcast, w('Share trip'), () => context.push('/share')),
     ];
     return LayoutBuilder(
       builder: (context, box) {

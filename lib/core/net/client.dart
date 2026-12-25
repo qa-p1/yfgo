@@ -353,6 +353,25 @@ class YfClient {
     }
   }
 
+  /// How a line that stays open is opened. Tests give their own.
+  Future<WebSocket> Function(Uri uri)? line;
+
+  /// A line that stays open, to an open relay. The same rules as for every request.
+  Future<WebSocket> openLine(Uri uri, {required Why why}) async {
+    if (offline()) throw OnlyOffline();
+    if (off?.call(why) ?? false) throw SwitchedOff();
+    _note(uri.host, why, 0, false);
+    final s =
+        await (line?.call(uri) ??
+                WebSocket.connect('$uri', headers: {'user-agent': agent}, customClient: _http ??= _make()))
+            .timeout(const Duration(seconds: 12));
+    s.pingInterval = const Duration(seconds: 25);
+    return s;
+  }
+
+  /// Bytes that went over a line that stays open.
+  void lineSaid(String host, Why why, int bytes) => _note(host, why, bytes, false);
+
   static bool _local(String host) => host == 'localhost' || host == '127.0.0.1' || host == '::1';
   static int get _now => DateTime.now().millisecondsSinceEpoch;
 
