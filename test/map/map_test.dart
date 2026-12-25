@@ -1,11 +1,16 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maplibre/maplibre.dart' as ml;
+import 'package:yfgo/core/png.dart';
+import 'package:yfgo/core/point.dart';
 import 'package:yfgo/core/rust.dart';
 import 'package:yfgo/core/words/words.dart';
+import 'package:yfgo/map/hands.dart';
 import 'package:yfgo/map/kinds.dart';
 import 'package:yfgo/map/layers/air.dart';
 import 'package:yfgo/map/layers/all.dart';
@@ -15,7 +20,6 @@ import 'package:yfgo/map/looks/kind_colours.dart';
 import 'package:yfgo/map/looks/look.dart';
 import 'package:yfgo/map/lost.dart';
 import 'package:yfgo/map/steady.dart';
-import 'package:yfgo/map/hands.dart';
 import 'package:yfgo/map/style.dart';
 import 'package:yfgo/world/buildings.dart';
 import 'package:yfgo/world/known.dart';
@@ -203,11 +207,52 @@ void main() {
     expect(n.take(70), 70, reason: 'the shorter way over north');
   });
 
+  test('the air is one soft picture: no spots, no edges between tiles, and no colour where nothing is known', () async {
+    double of(Point p) => 50 + 30 * math.sin(p.$1 / 9) + 15 * math.cos(p.$2 / 7);
+    final left = airPixels([for (final p in airPoints(4, 11, 6)) of(p)]);
+    final right = airPixels([for (final p in airPoints(4, 12, 6)) of(p)]);
+    int at(Uint8List l, int x, int y, int c) => l[(y * 128 + x) * 4 + c];
+    for (var y = 0; y < 128; y += 9) {
+      for (var c = 0; c < 3; c++) {
+        expect((at(left, 127, y, c) - at(right, 0, y, c)).abs(), lessThan(14), reason: 'the edge at $y');
+        for (var x = 1; x < 128; x++) {
+          expect((at(left, x, y, c) - at(left, x - 1, y, c)).abs(), lessThan(14));
+        }
+      }
+    }
+    expect(airPixels(List.filled(49, null)).every((b) => b == 0), isTrue);
+    // One number that is missing leaves no hole.
+    expect(airPixels([null, ...List.filled(48, 30.0)]).indexed.every((b) => b.$1 % 4 != 3 || b.$2 == 255), isTrue);
+    final picture = await decodeImageFromList(pngOf(left, 128));
+    expect((picture.width, picture.height), (128, 128));
+  });
+
+  test('tiles that come at once ask together, and nothing twice', () async {
+    final asked = <Point>[];
+    var times = 0;
+    final net = AirNet((l) async {
+      times++;
+      asked.addAll(l);
+      return [for (final p in l) (p, 20, 1.0)];
+    });
+    await Future.wait([net.of(airPoints(3, 5, 3)), net.of(airPoints(3, 6, 3)), net.of(airPoints(3, 5, 4))]);
+    expect(times, 1);
+    expect(asked.toSet().length, asked.length);
+    await net.of(airPoints(3, 5, 3));
+    expect(times, 1);
+  });
+
   test('the net for the air stays in place, is small, and its answer is read', () {
-    final a = airPoints((77.0, 28.4, 77.5, 28.9)), b = airPoints((77.02, 28.41, 77.51, 28.9));
-    expect(a.length, lessThanOrEqualTo(90));
-    expect(a.toSet().intersection(b.toSet()).length, greaterThan(a.length ~/ 2));
-    expect(airPoints((-180, -80, 180, 80)).length, lessThanOrEqualTo(90));
+    final a = airPoints(5, 22, 13), deeper = airPoints(6, 44, 26);
+    expect(a.length, 49);
+    // Half of the points of the next zoom on each side are there already.
+    expect(a.toSet().intersection(deeper.toSet()).length, greaterThanOrEqualTo(9));
+    // Neighbours are painted from the same points at their edge, and the world is round.
+    expect(airPoints(1, 0, 0).toSet(), containsAll([netPoint(1, 7, 1), netPoint(1, 5, 1)]));
+    expect(netPoint(1, 8, 2), netPoint(1, 0, 2));
+    for (final p in airPoints(0, 0, 0)) {
+      expect(p.$1.abs() <= 180 && p.$2.abs() < 86, isTrue);
+    }
     expect(airAddress([(77.2, 28.6)]).queryParameters['latitude'], '28.6');
     final one = readAir(
       {

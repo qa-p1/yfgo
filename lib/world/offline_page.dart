@@ -366,6 +366,7 @@ class _ChoosePlaceState extends ConsumerState<ChoosePlace> {
     try {
       final lands = await ref.read(landsProvider.future);
       final countries = await lands.list(language: Words.language);
+      if (!mounted) return;
       final here = ref.read(hereProvider);
       final index = (await ref.read(engineProvider.future)).index;
       _Offer city(YfPlace p) =>

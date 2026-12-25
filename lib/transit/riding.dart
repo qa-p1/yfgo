@@ -310,7 +310,8 @@ class Riding extends Notifier<RidingView?> {
       if (same == null || p != _p) return;
       p.ride = same;
       if (!p.aboard) p.behind = 0; // the new times have the delay in them
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       Log.say('ride', e.code);
     }
   }

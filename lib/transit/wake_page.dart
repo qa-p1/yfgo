@@ -58,6 +58,7 @@ class _WakePageState extends ConsumerState<WakePage> {
     final to = _to, at = ref.read(meProvider).at;
     if (to == null) return;
     if (at == null && await ref.read(meProvider.notifier).ask() != NoHere.none) return;
+    if (!mounted) return;
     setState(() => _busy = true);
     final n = ref.read(ridingProvider.notifier), me = ref.read(meProvider).at ?? at;
     Ride? ride;
@@ -66,7 +67,8 @@ class _WakePageState extends ConsumerState<WakePage> {
       if (me != null) ride = (await _latest((stop) => f.find(f.ask(me, to.at), stop))).firstOrNull;
       // A ride that ends elsewhere would wake at the wrong place.
       if (ride != null && metresBetween(ride.rides.last.stops.last.at, to.at) > 500) ride = null;
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped) return;
     }
     ride == null ? await n.wakeAt(to) : await n.start(ride, to);
@@ -80,9 +82,7 @@ class _WakePageState extends ConsumerState<WakePage> {
     final p = context.yf, to = _to;
     return MapPage(
       head: PageTop(w('Wake me before my stop')),
-      bottom: to == null
-          ? null
-          : YfPrimaryButton(label: w('Wake me there'), icon: Ph.bell, busy: _busy, trailing: to.title, onTap: _go),
+      bottom: to == null ? null : YfPrimaryButton(label: w('Wake me there'), icon: Ph.bell, busy: _busy, onTap: _go),
       children: [
         Text(w('Where do you get off?'), style: YfType.headline.copyWith(color: p.ink)),
         if (_near.isNotEmpty)

@@ -2,15 +2,15 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' hide Table;
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/files.dart';
 import '../core/bridge/api/route.dart';
-import '../core/db/db.dart' hide Row;
 import '../core/db/db.dart' as db show Row;
+import '../core/db/db.dart' hide Row;
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/lines.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
@@ -33,7 +33,7 @@ class KeptPage extends ConsumerStatefulWidget {
   ConsumerState<KeptPage> createState() => _KeptPageState();
 }
 
-class _KeptPageState extends ConsumerState<KeptPage> with OnMap {
+class _KeptPageState extends ConsumerState<KeptPage> with OnMap, Once {
   final _name = TextEditingController(), _latest = Latest();
   db.Row? _row;
   List<Point> _line = const [];
@@ -124,6 +124,7 @@ class _KeptPageState extends ConsumerState<KeptPage> with OnMap {
     setState(() => _busy = true);
     try {
       final roads = (await ref.read(engineProvider.future)).roads;
+      if (!mounted) return;
       if (roads == null || ref.read(regionsProvider).isEmpty) {
         throw AppFailure('no-streets', w('Save this region first. The line is laid on its streets.'));
       }
@@ -137,24 +138,25 @@ class _KeptPageState extends ConsumerState<KeptPage> with OnMap {
         ),
       );
       if (mounted) Directions.show(context, way, title: _name.text);
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) showYfToast(context, e.say);
     }
     if (mounted) setState(() => _busy = false);
   }
 
-  Future<void> _remove() async {
+  Future<void> _remove() => once(() async {
     final data = ref.read(dbProvider), r = _row!;
     await data.remove(Table.tracks, r.id);
-    if (!mounted) return;
+    if (!mounted || ModalRoute.isCurrentOf(context) == false) return;
     showYfToast(
       context,
       w('Removed.'),
       action: w('Undo'),
       onAction: () => data.put(Table.tracks, r.body, id: r.id, lon: r.lon, lat: r.lat, undo: false),
     );
-    context.pop();
-  }
+    leave(context);
+  });
 
   void _slide(double v) {
     setState(() => _at = v);

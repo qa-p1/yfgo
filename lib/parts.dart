@@ -1,5 +1,5 @@
-import 'core/entries.dart';
 import 'bike/routes.dart';
+import 'core/entries.dart';
 import 'desk/routes.dart';
 import 'diary/routes.dart';
 import 'directions/routes.dart';

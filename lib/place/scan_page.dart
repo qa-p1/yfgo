@@ -1,12 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/leave.dart';
+import '../core/open.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/words/words.dart';
@@ -43,13 +44,13 @@ class _ScanPageState extends State<ScanPage> {
     if (_done || s.isEmpty || !mounted) return;
     _done = true;
     HapticFeedback.mediumImpact();
-    if (widget.give) return context.pop(s);
-    context.pop();
+    if (widget.give) return leave(context, s);
+    leave(context);
     Search.ask(context, s);
   }
 
   Future<void> _picture() async {
-    final f = await ImagePicker().pickImage(source: ImageSource.gallery);
+    final f = await fromDevice(context, () => ImagePicker().pickImage(source: ImageSource.gallery));
     if (f == null) return;
     final a = await _camera!.analyzeImage(f.path);
     final s = a?.barcodes.map((b) => b.rawValue).nonNulls.firstOrNull;

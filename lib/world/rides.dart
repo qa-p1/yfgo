@@ -393,7 +393,8 @@ class RideFinder {
     Object? why;
     try {
       own = await saved;
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped) rethrow;
       why = e;
     }
@@ -703,7 +704,8 @@ class RideFinder {
     try {
       final far = await farBoards(at, t, within, most);
       if (far.isNotEmpty) return far;
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       Log.say('transit', e.code);
       if (own.isEmpty) rethrow;
     }

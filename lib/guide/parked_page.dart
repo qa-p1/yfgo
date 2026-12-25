@@ -63,6 +63,7 @@ class _ParkedPageState extends ConsumerState<ParkedPage> with OnMap {
   }
 
   Future<void> _photo() async {
+    final box = ProviderScope.containerOf(context, listen: false);
     try {
       final phone = Platform.isAndroid || Platform.isIOS;
       final f = await ImagePicker().pickImage(
@@ -70,11 +71,11 @@ class _ParkedPageState extends ConsumerState<ParkedPage> with OnMap {
         maxWidth: 1600,
         imageQuality: 82,
       );
-      if (f == null || !mounted) return;
+      if (f == null) return;
       final name = 'parked-${Clock.unix}.jpg';
       await File(f.path).copy('${Folder.folder('photos').path}/$name');
-      final c = ref.read(parkedProvider);
-      if (c != null) ref.read(parkedProvider.notifier).change(c.copy(photo: name));
+      final c = box.read(parkedProvider);
+      if (c != null) box.read(parkedProvider.notifier).change(c.copy(photo: name));
     } on Object catch (e) {
       Log.warn('parked', e);
       if (mounted) showYfToast(context, w('No photo came. Is the camera allowed?'));

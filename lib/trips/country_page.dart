@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/codes.dart';
@@ -8,6 +7,7 @@ import '../core/bridge/api/hours.dart';
 import '../core/clock.dart';
 import '../core/countries.dart';
 import '../core/location.dart';
+import '../core/open.dart';
 import '../core/point.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
@@ -99,7 +99,7 @@ class CountryPage extends ConsumerWidget {
                   lead: YfBadge(e.value.$2),
                   title: PlainRow.titleText(context, e.value.$1),
                   trailing: Text(n.join(', '), style: YfType.number.copyWith(color: p.accentText)),
-                  onTap: () => launchUrl(Uri(scheme: 'tel', path: n.first)).ignore(),
+                  onTap: () => openOut(context, 'tel:${n.first}'),
                 ),
           ])
         else
@@ -138,10 +138,7 @@ class CountryPage extends ConsumerWidget {
             w('Written by travellers, in English. CC BY-SA 4.0. Tap to read the whole guide.'),
             lines: 3,
           ),
-          onTap: () => launchUrl(
-            Uri.https('en.wikivoyage.org', '/wiki/${c.page.replaceAll(' ', '_')}'),
-            mode: LaunchMode.externalApplication,
-          ).ignore(),
+          onTap: () => openOut(context, '${Uri.https('en.wikivoyage.org', '/wiki/${c.page.replaceAll(' ', '_')}')}'),
         ),
       ],
     );

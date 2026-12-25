@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/log.dart';
 import '../core/point.dart';
@@ -142,7 +143,7 @@ class _CameraPageState extends ConsumerState<CameraPage> {
                   child: TurnCard(view: v, onTap: ref.read(guideProvider.notifier).sayAgain),
                 ),
                 YfPress(
-                  onTap: () => Navigator.of(context).maybePop(),
+                  onTap: () => leave(context),
                   label: w('Close'),
                   radius: 20,
                   color: p.surface,

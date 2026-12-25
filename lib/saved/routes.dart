@@ -3,6 +3,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/entries.dart';
 import '../core/page.dart';
 import '../core/spot.dart';
+import '../map/ui/gone_page.dart';
 import 'choose_page.dart';
 import 'homes_page.dart';
 import 'list_page.dart';
@@ -15,8 +16,14 @@ final savedPart = PartOfApp(
   start: (ref) => ref.listenManual(remindWatch, (_, _) {}),
   routes: [
     yfRoute('/saved', (context, s) => const SavedPage()),
-    yfRoute('/saved/list', (context, s) => ListPage(id: s.extra as String?)),
-    yfRoute('/saved/choose', (context, s) => ChoosePage(spot: s.extra! as Spot)),
+    yfRoute('/saved/list', (context, s) => ListPage(id: s.given<String>())),
+    yfRoute(
+      '/saved/choose',
+      (context, s) => switch (s.given<Spot>()) {
+        final x? => ChoosePage(spot: x),
+        _ => const GonePage(),
+      },
+    ),
     yfRoute('/saved/homes', (context, s) => const HomesPage()),
     yfRoute('/remind', (context, s) => const RemindPage()),
     yfRoute('/remind/new', (context, s) {

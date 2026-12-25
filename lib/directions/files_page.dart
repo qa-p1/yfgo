@@ -10,6 +10,7 @@ import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider;
 import '../core/errors.dart';
 import '../core/lines.dart';
+import '../core/open.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -66,7 +67,7 @@ class _FilesPageState extends ConsumerState<FilesPage> {
   }
 
   Future<void> _open() async {
-    final f = await chooseFile();
+    final f = await fromDevice(context, chooseFile);
     if (f != null && mounted) context.push('/file', extra: f);
   }
 
@@ -198,10 +199,12 @@ class _FilePageState extends ConsumerState<FilePage> with OnMap {
     setState(() => _busy = true);
     try {
       final roads = (await ref.read(engineProvider.future)).roads;
+      if (!mounted) return;
       if (roads == null || ref.read(regionsProvider).isEmpty) {
         throw AppFailure('no-streets', w('Save this region first. The line is laid on its streets.'));
       }
       final line = await _line(i);
+      if (!mounted) return;
       final by = ref.read(settingsProvider.notifier).get(followBy);
       final way = await _latest(
         (stop) => roads.shaped(

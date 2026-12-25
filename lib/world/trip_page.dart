@@ -132,7 +132,8 @@ class _TripPageState extends ConsumerState<TripPage> with OnMap {
       });
       redraw();
       _count();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) {
         setState(() {
           _busy = false;

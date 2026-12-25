@@ -275,7 +275,8 @@ class TripNow extends Notifier<TripView> {
           ways: await _ask[t]!((stop) => ref.read(wayFinderProvider).find(_question(t, from, most: most), stop)),
         );
       }
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped) return;
       f = Found(failure: e);
     }
@@ -385,7 +386,7 @@ class TripNow extends Notifier<TripView> {
         return ref.read(wayFinderProvider).find(_question(state.travel, from, most: 1, stops: _with(at, part)), stop);
       });
       if (_pulling != null && run == _run && ref.mounted) state = state.copy(pulled: () => l.first);
-    } on AppFailure {
+    } on Object {
       // No street there, or a newer place of the finger: the line stays.
     }
   }

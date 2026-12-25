@@ -5,9 +5,9 @@ import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/gestures.dart' show Drag;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Where the sheet rests. [low] ends exactly after [MapSheet.head], so nothing is ever cut in half.
 enum SheetRest { low, half, full }

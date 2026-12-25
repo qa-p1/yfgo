@@ -7,12 +7,12 @@ import 'package:yfgo/core/bridge/api/route.dart';
 import 'package:yfgo/core/bridge/api/transit.dart';
 import 'package:yfgo/core/garage.dart';
 import 'package:yfgo/core/order.dart';
+import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/directions/advice.dart';
 import 'package:yfgo/directions/trip.dart';
 import 'package:yfgo/directions/words.dart';
-import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/world/rides.dart';
 import 'package:yfgo/world/ways.dart';
 

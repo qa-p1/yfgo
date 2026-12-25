@@ -10,6 +10,7 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider;
+import '../core/leave.dart';
 import '../core/log.dart';
 import '../core/point.dart';
 import '../core/settings.dart';
@@ -67,7 +68,7 @@ class TicketPage extends ConsumerStatefulWidget {
   ConsumerState<TicketPage> createState() => _TicketPageState();
 }
 
-class _TicketPageState extends ConsumerState<TicketPage> {
+class _TicketPageState extends ConsumerState<TicketPage> with Once {
   @override
   void initState() {
     super.initState();
@@ -88,13 +89,13 @@ class _TicketPageState extends ConsumerState<TicketPage> {
     super.dispose();
   }
 
-  Future<void> _remove() async {
+  Future<void> _remove() => once(() async {
     final db = ref.read(dbProvider), t = widget.ticket;
     await db.remove(Table.tickets, t.id);
     if (!mounted) return;
     showYfToast(context, w('Removed.'), action: w('Undo'), onAction: () => Tickets.keep(db, t));
-    context.pop();
-  }
+    leave(context);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +127,7 @@ class AddTicketPage extends ConsumerStatefulWidget {
   ConsumerState<AddTicketPage> createState() => _AddTicketPageState();
 }
 
-class _AddTicketPageState extends ConsumerState<AddTicketPage> {
+class _AddTicketPageState extends ConsumerState<AddTicketPage> with Once {
   static final bool _phone = Platform.isAndroid || Platform.isIOS;
   late final _name = TextEditingController(
     text: widget.station.isEmpty ? '' : w('From {station}', {'station': widget.station}),
@@ -169,7 +170,7 @@ class _AddTicketPageState extends ConsumerState<AddTicketPage> {
     });
   }
 
-  Future<void> _keep() async {
+  Future<void> _keep() => once(() async {
     final t = Ticket(
       id: '',
       name: _name.text.trim().isEmpty ? w('Ticket') : _name.text.trim(),
@@ -182,8 +183,8 @@ class _AddTicketPageState extends ConsumerState<AddTicketPage> {
     await Tickets.keep(ref.read(dbProvider), t);
     if (!mounted) return;
     showYfToast(context, w('Kept.'));
-    context.pop();
-  }
+    leave(context);
+  });
 
   @override
   Widget build(BuildContext context) {

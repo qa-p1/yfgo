@@ -140,7 +140,8 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
             if (h.place != null && h.seconds < 1500) (h.place!.lon, h.place!.lat),
         ], most: 16);
       }
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);
     }
   }

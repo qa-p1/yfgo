@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
+import '../core/open.dart';
 import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -58,7 +58,8 @@ class _BikesPageState extends ConsumerState<BikesPage> with OnMap {
         _failure = null;
       });
       if (onTop) _draw(fit: first);
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted) setState(() => _failure = e);
     }
   }
@@ -168,7 +169,7 @@ class _BikesPageState extends ConsumerState<BikesPage> with OnMap {
                     : YfIconButton(
                         icon: Ph.arrowSquareOut,
                         label: w('Open {name}', {'name': b.by}),
-                        onTap: () => launchUrl(Uri.parse(b.link), mode: LaunchMode.externalApplication).ignore(),
+                        onTap: () => openOut(context, b.link),
                       ),
                 onTap: () => Directions.open(context, _spot(b), by: YfBy.walk),
               ),

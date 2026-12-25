@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/errors.dart';
 import '../core/net/client.dart';
+import '../core/open.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/words/words.dart';
@@ -50,9 +50,7 @@ class StoryPage extends ConsumerWidget {
           lead: const YfBadge(Ph.info),
           title: PlainRow.titleText(context, w('Wikipedia, CC BY-SA 4.0')),
           under: PlainRow.underText(context, w('Written by many people')),
-          onTap: story.link.isEmpty
-              ? null
-              : () => launchUrl(Uri.parse(story.link), mode: LaunchMode.externalApplication).ignore(),
+          onTap: story.link.isEmpty ? null : () => openOut(context, story.link),
         ),
       ],
     );

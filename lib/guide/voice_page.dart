@@ -29,7 +29,7 @@ class _VoicePageState extends ConsumerState<VoicePage> {
 
   @override
   void dispose() {
-    _load?.cancel();
+    _load?.cancel().ignore();
     super.dispose();
   }
 
@@ -155,7 +155,7 @@ class _VoicePageState extends ConsumerState<VoicePage> {
                         icon: Ph.pause,
                         label: w('Stop loading'),
                         onTap: () {
-                          _load?.cancel();
+                          _load?.cancel().ignore();
                           setState(() => _loading = false);
                         },
                       )

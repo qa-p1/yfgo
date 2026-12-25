@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'clock.dart';
 import 'net/client.dart';
-import 'errors.dart';
 
 /// The exchange rates of a day: how much of each money one euro is.
 class Rates {
@@ -40,7 +39,7 @@ final ratesProvider = FutureProvider<Rates>((ref) async {
         .watch(clientProvider)
         .get(Uri.https('api.frankfurter.dev', '/v1/latest'), why: Why.money, keep: const Duration(hours: 20));
     return a.status == 200 ? Rates.read(jsonDecode(a.text)) : Rates.none;
-  } on AppFailure {
+  } on Object {
     return Rates.none;
   }
 });

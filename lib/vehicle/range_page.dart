@@ -82,6 +82,7 @@ class _RangePageState extends ConsumerState<RangePage> with OnMap {
     final units = v.holds * _left;
     try {
       final roads = (await ref.read(engineProvider.future)).roads;
+      if (!mounted) return;
       if (roads == null || ref.read(regionsProvider).isEmpty) {
         throw AppFailure('no-streets', w('Save a map of this region first. The edge is counted on its streets.'));
       }
@@ -108,7 +109,8 @@ class _RangePageState extends ConsumerState<RangePage> with OnMap {
         _cut = far < units / v.use.$1 * 100000 * (_back ? 0.5 : 1) * 0.35;
       });
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped || !mounted) return;
       setState(() {
         _failure = e;

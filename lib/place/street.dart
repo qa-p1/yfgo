@@ -68,7 +68,8 @@ class StreetPhotos {
         keep: const Duration(days: 7),
       );
       if (a.status == 200) out.addAll(readPanoramax(a.json));
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       why = e;
     }
     if (out.isEmpty && key.isNotEmpty) {
@@ -192,6 +193,7 @@ class _StreetPageState extends ConsumerState<StreetPage> with OnMap {
   Future<void> _load(Point at, {bool first = false}) async {
     try {
       var l = await ref.read(streetProvider(at).future);
+      if (!mounted) return;
       if (l.isEmpty && first) {
         l = await StreetPhotos(ref.read(clientProvider), key: ref.read(setting(mapillaryKey))).near(at, metres: 250);
       }

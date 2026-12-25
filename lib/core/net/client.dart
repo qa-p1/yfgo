@@ -62,7 +62,15 @@ class Answer {
   final int? from;
   final Map<String, String> headers;
   String get text => utf8.decode(bytes, allowMalformed: true);
-  Object? get json => jsonDecode(text);
+
+  /// What it says as data. A page of a hotel's Wi-Fi or of a server with a fault is none, and says so in plain words.
+  Object? get json {
+    try {
+      return jsonDecode(text);
+    } on FormatException {
+      throw AppFailure('nonsense', w('The answer makes no sense. Does this Wi-Fi ask you to sign in?'));
+    }
+  }
 }
 
 /// One line of "Who it talked to".

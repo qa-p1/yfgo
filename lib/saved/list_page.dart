@@ -3,9 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
-import '../core/entries.dart';
-import '../core/lists.dart';
 import '../core/db/db.dart' show dbProvider;
+import '../core/entries.dart';
+import '../core/leave.dart';
+import '../core/lists.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/ui/chip.dart';
@@ -35,7 +36,7 @@ const ruleKinds = [
   ('nature', 'Nature'),
 ];
 
-class _ListPageState extends ConsumerState<ListPage> {
+class _ListPageState extends ConsumerState<ListPage> with Once {
   final _name = TextEditingController(), _note = TextEditingController(), _tag = TextEditingController();
   late String? _id = widget.id;
   String _icon = 'heart';
@@ -71,8 +72,8 @@ class _ListPageState extends ConsumerState<ListPage> {
   ListRule get _now =>
       ListRule(kinds: _rule.kinds, within: _rule.within, rating: _rule.rating, been: _rule.been, tag: _tag.text.trim());
 
-  Future<void> _keep() async {
-    final lists = ref.read(placeLists), name = _name.text.trim(), nav = Navigator.of(context);
+  Future<void> _keep() => once(() async {
+    final lists = ref.read(placeLists), name = _name.text.trim(), out = leaver(context);
     final shown = ref.read(shownList.notifier);
     if (_id == null) {
       final id = await lists.make(name, icon: _icon, colour: _colour, rule: _smart ? _now : null);
@@ -88,14 +89,18 @@ class _ListPageState extends ConsumerState<ListPage> {
         if (_list?.ask.isEmpty ?? true) 'rule': _smart ? _now.toJson() : null,
       });
     }
-    nav.pop();
-  }
+    out();
+  });
 
-  Future<void> _remove() async {
-    final l = _list!, data = ref.read(dbProvider), nav = Navigator.of(context), page = nav.context;
+  Future<void> _remove() => once(() async {
+    final l = _list!,
+        data = ref.read(dbProvider),
+        shown = ref.read(shownList.notifier),
+        out = leaver(context),
+        page = Navigator.of(context).context;
     await ref.read(placeLists).remove(l.id);
-    ref.read(shownList.notifier).now('all');
-    nav.pop();
+    shown.now('all');
+    out();
     if (page.mounted) {
       showYfToast(
         page,
@@ -104,7 +109,7 @@ class _ListPageState extends ConsumerState<ListPage> {
         onAction: () => data.undo(),
       );
     }
-  }
+  });
 
   @override
   Widget build(BuildContext context) {

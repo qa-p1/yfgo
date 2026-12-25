@@ -1,8 +1,8 @@
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/bridge/api/route.dart';
 import '../core/entries.dart';
 import '../core/page.dart';
-import '../core/bridge/api/route.dart';
 import '../core/spot.dart';
 import '../core/ui/pick_first.dart';
 import '../core/words/words.dart';
@@ -33,7 +33,7 @@ final walkPart = PartOfApp(
               then: (s) => ArrowPage(to: s),
             );
     }),
-    yfRoute('/walk/guide', (context, state) => WalkGuidePage(way: state.extra as Way?)),
+    yfRoute('/walk/guide', (context, state) => WalkGuidePage(way: state.given<Way>())),
     yfRoute('/walk/free', (context, state) => const FreePage()),
     yfRoute('/walk/units', (context, state) => const UnitsPage()),
   ],

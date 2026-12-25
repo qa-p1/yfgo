@@ -78,7 +78,7 @@ void main() {
         return '${some(f.frames, 'pictures')}, ${await picture(f.at(rainNow(f), 6, x, y))}';
       },
       'Open-Meteo air': () async {
-        final l = airPoints((13, 52, 14, 53)), a = await c.get(airAddress(l), why: Why.layer);
+        final l = airPoints(5, 22, 13), a = await c.get(airAddress(l), why: Why.layer);
         return some(readAir(a.json, l), 'of ${l.length} points');
       },
       'Weather': () async {

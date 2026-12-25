@@ -6,6 +6,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/route.dart';
 import '../core/entries.dart';
 import '../core/fake.dart';
+import '../core/leave.dart';
 import '../core/page.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
@@ -146,7 +147,7 @@ class _AskTargetState extends State<AskTarget> {
     }
     final s = await Search.pick(context, title: w('Where to?'));
     if (!mounted) return;
-    s == null ? Navigator.of(context).maybePop() : setState(() => _to = s);
+    s == null ? leave(context) : setState(() => _to = s);
   }
 
   @override

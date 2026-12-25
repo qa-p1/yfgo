@@ -10,8 +10,11 @@ use std::sync::{Condvar, Mutex};
 use yfgo_core::pack::add_other;
 use yfgo_core::pack::cells::{by_cell, cell_of, pack, Writer};
 use yfgo_core::pack::join::{Grid, Key};
-use yfgo_core::search::place::known_of_views;
+use yfgo_core::search::place::{flag, known_of_views};
 use yfgo_core::search::{kinds, Place};
+
+/// The marks of the heaps: OpenStreetMap, All the Places, Overture, Foursquare, and what Foursquare knew years ago.
+const FROM: [char; 5] = ['o', 'a', 'v', 'f', 'x'];
 
 /// What waits for the disk, by source and degree.
 type Parts = HashMap<(char, u32), Vec<u8>>;
@@ -103,7 +106,7 @@ impl Heap {
     }
 
     pub fn forget(&self, d: u32) {
-        for from in ['o', 'v'] {
+        for from in FROM {
             let _ = std::fs::remove_file(self.folder.join(format!("{from}{d}")));
         }
     }
@@ -148,47 +151,71 @@ impl Views {
     }
 }
 
+/// The lists beside OpenStreetMap, of one degree.
+#[derive(Default)]
+pub struct Others {
+    /// Of the companies themselves: they are sure, and they have opening hours.
+    pub shops: Vec<Place>,
+    pub overture: Vec<Place>,
+    pub foursquare: Vec<Place>,
+    /// Nobody has looked at these for years. They may complete a place that another list knows, and are none by themselves.
+    pub old: Vec<Place>,
+}
+
 /// One degree: every place once, with how known it is.
-pub fn join(mut osm: Vec<Place>, overture: Vec<Place>, views: &Views) -> Vec<Place> {
+pub fn join(mut osm: Vec<Place>, others: Others, views: &Views) -> Vec<Place> {
     osm.sort_by_key(|p| p.id);
     osm.dedup_by_key(|p| p.id);
     for p in osm.iter_mut() {
         p.known = p.known.max(p.completeness()).max(known_of_views(views.of(&p.wikidata)));
     }
     let mut grid = Grid::default();
-    // Without a name nothing can be the same.
-    let mut at: Vec<usize> = vec![];
+    // Without a name nothing can be the same. Beside each its list, by the mark of its heap.
+    let mut at: Vec<(usize, char)> = vec![];
     for (i, p) in osm.iter().enumerate().filter(|p| !p.1.name.is_empty()) {
         grid.put(Key::of(p));
-        at.push(i);
+        at.push((i, 'o'));
     }
-    let mut overture = overture;
-    // The surest first, so that a weaker one of the same place finds it.
-    let weak = |p: &Place| p.flags & yfgo_core::search::place::flag::WEAK > 0;
-    overture.sort_by(|a, b| {
-        (weak(a).cmp(&weak(b)))
-            .then(b.known.total_cmp(&a.known))
-            .then(a.id.cmp(&b.id))
-    });
-    overture.dedup_by_key(|p| p.id);
+    let weak = |p: &Place| p.flags & flag::WEAK > 0;
     let mut all = osm;
-    for p in overture {
-        let k = Key::of(&p);
-        match grid.same(&k) {
-            Some(i) => {
-                let there = &mut all[at[i]];
-                if there.is_osm() || there.phone.is_empty() || there.website.is_empty() {
-                    let sure = !weak(there) || !weak(&p);
-                    add_other(there, p);
-                    if sure {
-                        there.flags &= !yfgo_core::search::place::flag::WEAK;
+    for (from, mut l) in [
+        ('a', others.shops),
+        ('v', others.overture),
+        ('f', others.foursquare),
+        ('x', others.old),
+    ] {
+        // The surest first, so that a weaker one of the same place finds it.
+        l.sort_by(|a, b| {
+            (weak(a).cmp(&weak(b)))
+                .then(b.known.total_cmp(&a.known))
+                .then(a.id.cmp(&b.id))
+        });
+        l.dedup_by_key(|p| p.id);
+        for p in l {
+            let k = Key::of(&p);
+            match grid.same(&k) {
+                Some(i) => {
+                    let (i, first) = at[i];
+                    let there = &mut all[i];
+                    let news = there.is_osm()
+                        || there.phone.is_empty()
+                        || there.website.is_empty()
+                        || there.hours.is_empty() && !p.hours.is_empty();
+                    // Two lists that do not know of each other are not both wrong.
+                    let sure = !weak(there) || !weak(&p) || from == 'f' && first != 'f';
+                    if news {
+                        add_other(there, p);
+                    }
+                    if sure && there.kind != kinds().other() {
+                        there.flags &= !flag::WEAK;
                     }
                 }
-            }
-            None => {
-                grid.put(k);
-                at.push(all.len());
-                all.push(p);
+                None if from == 'x' => {}
+                None => {
+                    grid.put(k);
+                    at.push((all.len(), from));
+                    all.push(p);
+                }
             }
         }
     }
@@ -267,7 +294,15 @@ pub fn write(heap: &Heap, views: &Views, to: &Path, part: u64, made: i64, thread
     type Done = (Vec<(u32, Vec<u8>)>, Vec<Place>, u64);
     type Ready = HashMap<usize, Done>;
     let work = |d: u32| -> Result<Done> {
-        let l = by_cell(join(heap.get('o', d)?, heap.get('v', d)?, views));
+        let l = {
+            let others = Others {
+                shops: heap.get('a', d)?,
+                overture: heap.get('v', d)?,
+                foursquare: heap.get('f', d)?,
+                old: heap.get('x', d)?,
+            };
+            by_cell(join(heap.get('o', d)?, others, views))
+        };
         let famous = l.iter().flat_map(|c| &c.1).filter(|p| is_famous(p)).cloned().collect();
         let n = l.iter().map(|c| c.1.len() as u64).sum();
         let packed = l.iter().map(|c| Ok((c.0, pack(&c.1)?))).collect::<Result<_>>()?;

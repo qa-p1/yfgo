@@ -3,11 +3,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' show showLicensePage;
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/log.dart';
 import '../core/net/client.dart';
+import '../core/open.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
 import '../map/ui/place_row.dart';
@@ -21,7 +21,7 @@ class AboutPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.yf, version = ref.watch(clientProvider).version;
-    void out(String to) => launchUrl(Uri.parse(to), mode: LaunchMode.externalApplication).ignore();
+    void out(String to) => openOut(context, to);
     Widget row(IconData icon, String title, String? under, VoidCallback then) => PlainRow(
       lead: YfBadge(icon),
       title: PlainRow.titleText(context, title),

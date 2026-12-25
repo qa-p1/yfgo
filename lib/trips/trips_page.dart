@@ -107,8 +107,8 @@ class _TripsPageState extends ConsumerState<TripsPage> with OnMap {
   }
 
   Future<void> _add(Trip t) async {
-    final s = await Search.pick(context, title: w('Which place?'));
-    if (s != null) await ref.read(trips).add(t.id, _day, s);
+    final all = ref.read(trips), day = _day, s = await Search.pick(context, title: w('Which place?'));
+    if (s != null) await all.add(t.id, day, s);
   }
 
   Future<void> _best(Trip t) async {
@@ -125,7 +125,8 @@ class _TripsPageState extends ConsumerState<TripsPage> with OnMap {
             ? w('{time} less on the way.', {'time': ref.read(amountsProvider).time(saved)})
             : w('In the best order for the opening hours.'),
       );
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (!e.stopped && mounted) showYfToast(context, e.say);
     } finally {
       if (mounted) setState(() => _busy = false);

@@ -18,10 +18,10 @@ import '../map/looks/inks.dart';
 import '../map/tiles.dart';
 import 'area_online.dart';
 import 'heights.dart';
+import 'maker.dart' show satelliteAddress;
 import 'regions.dart';
 import 'rides.dart';
 import 'tile_at.dart';
-import 'maker.dart' show satelliteAddress;
 
 /// Heights and satellite pictures for the map engine: from the regions, then from the internet.
 final picturesProvider = Provider<void>((ref) {

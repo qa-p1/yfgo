@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/search.dart';
+import '../core/leave.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/spot.dart';
@@ -91,7 +92,7 @@ class _PickMapPageState extends ConsumerState<PickMapPage> {
             onTap: () {
               final p = _for ?? _hands.middle;
               final street = [a?.street ?? '', a?.house ?? ''].where((s) => s.isNotEmpty).join(' ');
-              Navigator.of(context).pop(Spot(at: p, street: street, area: a?.area ?? '', source: 'you'));
+              leave(context, Spot(at: p, street: street, area: a?.area ?? '', source: 'you'));
             },
           ),
         ],

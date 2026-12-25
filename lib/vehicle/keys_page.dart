@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/keys.dart';
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
@@ -30,6 +30,12 @@ class _KeysPageState extends ConsumerState<KeysPage> {
   late final _texts = [
     for (final k in _all) TextEditingController(text: ref.read(settingsProvider.notifier).get(k.$1)),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _texts;
+  }
 
   @override
   void dispose() {
@@ -80,7 +86,7 @@ class _KeysPageState extends ConsumerState<KeysPage> {
                 YfQuietButton(
                   label: w('Get one for free'),
                   icon: Ph.arrowSquareOut,
-                  onTap: () => launchUrl(Uri.parse(from), mode: LaunchMode.externalApplication),
+                  onTap: () => openOut(context, from),
                 ),
               ],
             ),

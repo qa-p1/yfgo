@@ -1,5 +1,6 @@
 //! Makes the monthly world files, on GitHub Actions. See "The world files" in `docs/architecture.md`.
 pub mod copy;
+pub mod foursquare;
 pub mod limits;
 pub mod list;
 pub mod overture;
@@ -8,6 +9,7 @@ pub mod places;
 pub mod planet;
 pub mod release;
 pub mod routes;
+pub mod shops;
 pub mod small;
 pub mod source;
 
@@ -66,9 +68,26 @@ pub fn newest_planet(bucket: &str, when: i64) -> Result<String> {
 
 /// What this run is made from. The first job writes it into the release, and every other job, also one that is started
 /// again days later, reads it from there. So all parts are of the same files.
-pub fn plan(to: &To, map: &str, planet: &str, overture: Option<&str>, part: u64) -> Result<Value> {
+///
+/// `foursquare` and `shops` are the other lists of places. A plan of before they were read gets them added.
+pub fn plan(
+    to: &To,
+    map: &str,
+    planet: &str,
+    overture: Option<&str>,
+    (foursquare, shops): (Option<&str>, Option<&str>),
+    part: u64,
+) -> Result<Value> {
+    let lists = |mut v: Value| -> Result<Value> {
+        if v.get("shops").is_none() {
+            v["foursquare"] = json!(foursquare.map_or_else(foursquare::newest, |f| Ok(f.to_owned()))?);
+            v["shops"] = json!(shops.map_or_else(shops::newest, |s| Ok(s.to_owned()))?);
+            to.put_bytes("plan.json", serde_json::to_vec_pretty(&v)?)?;
+        }
+        Ok(v)
+    };
     if let Some(b) = to.read("plan.json")? {
-        return Ok(serde_json::from_slice(&b)?);
+        return lists(serde_json::from_slice(&b)?);
     }
     let map = if map.ends_with(".pmtiles") {
         map.to_owned()
@@ -97,6 +116,5 @@ pub fn plan(to: &To, map: &str, planet: &str, overture: Option<&str>, part: u64)
         "planet": planet,
         "overture": overture,
     });
-    to.put_bytes("plan.json", serde_json::to_vec_pretty(&v)?)?;
-    Ok(v)
+    lists(v)
 }

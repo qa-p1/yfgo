@@ -10,6 +10,10 @@ on:
       tag:
         description: "Go on with this release, such as world-202612. Empty: this month"
         default: ""
+      places:
+        description: "Make the places anew, also where they are in the release already"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,7 +48,7 @@ jobs:
         run: |
           tag="${TAG:-world-$(date -u +%Y%m)}"
           gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --prerelease --title "World files $tag" \
-            --notes "Map, routes and places that the app loads from. Made by .github/workflows/world.yml. OpenStreetMap (ODbL), Protomaps, Overture Maps (CDLA Permissive 2.0), BRouter, QRank."
+            --notes "Map, routes and places that the app loads from. Made by .github/workflows/world.yml. OpenStreetMap (ODbL), Protomaps, Overture Maps (CDLA Permissive 2.0), Foursquare (Apache 2.0), All the Places (CC0), BRouter, QRank."
           rust/target/release/yfgo-world plan --to "$GH_REPO@$tag" > plan.json
           cat plan.json
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -88,7 +92,7 @@ jobs:
       - run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
-      - run: chmod +x yfgo-world && ./yfgo-world places --work work --to "$GH_REPO@${{ needs.plan.outputs.tag }}"
+      - run: chmod +x yfgo-world && ./yfgo-world places --work work --to "$GH_REPO@${{ needs.plan.outputs.tag }}" --again "${{ inputs.places && 'yes' || 'no' }}"
 
   limits:
     needs: plan

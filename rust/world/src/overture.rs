@@ -20,11 +20,12 @@ pub const BUCKET: &str = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.
 
 /// Below this Overture itself is not sure that the place is there.
 const LEAST: f64 = 0.25;
-/// Below this a place is shown only to those who type its name.
-const SURE: f64 = 0.7;
+/// Below this nobody is sure of a place: it is on the map only from close by, and last in lists of its kind. How often a second
+/// list knows the same place was counted in India: it is alike from 0.6 to 0.8, and below 0.6 it falls.
+const SURE: f64 = 0.6;
 
 /// The text between two marks, again and again.
-fn between<'a>(s: &'a str, a: &'a str, b: &'a str) -> impl Iterator<Item = &'a str> + 'a {
+pub fn between<'a>(s: &'a str, a: &'a str, b: &'a str) -> impl Iterator<Item = &'a str> + 'a {
     s.split(a).skip(1).filter_map(move |p| p.split(b).next())
 }
 
@@ -122,7 +123,7 @@ const COLUMNS: [&str; 13] = [
     "taxonomy",
 ];
 
-fn text(a: Option<&dyn Array>, i: usize) -> &str {
+pub fn text(a: Option<&dyn Array>, i: usize) -> &str {
     a.and_then(|a| a.as_any().downcast_ref::<StringArray>())
         .filter(|a| i < a.len() && a.is_valid(i))
         .map_or("", |a| a.value(i).trim())
@@ -137,7 +138,7 @@ fn as_struct(a: Option<&dyn Array>) -> Option<&StructArray> {
 }
 
 /// Which entries of the inner list belong to a row, and the inner list.
-fn row(a: Option<&dyn Array>, i: usize) -> Option<(&dyn Array, Range<usize>)> {
+pub fn row(a: Option<&dyn Array>, i: usize) -> Option<(&dyn Array, Range<usize>)> {
     let l = a?.as_any().downcast_ref::<ListArray>()?;
     if i >= l.len() || l.is_null(i) {
         return None;
@@ -271,6 +272,21 @@ pub fn places(b: &RecordBatch) -> Vec<Place> {
 
 /// Reads all files with several threads and puts each place into its square.
 pub fn read(files: &[String], threads: usize, out: &Heap) -> Result<u64> {
+    each("Overture", &COLUMNS, files, threads, &|b| {
+        let l = places(b);
+        out.put('v', &l)?;
+        Ok(l.len())
+    })
+}
+
+/// Gives every batch of rows of some parquet files to `take`, which says how many places it kept.
+pub fn each(
+    what: &str,
+    columns: &[&str],
+    files: &[String],
+    threads: usize,
+    take: &(dyn Fn(&RecordBatch) -> Result<usize> + Sync),
+) -> Result<u64> {
     let mut all = vec![];
     for f in files {
         let far = Far::open(f)?;
@@ -299,8 +315,9 @@ pub fn read(files: &[String], threads: usize, out: &Heap) -> Result<u64> {
             far: far.clone(),
             held: (from, Bytes::from(far.read(from, to)?)),
         };
-        let names = COLUMNS
-            .into_iter()
+        let names = columns
+            .iter()
+            .copied()
             .filter(|c| meta.schema().column_with_name(c).is_some());
         let mask = ProjectionMask::columns(meta.parquet_schema(), names);
         let rows = ParquetRecordBatchReaderBuilder::new_with_metadata(piece, meta.clone())
@@ -308,9 +325,7 @@ pub fn read(files: &[String], threads: usize, out: &Heap) -> Result<u64> {
             .with_row_groups(vec![group])
             .build()?;
         for b in rows {
-            let l = places(&b?);
-            found.fetch_add(l.len(), Ordering::Relaxed);
-            out.put('v', &l)?;
+            found.fetch_add(take(&b?)?, Ordering::Relaxed);
         }
         Ok(())
     };
@@ -330,7 +345,7 @@ pub fn read(files: &[String], threads: usize, out: &Heap) -> Result<u64> {
                 }
                 if i % 500 == 499 {
                     eprintln!(
-                        "Overture: {i} of {} groups after {:.0} s",
+                        "{what}: {i} of {} groups after {:.0} s",
                         work.len(),
                         start.elapsed().as_secs_f64()
                     );
@@ -342,6 +357,6 @@ pub fn read(files: &[String], threads: usize, out: &Heap) -> Result<u64> {
         return Err(e);
     }
     let n = found.load(Ordering::Relaxed) as u64;
-    eprintln!("{n} places of Overture");
+    eprintln!("{n} places of {what}");
     Ok(n)
 }

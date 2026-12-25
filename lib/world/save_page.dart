@@ -9,6 +9,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/area.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/net/line.dart';
 import '../core/point.dart';
@@ -17,8 +18,8 @@ import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/words/words.dart';
 import '../map/on_map.dart';
-import '../map/yf_map.dart';
 import '../map/ui/place_row.dart';
+import '../map/yf_map.dart';
 import 'download.dart';
 import 'offline_words.dart';
 import 'regions.dart';
@@ -45,7 +46,7 @@ class SavePage extends ConsumerStatefulWidget {
   ConsumerState<SavePage> createState() => _SavePageState();
 }
 
-class _SavePageState extends ConsumerState<SavePage> with OnMap {
+class _SavePageState extends ConsumerState<SavePage> with OnMap, Once {
   late final _name = TextEditingController(text: widget.ask.name);
   late final YfShape _shape = YfShape.fromJson(text: widget.ask.shape);
   late final Set<Part> _parts = widget.ask.region != null
@@ -117,8 +118,8 @@ class _SavePageState extends ConsumerState<SavePage> with OnMap {
   int get _all => _parts.fold(0, (a, p) => a + (_sizes[p]?.bytes ?? 0));
   bool get _about => _parts.any((p) => _sizes[p]?.about ?? false);
 
-  Future<void> _save() async {
-    final name = _name.text.trim(), old = widget.ask.region;
+  Future<void> _save() => once(() async {
+    final name = _name.text.trim(), old = widget.ask.region, home = ref.read(regionHomeProvider);
     ref.read(settingsProvider.notifier).put(wantedParts, [for (final p in _parts) p.name]);
     await ref
         .read(downloadsProvider.notifier)
@@ -128,7 +129,7 @@ class _SavePageState extends ConsumerState<SavePage> with OnMap {
             name: name.isEmpty ? w('My area') : name,
             shape: widget.ask.shape,
             parts: {..._parts},
-            root: old?.folder.parent ?? ref.read(regionHomeProvider),
+            root: old?.folder.parent ?? home,
             deepest: _deepest,
             languages: {Words.language, 'en'}.toList(),
           ),
@@ -139,7 +140,7 @@ class _SavePageState extends ConsumerState<SavePage> with OnMap {
       w('Saving {name}. You can go on using the map.', {'name': name.isEmpty ? w('My area') : name}),
     );
     context.go('/offline');
-  }
+  });
 
   @override
   Widget build(BuildContext context) {

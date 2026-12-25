@@ -8,10 +8,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/files.dart';
-import '../core/db/db.dart' hide Row;
 import '../core/db/db.dart' as db show Row;
+import '../core/db/db.dart' hide Row;
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/leave.dart';
+import '../core/open.dart';
 import '../core/picture_words.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -144,7 +146,7 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
   String? _said;
 
   Future<void> _file(Trip t) async {
-    final f = await chooseFile();
+    final f = await fromDevice(context, chooseFile);
     if (f == null || !mounted) return;
     setState(() {
       _busy = true;
@@ -157,7 +159,8 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
       var read = const <ReadBooking>[];
       try {
         read = readBooking(await wordsOfFile(f.path, f.name), today: t.first);
-      } on AppFailure catch (e) {
+      } on Object catch (x) {
+        final e = AppFailure.of(x);
         // The file is kept in any case: it can be shown at the counter.
         _said = e.say;
       }
@@ -264,13 +267,20 @@ class BookingPage extends ConsumerStatefulWidget {
   ConsumerState<BookingPage> createState() => _BookingPageState();
 }
 
-class _BookingPageState extends ConsumerState<BookingPage> {
+class _BookingPageState extends ConsumerState<BookingPage> with Once {
   late final db.Row? _row = ref.read(tripThings((widget.trip, 'book'))).where((r) => r.id == widget.id).firstOrNull;
   late final Map<String, Object?> _body = {...?_row?.body};
   late final _texts = {
     for (final k in ['title', 'from', 'to', 'code', 'seat', 'address'])
       k: TextEditingController(text: '${_body[k] ?? ''}'),
   };
+
+  @override
+  void initState() {
+    super.initState();
+    // Made now and not when they are first drawn: a page that closes before could not make them any more.
+    [_texts];
+  }
 
   @override
   void dispose() {
@@ -282,14 +292,14 @@ class _BookingPageState extends ConsumerState<BookingPage> {
 
   Booking get _now => Booking.of(db.Row(widget.id, _body));
 
-  Future<void> _keep() async {
+  Future<void> _keep() => once(() async {
     for (final e in _texts.entries) {
       _body[e.key] = e.value.text.trim();
     }
-    final router = GoRouter.of(context);
+    final out = leaver(context);
     await ref.read(trips).thing(widget.trip, 'book', _body, id: widget.id.isEmpty ? null : widget.id);
-    router.pop();
-  }
+    out();
+  });
 
   Future<void> _date(String key, int usual) async {
     DateTime of(int d) => DateTime.utc(1970).add(Duration(days: d));
@@ -348,7 +358,7 @@ class _BookingPageState extends ConsumerState<BookingPage> {
               label: w('Remove {name}', {'name': b.title}),
               onTap: () {
                 ref.read(trips).removeThing(widget.id).ignore();
-                context.pop();
+                leave(context);
               },
             ),
         ],

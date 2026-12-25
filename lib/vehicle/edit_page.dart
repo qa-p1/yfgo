@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' hide Table;
 import 'package:yf_kit/yf_kit.dart';
 
@@ -7,6 +6,7 @@ import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider;
 import '../core/garage.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
@@ -24,10 +24,17 @@ class EditPage extends ConsumerStatefulWidget {
   ConsumerState<EditPage> createState() => _EditPageState();
 }
 
-class _EditPageState extends ConsumerState<EditPage> {
+class _EditPageState extends ConsumerState<EditPage> with Once {
   late MyVehicle _v = ref.read(garageProvider).where((v) => v.id == widget.id).firstOrNull ?? const MyVehicle();
   late final _name = TextEditingController(text: _v.name);
   bool get _new => widget.id == null;
+
+  @override
+  void initState() {
+    super.initState();
+    // Made now and not when they are first drawn: a page that closes before could not make them any more.
+    [_name];
+  }
 
   @override
   void dispose() {
@@ -37,10 +44,10 @@ class _EditPageState extends ConsumerState<EditPage> {
 
   void _set(MyVehicle v) => setState(() => _v = v);
 
-  Future<void> _save() async {
-    final v = _v.copy(name: _name.text.trim());
+  Future<void> _save() => once(() async {
+    final v = _v.copy(name: _name.text.trim()), settings = ref.read(settingsProvider.notifier);
     final id = await ref.read(dbProvider).put(Table.vehicles, v.toJson(), id: _new ? null : widget.id);
-    ref.read(settingsProvider.notifier).put(v.moto ? motoSetting : carSetting, id);
+    settings.put(v.moto ? motoSetting : carSetting, id);
     final notice = TellId.of('service$id');
     await Tell.cancel(notice);
     // A week before, at ten in the morning: time enough to call the garage.
@@ -55,17 +62,17 @@ class _EditPageState extends ConsumerState<EditPage> {
         route: '/garage',
       );
     }
-    if (mounted) Navigator.of(context).maybePop();
-  }
+    if (mounted) leave(context);
+  });
 
-  Future<void> _remove() async {
+  Future<void> _remove() => once(() async {
     final db = ref.read(dbProvider), id = widget.id!;
     await db.remove(Table.vehicles, id);
     await Tell.cancel(TellId.of('service$id'));
     if (!mounted) return;
     showYfToast(context, w('{name} is gone.', {'name': _v.title}), action: w('Undo'), onAction: db.undo);
-    context.pop();
-  }
+    leave(context);
+  });
 
   Future<void> _service() async {
     final now = Clock.now();

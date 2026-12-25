@@ -1,7 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/core/entries.dart';
+import 'package:yfgo/core/lists.dart';
+import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/ui/chip.dart';
+import 'package:yfgo/core/yours.dart';
+import 'package:yfgo/map/ui/place_row.dart';
 import 'package:yfgo/router.dart';
 
 import 'app.dart';
@@ -67,5 +71,44 @@ void main() {
     }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 30));
+  });
+
+  testWidgets('the start page, pulled up, has what is near and what was opened last', (t) async {
+    final box = await pumpApp(t, overrides: [FakeNet().override]);
+    await t.runAsync(
+      () => box
+          .read(recents)
+          .add(
+            spot: const Spot(at: (77.2165, 28.6271), name: 'Jantar Mantar', kind: 'sight', source: 'you'),
+          ),
+    );
+    await t.tap(find.bySemanticsLabel('Make larger'));
+    await until(t, find.text('Last'));
+    expect(find.text('Jantar Mantar'), findsWidgets);
+    await until(t, find.byType(PlaceRow).at(3));
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 30));
+  });
+
+  testWidgets('somebody who taps twice keeps one thing and closes one page', (t) async {
+    final box = await pumpApp(t, overrides: [FakeNet().override]);
+    final router = box.read(routerProvider);
+    router.go('/saved');
+    await settle(t);
+    // Alone, without a page under it: before, the app had no page left at all.
+    router.go('/saved/list');
+    await settle(t);
+    await t.enterText(find.byType(EditableText).first, 'Food');
+    await settle(t, rounds: 3);
+    final keep = find.text('Make the list');
+    await t.ensureVisible(keep);
+    await t.tap(keep);
+    await t.pump(const Duration(milliseconds: 20));
+    await t.tap(keep, warnIfMissed: false);
+    await settle(t);
+    expect(t.takeException(), isNull);
+    expect(router.state.uri.path, isNot('/saved/list'));
+    expect(box.read(listsProvider).where((l) => l.name == 'Food'), hasLength(1));
   });
 }

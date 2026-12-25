@@ -1,9 +1,8 @@
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
-import 'package:yfgo/core/ui/colours.dart';
 import 'package:yfgo/core/bridge/api/guide.dart';
 import 'package:yfgo/core/bridge/api/route.dart';
 import 'package:yfgo/core/bridge/api/stop.dart';
@@ -15,6 +14,7 @@ import 'package:yfgo/core/point.dart';
 import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/tell.dart';
+import 'package:yfgo/core/ui/colours.dart';
 import 'package:yfgo/guide/drive_page.dart';
 import 'package:yfgo/guide/guide_service.dart';
 import 'package:yfgo/guide/parked.dart';

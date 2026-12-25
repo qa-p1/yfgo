@@ -119,7 +119,8 @@ class Chargers {
         throw AppFailure('key', w('Open Charge Map does not take this key.'));
       }
       if (a.status == 200) return joined(own, read(a.json), at).take(most).toList();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.code == 'key') rethrow;
       Log.say('chargers', e.code); // the saved map is still good
     }

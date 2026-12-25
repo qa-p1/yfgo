@@ -315,7 +315,8 @@ class WayFinder {
             keep: const Duration(minutes: 20),
             limit: const Duration(seconds: 15),
           );
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.code == 'net') {
         throw AppFailure('no-streets', w('No streets are saved here, and there is no connection.'));
       }

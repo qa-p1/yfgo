@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
@@ -7,6 +6,7 @@ import '../core/bridge/api/route.dart';
 import '../core/bridge/api/search.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/point.dart';
 import '../core/rust.dart';
@@ -128,7 +128,8 @@ class _ParkingPageState extends ConsumerState<ParkingPage> with OnMap {
       if (!mounted) return;
       setState(() => _all = l);
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);
     }
   }
@@ -150,7 +151,7 @@ class _ParkingPageState extends ConsumerState<ParkingPage> with OnMap {
         spot = p.name.isEmpty ? Spot(at: p.at, name: w('Car park'), kind: 'parking', id: p.id) : p;
     if (guide == null) return Directions.open(context, spot, by: YfBy.car);
     ref.read(guideProvider.notifier).parkAt(spot);
-    context.pop();
+    leave(context);
   }
 
   @override

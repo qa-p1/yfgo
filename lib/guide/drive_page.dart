@@ -5,10 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
-import '../core/bridge/api/stop.dart';
 import '../core/bridge/api/route.dart';
+import '../core/bridge/api/stop.dart';
 import '../core/entries.dart';
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -52,7 +53,7 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
       if (g != null) {
         await ref.read(guideProvider.notifier).start(g);
       } else if (ref.read(guideProvider) == null && !await ref.read(guideProvider.notifier).goOn()) {
-        if (mounted) Navigator.of(context).maybePop();
+        if (mounted) leave(context);
       }
     });
   }
@@ -66,17 +67,18 @@ class _DrivePageState extends ConsumerState<DrivePage> with OnMap, GuideMap {
   Future<void> _stop() async {
     if (ref.read(talesProvider).on) ref.read(talesProvider.notifier).tell(false);
     await ref.read(guideProvider.notifier).stop();
-    if (mounted) Navigator.of(context).maybePop();
+    if (mounted) leave(context);
   }
 
   Future<void> _addStop(GuideView v) async {
+    final guide = ref.read(guideProvider.notifier);
     final gone = v.now?.gone ?? 0;
     final (at, i) = v.way.at(gone);
     final s = await Search.along(
       context,
       AlongAsk(line: [at, ...v.way.line.skip(i)], to: v.going.to.at, by: v.way.about.by, pick: true),
     );
-    if (s != null) await ref.read(guideProvider.notifier).goBy(s);
+    if (s != null) await guide.goBy(s);
   }
 
   @override
@@ -439,7 +441,8 @@ class _Arrived extends ConsumerWidget {
     try {
       final l = await ref.read(wayFinderProvider).find(WayAsk(stops: [at, to.at], by: YfBy.walk, most: 1), YfStop());
       await guide.start(Going(way: l.first, to: to));
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (context.mounted) showYfToast(context, e.say);
     }
   }

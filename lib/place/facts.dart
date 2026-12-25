@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/codes.dart';
 import '../core/bridge/api/route.dart';
+import '../core/open.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
 import '../core/words/amounts.dart';
@@ -179,7 +179,7 @@ String _first(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 /// "OpenStreetMap, data of 24 Dec 2026".
 String sourceLine(Spot s, List<Region> regions) {
   final who = switch (s.source) {
-    'overture' => 'Overture Maps',
+    'overture' => w('Open lists of places'),
     'you' => w('You'),
     'link' => w('The link you opened'),
     _ => 'OpenStreetMap',
@@ -210,7 +210,7 @@ void showSource(BuildContext context, WidgetRef ref, Spot s, Fact? f) {
   final made = regions.where((r) => r.made > 0).map((r) => r.made).firstOrNull;
   final date = made == null ? w('The date is not known') : w('Data of {date}', {'date': day(made)});
   (IconData, String, String) about(String from) => switch (from) {
-    'overture' => (Ph.stackSimple, 'Overture Maps', w('Open places of many companies. {date}', {'date': date})),
+    'overture' => (Ph.stackSimple, w('Open lists of places'), 'Overture Maps, Foursquare, All the Places. $date'),
     'heights' => (Ph.mountains, w('Open height data'), 'Mapterhorn, Copernicus, SRTM'),
     'streets' => (Ph.path, 'OpenStreetMap, BRouter', w('The street next to it. {date}', {'date': date})),
     'map' => (Ph.mapTrifold, w('Worked out from the map'), 'OpenStreetMap. $date'),
@@ -252,7 +252,7 @@ void showSource(BuildContext context, WidgetRef ref, Spot s, Fact? f) {
           YfQuietButton(
             label: w('See it on openstreetmap.org'),
             icon: Ph.arrowSquareOut,
-            onTap: () => launchUrl(Uri.parse(page), mode: LaunchMode.externalApplication).ignore(),
+            onTap: () => openOut(context, page),
           ),
       ],
     ),

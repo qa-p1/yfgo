@@ -15,9 +15,9 @@ final bikePart = PartOfApp(
   start: (ref) => ref.read(recordProvider.notifier).goOn(),
   routes: [
     yfRoute('/bike', (context, state) => const BikePage()),
-    yfRoute('/bikes', (context, state) => BikesPage(around: state.extra as Spot?)),
+    yfRoute('/bikes', (context, state) => BikesPage(around: state.given<Spot>())),
     yfRoute('/record', (context, state) => const RecordPage()),
-    yfRoute('/record/kept', (context, state) => KeptPage(id: state.extra as String? ?? '')),
+    yfRoute('/record/kept', (context, state) => KeptPage(id: state.given<String>() ?? '')),
     yfRoute('/sensors', (context, state) => const SensorsPage()),
   ],
   entries: const [

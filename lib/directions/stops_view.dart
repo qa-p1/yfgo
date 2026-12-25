@@ -4,6 +4,7 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/order.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
@@ -108,7 +109,8 @@ class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
         _busy = false;
       });
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped || !mounted) return;
       setState(() {
         _failure = e;
@@ -146,7 +148,8 @@ class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
       await _count();
       final now = _now;
       if (mounted && !same && before != null && now != null && before - now > 45) setState(() => _saved = before - now);
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped || !mounted) return;
       setState(() {
         _failure = e;
@@ -173,7 +176,7 @@ class _StopsPageState extends ConsumerState<StopsPage> with OnMap {
       if (_back && start != null) TripStop(Spot(at: start, name: w('Where you started'), kind: 'place', source: 'you')),
     ];
     _trip.order(all);
-    Navigator.of(context).maybePop();
+    leave(context);
   }
 
   @override

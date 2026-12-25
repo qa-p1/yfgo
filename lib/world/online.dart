@@ -164,7 +164,7 @@ class OnlinePieces implements FarPieces {
     try {
       await _piece(z, x, y, cancelled, seen: false);
       return true;
-    } on AppFailure {
+    } on Object {
       return false;
     }
   }

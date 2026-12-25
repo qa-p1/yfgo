@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/search.dart';
+import '../core/leave.dart';
 import '../core/ui/chip.dart';
 import '../core/words/words.dart';
 import '../map/icons.g.dart';
@@ -98,7 +99,7 @@ Future<void> showFilters(BuildContext context, YfFilter now, void Function(List<
               w('Places that do not say so in the map are left out, because it is not known.'),
               style: YfType.caption.copyWith(color: context.yf.inkSoft),
             ),
-            YfPrimaryButton(label: w('Done'), onTap: () => Navigator.of(context).pop()),
+            YfPrimaryButton(label: w('Done'), onTap: () => leave(context)),
           ],
         );
       },

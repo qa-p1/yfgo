@@ -267,7 +267,8 @@ class CarLink extends Notifier<bool> {
       await ref.read(guideProvider.notifier).start(Going(way: l.first, to: to, avoid: avoid));
       unawaited(ref.read(recents).add(spot: to));
       return null;
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       return e.stopped ? null : e.say;
     }
   }

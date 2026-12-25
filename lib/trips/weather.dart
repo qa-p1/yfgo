@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
-import '../core/errors.dart';
 import '../core/net/client.dart';
 import 'trip.dart';
 
@@ -78,7 +77,7 @@ final tripWeather = FutureProvider.autoDispose.family<TripWeather?, String>((ref
     if (a.status != 200) return null;
     final l = readDays(jsonDecode(a.text), shift: shift);
     return l.isEmpty ? null : TripWeather(l, lastYear: shift > 0);
-  } on AppFailure {
+  } on Object {
     return null;
   }
 }, retry: (_, _) => null);

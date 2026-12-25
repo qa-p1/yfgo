@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
@@ -106,6 +107,13 @@ class _NameAndTimeState extends ConsumerState<_NameAndTime> {
   late final Set<int> _days = {...?(_old?.row['days'] as List?)?.cast<num>().map((d) => d.toInt())};
 
   @override
+  void initState() {
+    super.initState();
+    // Made now and not when they are first drawn: a page that closes before could not make them any more.
+    [_name];
+  }
+
+  @override
   void dispose() {
     _name.dispose();
     super.dispose();
@@ -137,7 +145,7 @@ class _NameAndTimeState extends ConsumerState<_NameAndTime> {
       'to': _to,
       'days': _days.toList()..sort(),
     }).ignore();
-    Navigator.of(context).pop();
+    leave(context);
   }
 
   @override
@@ -193,7 +201,7 @@ class _NameAndTimeState extends ConsumerState<_NameAndTime> {
             icon: Ph.mapPin,
             onTap: () async {
               final yours = ref.read(yourPlaces), nav = Navigator.of(context), page = nav.context;
-              nav.pop();
+              leave(context);
               final s = await Search.pick(
                 page,
                 title: widget.role == 'home' ? w('Where is home?') : w('Where do you work?'),
@@ -213,7 +221,7 @@ class _NameAndTimeState extends ConsumerState<_NameAndTime> {
                 'to': null,
                 'days': null,
               }).ignore();
-              Navigator.of(context).pop();
+              leave(context);
             },
           ),
       ],

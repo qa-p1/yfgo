@@ -1,5 +1,6 @@
 // Proves "Who may import whom" of docs/architecture.md, and four rules of AGENTS.md: no print, no network outside
-// core/net, no colours outside map/looks, nothing unfinished.
+// core/net, no colours outside map/looks, nothing unfinished. And that no page uses `ref` after a wait without a look
+// whether it is still there: whoever leaves a page early would make its work fail.
 import 'dart:io';
 
 const doors = {'search/search.dart', 'place/place.dart', 'directions/directions.dart'};
@@ -46,10 +47,36 @@ void main() {
     if (!path.startsWith('map/looks/') && path != 'core/ui/colours.dart') {
       no(RegExp(r'\bColor\(0x|\bColors\.(?!transparent)|Color\.from(ARGB|RGBO)'), 'has a colour of its own');
     }
+    wrong.addAll(leftTooEarly(path, text));
     if (RegExp(r'\b(TODO|FIXME|coming soon)\b', caseSensitive: false).hasMatch(text))
       wrong.add('$path has something unfinished');
   }
   if (wrong.isEmpty) return stdout.writeln('Imports are right.');
   wrong.forEach(stderr.writeln);
   exit(1);
+}
+
+final _waits = RegExp(
+  r'\n  (?:Future<[^\n]*?>\??|void) (\w+)\((?:[^{}]|\{[^{}]*\})*?\) async \{\n(.*?)\n  \}(?:\);)?\n',
+  dotAll: true,
+);
+final _uses = RegExp(r'\bref\.(read|watch|listen|invalidate|refresh)|\bsetState\('), _wait = RegExp(r'\bawait\b');
+
+List<String> leftTooEarly(String path, String text) {
+  if (!text.contains('ConsumerState')) return const [];
+  final out = <String>[];
+  for (final m in _waits.allMatches(text)) {
+    var waited = false;
+    for (final (i, l) in m[2]!.split('\n').indexed) {
+      final looks = l.contains('mounted');
+      if (waited && !looks && _uses.hasMatch(l)) {
+        final line = '\n'.allMatches(text.substring(0, m.end - m[2]!.length - 5)).length + 1 + i;
+        out.add('$path:$line uses the page after a wait. Look at `mounted`, or take what is needed before.');
+        break;
+      }
+      if (looks) waited = false;
+      if (!looks && _wait.hasMatch(l)) waited = true;
+    }
+  }
+  return out;
 }

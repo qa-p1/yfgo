@@ -13,6 +13,8 @@ import '../core/bridge/api/about.dart';
 import '../core/bridge/api/area.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/leave.dart';
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/amounts.dart';
@@ -36,7 +38,7 @@ class RegionPage extends ConsumerStatefulWidget {
   ConsumerState<RegionPage> createState() => _RegionPageState();
 }
 
-class _RegionPageState extends ConsumerState<RegionPage> with OnMap {
+class _RegionPageState extends ConsumerState<RegionPage> with OnMap, Once {
   final _name = TextEditingController();
   String? _busy;
 
@@ -81,7 +83,7 @@ class _RegionPageState extends ConsumerState<RegionPage> with OnMap {
     }
   }
 
-  Future<void> _remove(Region r) async {
+  Future<void> _remove(Region r) => once(() async {
     final a = ref.read(amountsProvider);
     final yes = await showYfSheet<bool>(
       context,
@@ -98,15 +100,15 @@ class _RegionPageState extends ConsumerState<RegionPage> with OnMap {
             w('It frees {n}. Your saved places stay.', {'n': a.bytes(r.size)}),
             style: YfType.body.copyWith(color: context.yf.inkSoft),
           ),
-          YfPrimaryButton(icon: Ph.trash, label: w('Remove it'), onTap: () => Navigator.pop(context, true)),
-          YfQuietButton(label: w('Keep it'), onTap: () => Navigator.pop(context, false)),
+          YfPrimaryButton(icon: Ph.trash, label: w('Remove it'), onTap: () => leave(context, true)),
+          YfQuietButton(label: w('Keep it'), onTap: () => leave(context, false)),
         ],
       ),
     );
     if (!(yes ?? false) || !mounted) return;
-    context.pop();
+    leave(context);
     await ref.read(downloadsProvider.notifier).remove(r);
-  }
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -250,14 +252,14 @@ class _ChooseFolder extends ConsumerWidget {
     children: [
       Text(w('Move it to'), style: YfType.title.copyWith(color: context.yf.ink)),
       for (final f in ref.watch(foldersProvider).value ?? const <String>[])
-        YfRow(icon: Ph.folder, title: folderSay(f), onTap: () => Navigator.pop(context, f)),
+        YfRow(icon: Ph.folder, title: folderSay(f), onTap: () => leave(context, f)),
       if (!Platform.isAndroid && !Platform.isIOS)
         YfQuietButton(
           icon: Ph.folderPlus,
           label: w('Another folder'),
           onTap: () async {
-            final f = await addFolder(ref);
-            if (f != null && context.mounted) Navigator.pop(context, f);
+            final f = await fromDevice(context, () => addFolder(ref));
+            if (f != null && context.mounted) leave(context, f);
           },
         ),
     ],
@@ -306,7 +308,8 @@ class FoldersPage extends ConsumerWidget {
             label: w('Add a folder on another disk'),
             onPage: true,
             onTap: () async {
-              if (await addFolder(ref) != null) await ref.read(regionsProvider.notifier).again();
+              if (await fromDevice(context, () => addFolder(ref)) != null)
+                await ref.read(regionsProvider.notifier).again();
             },
           ),
         if (Platform.isAndroid && folders.length == 1)

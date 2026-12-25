@@ -9,8 +9,8 @@ import '../core/bridge/api/route.dart';
 import '../core/bridge/api/stop.dart';
 import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider, rowsProvider;
-import '../core/errors.dart';
 import '../core/learn.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/next.dart';
 import '../core/point.dart';
@@ -77,7 +77,7 @@ final nextWayProvider = FutureProvider.autoDispose.family<Way?, (Point, Point, Y
   ref.onDispose(stop.stop);
   try {
     return (await ref.read(wayFinderProvider).find(WayAsk(stops: [k.$1, k.$2], by: k.$3, most: 1), stop)).firstOrNull;
-  } on AppFailure {
+  } on Object {
     return null;
   }
 });
@@ -132,13 +132,14 @@ class NextCard extends ConsumerWidget {
 
   void _hide(BuildContext context, WidgetRef ref, Next n) {
     final s = ref.read(settingsProvider.notifier)..put(_hidden, Clock.unix + 12 * 3600);
+    final learn = ref.read(learnProvider);
     showYfToast(
       context,
       w('Gone for today.'),
       action: w('Never this place'),
       onAction: () {
         s.put(_never, {...s.get(_never), keyOf(n.to)}.toList());
-        ref.read(learnProvider).forgetPlace(n.to);
+        learn.forgetPlace(n.to);
       },
     );
   }
@@ -197,7 +198,7 @@ class _GoPageState extends ConsumerState<GoPage> {
       to = await Search.pick(context, title: home ? w('Where is home?') : w('Where do you work?'));
       if (!mounted) return;
       if (to == null) {
-        Navigator.of(context).maybePop();
+        leave(context);
         return;
       }
       await ref.read(yourPlaces).role(to, widget.role);

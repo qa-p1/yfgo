@@ -58,7 +58,7 @@ writes `world.json`, a small list that the app reads. Files are cut into parts o
 
 - **`map`**: the open planet map of that day, PMTiles 3, unchanged, about 71 parts. Matrix jobs, eight at a time.
 - **`routes`**: all BRouter files one after the other, with a list of names and places, about 6 parts.
-- **`places`**: made by `rust/world`. Overture Places joined with QRank and brands, in cells of 1 by 1 degree, each cell zstd.
+- **`places`**: made by `rust/world`. Overture Places, Foursquare and All the Places joined with QRank and brands, in cells of 1 by 1 degree, each cell zstd.
 - **`world-small`**: 25 MB. Map of the whole world to zoom 6, the 60,000 most known towns, sights, stations and airports with
   names in 40 languages, country facts, word lists. It is part of the app, so a fresh app without internet has a world.
 
@@ -181,8 +181,8 @@ their places, three letter pieces for typing errors, a sound key per script, and
 and beginning words near you, then the wider ones, and stops at the time limit with the best so far.
 
 **Same place once.** Two places are one if they are within 80 m and their names are more than 0.82 alike without the words of
-their kind, or within 200 m with the same phone or website. OpenStreetMap gives the position and hours, Overture the phone,
-website and missing places. `reference/places` has the code that was used for the prototype.
+their kind, or within 200 m with the same phone or website. OpenStreetMap gives the position and hours. All the Places,
+Overture and Foursquare, in this order, give what it lacks: hours, phone, website and missing places. `reference/places` has the code that was used for the prototype.
 
 **Ways.** A search over streets from both ends, with landmarks for the lower bound. Three ways: the best, then with the streets
 of the first made 1.4 times as dear, kept if less than 60 percent is shared and it is at most 25 percent longer. The search tree

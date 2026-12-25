@@ -4,6 +4,7 @@ import '../core/entries.dart';
 import '../core/page.dart';
 import '../core/spot.dart';
 import '../core/yours.dart';
+import '../map/ui/gone_page.dart';
 import 'along_page.dart';
 import 'around_page.dart';
 import 'draw_page.dart';
@@ -39,7 +40,13 @@ final searchPart = PartOfApp(
       ),
     ),
     yfRoute('/nearest', (context, s) => const NearestPage()),
-    yfRoute('/along', (context, s) => AlongPage(ask: s.extra! as AlongAsk)),
+    yfRoute(
+      '/along',
+      (context, s) => switch (s.given<AlongAsk>()) {
+        final x? => AlongPage(ask: x),
+        _ => const GonePage(),
+      },
+    ),
   ],
   entries: const [
     Entry(

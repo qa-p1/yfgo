@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/clock.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/point.dart';
 import '../core/sheet/map_page.dart';
@@ -22,12 +22,19 @@ class NewTripPage extends ConsumerStatefulWidget {
   ConsumerState<NewTripPage> createState() => _NewTripPageState();
 }
 
-class _NewTripPageState extends ConsumerState<NewTripPage> {
+class _NewTripPageState extends ConsumerState<NewTripPage> with Once {
   late final Trip? _old = widget.id == null ? null : ref.read(tripProvider(widget.id!));
   late final _name = TextEditingController(text: _old?.name ?? '');
   late Spot? _where = _old?.where;
   late int _first = _old?.first ?? Clock.now().toUtc().millisecondsSinceEpoch ~/ 86400000 + 1;
   late int _days = _old?.days ?? 2;
+
+  @override
+  void initState() {
+    super.initState();
+    // Made now and not when they are first drawn: a page that closes before could not make them any more.
+    [_name];
+  }
 
   @override
   void dispose() {
@@ -53,8 +60,8 @@ class _NewTripPageState extends ConsumerState<NewTripPage> {
     if (s != null && mounted) setState(() => _where = s);
   }
 
-  Future<void> _keep() async {
-    final all = ref.read(trips), at = _where!, router = GoRouter.of(context), shown = ref.read(shownTrip.notifier);
+  Future<void> _keep() => once(() async {
+    final all = ref.read(trips), at = _where!, out = leaver(context), shown = ref.read(shownTrip.notifier);
     if (_old case final t?) {
       await all.set(t.id, {
         'name': _name.text.trim().isEmpty ? at.title : _name.text.trim(),
@@ -65,16 +72,16 @@ class _NewTripPageState extends ConsumerState<NewTripPage> {
     } else {
       shown.now(await all.make(name: _name.text, where: at, first: _first, days: _days));
     }
-    router.pop();
-  }
+    out();
+  });
 
-  Future<void> _remove(Trip t) async {
+  Future<void> _remove(Trip t) => once(() async {
     final all = ref.read(trips);
     await all.remove(t.id);
     if (!mounted) return;
     showYfToast(context, w('Removed. It can be brought back for 30 days.'));
-    context.pop();
-  }
+    leave(context);
+  });
 
   @override
   Widget build(BuildContext context) {

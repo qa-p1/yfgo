@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'bridge/api/stop.dart';
+import 'log.dart';
 import 'words/words.dart';
 
 /// Something that did not work, in words a person can use. The only form in which an error reaches the screen.
@@ -32,8 +33,17 @@ class AppFailure implements Exception {
     ),
     FileSystemException() => AppFailure('file', w('This file or folder cannot be used.')),
     IOException() => AppFailure('net', w('No connection. What is saved still works.')),
-    _ => AppFailure('other', w('That did not work. Try again.')),
+    // An answer of another form than its service promised.
+    TypeError() ||
+    FormatException() ||
+    RangeError() => _strange('nonsense', w('The answer cannot be read. Try again later.'), e),
+    _ => _strange('other', w('That did not work. Try again.'), e),
   };
+
+  static AppFailure _strange(String code, String say, Object e) {
+    Log.warn('strange', e);
+    return AppFailure(code, say);
+  }
 
   bool get stopped => code == 'stopped';
 

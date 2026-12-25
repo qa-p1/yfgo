@@ -8,6 +8,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/route.dart';
 import '../core/errors.dart';
 import '../core/garage.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -63,13 +64,13 @@ class _FuelPageState extends ConsumerState<FuelPage> with OnMap {
     try {
       final line = widget.line;
       final at = line == null ? [from] : _points(line);
-      var l = await ref
-          .read(fuelFinder)
-          .around(ref.read(settingsProvider.notifier).get(countrySetting), at, within: line == null ? 10000 : 6000);
+      final country = ref.read(settingsProvider.notifier).get(countrySetting);
+      var l = await ref.read(fuelFinder).around(country, at, within: line == null ? 10000 : 6000);
       if (line != null) l = l.where((s) => fromLine(line, s.spot.at) < 2500).toList();
       if (mounted) setState(() => _all = l);
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted) setState(() => _failure = e);
     }
   }
@@ -183,7 +184,7 @@ class _FuelPageState extends ConsumerState<FuelPage> with OnMap {
                   '${euro.sign}${m.number(s.prices[_fuel]!, 3)}',
                   style: YfType.number.copyWith(color: p.ink),
                 ),
-                onTap: () => widget.line == null ? Place.open(context, s.spot) : context.pop(s.spot),
+                onTap: () => widget.line == null ? Place.open(context, s.spot) : leave(context, s.spot),
               ),
           ]),
           Text(

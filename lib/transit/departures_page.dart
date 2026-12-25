@@ -83,6 +83,7 @@ class _DeparturesPageState extends ConsumerState<DeparturesPage> with OnMap {
     _asked = Clock.unix;
     try {
       final l = await ref.read(rideFinderProvider).boards(at);
+      if (!mounted) return;
       // The first and the last of the day, where the timetable is saved.
       final times = await ref.read(timesProvider.future), day = <String, (int, int)>{};
       if (times != null) {
@@ -106,7 +107,8 @@ class _DeparturesPageState extends ConsumerState<DeparturesPage> with OnMap {
         _failure = null;
       });
       if (first) redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted) setState(() => _failure = e);
     }
   }

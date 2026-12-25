@@ -62,13 +62,15 @@ class SharedBikes {
         final l = readRentals(a.json, a.from ?? Clock.unix);
         if (l.isNotEmpty) return sorted(l, at, within);
       }
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e is OnlyOffline) rethrow;
       why = e;
     }
     try {
       return sorted(await _city(at), at, within);
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       throw why ?? e;
     }
   }
@@ -158,7 +160,8 @@ class SharedBikes {
     for (final (name, address) in systemsOf(c.text, country, towns).take(3)) {
       try {
         out.addAll(await _system(client, name, address));
-      } on AppFailure catch (e) {
+      } on Object catch (x) {
+        final e = AppFailure.of(x);
         Log.say('bikes', e.code);
       }
     }

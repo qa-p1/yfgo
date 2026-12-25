@@ -9,4 +9,8 @@ What changed in yfgo, newest first.
 - Trips: a plan by day, a day that fills itself, bookings read from a file, shared money, a packing list and what is good to know.
 - The map shows shops, restaurants, hotels and doctors from the open lists, the best known first.
 - Pages turn into each other, and the map stays smooth while a sheet moves.
+- Places know more: opening hours from the companies themselves, and more shops, doctors, hotels and offices, from two more open lists.
+- The air on the map is one smooth picture at every zoom, with a scale that says what the colours mean.
+- The start page, pulled up, shows what is good near you and where you were last.
+- Steadier: a double tap keeps one thing, leaving a page early never loses what you did, and bad connections are said in plain words.
 - Not there yet: diary, sharing, outdoors, sky, tools and languages. See `HANDOFF.md`.

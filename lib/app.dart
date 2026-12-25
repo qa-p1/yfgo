@@ -5,25 +5,26 @@ import 'package:material_ui/material_ui.dart';
 
 import 'bike/record_page.dart';
 import 'core/entries.dart';
-import 'core/net/sources.dart';
 import 'core/fake.dart';
 import 'core/folder.dart';
+import 'core/net/sources.dart';
 import 'core/opened.dart';
 import 'core/rust.dart';
 import 'core/settings.dart';
 import 'core/ui/colours.dart';
 import 'core/words/words.dart';
-import 'guide/guide_service.dart';
 import 'directions/next_card.dart';
+import 'guide/guide_service.dart';
 import 'guide/home.dart';
-import 'transit/ride_page.dart';
-import 'transit/riding.dart';
-import 'walk/guide_page.dart';
 import 'home_page.dart';
 import 'map/kinds.dart';
 import 'map/yf_map.dart';
 import 'parts.dart';
 import 'router.dart';
+import 'search/home_near.dart';
+import 'transit/ride_page.dart';
+import 'transit/riding.dart';
+import 'walk/guide_page.dart';
 import 'world/files.dart';
 import 'world/pieces.dart';
 import 'world/regions.dart';
@@ -58,7 +59,7 @@ String? shortcut(String text) {
 final appOverrides = [
   partsProvider.overrideWithValue(parts),
   nextChip.overrideWith(nextChipOf),
-  homeCards.overrideWith((ref) => const [NextCard(), GuideRuns(), TalesRun(), RecordRuns(), RideRuns()]),
+  homeCards.overrideWith((ref) => const [NextCard(), GuideRuns(), TalesRun(), RecordRuns(), RideRuns(), HomeNear()]),
 ];
 
 class YfgoApp extends ConsumerStatefulWidget {

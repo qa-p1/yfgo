@@ -209,7 +209,8 @@ class Finder extends ChangeNotifier {
       if (a?.link case final link?) return await _open(link, turn);
       if (a != null && a.understood.any((c) => c.what == 'along')) return await _along(a, turn);
       _later(turn, entered);
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped || turn != _turn) return;
       failure = e;
       busy = false;
@@ -265,7 +266,8 @@ class Finder extends ChangeNotifier {
             if (!known.any((k) => k.same(s) || (k.title == s.title && metresBetween(k.at, s.at) < 300))) s,
         ];
         onlineState = '';
-      } on AppFailure catch (e) {
+      } on Object catch (x) {
+        final e = AppFailure.of(x);
         if (turn != _turn || e.stopped) return;
         onlineState = e is OnlyOffline ? 'offline' : 'failed';
       }
@@ -289,7 +291,8 @@ class Finder extends ChangeNotifier {
       } else {
         failure = AppFailure('link', w('This link does not say where it leads.'));
       }
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (turn != _turn) return;
       busy = false;
       failure = e is OnlyOffline
@@ -340,7 +343,8 @@ class Finder extends ChangeNotifier {
       if (turn != _turn) return;
       along = l;
       busy = false;
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped || turn != _turn) return;
       busy = false;
       failure = e;

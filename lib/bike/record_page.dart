@@ -135,7 +135,9 @@ class _RecordPageState extends ConsumerState<RecordPage> with OnMap {
   Future<void> _start() async {
     final me = ref.read(meProvider.notifier);
     if (ref.read(meProvider).no != NoHere.none && await me.ask() != NoHere.none) return;
+    if (!mounted) return;
     await ref.read(recordProvider.notifier).start();
+    if (!mounted) return;
     final at = ref.read(meProvider).at;
     if (at != null) {
       hands
@@ -146,13 +148,14 @@ class _RecordPageState extends ConsumerState<RecordPage> with OnMap {
 
   /// The same way back, with turns that are told.
   Future<void> _back() async {
-    final n = ref.read(recordProvider.notifier), line = n.back;
+    final n = ref.read(recordProvider.notifier), line = n.back, finder = ref.read(wayFinderProvider);
     if (line.length < 2) return;
     setState(() => _busy = true);
     try {
       final roads = (await ref.read(engineProvider.future)).roads;
       final to = Spot(at: line.last, name: w('Where you started'), source: 'you');
       final Way way;
+      if (!mounted) return;
       if (roads != null && ref.read(regionsProvider).isNotEmpty) {
         way = await _latest(
           (stop) async => Way(
@@ -166,16 +169,16 @@ class _RecordPageState extends ConsumerState<RecordPage> with OnMap {
           ),
         );
       } else {
-        way = (await _latest(
-          (stop) => ref.read(wayFinderProvider).find(WayAsk(stops: [line.first, line.last], by: n.by, most: 1), stop),
-        )).first;
+        way = (await _latest((stop) => finder.find(WayAsk(stops: [line.first, line.last], by: n.by, most: 1), stop)))
+            .first;
       }
       if (mounted)
         context.push(
           '/guide',
           extra: Going(way: way, to: to),
         );
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) showYfToast(context, e.say);
     }
     if (mounted) setState(() => _busy = false);

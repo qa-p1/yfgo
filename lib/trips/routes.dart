@@ -16,7 +16,7 @@ import 'trips_page.dart';
 final tripsPart = PartOfApp(
   routes: [
     yfRoute('/trips', (context, s) => const TripsPage()),
-    yfRoute('/trips/new', (context, s) => NewTripPage(id: s.extra as String?)),
+    yfRoute('/trips/new', (context, s) => NewTripPage(id: s.given<String>())),
     yfRoute('/trips/stop', (context, s) => s.extra is String ? StopPage(id: s.extra! as String) : const TripsPage()),
     yfRoute('/trips/fill', (context, s) {
       final x = s.extra;

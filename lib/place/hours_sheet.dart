@@ -8,6 +8,7 @@ import '../core/bridge/api/search.dart';
 import '../core/clock.dart';
 import '../core/entries.dart';
 import '../core/hours.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/amounts.dart';
@@ -128,7 +129,7 @@ void showHours(BuildContext context, Spot s) {
                 label: w('They are wrong'),
                 icon: Ph.pencilSimple,
                 onTap: () {
-                  Navigator.of(context).pop();
+                  leave(context);
                   context.push('/fix/place', extra: s);
                 },
               ),

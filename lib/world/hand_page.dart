@@ -10,12 +10,13 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/net/lan.dart';
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
-import '../map/ui/qr.dart';
 import '../core/words/words.dart';
 import '../map/ui/place_row.dart';
+import '../map/ui/qr.dart';
 import 'download.dart';
 import 'hand.dart';
 import 'regions.dart';
@@ -200,7 +201,10 @@ class _TakePageState extends ConsumerState<TakePage> {
   }
 
   Future<void> _file() async {
-    final r = await FilePicker.pickFiles(type: FileType.any), path = r.firstOrNull?.path;
+    final path = await fromDevice(
+      context,
+      () async => (await FilePicker.pickFiles(type: FileType.any)).firstOrNull?.path,
+    );
     if (path == null || !mounted) return;
     setState(() {
       _busy = true;

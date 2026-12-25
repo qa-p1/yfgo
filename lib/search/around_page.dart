@@ -213,7 +213,10 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
     try {
       // Where nothing is saved, the places around come from the world files.
       final index = await ref.read(areaOnlineProvider).index(at) ?? (await ref.read(engineProvider.future)).index;
+      if (!mounted) return;
       final now = ref.read(weatherProvider(weatherAt(at))).value?.now;
+      final usual = ref.read(setting(learnSetting)) ? ref.read(recentsProvider) : const <Recent>[];
+      final amounts = ref.read(amountsProvider);
       final l = index == null
           ? const <AroundPart>[]
           : await aroundParts(
@@ -222,8 +225,8 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
               _when,
               rain: now?.wet ?? false,
               hot: (now?.feels ?? 0) > 37,
-              usual: ref.read(setting(learnSetting)) ? ref.read(recentsProvider) : const [],
-              amounts: ref.read(amountsProvider),
+              usual: usual,
+              amounts: amounts,
             );
       if (!mounted || turn != _turn) return;
       setState(() {

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' hide Table;
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/db/db.dart' show Table, dbProvider;
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -84,7 +85,7 @@ class NewReminderPage extends ConsumerStatefulWidget {
   ConsumerState<NewReminderPage> createState() => _NewReminderPageState();
 }
 
-class _NewReminderPageState extends ConsumerState<NewReminderPage> {
+class _NewReminderPageState extends ConsumerState<NewReminderPage> with Once {
   final _words = TextEditingController();
   late Spot? _spot = widget.spot;
   String _kind = 'pharmacy';
@@ -109,8 +110,8 @@ class _NewReminderPageState extends ConsumerState<NewReminderPage> {
     super.dispose();
   }
 
-  Future<void> _keep() async {
-    final nav = Navigator.of(context), s = _spot, me = ref.read(meProvider.notifier);
+  Future<void> _keep() => once(() async {
+    final out = leaver(context), s = _spot, me = ref.read(meProvider.notifier);
     await ref.read(dbProvider).put(Table.alerts, {
       'is': 'remind',
       'words': _words.text.trim().isEmpty ? w('You wanted to stop here') : _words.text.trim(),
@@ -120,18 +121,19 @@ class _NewReminderPageState extends ConsumerState<NewReminderPage> {
       'on': true,
     }, id: widget.id);
     await Tell.ask();
+    if (!mounted) return;
     if (ref.read(meProvider).no != NoHere.none) await me.ask();
-    nav.pop();
-  }
+    out();
+  });
 
-  Future<void> _remove() async {
-    final nav = Navigator.of(context), data = ref.read(dbProvider), page = nav.context;
+  Future<void> _remove() => once(() async {
+    final data = ref.read(dbProvider), out = leaver(context), page = Navigator.of(context).context;
     await data.remove(Table.alerts, widget.id!);
-    nav.pop();
+    out();
     if (page.mounted) {
       showYfToast(page, w('Removed.'), action: w('Undo'), onAction: () => data.undo());
     }
-  }
+  });
 
   @override
   Widget build(BuildContext context) {

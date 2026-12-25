@@ -5,7 +5,6 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/hours.dart';
@@ -17,13 +16,15 @@ import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
 import '../core/hours.dart';
+import '../core/leave.dart';
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/speak.dart';
 import '../core/spot.dart';
 import '../core/ui/chip.dart';
+import '../core/ui/fact_pill.dart';
 import '../core/ui/net_picture.dart';
 import '../core/weather.dart';
-import '../core/ui/fact_pill.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
 import '../map/kinds.dart';
@@ -401,7 +402,7 @@ class _PhotosPageState extends ConsumerState<PhotosPage> {
               padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
               child: Row(
                 children: [
-                  YfIconButton(icon: Ph.x, label: w('Close'), onTap: () => Navigator.of(context).maybePop()),
+                  YfIconButton(icon: Ph.x, label: w('Close'), onTap: () => leave(context)),
                   Expanded(
                     child: Text(
                       widget.spot.title,
@@ -422,7 +423,7 @@ class _PhotosPageState extends ConsumerState<PhotosPage> {
                               if (o != now!.file) o,
                           ],
                         });
-                        if (context.mounted && all.length < 2) Navigator.of(context).pop();
+                        if (context.mounted && all.length < 2) leave(context);
                       },
                     )
                   else
@@ -452,7 +453,7 @@ class _PhotosPageState extends ConsumerState<PhotosPage> {
                       : YfIconButton(
                           icon: Ph.arrowSquareOut,
                           label: w('Open its page'),
-                          onTap: () => launchUrl(Uri.parse(f.page), mode: LaunchMode.externalApplication).ignore(),
+                          onTap: () => openOut(context, f.page),
                         ),
                 ),
               )
@@ -606,7 +607,7 @@ class _WriteReviewState extends ConsumerState<WriteReview> {
           .write(widget.spot, stars: _stars == 0 ? null : _stars, text: _text.text, name: _name.text);
       if (!mounted) return;
       ref.invalidate(reviewsProvider(widget.spot));
-      Navigator.of(context).pop();
+      leave(context);
       showYfToast(context, w('Sent. Everybody can read it now.'));
     } on Object catch (e) {
       if (mounted) {

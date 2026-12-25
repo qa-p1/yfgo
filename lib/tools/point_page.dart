@@ -40,7 +40,7 @@ class _PointPageState extends ConsumerState<PointPage> {
     super.initState();
     _me.need(this, Need.move);
     final me = ref.read(meProvider);
-    _way = me.compass >= 0 ? me.compass : map.cam.value?.bearing ?? 0;
+    _way = (me.compass >= 0 ? me.compass : map.cam.value?.bearing ?? 0) % 360;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (me.at != null) map.fly(me.at!, zoom: 16.4);

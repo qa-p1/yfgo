@@ -9,14 +9,15 @@ pub type PlaceId = u64;
 
 /// Bits of [`Place::flags`] beside those in `assets/kinds.json`.
 pub mod flag {
-    /// Shown only when somebody types its name.
+    /// Nobody is sure that it is there: on the map only from close by, last in lists of its kind, and found by its name.
     pub const WEAK: u32 = 1 << 28;
-    /// The phone, website or address is from Overture and not from OpenStreetMap.
+    /// The hours, phone, website or address is from another list and not from OpenStreetMap.
+    pub const HOURS_OTHER: u32 = 1 << 27;
     pub const PHONE_OVERTURE: u32 = 1 << 29;
     pub const WEB_OVERTURE: u32 = 1 << 30;
     pub const ADDRESS_OVERTURE: u32 = 1 << 31;
     /// Those that a person can filter by.
-    pub const ALL: u32 = (1 << 28) - 1;
+    pub const ALL: u32 = (1 << 27) - 1;
 }
 
 /// The number of a thing in OpenStreetMap as a [`PlaceId`].

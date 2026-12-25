@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/hours.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
@@ -44,7 +44,7 @@ class _DaySheetState extends ConsumerState<DaySheet> {
 
   void _keep() {
     ref.read(trips).setDay(widget.trip, widget.day, title: _name.text.trim(), begin: _begin).ignore();
-    Navigator.of(context).pop();
+    leave(context);
   }
 
   @override
@@ -124,7 +124,7 @@ class _StopPageState extends ConsumerState<StopPage> with OnMap {
             onTap: () {
               all.removeStop(s).ignore();
               showYfToast(context, w('Taken out.'), action: w('Undo'), onAction: () => all.bring(s));
-              context.pop();
+              leave(context);
             },
           ),
         ],
@@ -244,7 +244,7 @@ class _StopPageState extends ConsumerState<StopPage> with OnMap {
             under: t.title(d).isEmpty ? null : PlainRow.underText(context, t.title(d)),
             onTap: () {
               ref.read(trips).setStop(s, {'day': d, 'at': 1e6}).ignore();
-              Navigator.of(context).pop();
+              leave(context);
             },
           ),
       ],

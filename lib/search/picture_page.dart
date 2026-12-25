@@ -5,9 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
-import '../core/picture_words.dart';
 import '../core/errors.dart';
 import '../core/location.dart';
+import '../core/picture_words.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
@@ -104,6 +104,7 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
     setState(() => _busy = true);
     try {
       final index = (await ref.read(engineProvider.future)).index;
+      if (!mounted) return;
       final near = ref.read(meProvider).at ?? hands.middle;
       final f = index == null
           ? const FoundInText([])

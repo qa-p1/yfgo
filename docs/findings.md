@@ -24,7 +24,20 @@ What was tried, what answered and what did not. Tested on 24 December 2026. Add 
 - Many are weak. With a confidence above 0.7, and joined with OpenStreetMap by name and distance, 12,159 new ones were left and
   2,602 were the same as one that was there. The rest are kept in the pack too. The map shows them from close by, those with a phone or a
   website first, and a list of a kind has them after the sure ones (`on_map` in the core, `world/shops.dart`).
-- Foursquare's open places are not in their public bucket any more. They are not needed.
+- Foursquare's open places are not in their public bucket any more, but an open copy is:
+  `https://data.source.coop/fused/fsq-os-places/2025-02-06/places/`, 81 parquet files, no key, ranges work. In India it has 1,262,001
+  places that are not closed, 635,124 with a phone. Overture took over 228,039 of India from Foursquare. Many are old: only those
+  somebody looked at since 2020 stand by themselves, and as not sure. Older ones only complete a place that another list has.
+- All the Places, run of 12 December 2026: 46,680,939 lines in a zip of 3.6 GB. Each of its 6,132 files can be read by itself with
+  ranges. In India 95,678 places of 100 companies, 38,406 with opening hours. Overture has most of these places without the hours.
+- What the lists give for Delhi and around it (77.0 to 77.35 east, 28.45 to 28.75 north), counted with
+  `cargo run --release --example lists` in `rust/world`: Overture alone 247,912 places, with All the Places 249,579 and 2,112 with
+  hours, with Foursquare 263,340. 100,818 of them are sure and of a kind that the map shows.
+- Overture changed the names of its kinds in 2026 (`doctors_office`, `lodging`, `government_office`). Of 94.3 million places with a
+  confidence of 0.25 or more, 13.8 million had a name that `kinds.json` did not know, 2.7 million of them no name at all.
+- How sure Overture is says something. The share that a second list has too, in India, by confidence of the places of Meta: 0.5 percent
+  at 0.5, 1.1 at 0.6, 1.5 at 0.7, 6.9 at 0.9. So the limit for a sure place is 0.6.
+- Google and Apple allow nobody to keep or show their places outside their own maps. They are not a source.
 - QRank, `https://qrank.toolforge.org/download/qrank.csv.gz`, 77 MB, says how often each Wikidata item is read. It is the best open
   sign for how known a place is.
 

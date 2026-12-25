@@ -4,6 +4,7 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/clock.dart';
 import '../core/garage.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/ui/number_row.dart';
@@ -27,7 +28,7 @@ class _FillPageState extends ConsumerState<FillPage> {
   Future<void> _keep(MyVehicle v, List<Fill> before) async {
     setState(() => _busy = true);
     await addFill(ref, v, Fill(when: Clock.unix, km: _km, units: _units, money: _money, full: _full), before);
-    if (mounted) Navigator.of(context).maybePop();
+    if (mounted) leave(context);
   }
 
   @override

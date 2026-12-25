@@ -162,7 +162,8 @@ VoidCallback giveFrom(
         204 || 400 || 403 || 404 => const NoPiece(),
         _ => const LaterPiece(),
       };
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e is! OnlyOffline && !e.stopped) Log.say('layer', '$kind ${e.code}');
       return const LaterPiece();
     }

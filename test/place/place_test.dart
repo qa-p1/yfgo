@@ -13,12 +13,12 @@ import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/core/yours.dart';
 import 'package:yfgo/map/hands.dart';
+import 'package:yfgo/map/ui/qr.dart';
 import 'package:yfgo/map/yf_map.dart';
-import 'package:yfgo/place/mine.dart';
 import 'package:yfgo/place/best_time.dart';
 import 'package:yfgo/place/facts.dart';
+import 'package:yfgo/place/mine.dart';
 import 'package:yfgo/place/reviews.dart';
-import 'package:yfgo/map/ui/qr.dart';
 import 'package:yfgo/place/share_page.dart';
 import 'package:yfgo/place/street.dart';
 import 'package:yfgo/place/wiki.dart';
@@ -175,7 +175,7 @@ void main() {
     expect(((box.read(mapProvider).drawn['pins']! as Map)['features'] as List).length, greaterThanOrEqualTo(1));
     await t.tap(find.text('+91 11 2336 5358'));
     await settle(t);
-    expect(find.text('Overture Maps'), findsOneWidget);
+    expect(find.text('Open lists of places'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 

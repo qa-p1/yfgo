@@ -32,7 +32,8 @@ final mapPiecesProvider = Provider<void>((ref) {
     if (far == null) return const NoPiece();
     try {
       return await read(await far.piece(z, x, y, cancelled));
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (!e.stopped) Log.say('pieces', e.code);
       return const LaterPiece();
     }

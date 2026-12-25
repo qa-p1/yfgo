@@ -74,6 +74,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
       // A town without a metro has a map of its trains.
       if (lines.isEmpty) lines = await t.network(classes: const [YfClass.train]);
     }
+    if (!mounted) return;
     final all = <String, Station>{
       for (final l in lines)
         for (final s in l.stops) s.name: Station(s.name, (s.lon, s.lat), id: s.id),
@@ -170,6 +171,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
     final a = _a!, b = _b!, f = ref.read(rideFinderProvider);
     try {
       final l = await _latest((stop) => f.find(f.ask(a.at, b.at), stop));
+      if (!mounted) return;
       final t = await ref.read(timesProvider.future);
       final d = a.id.isEmpty || t == null ? null : await t.firstLast(stop: a.id, when: Clock.unix);
       if (!mounted) return;
@@ -182,7 +184,8 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
                 d.map((x) => x.last.toInt()).reduce((x, y) => x > y ? x : y),
               );
       });
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);
     }
   }

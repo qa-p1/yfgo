@@ -96,7 +96,8 @@ class _WalkGuidePageState extends ConsumerState<WalkGuidePage> with OnMap {
         _tales = [for (final i in order.skip(1)) all[i - 1]];
       });
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);
     }
   }

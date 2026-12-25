@@ -25,9 +25,9 @@ import '../world/ride_view.dart';
 import '../world/rides.dart';
 import '../world/ways.dart';
 import 'advice.dart';
+import 'charge_card.dart';
 import 'directions.dart';
 import 'fare_page.dart';
-import 'charge_card.dart';
 import 'heights_card.dart';
 import 'steps_card.dart';
 import 'trip.dart';
@@ -145,6 +145,7 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
     final going = _trip.going();
     if (going == null) return;
     // From another place than here there is nothing to follow. The way is only looked at.
+    if (!mounted) return;
     final me = ref.read(meProvider);
     if (me.no != NoHere.none) await ref.read(meProvider.notifier).ask();
     if (!mounted) return;

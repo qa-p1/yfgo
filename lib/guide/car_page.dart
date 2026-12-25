@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/guide.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/sheet/covered.dart';
 import '../core/ui/colours.dart';
@@ -49,12 +50,13 @@ class _CarPageState extends ConsumerState<CarPage> with OnMap, GuideMap {
   }
 
   Future<void> _addStop(GuideView v) async {
+    final guide = ref.read(guideProvider.notifier);
     final (at, i) = v.way.at(v.now?.gone ?? 0);
     final s = await Search.along(
       context,
       AlongAsk(line: [at, ...v.way.line.skip(i)], to: v.going.to.at, by: v.way.about.by, pick: true),
     );
-    if (s != null) await ref.read(guideProvider.notifier).goBy(s);
+    if (s != null) await guide.goBy(s);
   }
 
   @override
@@ -91,7 +93,7 @@ class _CarPageState extends ConsumerState<CarPage> with OnMap, GuideMap {
                       style: YfType.display.copyWith(color: p.ink),
                       textAlign: TextAlign.center,
                     ),
-                    _Big(icon: Ph.x, label: w('Close'), onTap: () => Navigator.of(context).maybePop()),
+                    _Big(icon: Ph.x, label: w('Close'), onTap: () => leave(context)),
                   ],
                 ),
               ),
@@ -101,7 +103,7 @@ class _CarPageState extends ConsumerState<CarPage> with OnMap, GuideMap {
           final n = v.now, m = ref.watch(amountsProvider);
           final quiet = ref.watch(setting(speakerSetting)) == 'silent';
           final buttons = [
-            _Big(icon: Ph.x, label: w('Close'), onTap: () => Navigator.of(context).maybePop()),
+            _Big(icon: Ph.x, label: w('Close'), onTap: () => leave(context)),
             _Big(
               icon: quiet ? Ph.speakerSlash : Ph.speakerHigh,
               label: quiet ? w('Speak') : w('Quiet'),

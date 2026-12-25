@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/search.dart';
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
@@ -50,7 +50,7 @@ class _FillPageState extends ConsumerState<FillPage> {
       _busy = true;
       _nothing = null;
     });
-    final s = ref.read(settingsProvider.notifier), all = ref.read(trips), router = GoRouter.of(context);
+    final s = ref.read(settingsProvider.notifier), all = ref.read(trips), out = leaver(context);
     final midnight = t.midnight(widget.day), end = midnight + s.get(_back) * 60;
     try {
       final index = (await ref.read(engineProvider.future)).index;
@@ -87,6 +87,7 @@ class _FillPageState extends ConsumerState<FillPage> {
               const [],
         );
       }
+      if (!mounted) return;
       final maybe = [
         for (final n in near)
           if (worthGoing(n.place.name, n.place.kind, known: n.place.known, mapped: n.place.id >= 0))
@@ -115,7 +116,7 @@ class _FillPageState extends ConsumerState<FillPage> {
       for (final f in day) {
         await all.add(t.id, widget.day, f.spot, stay: f.stay);
       }
-      router.pop();
+      out();
     } on Object catch (e) {
       if (mounted) {
         setState(() {

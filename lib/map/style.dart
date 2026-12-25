@@ -4,8 +4,8 @@ import 'package:flutter/painting.dart';
 
 import '../core/words/words.dart';
 import 'kinds.dart';
-import 'looks/kind_colours.dart';
 import 'looks/inks.dart';
+import 'looks/kind_colours.dart';
 import 'looks/look.dart';
 
 /// Which names the map shows.

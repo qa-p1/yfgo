@@ -11,6 +11,7 @@ import '../core/db/db.dart' show Db;
 import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/leave.dart';
 import '../core/lists.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
@@ -33,7 +34,13 @@ class _MineCardState extends ConsumerState<MineCard> {
   /// back into the field.
   String? _seen;
   final _wrote = <String>[];
-  late final YourPlaces _yours = ref.read(yourPlaces);
+  late final YourPlaces _yours;
+
+  @override
+  void initState() {
+    super.initState();
+    _yours = ref.read(yourPlaces);
+  }
 
   @override
   void dispose() {
@@ -52,14 +59,16 @@ class _MineCardState extends ConsumerState<MineCard> {
   }
 
   Future<void> _photo(ImageSource from) async {
+    final yours = _yours, spot = widget.spot;
+    final box = ProviderScope.containerOf(context, listen: false);
     try {
       final f = await ImagePicker().pickImage(source: from, maxWidth: 2400, imageQuality: 88);
       if (f == null) return;
       final end = f.name.contains('.') ? f.name.split('.').last.toLowerCase() : 'jpg';
       final name = '${Db.newId()}.${RegExp(r'^[a-z0-9]{2,5}$').hasMatch(end) ? end : 'jpg'}';
       await File(f.path).copy('${Folder.folder('photos').path}/$name');
-      final old = ref.read(yourPlaceProvider(widget.spot))?.photos ?? const <String>[];
-      await _yours.set(widget.spot, {
+      final old = box.read(yourPlaceProvider(spot))?.photos ?? const <String>[];
+      await yours.set(spot, {
         'photos': [...old, name],
       });
     } on Object catch (e) {
@@ -146,7 +155,7 @@ Future<void> nameIt(BuildContext context, WidgetRef ref, Spot s) async {
     builder: (context) {
       void keep(String v) {
         yours.set(s, {'own': v.trim()}).ignore();
-        Navigator.of(context).pop();
+        leave(context);
       }
 
       return Column(
@@ -171,7 +180,7 @@ Future<void> nameIt(BuildContext context, WidgetRef ref, Spot s) async {
               icon: icon,
               onTap: () {
                 yours.role(s, role).ignore();
-                Navigator.of(context).pop();
+                leave(context);
               },
             ),
           if ((old?.own ?? '').isNotEmpty) YfQuietButton(label: w('Use its own name again'), onTap: () => keep('')),

@@ -395,12 +395,13 @@ fn a_whole_month() {
         &web("20261224.pmtiles"),
         &web("planet.osm.pbf"),
         sources.to_str(),
+        (Some("four"), Some("shops.zip")),
         part,
     )
     .unwrap();
     assert_eq!(p["map"]["parts"], 5);
     // A job that is started again gets the same plan, whatever is newest by then.
-    assert_eq!(plan(&to, "https://elsewhere", "x", None, 5).unwrap(), p);
+    assert_eq!(plan(&to, "https://elsewhere", "x", None, (None, None), 5).unwrap(), p);
     assert!(list::list(&to, &p, "2026-12-24").is_err());
 
     // The map: its parts joined are the same bytes, and the checksums are those of the pieces.

@@ -4,13 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
-import '../core/errors.dart';
 import '../core/location.dart';
+import '../core/open.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -186,16 +185,16 @@ class _FarePageState extends ConsumerState<FarePage> with OnMap {
     final last = _last;
     _last = at;
     if (last != null) _ridden += metresBetween(last, at);
+    final finder = ref.read(wayFinderProvider);
     if (Clock.unix - _asked < 12) return;
     _asked = Clock.unix;
     try {
       final l = await _latest(
-        (stop) =>
-            ref.read(wayFinderProvider).find(WayAsk(stops: [at, widget.way.line.last], by: YfBy.car, most: 1), stop),
+        (stop) => finder.find(WayAsk(stops: [at, widget.way.line.last], by: YfBy.car, most: 1), stop),
       );
       if (!mounted) return;
       setState(() => _more = (_ridden + l.first.metres - widget.way.metres).clamp(0, double.infinity));
-    } on AppFailure {
+    } on Object {
       // The next position asks again.
     }
   }
@@ -284,7 +283,7 @@ class _FarePageState extends ConsumerState<FarePage> with OnMap {
             label: w('Where this is from'),
             icon: Ph.link,
             onPage: true,
-            onTap: () => launchUrl(Uri.parse(city.source), mode: LaunchMode.externalApplication),
+            onTap: () => openOut(context, city.source),
           ),
         ],
       ],

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -77,7 +78,7 @@ class _RidePageState extends ConsumerState<RidePage> with OnMap {
 
   Future<void> _stop() async {
     await ref.read(ridingProvider.notifier).stop();
-    if (mounted) Navigator.of(context).maybePop();
+    if (mounted) leave(context);
   }
 
   @override

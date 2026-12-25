@@ -62,11 +62,13 @@ class _WhenPageState extends ConsumerState<WhenPage> {
   static const _days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
   Future<void> _remind(int door, String to) async {
+    // Kept also when somebody leaves the page while the system asks.
+    final box = ProviderScope.containerOf(context, listen: false);
     if (!await Tell.ask()) {
       if (mounted) showYfToast(context, w('The settings of this device keep notices from yfgo.'));
       return;
     }
-    final shoes = ref.read(settingsProvider.notifier).get(shoesSetting), m = ref.read(amountsProvider);
+    final shoes = box.read(settingsProvider.notifier).get(shoesSetting), m = box.read(amountsProvider);
     await Tell.at(
       TellId.leave,
       door - shoes * 60,
@@ -74,7 +76,7 @@ class _WhenPageState extends ConsumerState<WhenPage> {
       w('To {place}, at {time}', {'place': to, 'time': m.hour(door)}),
       route: '/',
     );
-    ref.read(settingsProvider.notifier).put(reminderSetting, {'at': door, 'to': to});
+    box.read(settingsProvider.notifier).put(reminderSetting, {'at': door, 'to': to});
     if (mounted) showYfToast(context, w('I tell you at {time}.', {'time': m.hour(door - shoes * 60)}));
   }
 

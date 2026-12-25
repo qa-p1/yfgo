@@ -8,6 +8,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/search.dart';
 import '../core/entries.dart';
 import '../core/hours.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -136,7 +137,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
 
   void _take(Spot s) {
     _focus.unfocus();
-    if (_picks) return Navigator.of(context).pop(s);
+    if (_picks) return leave(context, s);
     ref.read(recents).add(spot: s);
     Place.open(context, s);
   }
@@ -180,7 +181,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
                   child: YfIconButton(
                     icon: Directionality.of(context) == TextDirection.rtl ? Ph.arrowRight : Ph.arrowLeft,
                     label: w('Back'),
-                    onTap: () => Navigator.of(context).maybePop(),
+                    onTap: () => leave(context),
                   ),
                 ),
               ],
@@ -232,12 +233,9 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
         label: r.pinned ? w('Unpin') : w('Pin'),
         onTap: () => ref.read(recents).pin(r, !r.pinned),
       );
-      void hold() => showYfToast(
-        context,
-        w('Remove it from the list?'),
-        action: w('Remove'),
-        onAction: () => ref.read(recents).forget(r),
-      );
+      final all = ref.read(recents);
+      void hold() =>
+          showYfToast(context, w('Remove it from the list?'), action: w('Remove'), onAction: () => all.forget(r));
       return r.spot == null
           ? PlainRow(
               lead: const YfBadge(Ph.magnifyingGlass),
@@ -312,40 +310,44 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
     ];
   }
 
-  void _forgetAll() => showYfSheet<void>(
-    context,
-    builder: (context) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      spacing: 14,
-      children: [
-        Text(w('Forget all searches?'), style: YfType.heading.copyWith(color: context.yf.ink)),
-        PlainRow.underText(context, w('What you pinned stays. The rest is gone from this device at once.')),
-        Consumer(
-          builder: (context, ref, _) => YfSwitchRow(
-            icon: Ph.clockCounterClockwise,
-            title: w('Remember searches'),
-            detail: w('Only on this device'),
-            value: ref.watch(setting(keepSearches)),
-            onChanged: (v) => ref.read(settingsProvider.notifier).put(keepSearches, v),
+  void _forgetAll() {
+    final all = ref.read(recents);
+    showYfSheet<void>(
+      context,
+      builder: (context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: 14,
+        children: [
+          Text(w('Forget all searches?'), style: YfType.heading.copyWith(color: context.yf.ink)),
+          PlainRow.underText(context, w('What you pinned stays. The rest is gone from this device at once.')),
+          Consumer(
+            builder: (context, ref, _) => YfSwitchRow(
+              icon: Ph.clockCounterClockwise,
+              title: w('Remember searches'),
+              detail: w('Only on this device'),
+              value: ref.watch(setting(keepSearches)),
+              onChanged: (v) => ref.read(settingsProvider.notifier).put(keepSearches, v),
+            ),
           ),
-        ),
-        YfQuietButton(
-          label: w('Forget all'),
-          danger: true,
-          onTap: () {
-            ref.read(recents).forgetAll();
-            Navigator.of(context).pop();
-          },
-        ),
-      ],
-    ),
-  );
+          YfQuietButton(
+            label: w('Forget all'),
+            danger: true,
+            onTap: () {
+              all.forgetAll();
+              leave(context);
+            },
+          ),
+        ],
+      ),
+    );
+  }
 
   Future<void> _whereIAm() async {
     var me = ref.read(meProvider);
     if (me.at == null) {
       await ref.read(meProvider.notifier).ask();
+      if (!mounted) return;
       me = ref.read(meProvider);
     }
     if (!mounted) return;

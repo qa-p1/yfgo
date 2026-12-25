@@ -24,8 +24,8 @@ final transitPart = PartOfApp(
         _ => const RidePage(),
       };
     }),
-    yfRoute('/wake', (context, state) => WakePage(to: state.extra as Spot?)),
-    yfRoute('/departures', (context, state) => DeparturesPage(around: state.extra as Spot?)),
+    yfRoute('/wake', (context, state) => WakePage(to: state.given<Spot>())),
+    yfRoute('/departures', (context, state) => DeparturesPage(around: state.given<Spot>())),
     yfRoute('/metro', (context, state) => const MetroPage()),
     yfRoute('/tickets', (context, state) => const TicketsPage()),
     yfRoute('/tickets/add', (context, state) {

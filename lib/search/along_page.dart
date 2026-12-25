@@ -4,6 +4,7 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/search.dart';
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -93,7 +94,8 @@ class _AlongPageState extends ConsumerState<AlongPage> with OnMap {
       if (onTop && l.isNotEmpty) {
         await hands.fit([widget.ask.line.first, for (final h in l.take(6)) (h.place.lon, h.place.lat)]);
       }
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);
     }
   }
@@ -150,9 +152,7 @@ class _AlongPageState extends ConsumerState<AlongPage> with OnMap {
                   h.adds < 45 ? w('On the way') : '+${a.time(h.adds)}',
                   style: YfType.strong.copyWith(color: context.yf.ink, fontSize: 14),
                 ),
-                onTap: () => widget.ask.pick
-                    ? Navigator.of(context).pop(Spot.of(h.place))
-                    : Place.open(context, Spot.of(h.place)),
+                onTap: () => widget.ask.pick ? leave(context, Spot.of(h.place)) : Place.open(context, Spot.of(h.place)),
               ),
           ]),
         if (l != null && l.isNotEmpty)

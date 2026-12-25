@@ -38,7 +38,8 @@ class Traffic {
           );
       if (a.status == 403 || a.status == 401) throw const AppFailure('key', '');
       return a.status == 200 ? readDelay(a.json) : null;
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       Log.say('traffic', e.code);
       return null;
     }

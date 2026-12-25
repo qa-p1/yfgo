@@ -93,3 +93,9 @@ What could not be tried without a device, as exact steps. Each entry: the task, 
 - Pull the sheet up and down for half a minute over a dense city: it stays at the rate of the screen, and the map does not jump.
 - Open a place: the turn around it is smooth. Touch the map: it stops at once.
 - Go through the five places of the bottom bar quickly.
+
+## Impatient fingers
+
+- Tap "Keep it", "Remove" and "Back" twice, as quickly as you can, on a trip, a list, a reminder and a car. One thing is kept, one page
+  closes, and the app never stands without a page.
+- Switch on "Air now", and go from a street out to the whole world and back: one smooth colour, no spots and no circles.

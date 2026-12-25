@@ -21,7 +21,7 @@ final vehiclePart = PartOfApp(
   start: watchCountry,
   routes: [
     yfRoute('/garage', (context, state) => const GaragePage()),
-    yfRoute('/garage/edit', (context, state) => EditPage(id: state.extra as String?)),
+    yfRoute('/garage/edit', (context, state) => EditPage(id: state.given<String>())),
     yfRoute(
       '/garage/fill',
       (context, state) => state.extra is String ? FillPage(id: state.extra! as String) : const GaragePage(),
@@ -36,7 +36,7 @@ final vehiclePart = PartOfApp(
       final x = state.extra;
       return x is (WayAsk, Spot) ? ChargePage(ask: x.$1, to: x.$2) : const ChargersPage();
     }),
-    yfRoute('/fuel', (context, state) => FuelPage(line: state.extra as List<Point>?)),
+    yfRoute('/fuel', (context, state) => FuelPage(line: state.given<List<Point>>())),
     yfRoute('/keys', (context, state) => const KeysPage()),
   ],
   entries: const [

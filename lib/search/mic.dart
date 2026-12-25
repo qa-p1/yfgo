@@ -12,6 +12,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/errors.dart';
+import '../core/leave.dart';
 import '../core/log.dart';
 import '../core/models.dart';
 import '../core/net/client.dart';
@@ -242,7 +243,7 @@ class _ListeningState extends ConsumerState<_Listening> {
 
   @override
   void dispose() {
-    _load?.cancel();
+    _load?.cancel().ignore();
     _ear?.cancel();
     super.dispose();
   }
@@ -263,7 +264,7 @@ class _ListeningState extends ConsumerState<_Listening> {
           _why = AppFailure('silent', w('Nothing was heard.'));
         });
       }
-      Navigator.of(context).pop(said.trim());
+      leave(context, said.trim());
     } on Object catch (e) {
       Log.warn('mic', e);
       if (!mounted) return;
@@ -378,7 +379,7 @@ class _ListeningState extends ConsumerState<_Listening> {
                       _ear = null;
                       _begin();
                     }, strong: true),
-                  button(_at == _At.model ? w('Type instead') : w('Cancel'), () => Navigator.of(context).pop()),
+                  button(_at == _At.model ? w('Type instead') : w('Cancel'), () => leave(context)),
                 ],
               ),
             ),

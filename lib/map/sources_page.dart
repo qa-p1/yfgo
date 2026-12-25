@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/net/sources.dart';
+import '../core/open.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/words/words.dart';
@@ -22,7 +22,7 @@ class SourcesPage extends StatelessWidget {
         if (s.licence.isNotEmpty) s.licence,
         if (s.credit.isNotEmpty && s.credit != s.name) s.credit,
       ].join('\n'),
-      onTap: s.link.isEmpty ? null : () => launchUrl(Uri.parse(s.link), mode: LaunchMode.externalApplication).ignore(),
+      onTap: s.link.isEmpty ? null : () => openOut(context, s.link),
     );
     return MapPage(
       rest: SheetRest.full,

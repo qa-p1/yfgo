@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../leave.dart';
 import '../words/words.dart';
 import 'covered.dart';
 import 'map_sheet.dart';
@@ -271,7 +272,7 @@ class PageTop extends StatelessWidget {
             child: YfIconButton(
               icon: Directionality.of(context) == TextDirection.rtl ? Ph.arrowRight : Ph.arrowLeft,
               label: w('Back'),
-              onTap: onBack ?? () => Navigator.of(context).maybePop(),
+              onTap: onBack ?? () => leave(context),
             ),
           ),
         Expanded(

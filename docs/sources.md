@@ -10,6 +10,9 @@ Every request has the user agent `yfgo/<version> (+https://github.com/qa-p1/yfgo
 - **OpenStreetMap,** ODbL 1.0. Credit "© OpenStreetMap" on the map, always. Through **Protomaps** (planet map, credit in the
   sources page).
 - **Overture Maps, places,** CDLA Permissive 2.0. Credit in the sources page.
+- **Foursquare Open Source Places,** Apache 2.0, "© 2024 Foursquare Labs, Inc." in the sources page. Read from the open copy on
+  source.coop, the version of February 2025. Newer ones need an account on Hugging Face.
+- **All the Places,** CC0. What companies say on their own pages about their branches, with opening hours. A new zip file each week.
 - **BRouter** route files, from OpenStreetMap (ODbL), format MIT.
 - **QRank,** how often Wikidata items are read, public domain.
 - **Wikidata,** CC0. **Natural Earth,** public domain, for borders seen from far.

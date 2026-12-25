@@ -88,7 +88,8 @@ class _RoundPageState extends ConsumerState<RoundPage> with OnMap {
       if (!mounted || _way != way) return;
       setState(() => _see = l);
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (!mounted || e.stopped) return;
       setState(() {
         _failure = e;

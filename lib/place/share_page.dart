@@ -15,14 +15,14 @@ import '../core/folder.dart';
 import '../core/log.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
-import '../map/ui/qr.dart';
+import '../core/ui/colours.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
 import '../map/kinds.dart';
-import '../core/ui/colours.dart';
 import '../map/looks/kind_colours.dart';
 import '../map/on_map.dart';
 import '../map/ui/place_row.dart';
+import '../map/ui/qr.dart';
 
 /// The forms in which a place goes to somebody. Nobody needs yfgo to open one.
 abstract final class ShareForms {

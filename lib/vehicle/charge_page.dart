@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
@@ -7,6 +6,7 @@ import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
 import '../core/garage.dart';
+import '../core/leave.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -61,19 +61,21 @@ class _ChargePageState extends ConsumerState<ChargePage> with OnMap {
     });
     try {
       final roads = (await ref.read(engineProvider.future)).roads;
+      if (!mounted) return;
       if (roads == null || ref.read(regionsProvider).isEmpty) {
         throw AppFailure('no-streets', w('Save the regions on the way first. The stops are planned on their streets.'));
       }
+      final finder = ref.read(wayFinderProvider), known = ref.read(chargersProvider);
       _heat ??= await heatAt(ref, widget.ask.stops.first);
       if (_chargers.isEmpty) {
-        final direct = await _latest((stop) => ref.read(wayFinderProvider).find(widget.ask, stop));
+        final direct = await _latest((stop) => finder.find(widget.ask, stop));
         _chargers = [
-          for (final c in await ref.read(chargersProvider).along(direct.first.line))
+          for (final c in await known.along(direct.first.line))
             if (c.works != false && c.fits(v.plugs)) c,
         ];
       }
       if (_chargers.isEmpty) throw AppFailure('none', w('No charger for your plug is known on this way.'));
-      final trip = await ref.read(wayFinderProvider).trip(widget.ask);
+      final trip = await finder.trip(widget.ask);
       final plan = await _latest(
         (stop) => roads.charged(
           trip: trip,
@@ -94,7 +96,8 @@ class _ChargePageState extends ConsumerState<ChargePage> with OnMap {
         _way = Way(plan.way);
       });
       redraw();
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (!mounted || e.stopped) return;
       setState(
         () => _failure = e.code == 'nothing'
@@ -156,7 +159,7 @@ class _ChargePageState extends ConsumerState<ChargePage> with OnMap {
               label: w('Take this trip'),
               icon: Ph.check,
               trailing: w('there at {time}', {'time': m.hour(Clock.unix + plan.seconds.round())}),
-              onTap: () => context.pop(<Spot>[for (final x in plan.stops) _chargers[x.charger].spot]),
+              onTap: () => leave(context, <Spot>[for (final x in plan.stops) _chargers[x.charger].spot]),
             ),
       children: [
         if (_failure case final f?)

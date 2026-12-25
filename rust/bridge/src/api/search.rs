@@ -81,6 +81,7 @@ pub(crate) fn place(p: search::Place) -> YfPlace {
     let about = k.about(p.kind);
     let osm = p.is_osm();
     let from = [
+        (flag::HOURS_OTHER, "hours"),
         (flag::PHONE_OVERTURE, "phone"),
         (flag::WEB_OVERTURE, "website"),
         (flag::ADDRESS_OVERTURE, "address"),

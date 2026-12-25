@@ -1,11 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/codes.dart';
@@ -16,7 +14,9 @@ import '../core/bridge/api/sky.dart';
 import '../core/clock.dart';
 import '../core/entries.dart';
 import '../core/hours.dart';
+import '../core/leave.dart';
 import '../core/location.dart';
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
@@ -140,13 +140,14 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
     final open = place == null ? null : OpenHours.say(place.hours, place.lon, place.lat, a);
     final p = context.yf;
     void save() async {
-      await ref.read(yourPlaces).set(s, {'saved': !saved});
+      final yours = ref.read(yourPlaces);
+      await yours.set(s, {'saved': !saved});
       if (!context.mounted) return;
       showYfToast(
         context,
         saved ? w('Not saved any more.') : w('Saved.'),
         action: w('Undo'),
-        onAction: () => ref.read(yourPlaces).set(s, {'saved': saved}),
+        onAction: () => yours.set(s, {'saved': saved}),
       );
     }
 
@@ -162,7 +163,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
                 child: YfIconButton(
                   icon: Directionality.of(context) == TextDirection.rtl ? Ph.arrowRight : Ph.arrowLeft,
                   label: w('Back'),
-                  onTap: () => Navigator.of(context).maybePop(),
+                  onTap: () => leave(context),
                 ),
               ),
               const Spacer(),
@@ -307,13 +308,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
     final more = {for (final (k, v) in place?.more ?? const <(String, String)>[]) k: v};
     final menu = more['website:menu'] ?? more['menu'] ?? '';
     final book = more['website:booking'] ?? more['reservation:website'] ?? more['booking'] ?? '';
-    Future<void> open(String uri) async {
-      final u = Uri.tryParse(uri.contains(':') ? uri : 'https://$uri');
-      if (u == null || !await launchUrl(u, mode: LaunchMode.externalApplication)) {
-        await Clipboard.setData(ClipboardData(text: uri));
-        if (mounted) showYfToast(context, w('This device cannot open it. It is copied.'));
-      }
-    }
+    Future<void> open(String uri) => openOut(context, uri);
 
     final chips = [
       MapChip(

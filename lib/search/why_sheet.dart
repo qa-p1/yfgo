@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/search.dart';
+import '../core/leave.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
@@ -69,7 +70,7 @@ void showWhy(BuildContext context, WidgetRef ref, YfHit h, String typed) => show
           under: PlainRow.underText(context, w('Your last searches and opened places')),
           onTap: () {
             ref.read(recents).forgetAll();
-            Navigator.of(context).pop();
+            leave(context);
           },
         ),
       ],

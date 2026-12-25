@@ -31,6 +31,24 @@
   "inFiles": true
  },
  {
+  "name": "Foursquare Open Source Places",
+  "hosts": [],
+  "what": "More places, and phones of them",
+  "licence": "Apache 2.0, © 2024 Foursquare Labs, Inc.",
+  "link": "https://opensource.foursquare.com/os-places/",
+  "credit": "Foursquare",
+  "inFiles": true
+ },
+ {
+  "name": "All the Places",
+  "hosts": [],
+  "what": "Shops, banks and their hours, from the pages of the companies",
+  "licence": "CC0 1.0",
+  "link": "https://www.alltheplaces.xyz",
+  "credit": "All the Places",
+  "inFiles": true
+ },
+ {
   "name": "BRouter",
   "hosts": [
    "brouter.de"

@@ -4,7 +4,9 @@ use std::path::PathBuf;
 use yfgo_world::places::{Heap, Views};
 use yfgo_world::release::To;
 use yfgo_world::source::Far;
-use yfgo_world::{copy, date, fail, limits, list, now, overture, places, plan, planet, routes, small, Result};
+use yfgo_world::{
+    copy, date, fail, foursquare, limits, list, now, overture, places, plan, planet, routes, shops, small, Result,
+};
 
 const HELP: &str = "\
 yfgo-world makes the monthly world files.
@@ -18,7 +20,7 @@ yfgo-world makes the monthly world files.
   list                   world.json, when everything else is there
 
 All take --to owner/repo@tag, with a token in GITHUB_TOKEN, or --to FOLDER.
-Sources: --map --planet --overture --routes --qrank, each an address or a path. --size: bytes of a part. --threads.
+Sources: --map --planet --overture --foursquare --shops --routes --qrank, each an address or a path. --size: bytes of a part. --threads.
 --borders: assets/borders.zst";
 
 struct Args(HashMap<String, String>);
@@ -71,6 +73,10 @@ fn run() -> Result<()> {
             "https://osm-planet-us-west-2.s3.dualstack.us-west-2.amazonaws.com",
         ),
         a.0.get("overture").map(String::as_str),
+        (
+            a.0.get("foursquare").map(String::as_str),
+            a.0.get("shops").map(String::as_str),
+        ),
         a.number("size", 1_900_000_000)?,
     )?;
     let size = the_plan["part"].as_u64().ok_or_else(|| fail("the plan is broken"))?;
@@ -90,7 +96,9 @@ fn run() -> Result<()> {
         "routes" => routes::routes(a.get("routes", "https://brouter.de/brouter/segments4/"), size, &to)?,
         "places" => {
             let there = to.list()?;
-            if there.contains_key("places.list") && there.contains_key("world-small.yfs") {
+            // "--again yes" makes them anew, such as after a list was added.
+            let again = a.get("again", "") == "yes";
+            if !again && there.contains_key("places.list") && there.contains_key("world-small.yfs") {
                 println!("the places are there");
                 return Ok(());
             }
@@ -103,6 +111,8 @@ fn run() -> Result<()> {
             planet::read(&Far::open(&of(&the_plan["planet"])?)?, &work, threads, &heap)?;
             // Much of the time is waiting for the server, so more threads than cores.
             overture::read(&overture::files(&of(&the_plan["overture"])?)?, threads * 3, &heap)?;
+            shops::read(&of(&the_plan["shops"])?, threads * 3, &heap)?;
+            foursquare::read(&foursquare::files(&of(&the_plan["foursquare"])?)?, threads * 3, &heap)?;
             let out = work.join("out");
             let _ = std::fs::remove_dir_all(&out);
             let made = now();

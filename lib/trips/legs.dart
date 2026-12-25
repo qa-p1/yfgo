@@ -29,7 +29,8 @@ final legProvider = FutureProvider.family<Leg, LegAsk>((ref, k) async {
           .find(WayAsk(stops: [k.from, k.to], by: byOf(ref, t), most: 1, when: k.when), stop);
       final x = l.firstOrNull;
       return x == null ? null : Leg(t, x.seconds, x.metres, line: x.line);
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped) rethrow;
       return null;
     }
@@ -47,7 +48,8 @@ final legProvider = FutureProvider.family<Leg, LegAsk>((ref, k) async {
         r.parts.fold(0, (s, p) => s + p.metres),
         line: [for (final p in r.parts) ...p.line],
       );
-    } on AppFailure catch (e) {
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
       if (e.stopped) rethrow;
       return null;
     }

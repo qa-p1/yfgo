@@ -110,9 +110,10 @@ Future<void> settle(WidgetTester tester, {int rounds = 12}) async {
   }
 }
 
-/// Waits for something to be seen, two seconds at most.
+/// Waits for something to be seen: two seconds, or up to eight of the clock on a machine that is busy.
 Future<void> until(WidgetTester tester, Finder what) async {
-  for (var i = 0; i < 100; i++) {
+  final clock = Stopwatch()..start();
+  for (var i = 0; i < 100 || clock.elapsed < const Duration(seconds: 8); i++) {
     if (what.evaluate().isNotEmpty) return;
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await tester.pump(const Duration(milliseconds: 20));

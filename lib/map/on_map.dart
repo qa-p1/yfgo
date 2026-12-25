@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/spot.dart';
+import 'geo.dart';
 import 'hands.dart';
 import 'kinds.dart';
-import 'geo.dart';
 import 'style.dart' show hex;
 import 'yf_map.dart';
 

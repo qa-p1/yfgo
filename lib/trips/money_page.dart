@@ -6,6 +6,7 @@ import 'package:yf_kit/yf_kit.dart';
 import '../core/bridge/api/codes.dart';
 import '../core/clock.dart';
 import '../core/countries.dart';
+import '../core/leave.dart';
 import '../core/rates.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -146,8 +147,8 @@ class MoneyPage extends ConsumerWidget {
   }
 
   Future<void> _currency(BuildContext context, WidgetRef ref, Trip t, String now) async {
-    final x = await pickMoney(context, ref, now);
-    if (x != null) await ref.read(trips).set(t.id, {'money': x});
+    final all = ref.read(trips), x = await pickMoney(context, ref, now);
+    if (x != null) await all.set(t.id, {'money': x});
   }
 }
 
@@ -177,7 +178,7 @@ Future<String?> pickMoney(BuildContext context, WidgetRef ref, String now) => sh
             children: [
               for (final c in all)
                 YfPress(
-                  onTap: () => Navigator.of(context).pop(c),
+                  onTap: () => leave(context, c),
                   selected: c == now,
                   radius: YfRadii.chip,
                   color: c == now ? context.yf.accent : context.yf.raised,
@@ -261,7 +262,7 @@ class _PeopleState extends ConsumerState<_People> {
           label: w('Done'),
           onTap: () {
             _add();
-            Navigator.of(context).pop();
+            leave(context);
           },
         ),
       ],
@@ -277,13 +278,20 @@ class PayPage extends ConsumerStatefulWidget {
   ConsumerState<PayPage> createState() => _PayPageState();
 }
 
-class _PayPageState extends ConsumerState<PayPage> {
+class _PayPageState extends ConsumerState<PayPage> with Once {
   late final Pay? _old = ref.read(tripPays(widget.trip)).where((p) => p.id == widget.id).firstOrNull;
   late final _amount = TextEditingController(text: _old == null ? '' : writeNumber(_old.amount));
   late final _what = TextEditingController(text: _old?.what ?? '');
   late String? _code = _old?.code;
   late String _who = _old?.who ?? me;
   late Set<String> _for = {...?_old?.others};
+
+  @override
+  void initState() {
+    super.initState();
+    // Made now and not when they are first drawn: a page that closes before could not make them any more.
+    [_amount, _what];
+  }
 
   @override
   void dispose() {
@@ -327,7 +335,7 @@ class _PayPageState extends ConsumerState<PayPage> {
               label: w('Remove this payment'),
               onTap: () {
                 ref.read(trips).removeThing(widget.id).ignore();
-                context.pop();
+                leave(context);
               },
             ),
         ],
@@ -337,8 +345,8 @@ class _PayPageState extends ConsumerState<PayPage> {
         icon: Ph.check,
         onTap: amount == null || amount == 0
             ? null
-            : () async {
-                final router = GoRouter.of(context);
+            : () => once(() async {
+                final out = leaver(context);
                 await ref
                     .read(trips)
                     .thing(
@@ -355,8 +363,8 @@ class _PayPageState extends ConsumerState<PayPage> {
                       ).toJson(),
                       id: widget.id.isEmpty ? null : widget.id,
                     );
-                router.pop();
-              },
+                out();
+              }),
       ),
       children: [
         YfCard(

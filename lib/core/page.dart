@@ -13,6 +13,14 @@ GoRoute yfRoute(
   routes: routes,
 );
 
+/// What a page was given. After the system closed the app and brought it back, or from a link, there is nothing: then null.
+extension Given on GoRouterState {
+  T? given<T extends Object>() => switch (extra) {
+    final T x => x,
+    _ => null,
+  };
+}
+
 class MapRoutePage<T> extends Page<T> {
   const MapRoutePage({super.key, super.name, super.arguments, required this.child});
   final Widget child;

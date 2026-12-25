@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:flutter/widgets.dart' hide Table;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:yf_kit/yf_kit.dart';
 import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/core/spot.dart';

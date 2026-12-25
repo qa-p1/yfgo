@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../leave.dart';
 import '../spot.dart';
 
 /// For a page that needs a place first: lets the person choose one, then shows the page. Going back from the choice goes back
@@ -23,7 +24,7 @@ class _PickFirstState extends State<PickFirst> {
       if (!mounted) return;
       final s = await context.push<Spot>('/pick?title=${Uri.encodeQueryComponent(widget.title)}');
       if (!mounted) return;
-      s == null ? Navigator.of(context).maybePop() : setState(() => _spot = s);
+      s == null ? leave(context) : setState(() => _spot = s);
     });
   }
 

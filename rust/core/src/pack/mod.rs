@@ -161,7 +161,7 @@ fn merge(p: &mut Place, m: Place) {
     p.known = p.known.max(m.known);
 }
 
-/// What Overture knows and OpenStreetMap does not. OpenStreetMap keeps the name, the position and the hours.
+/// What another list knows and OpenStreetMap does not. OpenStreetMap keeps the name, the position and what it has.
 pub fn add_other(p: &mut Place, o: Place) {
     if p.phone.is_empty() && !o.phone.is_empty() {
         p.phone = o.phone;
@@ -170,6 +170,10 @@ pub fn add_other(p: &mut Place, o: Place) {
     if p.website.is_empty() && !o.website.is_empty() {
         p.website = o.website;
         p.flags |= flag::WEB_OVERTURE;
+    }
+    if p.hours.is_empty() && !o.hours.is_empty() {
+        p.hours = o.hours;
+        p.flags |= flag::HOURS_OTHER;
     }
     if p.street.is_empty() && !o.street.is_empty() {
         p.street = o.street;
