@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import '../core/words/words.dart';
 import '../map/looks/look.dart';
-import 'drawing.dart';
+import '../world/drawing.dart';
 
 /// One place on the page.
 class WebPlace {

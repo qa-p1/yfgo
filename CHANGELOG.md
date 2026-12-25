@@ -19,6 +19,9 @@ What changed in yfgo, newest first.
 - Your devices: places, lists, trips and tickets on all of them with one code and no account. Friends fill one list or plan one trip together.
   All of it goes sealed.
 - Backup: everything in one file that you own, sealed with a word if you like, and what you removed comes back for 30 days.
+- For fun: "take me anywhere" with one good place you have not seen, a city to guess every day from its streets alone, treasure hunts that go as a
+  code, a slow flight along the border of any country, the longest straight walk, who a street is named after, and now and then one card with
+  something you have not tried.
 - Weather: a small badge on the map with the heat and the air, and a page with every hour, ten days, wind, UV and when the rain begins.
 - Share where you are with a link for a time or until you are there. It is sealed on your phone, needs no account and ends by itself.
 - Walk with me: somebody follows your way home, yfgo asks when you stand for long, and tells them when nobody answers.

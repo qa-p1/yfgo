@@ -15,7 +15,7 @@ import '../core/point.dart';
 import '../core/words/words.dart';
 import '../map/looks/look.dart';
 import '../map/looks/own.dart';
-import '../world/buildings.dart';
+import 'buildings.dart';
 import 'png_file.dart';
 
 /// The box around a point: [metres] wide, [aspect] is the width for a height of 1.

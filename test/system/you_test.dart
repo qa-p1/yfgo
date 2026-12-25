@@ -14,7 +14,7 @@ import '../net.dart';
 
 void main() {
   testWidgets('every row of You leads to its page', (t) async {
-    await pumpApp(t, size: const Size(390, 2400), overrides: [FakeNet().override], route: '/you');
+    await pumpApp(t, size: const Size(390, 2900), overrides: [FakeNet().override], route: '/you');
     await until(t, find.textContaining(' seen'));
     for (final (row, title) in [
       ('Everything it does', 'Everything it does'),
@@ -96,7 +96,17 @@ void main() {
   testWidgets('every page of You holds with the largest words on the smallest phone, and on a computer', (t) async {
     for (final size in const [Size(320, 568), Size(1440, 900)]) {
       final box = await pumpApp(t, overrides: [FakeNet().override], size: size, words: 1.6, route: '/you');
-      for (final to in ['/tools', '/features', '/net', '/look', '/units', '/language', '/about']) {
+      for (final to in [
+        '/tools',
+        '/features',
+        '/net',
+        '/look',
+        '/units',
+        '/language',
+        '/about',
+        '/backup',
+        '/devices',
+      ]) {
         box.read(routerProvider).push(to);
         await settle(t);
         expect(t.takeException(), isNull, reason: '$to at $size');

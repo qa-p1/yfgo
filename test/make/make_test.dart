@@ -9,7 +9,7 @@ import 'package:yf_kit/yf_kit.dart';
 import 'package:yfgo/core/bridge/api/view.dart';
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/settings.dart';
-import 'package:yfgo/make/drawing.dart';
+import 'package:yfgo/world/drawing.dart';
 import 'package:yfgo/make/wall.dart';
 import 'package:yfgo/make/web_file.dart';
 import 'package:yfgo/map/looks/look.dart';

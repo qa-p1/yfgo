@@ -16,7 +16,7 @@ import '../core/settings.dart';
 import '../core/words/words.dart';
 import '../map/looks/look.dart';
 import '../map/looks/own.dart';
-import 'drawing.dart';
+import '../world/drawing.dart';
 
 /// The wallpaper changes by itself while yfgo runs: `lon lat metres`, empty for off.
 const wallSetting = Setting('make.wall', '');

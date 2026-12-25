@@ -23,7 +23,7 @@ import '../map/on_map.dart';
 import '../map/yf_map.dart' show ownLook;
 import '../world/files.dart';
 import '../world/regions.dart';
-import 'drawing.dart';
+import '../world/drawing.dart';
 import 'parts.dart';
 
 /// Paper sizes in millimetres, upright.

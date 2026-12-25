@@ -19,7 +19,7 @@ import '../map/on_map.dart';
 import '../map/taps.dart';
 import '../map/ui/place_row.dart';
 import '../world/files.dart';
-import 'drawing.dart';
+import '../world/drawing.dart';
 import 'web_file.dart';
 
 /// Your places on a map for a website: one file that works by itself.

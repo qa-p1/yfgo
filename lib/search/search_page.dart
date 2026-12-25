@@ -112,6 +112,11 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
 
   void _type(String s) {
     // A link of somebody who shares where they are.
+    if (s.trim().startsWith('yfgo://hunt') && hasPage(ref, '/hunt/play')) {
+      _text.clear();
+      unawaited(context.push('/hunt/play', extra: s));
+      return;
+    }
     final same = Same.read(s) != null;
     if (same || secretOf(s) != null) {
       _text.clear();

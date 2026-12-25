@@ -18,6 +18,8 @@ import 'core/ui/colours.dart';
 import 'core/words/words.dart';
 import 'directions/next_card.dart';
 import 'fix/here.dart';
+import 'fun/discover.dart';
+import 'fun/hunt.dart';
 import 'guide/guide_service.dart';
 import 'guide/home.dart';
 import 'home_page.dart';
@@ -75,6 +77,7 @@ final appOverrides = [
       RecordRuns(),
       RideRuns(),
       StillHere(),
+      SomethingNew(),
       HomeNear(),
     ],
   ),
@@ -119,6 +122,7 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
     if (!mounted) return;
     final router = ref.read(routerProvider);
     if (Same.read(x.text) != null) return unawaited(router.push('/same', extra: x.text));
+    if (Hunt.read(x.text) != null) return unawaited(router.push('/hunt/play', extra: x.text));
     if (secretOf(x.text) != null) return unawaited(router.push('/live', extra: x.text));
     if (!x.isFile) {
       router.push(shortcut(x.text) ?? '/search?q=${Uri.encodeQueryComponent(x.text)}');

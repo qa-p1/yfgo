@@ -20,7 +20,7 @@ import '../map/on_map.dart';
 import '../world/buildings.dart';
 import '../world/files.dart';
 import '../world/heights.dart';
-import 'drawing.dart';
+import '../world/drawing.dart';
 import 'parts.dart';
 
 /// A piece of the city as a solid thing for a 3D printer.

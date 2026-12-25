@@ -350,12 +350,12 @@ the "Only offline" switch on.
 
 ## fun: Little surprises
 
-- [ ] **fun-1 Something new every few days.** One small card shows a feature you have not met yet, when it would help. *How:* Each feature has a moment, such as "first rain" or "near a metro". One card in three days, never twice. Offline. In the prototype: `surprise`.
-- [ ] **fun-2 Take me anywhere.** Shake, and it proposes one good place within your time. *How:* Weighted chance over places you have not seen. Offline. In the prototype: `surprise`.
-- [ ] **fun-3 Guess the city.** A satellite picture, five guesses, a new one every day, offline too. *How:* Pieces of the saved or low detail map. Offline.
-- [ ] **fun-4 Treasure hunt.** Hide clues in a park for children or friends. *How:* Places with a radius and a riddle, shared as a code. Offline. In the prototype: `tool:hunt`.
-- [ ] **fun-5 Letters from streets.** Write your name in real street shapes seen from above. *How:* Shapes found in the street graph. Offline. In the prototype: `tool:heart`.
-- [ ] **fun-6 Your corner of the world.** Where your friends' and your own paths cross most. *How:* Diary only, on the device. Offline.
-- [ ] **fun-7 Slow travel.** Flies along a river, a railway or a border while you drink tea. *How:* The camera follows a line. Offline. In the prototype: `tool:film`.
-- [ ] **fun-8 Longest straight walk.** The longest straight line you can walk from here. *How:* Search over the graph by angle. Offline.
-- [ ] **fun-9 Street name stories.** Who was this street named after? *How:* name:etymology in OpenStreetMap and Wikidata. Offline, and better online.
+- [x] **fun-1 Something new every few days.** One small card shows a feature you have not met yet, when it would help. *How:* Each feature has a moment, such as "first rain" or "near a metro". One card in three days, never twice. Offline. In the prototype: `surprise`.
+- [x] **fun-2 Take me anywhere.** Shake, and it proposes one good place within your time. *How:* Weighted chance over places you have not seen. Offline. In the prototype: `surprise`.
+- [x] **fun-3 Guess the city.** A satellite picture, five guesses, a new one every day, offline too. *How:* Pieces of the saved or low detail map. Offline.
+- [x] **fun-4 Treasure hunt.** Hide clues in a park for children or friends. *How:* Places with a radius and a riddle, shared as a code. Offline. In the prototype: `tool:hunt`.
+- [x] **fun-5 Letters from streets.** Write your name in real street shapes seen from above. *How:* Shapes found in the street graph. Offline. In the prototype: `tool:heart`.
+- [x] **fun-6 Your corner of the world.** Where your friends' and your own paths cross most. *How:* Diary only, on the device. Offline.
+- [x] **fun-7 Slow travel.** Flies along a river, a railway or a border while you drink tea. *How:* The camera follows a line. Offline. In the prototype: `tool:film`.
+- [x] **fun-8 Longest straight walk.** The longest straight line you can walk from here. *How:* Search over the graph by angle. Offline.
+- [x] **fun-9 Street name stories.** Who was this street named after? *How:* name:etymology in OpenStreetMap and Wikidata. Offline, and better online.

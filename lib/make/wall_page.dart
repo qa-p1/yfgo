@@ -16,7 +16,7 @@ import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
 import '../map/on_map.dart';
-import 'drawing.dart';
+import '../world/drawing.dart';
 import 'parts.dart';
 import 'poster_page.dart';
 import 'wall.dart';

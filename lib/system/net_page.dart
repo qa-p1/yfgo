@@ -63,7 +63,8 @@ class NetPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 10,
               children: [
-                YfSection(w('Today'), note: all.isEmpty ? null : askedToday(all)),
+                YfSection(w('Today')),
+                if (all.isNotEmpty) Text(askedToday(all), style: YfType.body.copyWith(color: p.inkSoft)),
                 if (l.isEmpty)
                   CalmCard(w('Nobody was asked today.'), icon: Ph.shieldCheck)
                 else

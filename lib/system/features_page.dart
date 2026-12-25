@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
+import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/sheet/map_sheet.dart';
 import '../core/tried.dart';
@@ -101,6 +102,16 @@ class _FeaturesPageState extends ConsumerState<FeaturesPage> {
           w('{seen} of {all} seen. A tick works with no internet, a globe needs it.', {'seen': seen, 'all': n}),
           style: YfType.caption.copyWith(color: context.yf.inkSoft),
         ),
+        if (words.isEmpty)
+          YfCard.rows([
+            YfSwitchRow(
+              icon: Ph.sparkle,
+              title: w('Something new now and then'),
+              detail: w('One small card in three days, when it could help'),
+              value: ref.watch(setting(discoverOn)),
+              onChanged: (v) => ref.read(settingsProvider.notifier).put(discoverOn, v),
+            ),
+          ]),
         if (n > 0 && groups.isEmpty) CalmCard(w('Not in the list.'), detail: w('Try another word for it.')),
         for (final (g, list) in groups) _group(g, list, where, tried, words.isNotEmpty || _open == g.id),
       ],

@@ -34,6 +34,9 @@ final featuresProvider = FutureProvider<List<FeatureGroup>>((ref) async {
   ].where((g) => g.list.isNotEmpty).toList();
 });
 
+/// "Something new every few days", one small card on the start page, on or off.
+const discoverOn = Setting('fun.new', true);
+
 /// Pages that were opened once, for the ticks in "Everything it does". They stay on this device.
 const openedPages = Setting<List<String>>('features.opened', []);
 
