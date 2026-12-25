@@ -160,8 +160,8 @@ void main() {
   testWidgets('where nobody can give the map, it is said, and saved maps are one tap away', (tester) async {
     await pumpApp(tester);
     expect(find.textContaining('The map cannot be loaded here now'), findsNothing);
-    MapTiles.missing.value = true;
-    addTearDown(() => MapTiles.missing.value = false);
+    MapTiles.missing.value = (0, 0, 0);
+    addTearDown(() => MapTiles.missing.value = null);
     await settle(tester, rounds: 2);
     await tester.tap(find.textContaining('The map cannot be loaded here now'));
     await until(tester, find.text('Any place, any size.'));

@@ -50,6 +50,7 @@ final mapProvider = Provider<MapHands>((ref) {
   if (v.length == 3) {
     h.cam.value = Cam(((v[0]! as num).toDouble(), (v[1]! as num).toDouble()), (v[2]! as num).toDouble());
   }
+  MapTiles.middle = () => h.middle;
   ref.onDispose(h.dispose);
   return h;
 });
