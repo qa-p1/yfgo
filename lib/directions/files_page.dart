@@ -7,6 +7,7 @@ import '../core/bridge/api/files.dart';
 import '../core/bridge/api/route.dart';
 import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider;
+import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/lines.dart';
 import '../core/link/sent.dart';
@@ -319,6 +320,13 @@ class _FilePageState extends ConsumerState<FilePage> with OnMap {
             ),
           if (_marks.isNotEmpty) ...[
             YfSection(w('Places'), note: '${_marks.length}'),
+            if (hasPage(ref, '/import'))
+              YfQuietButton(
+                label: w('Keep these places'),
+                icon: Ph.bookmarkSimple,
+                onPage: true,
+                onTap: () => context.push('/import', extra: (widget.file.path, widget.file.name)),
+              ),
             YfCard.rows([
               for (final x in _marks.take(100))
                 YfRow(

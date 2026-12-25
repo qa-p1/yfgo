@@ -100,6 +100,41 @@ class YourPlaces {
     return _db.put(Table.places, body, id: old?.id, lon: spot.at.$1, lat: spot.at.$2);
   }
 
+  /// Many at once, from another app: what is here stays and gets what is new. Gives how many were not here before.
+  Future<int> bring(List<(Spot, Map<String, Object?>)> all) async {
+    var fresh = 0;
+    await _db.together(() async {
+      // By a net of about 100 m, so that a thousand places need not be compared with a thousand others.
+      (int, int) cell(Point p) => ((p.$1 * 1000).floor(), (p.$2 * 1000).floor());
+      final here = <(int, int), List<(String, Spot, Map<String, Object?>)>>{};
+      for (final r in await _db.all(Table.places)) {
+        if (r['spot'] is Map) (here[cell(YourPlace(r).spot.at)] ??= []).add((r.id, YourPlace(r).spot, r.body));
+      }
+      for (final (spot, fields) in all) {
+        final (x, y) = cell(spot.at);
+        final old = [
+          for (var i = -1; i <= 1; i++)
+            for (var j = -1; j <= 1; j++) ...?here[(x + i, y + j)],
+        ].where((o) => o.$2.same(spot)).firstOrNull;
+        final was = old?.$3 ?? const <String, Object?>{};
+        final body = <String, Object?>{
+          'spot': spot.toJson(),
+          ...fields,
+          // What the person wrote here counts more than what comes.
+          ...was,
+          'lists': {...?(was['lists'] as List?), ...?(fields['lists'] as List?)}.toList(),
+        }..removeWhere((_, v) => v == null || v == false || v == '' || v == 0 || (v is List && v.isEmpty));
+        final id = await _db.put(Table.places, body, id: old?.$1, lon: spot.at.$1, lat: spot.at.$2, undo: old != null);
+        if (old == null) fresh++;
+        final l = here[cell(old?.$2.at ?? spot.at)] ??= [];
+        l
+          ..removeWhere((o) => o.$1 == id)
+          ..add((id, old?.$2 ?? spot, body));
+      }
+    });
+    return fresh;
+  }
+
   /// Home, work and the car are at one place at a time.
   Future<void> role(Spot spot, String role) async {
     for (final r in await _db.all(Table.places)) {

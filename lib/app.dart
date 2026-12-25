@@ -132,6 +132,8 @@ class _YfgoAppState extends ConsumerState<YfgoApp> {
     }
     x.isPicture
         ? router.push('/search/picture', extra: x.path)
+        : x.isPacked
+        ? router.push('/import', extra: (x.path, x.name))
         : x.isList
         ? router.push('/addresses', extra: x.path)
         : router.push('/file', extra: OpenedFile(x.path, x.name));

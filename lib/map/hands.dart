@@ -426,7 +426,7 @@ class MapHands extends ChangeNotifier {
     final s = _style;
     if (s == null) return;
     try {
-      for (final e in {..._sources, ...sources}.entries) {
+      for (final e in {...sources, ..._sources}.entries) {
         if (s.sources[e.key] == null) await s.sources.add(ml.Source.fromJson(e.key, e.value));
       }
       for (final l in layers) {

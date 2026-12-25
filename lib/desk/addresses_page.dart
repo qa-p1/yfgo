@@ -46,7 +46,13 @@ class _AddressesPageState extends ConsumerState<AddressesPage> with OnMap {
         final f = File(widget.path);
         if (await f.length() > 4000000) throw AppFailure('list-size', w('This list is too long.'));
         final t = utf8.decode(await f.readAsBytes(), allowMalformed: true);
-        if (mounted) _begin(t);
+        if (!mounted) return;
+        // A list of Google Maps says more than its names.
+        if (RegExp(r'^\s*(?:Title|Name),(?:.*,)?URL(?:,|$)', multiLine: true).hasMatch(t)) {
+          context.pushReplacement('/import', extra: (widget.path, widget.path.split(RegExp(r'[/\\]')).last));
+          return;
+        }
+        _begin(t).ignore();
       } on Object catch (e) {
         if (mounted) showYfToast(context, AppFailure.of(e).say);
       }

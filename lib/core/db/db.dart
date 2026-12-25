@@ -220,7 +220,21 @@ class Db extends GeneratedDatabase {
         ],
       );
     });
-    _changes.add(t);
+    _held == null ? _changes.add(t) : _held!.add(t);
+  }
+
+  Set<Table>? _held;
+
+  /// Many changes as one: all or none, and whoever listens hears of them once at the end.
+  Future<void> together(Future<void> Function() work) async {
+    if (_held != null) return work();
+    final held = _held = {};
+    try {
+      await transaction(work);
+    } finally {
+      _held = null;
+    }
+    held.forEach(_changes.add);
   }
 
   /// Brings the last change back, or the one with this id in the `undo` table. Null when there is nothing to undo.

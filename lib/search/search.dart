@@ -4,13 +4,18 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/bridge/api/codes.dart' show YfBounds;
 import '../core/bridge/api/route.dart';
+import '../core/bridge/api/search.dart';
+import '../core/bridge/api/stop.dart' show YfStop;
+import '../core/clock.dart';
 import '../core/point.dart';
 import '../core/net/client.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../map/yf_map.dart';
+import '../world/regions.dart';
 import 'finder.dart';
 import 'online.dart';
 
@@ -85,6 +90,47 @@ abstract final class Search {
     } finally {
       f.dispose();
     }
+  }
+
+  /// The place with this name close to a point, or null. For names out of other apps that say only about where they are.
+  static Future<Spot?> named(ProviderContainer box, String name, Point near, {double within = 5000}) async {
+    Spot? best(Iterable<Spot> l) {
+      final fits = [
+        for (final s in l)
+          if (metresBetween(s.at, near) <= within && spellsOf(s, name) >= 0.6) s,
+      ]..sort((a, b) => metresBetween(a.at, near).compareTo(metresBetween(b.at, near)));
+      return fits.firstOrNull;
+    }
+
+    final e = await box.read(engineProvider.future);
+    if (e.covers(near) && e.index != null) {
+      const off = 0.05;
+      final a = await e.index!.find(
+        ask: YfAsk(
+          words: name,
+          me: near,
+          view: YfBounds(west: near.$1 - off, south: near.$2 - off, east: near.$1 + off, north: near.$2 + off),
+          when: Clock.unix,
+          language: Words.language,
+          yours: const [],
+          only: const YfFilter(flags: [], open: false, kinds: []),
+          without: const [],
+          pages: const [],
+          limit: 100,
+          most: 12,
+        ),
+        stop: YfStop(),
+      );
+      final s = best([
+        for (final h in [?a.lead, ...a.near]) Spot.of(h.place),
+      ]);
+      if (s != null) return s;
+    }
+    final s = box.read(settingsProvider.notifier);
+    if (!s.get(searchOnline) || s.get(onlyOffline)) return null;
+    return best(
+      await OnlineSearch(box.read(clientProvider)).photon(name, near, Words.language, Completer<void>().future),
+    );
   }
 
   /// How much of what was written stands in the place, from 0 to 1.

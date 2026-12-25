@@ -194,7 +194,7 @@ class _SavedPageState extends ConsumerState<SavedPage> with OnMap {
               w('Google, Apple, Organic Maps, OsmAnd, Maps.me'),
             ),
             ('/saved/export', Ph.export, w('Save them as a file'), 'GPX, KML, GeoJSON'),
-            ('/saved/bin', Ph.arrowCounterClockwise, w('Bring something back'), w('Everything of the last 30 days')),
+            ('/backup', Ph.arrowCounterClockwise, w('Bring something back'), w('Everything of the last 30 days')),
           ])
             if (hasPage(ref, route)) YfRow(icon: icon, title: title, detail: detail, onTap: () => context.push(route)),
         ]),

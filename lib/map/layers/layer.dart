@@ -116,16 +116,16 @@ class LayersLive extends Notifier<Set<String>> {
   }
 
   void _match() {
-    final want = ref.read(settingsProvider.notifier).get(layersOn).toSet();
+    final want = ref.read(settingsProvider.notifier).get(layersOn).toSet(), hands = _hands;
     for (final l in MapLayers.all.value) {
       final on = want.contains(l.id), was = _ends.containsKey(l.id);
       if (on == was || l.setting != null) continue;
       if (on) {
-        final end = l.start?.call(ref, _hands);
+        final end = l.start?.call(ref, hands);
         final list = l.layers?.call(false) ?? const [];
-        _hands.addLayers(l.sources, list);
+        hands.addLayers(l.sources, list);
         _ends[l.id] = () {
-          _hands.removeLayers(l.sources.keys, [for (final x in list) '${x['id']}']);
+          hands.removeLayers(l.sources.keys, [for (final x in list) '${x['id']}']);
           end?.call();
         };
       } else {

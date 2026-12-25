@@ -12,6 +12,9 @@ class Opened {
       type.startsWith('image/') || RegExp(r'\.(jpe?g|png|heic|webp)$', caseSensitive: false).hasMatch(name);
   bool get isFile => path.isNotEmpty;
 
+  /// Many files in one, such as all places of another map app.
+  bool get isPacked => RegExp(r'\.(zip|osf)$', caseSensitive: false).hasMatch(name);
+
   /// Lines of words, such as a column of addresses out of a table.
   bool get isList => RegExp(r'\.(csv|tsv|txt)$', caseSensitive: false).hasMatch(name);
 

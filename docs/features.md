@@ -190,12 +190,12 @@ the "Only offline" switch on.
 ## saved: Saved places
 
 - [x] **saved-1 Lists with a face.** Want to go, loved it, for rainy days: with colour, icon and order. *How:* Local library. Offline. In the prototype: `go:saved`.
-- [ ] **saved-2 Bring them from Google.** All starred places, lists and reviews from Google Takeout, and from Apple, Organic Maps, OsmAnd and Maps.me. *How:* Readers for each file. What cannot be matched is shown, not dropped. Offline. In the prototype: `sheet:import`.
+- [x] **saved-2 Bring them from Google.** All starred places, lists and reviews from Google Takeout, and from Organic Maps, OsmAnd, Maps.me and any GPX, KML, GeoJSON or CSV file. From Apple Maps place by place, because it gives no file. *How:* Readers for each file. What cannot be matched is shown, not dropped. Offline. In the prototype: `sheet:import`.
 - [x] **saved-3 Been there.** Tick a place and rate it for yourself. *How:* Local library. Offline. In the prototype: `go:saved`.
 - [x] **saved-4 Reminders by place.** "When I pass any pharmacy, remind me of plasters." *How:* Fences around the nearest matching places, moved as you move. Offline. In the prototype: `tool:remind`.
 - [x] **saved-5 Shared lists.** Fill a list with friends. No accounts. *How:* Direct link between devices, changes merge by themselves. Online.
 - [x] **saved-6 Home, work and more.** As many as you like, each with a time it is used. *How:* Local library. Offline. In the prototype: `go:saved`.
-- [ ] **saved-7 Colour the map.** Draw lines, areas and notes on the map and keep them as your own layer. *How:* Own shapes in the library, exported as GeoJSON or KML. Offline. In the prototype: `tool:sketch`.
+- [x] **saved-7 Colour the map.** Draw lines, areas and notes on the map and keep them as your own layer. *How:* Own shapes in the library, exported as GeoJSON or KML. Offline. In the prototype: `tool:sketch`.
 - [x] **saved-8 Tags and smart lists.** "All cafes I rated 4 or more within 2 km" fills itself. *How:* A saved question to the index. Offline. In the prototype: `go:saved`.
 - [x] **saved-9 Never lose one.** Everything can be undone for 30 days. *How:* Removed things wait in a bin. Offline.
 
