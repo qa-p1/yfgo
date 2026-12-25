@@ -32,7 +32,7 @@ void main() {
         expect(v().found[t]!.ways, isNotEmpty, reason: t.name);
       }
       expect(v().found[Travel.car]!.ways.length, greaterThan(1));
-      expect(v().found[Travel.metro]!.failure!.code, 'no-times');
+      expect(v().found[Travel.metro]!.failure, isNull, reason: 'the metro of the test region has times');
 
       // Pulling: the line goes by the finger, each new one in less than 60 ms.
       final trip = box.read(tripProvider(key).notifier);
