@@ -40,7 +40,8 @@ stay when the look changes. A layer with tiles of its own registers `MapTiles.gi
   `YFGO_FAKE=1` is set by it. Look at the picture beside `prototype/screens/`.
 - Widget tests: `test/app.dart` has `pumpApp(tester, size:, route:, extra:)`, `settle`, `until`. The core, index and streets are real, the
   map is a plain field. `box.read(mapProvider).drawn` has what is on the map.
-- After a change in `rust/bridge/src/api`: `flutter_rust_bridge_codegen generate`, then `cargo build -p rust_lib_yfgo` for the tests.
+- After a change in `rust/bridge/src/api`: `flutter_rust_bridge_codegen generate --no-dart-fix`
+  (version 2.13.0, very noisy: send it to a file), `dart format -l 120 lib/core/bridge`, `cargo fmt`, then `cargo build -p rust_lib_yfgo` for the tests.
   A `Yf…` name must be used once only across all api files.
 - In widget tests, do not `await` a change of the database inside `tester.runAsync` while a page listens to it: the page's question waits
   for the time of the test and holds the database. Start it with `.ignore()` and wait with `untilTrue(t, () => …)`.

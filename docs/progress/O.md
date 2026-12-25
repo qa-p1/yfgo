@@ -31,10 +31,9 @@
 - Tested with a local server that breaks off, and with one that answers like the GitHub API. Against real data: the planet file on
   AWS (96.46 GB) was opened, its parts found in 25 s, 300 MB of lines read in 6 s and of points in 4.6 s, and one real Overture
   file with 5.69 million places read in 13 s.
-- It has never run in full. From these parts it should take 1.5 to 2 hours on 4 cores.
+- It has run in full since, see below.
 - Protomaps, brouter.de and QRank could not be reached from this machine, so those three steps ran only against the local server.
-- Next: start the workflow by hand once and look at `world.json` before the app relies on it. Places that lie on both sides of a
-  whole degree are not compared with each other, so a few there can show twice.
+- Places that lie on both sides of a whole degree are not compared with each other, so a few there can show twice.
 
 ## O1 to O5 in the app, streaming, last commit b9c46fd
 

@@ -78,7 +78,7 @@ pages and the garage are not in it.
   list without them still works: then there are no lanes, and the garage says that heights are not known.
 - **Tests:** `lanes_towns_and_limits_come_out_of_the_planet` with a small made planet, also as part of `a_whole_month`; in Dart the region
   tests load it from the little world.
-- **Not run:** the workflow with the real planet. The memory of that run is a guess: 16 bytes for each of about 60 million points.
+- **Run** with the real planet in world run 51705491381: `limits.000` has 104 MB.
 
 ## G2, G3, G4: Directions, wishes and stops (pages)
 
