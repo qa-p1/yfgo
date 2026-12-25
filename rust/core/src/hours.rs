@@ -115,6 +115,19 @@ fn open_of(k: RuleKind, note: &str) -> Open {
 
 const PRAYERS: [&str; 5] = ["{fajr}", "{dhuhr}", "{asr}", "{maghrib}", "{isha}"];
 
+/// A moment of the years 1 to 9998: a clock that is far off is no reason to stop.
+fn sensible(when: i64) -> i64 {
+    when.clamp(-62_135_000_000, 253_370_000_000)
+}
+
+/// When it opens or closes next, within some days. A place that never closes would be followed to the year 10000, and that
+/// takes a second.
+fn changes(rules: &Rules, from: DateTime<Tz>, days: i64) -> Option<i64> {
+    let to = from + chrono::TimeDelta::days(days);
+    let end = rules.iter_range(from, to).next()?.range.end;
+    (end < to).then(|| end.timestamp())
+}
+
 impl Hours {
     /// Reads the text for a place. The place gives the time zone, the holidays and the sun.
     pub fn read(text: &str, at: Point) -> Result<Self> {
@@ -175,17 +188,19 @@ impl Hours {
     }
 
     pub fn is_open(&self, when: i64) -> Open {
+        let when = sensible(when);
         let (kind, note) = self.on(self.date(when)).state(self.local(when));
         open_of(kind, &note)
     }
 
     pub fn now(&self, when: i64) -> Now {
+        let when = sensible(when);
         let date = self.date(when);
         let rules = self.on(date);
         let t = self.local(when);
         let (kind, note) = rules.state(t);
         let until = match &self.how {
-            How::Rules(_) => rules.next_change(t).map(|c| c.timestamp()),
+            How::Rules(_) => changes(&rules, t, 367),
             How::Prayers(..) => (0..14).find_map(|i| {
                 let from = when.max(crate::zones::midnight(self.at, date + i));
                 let r = self.on(date + i);
@@ -193,9 +208,7 @@ impl Hours {
                     return Some(from);
                 }
                 let end = crate::zones::midnight(self.at, date + i + 1);
-                r.next_change(self.local(from))
-                    .map(|c| c.timestamp())
-                    .filter(|c| *c < end)
+                changes(&r, self.local(from), 2).filter(|c| *c < end)
             }),
         };
         Now {
@@ -208,6 +221,7 @@ impl Hours {
 
     /// The hours of some days, from a day on (days since 1970).
     pub fn days(&self, from: i64, many: u32) -> Vec<Day> {
+        let from = from.clamp(sensible(i64::MIN) / 86_400, sensible(i64::MAX) / 86_400);
         (from..from + many.min(400) as i64)
             .map(|date| {
                 let (y, m, d) = crate::geo::date(date);
@@ -246,6 +260,7 @@ impl Hours {
     /// What to say to somebody who leaves now and is there later. Both moments are in Unix seconds, so it does not matter
     /// that the place may have another time zone.
     pub fn advice(&self, leave: i64, arrive: i64) -> Advice {
+        let (leave, arrive) = (sensible(leave), sensible(arrive));
         let there = self.now(arrive);
         let minutes = |a: i64, b: i64| (b - a).max(0) / 60;
         match there.open {

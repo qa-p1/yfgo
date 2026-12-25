@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/open.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/words/words.dart';
@@ -69,14 +69,12 @@ class RecorderPage extends ConsumerWidget {
                 title: f.uri.pathSegments.last.replaceFirst('.mp4', ''),
                 detail: m.bytes(f.lengthSync()),
                 trailing: YfIconButton(icon: Ph.trash, label: w('Delete this film'), onTap: () => n.remove(f)),
-                onTap: () => SharePlus.instance.share(
-                  ShareParams(
-                    files: [
-                      XFile(f.path),
-                      if (File(f.path.replaceFirst('.mp4', '.json')).existsSync())
-                        XFile(f.path.replaceFirst('.mp4', '.json')),
-                    ],
-                  ),
+                onTap: () => sendOut(
+                  context,
+                  files: [
+                    f.path,
+                    if (File(f.path.replaceFirst('.mp4', '.json')).existsSync()) f.path.replaceFirst('.mp4', '.json'),
+                  ],
                 ),
               ),
           ]),

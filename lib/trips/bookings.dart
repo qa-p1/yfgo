@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:yf_kit/yf_kit.dart';
 
@@ -116,7 +115,7 @@ abstract final class TripFiles {
     final f = of(file);
     if (!f.existsSync()) throw AppFailure('file', w('This file is not on this device.'));
     if (Platform.isAndroid || Platform.isIOS) {
-      await SharePlus.instance.share(ShareParams(files: [XFile(f.path, name: name)]));
+      await handOver(files: [f.path], name: name);
     } else {
       await launchUrl(Uri.file(f.path));
     }

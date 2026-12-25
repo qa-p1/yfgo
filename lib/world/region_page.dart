@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/about.dart';
@@ -191,13 +190,16 @@ class _RegionPageState extends ConsumerState<RegionPage> with OnMap, Once {
             detail: w('For a stick, a cable, AirDrop or Quick Share'),
             onTap: () => _do(w('Making the file'), () async {
               final f = await packRegion(await d.own(r));
-              if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS) {
-                await SharePlus.instance.share(ShareParams(files: [XFile(f.path)]));
-              } else {
-                final to = await FilePicker.getDirectoryPath();
-                if (to != null) await f.copy('$to/${f.uri.pathSegments.last}');
+              try {
+                if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS) {
+                  await handOver(files: [f.path]);
+                } else {
+                  final to = await FilePicker.getDirectoryPath();
+                  if (to != null) await f.copy('$to/${f.uri.pathSegments.last}');
+                }
+              } finally {
+                await f.delete(); // as large as the region: never left behind
               }
-              await f.delete();
             }),
           ),
           YfRow(

@@ -307,6 +307,11 @@ impl File {
 
     /// Goes through places from near to far, in rings: `on` gets the ranges of each ring and says whether to go on.
     pub fn rings(&self, at: Point, most: f64, on: &mut dyn FnMut(f64, &[Range<u32>]) -> bool) {
+        // Half around the earth is everywhere. What is not a number would never end.
+        let most = most.min(20_100_000.0);
+        if most.is_nan() || !at.0.is_finite() || !at.1.is_finite() {
+            return;
+        }
         let (mut before, mut r): (Vec<Range<u32>>, f64) = (vec![], 1_500.0);
         loop {
             let r0 = r.min(most);

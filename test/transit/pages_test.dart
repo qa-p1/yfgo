@@ -242,7 +242,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Remove this ticket'));
     await settle(tester);
     await tester.runAsync(() async => expect(await box.read(dbProvider).all(Table.tickets), isEmpty));
-    await tester.pump(const Duration(seconds: 1));
+    await until(tester, find.text('Undo').hitTestable()); // it slides in
     await tester.tap(find.text('Undo'));
     await tester.pump(const Duration(milliseconds: 50));
     await settle(tester);

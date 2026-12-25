@@ -59,6 +59,7 @@ void main() {
     await until(t, find.bySemanticsLabel(RegExp('^Take .* out')));
     await t.tap(find.bySemanticsLabel(RegExp('^Take .* out')));
     await untilTrue(t, () => box.read(tripStops(id)).length == l.length - 1);
+    await until(t, find.text('Undo').hitTestable()); // it slides in
     await t.tap(find.text('Undo'));
     await untilTrue(t, () => box.read(tripStops(id)).length == l.length);
     expect([for (final s in box.read(tripStops(id))) s.id], [for (final s in l) s.id]);

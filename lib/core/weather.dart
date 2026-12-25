@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yf_kit/yf_kit.dart';
@@ -74,7 +76,12 @@ final weatherProvider = FutureProvider.autoDispose.family<Forecast, Point>((ref,
   final link = ref.keepAlive();
   try {
     final f = await askWeather(ref.read(clientProvider), near);
-    ref.onCancel(() => Future<void>.delayed(const Duration(minutes: 20), link.close));
+    // Kept for a while after the last page that shows it, and not longer when one comes back meanwhile.
+    Timer? later;
+    ref
+      ..onCancel(() => later = Timer(const Duration(minutes: 20), link.close))
+      ..onResume(() => later?.cancel())
+      ..onDispose(() => later?.cancel());
     return f;
   } on Object {
     link.close(); // a failure is not kept: who asks again gets an answer

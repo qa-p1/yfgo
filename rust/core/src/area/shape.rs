@@ -186,13 +186,13 @@ impl Shape {
                 match &p {
                     Part::Flat(f) => {
                         for shift in [-1.0, 0.0, 1.0] {
-                            let all: Vec<u32> = (0..f.edges.len() as u32).collect();
+                            let all = numbers(f.edges.iter());
                             f.walk(&all, shift, (0, 0, 0), zoom, &mut |r, _| out.push(r));
                         }
                     }
                     Part::Tubes(t) => {
                         for shift in [-1.0, 0.0, 1.0] {
-                            let all: Vec<u32> = (0..t.len() as u32).collect();
+                            let all = numbers(t.iter().map(|(e, _)| e));
                             tubes(t, &all, shift, (0, 0, 0), zoom, &mut |r, _| out.push(r));
                         }
                     }
@@ -420,6 +420,15 @@ impl Flat {
             }
         }
     }
+}
+
+/// The edges that are somewhere. One that is no number would touch every square there is.
+fn numbers<'a>(edges: impl Iterator<Item = &'a [(f64, f64); 2]>) -> Vec<u32> {
+    edges
+        .zip(0..)
+        .filter(|(e, _)| e.iter().all(|p| p.0.is_finite() && p.1.is_finite()))
+        .map(|(_, i)| i)
+        .collect()
 }
 
 fn full((z, x, y): (u8, u32, u32), zoom: (u8, u8), on: &mut dyn FnMut(Range<u64>, bool)) {

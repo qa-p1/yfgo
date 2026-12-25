@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../core/bridge/api/files.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/open.dart';
 import '../core/point.dart';
 import '../core/rust.dart';
 import 'ways.dart';
@@ -75,7 +75,13 @@ Future<bool> saveFile(String name, Uint8List bytes) async =>
 Future<void> shareFile(String name, Uint8List bytes) async {
   final f = File('${Folder.folder('out').path}/$name');
   await Folder.write(f, bytes);
-  await SharePlus.instance.share(ShareParams(files: [XFile(f.path)]));
+  try {
+    await handOver(files: [f.path]);
+  } on Object {
+    // A computer without a share window: it can still be put somewhere.
+    if (Platform.isAndroid || Platform.isIOS) rethrow;
+    await saveFile(name, bytes);
+  }
 }
 
 /// Files that other apps gave: read from the disk, shown by `/file`.

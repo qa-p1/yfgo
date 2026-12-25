@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' hide Table;
-import 'package:share_plus/share_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/files.dart';
@@ -63,7 +62,7 @@ class _FilesPageState extends ConsumerState<FilesPage> {
     };
     String p(Point x) => '${x.$2.toStringAsFixed(5)},${x.$1.toStringAsFixed(5)}';
     final link = 'https://www.openstreetmap.org/directions?engine=$by&route=${p(a)};${p(b)}';
-    await SharePlus.instance.share(ShareParams(text: '${widget.name}\n$link'));
+    await sendOut(context, text: '${widget.name}\n$link');
   }
 
   Future<void> _open() async {

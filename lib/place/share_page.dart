@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/bridge/api/codes.dart';
@@ -13,6 +12,7 @@ import '../core/entries.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
 import '../core/log.dart';
+import '../core/open.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/ui/colours.dart';
@@ -72,23 +72,8 @@ class _SharePageState extends ConsumerState<SharePage> with OnMap {
     if (mounted) showYfToast(context, w('Copied.'));
   }
 
-  Future<void> _send({String? text, List<XFile>? files}) async {
-    try {
-      final box = context.findRenderObject() as RenderBox?;
-      await SharePlus.instance.share(
-        ShareParams(
-          text: text,
-          files: files,
-          subject: s.title,
-          sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & const Size(200, 200),
-        ),
-      );
-    } on Object catch (e) {
-      Log.warn('share', e);
-      if (text != null) return _copy(text); // a computer without a share window
-      if (mounted) showYfToast(context, AppFailure.of(e).say);
-    }
-  }
+  Future<void> _send({String? text, List<String> files = const []}) =>
+      sendOut(context, text: text, files: files, subject: s.title);
 
   Future<void> _picture() async {
     setState(() => _busy = true);
@@ -104,7 +89,7 @@ class _SharePageState extends ConsumerState<SharePage> with OnMap {
         await f.copy(to.path);
         if (mounted) showYfToast(context, w('Saved in {path}', {'path': to.path}));
       } else {
-        await _send(files: [XFile(f.path, mimeType: 'image/png')]);
+        await _send(files: [f.path]);
       }
     } on Object catch (e) {
       Log.warn('share', e);
