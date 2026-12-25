@@ -10,6 +10,7 @@ import '../core/bridge/api/area.dart';
 import '../core/bridge/api/pack.dart';
 import '../core/errors.dart';
 import '../core/folder.dart';
+import '../core/words/words.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
 import 'far.dart';
@@ -189,4 +190,10 @@ final landSizeProvider = FutureProvider.autoDispose.family<int, String>((ref, co
   }
   await Folder.write(f, utf8.encode(jsonEncode({...again, code: n})));
   return n;
+});
+
+/// The names of the countries in the person's language, by their two letters.
+final landNamesProvider = FutureProvider<Map<String, String>>((ref) async {
+  final l = await (await ref.watch(landsProvider.future)).list(language: Words.language);
+  return {for (final x in l) x.code: x.name};
 });

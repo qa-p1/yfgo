@@ -7,6 +7,8 @@ What changed in yfgo, newest first.
 - The map, search, places, directions, guidance, walking, cycling, public transport, vehicles and offline maps.
 - Saved places, lists, reminders and all settings.
 - Trips: a plan by day, a day that fills itself, bookings read from a file, shared money, a packing list and what is good to know.
+- Diary, only when you switch it on and only on this device: every day with its places, fog over the streets that you do not know yet, your year,
+  photos on the map, "where did I eat in March?", your Google Timeline brought along, a lock, and forgetting that really forgets.
 - Weather: a small badge on the map with the heat and the air, and a page with every hour, ten days, wind, UV and when the rain begins.
 - Share where you are with a link for a time or until you are there. It is sealed on your phone, needs no account and ends by itself.
 - Walk with me: somebody follows your way home, yfgo asks when you stand for long, and tells them when nobody answers.
@@ -37,4 +39,4 @@ What changed in yfgo, newest first.
 - A ride, a guidance or a download that was ended does not come back at the next start.
 - The start page, pulled up, shows what is good near you and where you were last.
 - Steadier: a double tap keeps one thing, leaving a page early never loses what you did, and bad connections are said in plain words.
-- Not there yet: diary, outdoors and languages. See `HANDOFF.md`.
+- Not there yet: outdoors and languages. See `HANDOFF.md`.

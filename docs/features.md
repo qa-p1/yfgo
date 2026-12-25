@@ -214,15 +214,15 @@ the "Only offline" switch on.
 
 ## diary: Your diary
 
-- [ ] **diary-1 Where I was.** Every day as a line on the map, with places and times. Only on your devices. *How:* Low power location: visits and moves, not a constant GPS. Encrypted at rest. Offline. In the prototype: `go:diary`.
-- [ ] **diary-2 Fog of the city.** The map starts under fog, and your walks clear it. *How:* Pieces of about 40 m that you passed, painted as a mask. Offline. In the prototype: `tool:fog`.
-- [ ] **diary-3 How much of the city?.** Percent of the streets you know, by area. *How:* Walked length divided by all length in the graph. Offline. In the prototype: `tool:fog`.
-- [ ] **diary-4 Your year.** Kilometres, countries, highest point, longest walk, favourite corner. *How:* Sums over the diary. Offline. In the prototype: `go:diary`.
-- [ ] **diary-5 Photos on the map.** Your photos where they were taken. *How:* Position in the photo, read on the device. Offline.
-- [ ] **diary-6 Find that evening.** "Where did I eat in Jaipur in March?" *How:* The search index covers the diary too. Offline.
-- [ ] **diary-7 Bring your Google Timeline.** Reads the Timeline file and keeps it here. *How:* Reader for the exported file. Offline. In the prototype: `sheet:import`.
-- [ ] **diary-8 Forget.** Delete an hour, a place, a day or everything, truly. *How:* Removed from the file and the backups of the file. Offline. In the prototype: `go:diary`.
-- [ ] **diary-9 Badges that mean something.** First sunrise on a hill, all bridges of a river, 100 new streets. *How:* Rules over the diary; no points, no contest. Offline.
+- [x] **diary-1 Where I was.** Every day as a line on the map, with places and times. Only on your devices. *How:* Low power location: visits and moves, not a constant GPS. Encrypted at rest. Offline. In the prototype: `go:diary`.
+- [x] **diary-2 Fog of the city.** The map starts under fog, and your walks clear it. *How:* Pieces of about 40 m that you passed, painted as a mask. Offline. In the prototype: `tool:fog`.
+- [x] **diary-3 How much of the city?.** Percent of the streets you know, by area. *How:* Walked length divided by all length in the graph. Offline. In the prototype: `tool:fog`.
+- [x] **diary-4 Your year.** Kilometres, countries, highest point, longest walk, favourite corner. *How:* Sums over the diary. Offline. In the prototype: `go:diary`.
+- [x] **diary-5 Photos on the map.** Your photos where they were taken. *How:* Position in the photo, read on the device. Offline.
+- [x] **diary-6 Find that evening.** "Where did I eat in Jaipur in March?" *How:* The search index covers the diary too. Offline.
+- [x] **diary-7 Bring your Google Timeline.** Reads the Timeline file and keeps it here. *How:* Reader for the exported file. Offline. In the prototype: `sheet:import`.
+- [x] **diary-8 Forget.** Delete an hour, a place, a day or everything, truly. *How:* Removed from the file and the backups of the file. Offline. In the prototype: `go:diary`.
+- [x] **diary-9 Badges that mean something.** First sunrise on a hill, all bridges of a river, 100 new streets. *How:* Rules over the diary; no points, no contest. Offline.
 
 ## together: Together
 
@@ -345,7 +345,7 @@ the "Only offline" switch on.
 - [x] **private-2 No account.** Nothing to sign up for. Ever. *How:* There is no server of ours. Offline.
 - [x] **private-3 Rounded place.** Weather and air get a place rounded to 10 km. *How:* Rounded before it leaves the device. Online. In the prototype: `sheet:net`.
 - [x] **private-4 Where facts come from.** Tap any fact and see its source and its date. *How:* Source is stored with each fact. Offline. In the prototype: `place:India Gate`.
-- [ ] **private-5 Lock the diary.** Face or finger before the diary and home open. *How:* System lock. Offline. In the prototype: `go:diary`.
+- [x] **private-5 Lock the diary.** Face or finger before the diary and home open. *How:* System lock. Offline. In the prototype: `go:diary`.
 - [x] **private-6 Says what it does not know.** No made up traffic, no guessed hours, no invented ratings. *How:* Every unknown has its own words on screen. Offline.
 
 ## fun: Little surprises

@@ -548,7 +548,7 @@ adds nothing.
 
 ### [ ] Y1: Recording and pages
 
-**State, 25 December 2026:** only the engine in Rust is there, no page. `docs/progress/Y.md`.
+**State, 25 December 2026:** built, `docs/progress/Y.md`.
 
 **Files:** `lib/diary/`, `rust/core/src/visits.rs` **Features:** diary-1, diary-2, diary-3, diary-4, diary-5, diary-6, diary-8, diary-9, private-5
 

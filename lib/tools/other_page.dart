@@ -16,10 +16,6 @@ import '../place/place.dart';
 import '../world/sizes.dart';
 import 'from_here.dart';
 
-final _names = FutureProvider.autoDispose(
-  (ref) async => (await ref.watch(landsProvider.future)).list(language: Words.language),
-);
-
 /// Digs a tunnel through the middle of the world.
 class OtherSidePage extends ConsumerStatefulWidget {
   const OtherSidePage({super.key, this.spot});
@@ -54,9 +50,7 @@ class _OtherSidePageState extends ConsumerState<OtherSidePage> with OnMap {
   Widget build(BuildContext context) {
     final p = context.yf, a = ref.watch(amountsProvider), o = _other;
     final z = yfZone(lon: o.$1, lat: o.$2, when: Clock.unix);
-    final land = z.country.isEmpty
-        ? null
-        : ref.watch(_names).value?.where((l) => l.code == z.country).firstOrNull?.name;
+    final land = z.country.isEmpty ? null : ref.watch(landNamesProvider).value?[z.country];
     return MapPage(
       head: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
