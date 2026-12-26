@@ -143,6 +143,8 @@ Point weatherAt(Point p) => rounded(p.$1, p.$2);
 
 Future<Forecast> askWeather(YfClient client, Point near) async {
   final (lon, lat) = rounded(near.$1, near.$2);
+  // The air is a second question, asked beside the first. Without it the rest is still good, so it never holds it up.
+  final air = _askAir(client, lon, lat);
   try {
     final a = await client.get(
       Uri.https('api.open-meteo.com', '/v1/forecast', {
@@ -158,37 +160,44 @@ Future<Forecast> askWeather(YfClient client, Point near) async {
       }),
       why: Why.weather,
       keep: const Duration(minutes: 40),
+      limit: _patience,
     );
     if (a.status != 200) throw const AppFailure('net', '');
-    // The air is a second question. Without it the rest is still good.
-    Map<int, double> air = const {};
-    try {
-      final q = await client.get(
-        Uri.https('air-quality-api.open-meteo.com', '/v1/air-quality', {
-          'latitude': '$lat',
-          'longitude': '$lon',
-          'hourly': 'european_aqi',
-          'timeformat': 'unixtime',
-          'timezone': 'UTC',
-          'forecast_days': '10',
-        }),
-        why: Why.weather,
-        keep: const Duration(hours: 2),
-      );
-      air = readAir(q.json);
-    } on Object {
-      air = const {};
-    }
-    return readOpenMeteo(a.json, air, a.from ?? Clock.unix);
+    return readOpenMeteo(a.json, await air, a.from ?? Clock.unix);
   } on OnlyOffline {
     rethrow;
   } on Object {
+    // Many phones of a network share one address, so "too many asked" is an everyday answer. The next one is asked at once.
     final a = await client.get(
       Uri.https('api.met.no', '/weatherapi/locationforecast/2.0/compact', {'lat': '$lat', 'lon': '$lon'}),
       why: Why.weather,
       keep: const Duration(minutes: 60),
     );
-    return readMetNo(a.json, a.from ?? Clock.unix);
+    return readMetNo(a.json, a.from ?? Clock.unix, await air);
+  }
+}
+
+/// How long the first service may take before the second one is asked. Shorter than the pause after "too many asked".
+const _patience = Duration(seconds: 6);
+
+Future<Map<int, double>> _askAir(YfClient client, double lon, double lat) async {
+  try {
+    final q = await client.get(
+      Uri.https('air-quality-api.open-meteo.com', '/v1/air-quality', {
+        'latitude': '$lat',
+        'longitude': '$lon',
+        'hourly': 'european_aqi',
+        'timeformat': 'unixtime',
+        'timezone': 'UTC',
+        'forecast_days': '7',
+      }),
+      why: Why.weather,
+      keep: const Duration(hours: 2),
+      limit: _patience,
+    );
+    return q.status == 200 ? readAir(q.json) : const {};
+  } on Object {
+    return const {};
   }
 }
 
@@ -234,7 +243,7 @@ Forecast readOpenMeteo(Object? json, Map<int, double> air, int asked) {
   );
 }
 
-Forecast readMetNo(Object? json, int asked) {
+Forecast readMetNo(Object? json, int asked, [Map<int, double> air = const {}]) {
   final l = (((json as Map)['properties'] as Map)['timeseries'] as List).cast<Map>(), hours = <WeatherHour>[];
   for (final (i, x) in l.indexed) {
     final data = x['data'] as Map, now = (data['instant'] as Map)['details'] as Map;
@@ -257,6 +266,7 @@ Forecast readMetNo(Object? json, int asked) {
           clouds: _n(now['cloud_area_fraction']),
           rain: rain == null ? null : rain / many,
           code: codeOfSymbol('${(next['summary'] as Map?)?['symbol_code'] ?? ''}'),
+          air: air[when + h * 3600],
         ),
       );
     }

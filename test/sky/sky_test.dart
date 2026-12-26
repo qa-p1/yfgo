@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/sky/keyed.dart';
@@ -86,6 +88,30 @@ void main() {
     expect(codeOfSymbol('heavysnow'), 73);
     expect(codeOfSymbol('rainandthunder'), 95);
     expect(codeOfSymbol(''), isNull);
+  });
+
+  test('a first weather service that says "too many asked" costs no time, and the air is there all the same', () async {
+    final d = await Directory.systemTemp.createTemp();
+    addTearDown(() => d.deleteSync(recursive: true));
+    final net = FakeNet({
+      'api.open-meteo.com': 429,
+      'api.met.no': _met(now),
+      'air-quality-api.open-meteo.com': {
+        'hourly': {
+          'time': [now, now + 3600],
+          'european_aqi': [71, 80],
+        },
+      },
+    });
+    final c = net.client(d), since = Stopwatch()..start();
+    for (var i = 0; i < 2; i++) {
+      final f = await askWeather(c, (77.2 + i, 28.6));
+      expect((f.from, f.now!.air), ('MET Norway', 71));
+    }
+    expect(since.elapsed, lessThan(const Duration(seconds: 4)));
+    // The service refuses more than seven days of air.
+    final air = net.asked.firstWhere((a) => a.uri.host.startsWith('air')).uri;
+    expect(int.parse(air.queryParameters['forecast_days']!), lessThanOrEqualTo(7));
   });
 
   test('warnings: a strong quake is near for more people, and a small one for nobody', () {

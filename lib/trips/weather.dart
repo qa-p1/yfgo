@@ -46,6 +46,17 @@ List<DayWeather> readDays(Object? json, {int shift = 0}) {
   ];
 }
 
+/// The days [from] to [to], counted from 1970. [old] ones are in the archive.
+Uri daysAddress(double lat, double lon, int from, int to, {required bool old}) =>
+    Uri.https(old ? 'archive-api.open-meteo.com' : 'api.open-meteo.com', old ? '/v1/archive' : '/v1/forecast', {
+      'latitude': '$lat',
+      'longitude': '$lon',
+      'daily': 'temperature_2m_max,temperature_2m_min,precipitation_sum',
+      'timezone': 'auto',
+      'start_date': _iso(from),
+      'end_date': _iso(to),
+    });
+
 /// Asked with the place rounded to 10 km. Null when nobody could be asked.
 final tripWeather = FutureProvider.autoDispose.family<TripWeather?, String>((ref, id) async {
   final t = ref.watch(tripProvider(id));
@@ -59,18 +70,7 @@ final tripWeather = FutureProvider.autoDispose.family<TripWeather?, String>((ref
     final a = await ref
         .read(clientProvider)
         .get(
-          Uri.https(
-            near && !gone ? 'api.open-meteo.com' : 'archive-api.open-meteo.com',
-            near && !gone ? '/v1/forecast' : '/v1/archive',
-            {
-              'latitude': '$lat',
-              'longitude': '$lon',
-              'daily': 'temperature_2m_max,temperature_2m_min,precipitation_sum',
-              'timezone': 'auto',
-              'start_date': _iso(from),
-              'end_date': _iso(to),
-            },
-          ),
+          daysAddress(lat, lon, from, to, old: !near || gone),
           why: Why.weather,
           keep: near ? const Duration(hours: 6) : const Duration(days: 30),
         );

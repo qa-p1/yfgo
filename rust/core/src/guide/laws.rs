@@ -2,9 +2,10 @@
 use crate::route::Kind;
 
 /// km/h: in towns, outside, on roads with separated lanes, on motorways. Two letters for the country.
-/// The numbers are the general limits for cars. A state inside a country can have others.
+/// The numbers are the general limits for cars. A state inside a country can have others. Compared on 25 December 2026 with
+/// "Default speed limits" of the wiki of OpenStreetMap, which names the law of each country.
 const LIMITS: &[(&str, [u8; 4])] = &[
-    ("AE", [60, 80, 100, 120]),
+    ("AE", [40, 100, 100, 120]),
     ("AR", [40, 110, 120, 130]),
     ("AT", [50, 100, 100, 130]),
     ("AU", [50, 100, 100, 110]),
@@ -17,11 +18,11 @@ const LIMITS: &[(&str, [u8; 4])] = &[
     ("CZ", [50, 90, 110, 130]),
     ("DE", [50, 100, 130, 0]),
     ("DK", [50, 80, 80, 130]),
-    ("ES", [50, 90, 100, 120]),
+    ("ES", [30, 90, 90, 120]),
     ("FI", [50, 80, 100, 120]),
     ("FR", [50, 80, 110, 130]),
     ("GB", [48, 96, 112, 112]),
-    ("GR", [50, 90, 110, 130]),
+    ("GR", [30, 90, 110, 130]),
     ("HU", [50, 90, 110, 130]),
     ("ID", [50, 80, 80, 100]),
     ("IE", [50, 80, 100, 120]),
@@ -34,17 +35,17 @@ const LIMITS: &[(&str, [u8; 4])] = &[
     ("MY", [50, 90, 90, 110]),
     ("NL", [50, 80, 100, 100]),
     ("NO", [50, 80, 90, 110]),
-    ("NP", [40, 80, 80, 80]),
+    ("NP", [40, 70, 70, 80]),
     ("NZ", [50, 100, 100, 100]),
-    ("PH", [40, 80, 80, 100]),
-    ("PK", [50, 90, 100, 120]),
-    ("PL", [50, 90, 120, 140]),
+    ("PH", [30, 80, 80, 100]),
+    ("PK", [50, 70, 90, 120]),
+    ("PL", [50, 90, 100, 140]),
     ("PT", [50, 90, 100, 120]),
     ("RO", [50, 90, 100, 130]),
     ("RU", [60, 90, 90, 110]),
     ("SA", [50, 90, 110, 120]),
     ("SE", [50, 70, 90, 110]),
-    ("SG", [50, 70, 70, 90]),
+    ("SG", [50, 50, 50, 90]),
     ("TH", [80, 90, 90, 120]),
     ("TR", [50, 90, 110, 120]),
     ("UA", [50, 90, 110, 130]),

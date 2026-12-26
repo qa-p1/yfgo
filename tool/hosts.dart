@@ -23,9 +23,11 @@ import 'package:yfgo/map/kinds.dart';
 import 'package:yfgo/map/layers/air.dart';
 import 'package:yfgo/map/layers/old_maps.dart';
 import 'package:yfgo/map/layers/rain.dart';
+import 'package:yfgo/outdoor/sea_page.dart';
 import 'package:yfgo/place/reviews.dart';
 import 'package:yfgo/place/street.dart';
 import 'package:yfgo/search/online.dart';
+import 'package:yfgo/trips/weather.dart';
 import 'package:yfgo/world/far.dart';
 import 'package:yfgo/world/heights.dart';
 import 'package:yfgo/world/maker.dart';
@@ -83,7 +85,20 @@ void main() {
       },
       'Weather': () async {
         final f = await askWeather(c, berlin);
+        if (f.now?.air == null) throw 'no air';
         return '${some(f.hours, 'hours')} from ${f.from}, now ${f.now?.heat} degrees, air ${f.now?.air}';
+      },
+      'Sea': () async {
+        final a = await c.get(seaAddress(18.9, 72.8), why: Why.weather);
+        return some(readSea(a.json), 'hours');
+      },
+      'Weather of days': () async {
+        final t = Clock.unix ~/ 86400, said = <String>[];
+        for (final (old, from, to) in [(false, t, t + 14), (true, t - 364, t - 334)]) {
+          final a = await c.get(daysAddress(28.6, 77.2, from, to, old: old), why: Why.weather);
+          said.add(some(readDays(a.json, shift: 0), 'days'));
+        }
+        return said.join(', ');
       },
       'OpenHistoricalMap': () async {
         final (x, y) = tileOf(berlin, 10);

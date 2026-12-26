@@ -62,22 +62,18 @@ List<({int when, double level, bool high})> tidesOf(List<SeaHour> l) {
   return out;
 }
 
+Uri seaAddress(double lat, double lon) => Uri.https('marine-api.open-meteo.com', '/v1/marine', {
+  'latitude': '$lat',
+  'longitude': '$lon',
+  'hourly': 'wave_height,wave_direction,wave_period,sea_surface_temperature,sea_level_height_msl',
+  'timeformat': 'unixtime',
+  'forecast_days': '4',
+  'cell_selection': 'sea',
+});
+
 final seaProvider = FutureProvider.autoDispose.family<List<SeaHour>, Point>((ref, at) async {
   final (lon, lat) = rounded(at.$1, at.$2);
-  final a = await ref
-      .read(clientProvider)
-      .get(
-        Uri.https('marine-api.open-meteo.com', '/v1/marine', {
-          'latitude': '$lat',
-          'longitude': '$lon',
-          'hourly': 'wave_height,wave_direction,wave_period,sea_surface_temperature,sea_level_height_msl',
-          'timeformat': 'unixtime',
-          'forecast_days': '4',
-          'cell_selection': 'sea',
-        }),
-        why: Why.weather,
-        keep: const Duration(hours: 2),
-      );
+  final a = await ref.read(clientProvider).get(seaAddress(lat, lon), why: Why.weather, keep: const Duration(hours: 2));
   if (a.status != 200) throw AppFailure('sea', w('The sea cannot be asked for now. Try again later.'));
   return readSea(a.json);
 }, retry: (_, _) => null);

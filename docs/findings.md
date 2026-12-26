@@ -238,3 +238,14 @@ Measured with `tool/smooth.sh` on a machine that draws without a graphics card, 
 - mDNS and WebRTC were not needed: one small message every five seconds at most goes through the relays. Files between two devices in one
   Wi-Fi go through `core/net/lan.dart`.
 - MET Norway gives hours for two and a half days and steps of six hours after that. Both are read.
+
+## Usual speed limits, 25 December 2026
+
+- `rust/core/src/guide/laws.rs` was compared with https://wiki.openstreetmap.org/wiki/Default_speed_limits, which names the law of each country.
+  Eight were changed. Where towns have two limits by the width of the street, the lower one stands. Bangladesh, Sri Lanka and Malaysia are not
+  in that list and stay as they were. A limit without a sign is marked as "usual" in the app.
+
+## Two fingers on the clock of Flutter, 26 December 2026
+
+- `break_test` with `BREAK=21` pressed the time picker of Flutter with two fingers while it was built and got "setState() called during build" from
+  `_TimePicker`. Nothing of yfgo stands in the trace, and a release build does not check this.

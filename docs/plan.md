@@ -1,6 +1,7 @@
 # yfgo: the plan
 
-Where the work stands is in `HANDOFF.md`. A box is ticked only when its task is wholly true.
+The plan yfgo was built by, kept for its reasons and numbers. The boxes were not kept up: what is done is ticked in `features.md`, and the state is
+in `../HANDOFF.md`.
 
 **Goal:** everything in `spec.md` and all 272 features in `features.md`, on all five systems, in **one release**.
 
