@@ -16,8 +16,12 @@ class FakeNet {
   final List<FakeAsk> asked = [];
   bool offline = false;
 
-  /// How long each answer takes.
-  Duration wait = Duration.zero;
+  /// How long each answer takes, and before it the way to the server.
+  Duration wait = Duration.zero, connect = Duration.zero;
+
+  /// How many requests were ended from this side after they were sent, and how many of the next ones find a line that the server
+  /// has closed meanwhile.
+  int aborted = 0, stale = 0;
   bool dead = false;
 
   Override get override => clientProvider.overrideWith((ref) {
@@ -69,7 +73,11 @@ class _Http implements HttpClient {
   _Http(this.net);
   final FakeNet net;
   @override
-  Future<HttpClientRequest> openUrl(String method, Uri url) async => _Request(net, FakeAsk(method, url));
+  Future<HttpClientRequest> openUrl(String method, Uri url) async {
+    if (net.connect > Duration.zero) await Future<void>.delayed(net.connect);
+    return _Request(net, FakeAsk(method, url));
+  }
+
   @override
   void close({bool force = false}) {}
   @override
@@ -87,12 +95,24 @@ class _Request implements HttpClientRequest {
   void add(List<int> data) => ask.body.add(data);
   @override
   void abort([Object? exception, StackTrace? stackTrace]) {
-    if (!_gone.isCompleted) _gone.completeError(const HttpException('aborted'));
+    if (_gone.isCompleted) return;
+    if (_sent) net.aborted++;
+    _gone.completeError(const HttpException('aborted'));
   }
+
+  bool _sent = false;
+  @override
+  Future<HttpClientResponse> get done => _gone.future;
 
   @override
   Future<HttpClientResponse> close() {
     _gone.future.ignore();
+    if (_gone.isCompleted) return _gone.future;
+    _sent = true;
+    if (net.stale > 0) {
+      net.stale--;
+      return Future.error(const HttpException('Connection closed before full header was received'));
+    }
     return Future.any([net._answer(ask).then((a) => _Response(a.$1, a.$2, a.$3)), _gone.future]);
   }
 

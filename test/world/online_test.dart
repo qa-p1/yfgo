@@ -62,7 +62,10 @@ class FarServer {
 final never = Completer<void>().future;
 
 class Slow implements PieceSource {
-  Slow(this.name, this.wait, {this.fails = false});
+  Slow(this.name, this.wait, {this.fails = false, this.empty = false, this.sure = true});
+  bool empty;
+  @override
+  final bool sure;
   @override
   final String name;
   Duration wait;
@@ -75,6 +78,7 @@ class Slow implements PieceSource {
     unawaited(cancelled.then((_) => stopped = true));
     await Future<void>.delayed(wait);
     if (fails) throw const AppFailure('net', '');
+    if (empty) return null;
     return Uint8List.fromList(utf8.encode(name));
   }
 }
@@ -160,6 +164,67 @@ void main() {
     expect(utf8.decode((await o.piece(3, 1, 1, never) as Piece).bytes), 'a');
     expect(a.asked, 1);
     o.close();
+  });
+
+  test('"nothing there" is believed only from who knows it, and not kept from others', () async {
+    final a = Slow('a', Duration.zero, empty: true, sure: false), b = Slow('b', Duration.zero);
+    final c = await YfCache.open(file: '${home.path}/pieces', most: 1 << 20);
+    final o = OnlinePieces(sources: [a, b], cache: Future.value(c));
+    expect(utf8.decode((await o.piece(3, 1, 1, never) as Piece).bytes), 'b');
+    b.fails = true;
+    expect(await o.piece(3, 2, 1, never), isA<NoPiece>());
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(await c.get_(z: 3, x: 2, y: 1), isNull, reason: 'the next look asks again');
+    b
+      ..fails = false
+      ..empty = true;
+    expect(await o.piece(3, 2, 1, never), isA<NoPiece>());
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect((await c.get_(z: 3, x: 2, y: 1))?.bytes, isEmpty);
+    o.close();
+  });
+
+  test(
+    'a piece that was asked for is kept, also when the map has moved on, and who comes back waits only for the rest',
+    () async {
+      final a = Slow('a', const Duration(milliseconds: 80)), off = Completer<void>();
+      final c = await YfCache.open(file: '${home.path}/pieces', most: 1 << 20);
+      final o = OnlinePieces(sources: [a], cache: Future.value(c));
+      final one = o.piece(3, 1, 1, off.future);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      off.complete();
+      await expectLater(one, throwsA(isA<AppFailure>()));
+      expect(await o.piece(3, 1, 1, never), isA<Piece>());
+      expect(a.asked, 1);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(await c.get_(z: 3, x: 1, y: 1), isNotNull);
+      o.close();
+    },
+  );
+
+  test('OpenFreeMap: the address from last time is used at once, and one that is gone is asked for again', () async {
+    var version = 'b', about = 0;
+    final pieces = <String>[];
+    final net = FakeNet({
+      'tiles.openfreemap.org/planet': (FakeAsk a) {
+        about++;
+        return jsonEncode({
+          'tiles': ['https://tiles.openfreemap.org/map/$version/{z}/{x}/{y}.pbf'],
+        });
+      },
+      'tiles.openfreemap.org/map/': (FakeAsk a) {
+        pieces.add(a.uri.path);
+        return a.uri.path.startsWith('/map/$version/') ? 204 : 404;
+      },
+    });
+    await Folder.write(Folder.file('world/open'), utf8.encode('https://tiles.openfreemap.org/map/a/{z}/{x}/{y}.pbf'));
+    final o = OpenPieces(net.client(home));
+    await expectLater(o.piece(3, 1, 1, never), throwsA(isA<AppFailure>()));
+    expect(pieces.single, '/map/a/3/1/1.pbf', reason: 'nobody waits for the address');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(await o.piece(3, 1, 1, never), isNull);
+    expect((pieces.last, about), ('/map/b/3/1/1.pbf', 1));
+    expect(await Folder.file('world/open').readAsString(), contains('/map/b/'));
   });
 
   test('many who ask for the same piece are one request, and it stops when all have gone', () async {

@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' show PlatformDispatcher, Size;
 
@@ -28,7 +30,10 @@ abstract class PieceSource {
   /// For the log and for "How the map comes".
   String get name;
 
-  /// Null: there is nothing there, and that is sure.
+  /// Whether "there is nothing there" may be believed.
+  bool get sure;
+
+  /// Null: there is nothing there.
   Future<Uint8List?> piece(int z, int x, int y, Future<void> cancelled);
 }
 
@@ -38,6 +43,8 @@ class OwnPieces implements PieceSource {
   final Future<FarPlanet> Function() planet;
   @override
   String get name => 'yfgo';
+  @override
+  bool get sure => true;
   @override
   Future<Uint8List?> piece(int z, int x, int y, Future<void> cancelled) async =>
       (await planet()).piece(z, x, y, cancelled: cancelled);
@@ -51,49 +58,113 @@ class OpenPieces implements PieceSource {
 
   Future<String>? _address;
 
-  /// Pieces of zoom 14 that were just loaded: four of ours are cut out of each.
-  final Map<(int, int, int), Future<Uint8List>> _last = {};
+  /// Pieces that were just loaded: of one of zoom 14 four of ours are cut.
+  final Map<(int, int, int), _Sheet> _last = {};
 
   @override
   String get name => 'OpenFreeMap';
 
+  /// An empty piece may also mean that this week's map was put away on the server.
+  @override
+  bool get sure => false;
+
+  static File get _kept => Folder.file('world/open');
+  bool _renewed = false;
+
+  /// An address that leads nowhere any more.
+  String? _bad;
+
+  /// Where the pieces lie. The address changes about once a week, so the one from last time is good to begin with, and the newest
+  /// is asked for behind it.
   Future<String> _where() => _address ??=
       () async {
-        final a = await client.get(about, why: Why.map, keep: const Duration(days: 2));
-        final l = a.status == 200 ? ((a.json! as Map)['tiles'] as List?) : null;
-        if (l == null || l.isEmpty) throw AppFailure('far', w('The map cannot be reached now.'));
-        return '${l.first}';
+        try {
+          if (await _kept.exists()) {
+            final old = await _kept.readAsString();
+            if (old != _bad && old.startsWith('https://') && old.contains('{z}')) {
+              unawaited(_renew().then((_) {}, onError: (_) {}));
+              return old;
+            }
+          }
+        } on Object catch (e) {
+          Log.warn('pieces', e);
+        }
+        return _ask();
       }().catchError((Object e) {
         _address = null; // asked again the next time
         throw e;
       });
 
+  Future<void> _renew() async {
+    if (_renewed) return;
+    _renewed = true;
+    try {
+      _address = Future.value(await _ask());
+    } on Object {
+      _renewed = false;
+      rethrow;
+    }
+  }
+
+  Future<String> _ask() async {
+    final a = await client.get(about, why: Why.map, keep: _bad == null ? const Duration(days: 1) : Duration.zero);
+    final l = a.status == 200 ? ((a.json! as Map)['tiles'] as List?) : null;
+    if (l == null || l.isEmpty) throw AppFailure('far', w('The map cannot be reached now.'));
+    final at = '${l.first}';
+    unawaited(Folder.write(_kept, utf8.encode(at)).catchError((Object e) => Log.warn('pieces', e)));
+    return at;
+  }
+
   @override
   Future<Uint8List?> piece(int z, int x, int y, Future<void> cancelled) async {
     final n = yfOmtFrom(z: z, x: x, y: y), k = (n.z, n.x, n.y);
-    final f = _last.remove(k) ?? _load(n, z == n.z ? cancelled : null);
+    final f = _last.remove(k) ?? _Sheet((stop) => _load(n, stop));
     _last[k] = f; // at the end: the newest
     if (_last.length > 12) _last.remove(_last.keys.first);
+    f.wanted++;
+    cancelled.then((_) {
+      if (--f.wanted > 0 || f.here || f.stop.isCompleted) return;
+      f.stop.complete();
+      if (identical(_last[k], f)) _last.remove(k);
+    });
     final Uint8List b;
     try {
-      b = await f;
+      b = await f.bytes;
     } on Object {
-      _last.remove(k);
+      if (identical(_last[k], f)) _last.remove(k);
       rethrow;
     }
     return b.isEmpty ? null : yfOmt(bytes: b, z: z, x: x, y: y);
   }
 
-  Future<Uint8List> _load(YfPieceName n, Future<void>? cancelled) async {
-    final at = (await _where())
-        .replaceFirst('{z}', '${n.z}')
-        .replaceFirst('{x}', '${n.x}')
-        .replaceFirst('{y}', '${n.y}');
-    final a = await client.get(Uri.parse(at), why: Why.map, cancelled: cancelled);
+  Future<Uint8List> _load(YfPieceName n, Future<void> cancelled) async {
+    final where = await _where();
+    final at = where.replaceFirst('{z}', '${n.z}').replaceFirst('{x}', '${n.x}').replaceFirst('{y}', '${n.y}');
+    final a = await client.get(Uri.parse(at), why: Why.map, cancelled: cancelled, finish: true);
     if (a.status == 200) return a.bytes;
-    if (a.status == 204 || a.status == 404) return Uint8List(0);
+    if (a.status == 204) return Uint8List(0);
+    if (a.status == 404 && _bad != where) {
+      // The map of last week is gone.
+      _bad = where;
+      _address = null;
+    }
     throw AppFailure('far', w('The map cannot be reached now.'));
   }
+}
+
+/// A piece of OpenFreeMap on its way, for all of ours that are in it. It is given up when nobody wants any of them.
+class _Sheet {
+  _Sheet(Future<Uint8List> Function(Future<void> stop) load) {
+    bytes = load(stop.future).then((b) {
+      here = true;
+      return b;
+    });
+    bytes.ignore();
+  }
+  final stop = Completer<void>();
+  late final Future<Uint8List> bytes;
+  int wanted = 0;
+  bool here = false;
 }
 
 /// How quickly a source has answered.
@@ -182,10 +253,16 @@ class OnlinePieces implements FarPieces {
   }
 
   Future<Uint8List?> _take((int, int, int) at, Future<void> cancelled, {required bool seen}) async {
-    final l = _loads[at] ??= _Load(this, at);
     if (seen) _waits(1);
     try {
-      return await l.join(cancelled);
+      while (true) {
+        final l = _loads[at] ??= _Load(this, at);
+        try {
+          return await l.join(cancelled);
+        } on _GivenUp {
+          if (identical(_loads[at], l)) _loads.remove(at); // by those before, just when this one came: once more
+        }
+      }
     } finally {
       if (seen) _waits(-1);
     }
@@ -213,42 +290,68 @@ class OnlinePieces implements FarPieces {
     });
   }
 
-  Future<Uint8List?> _race((int, int, int) at, Future<void> cancelled) async {
-    final l = order, done = Completer<Uint8List?>(), clock = Stopwatch()..start();
-    var left = l.length, next = 0;
+  /// The answer, and whether it is sure when there is nothing.
+  Future<(Uint8List?, bool)> _race((int, int, int) at, Future<void> cancelled) async {
+    final l = order, done = Completer<(Uint8List?, bool)>(), clock = Stopwatch()..start();
+    final stops = <Completer<void>>[];
+    var next = 0, running = 0, empty = false, over = false;
     Timer? later;
-    Object? last;
+    late AppFailure last;
     late void Function() start;
+    // Nobody wants it any more, or somebody has given it: then the others need not go on, and nobody else is asked.
+    void ends([Completer<void>? but]) {
+      over = true;
+      for (final c in stops) {
+        if (c != but && !c.isCompleted) c.complete();
+      }
+    }
+
+    void without() {
+      running--;
+      if (done.isCompleted) return;
+      start();
+      if (running > 0) return;
+      empty ? done.complete((null, false)) : done.completeError(last);
+    }
+
+    cancelled.then((_) => ends());
     start = () {
       later?.cancel();
-      if (next >= l.length || done.isCompleted) return;
+      if (next >= l.length || done.isCompleted || over && next > 0) return;
       final s = l[next++], p = pace[s]!, w = Stopwatch()..start();
+      final mine = Completer<void>();
+      stops.add(mine);
+      if (over) mine.complete();
+      running++;
       s
-          .piece(at.$1, at.$2, at.$3, cancelled)
+          .piece(at.$1, at.$2, at.$3, mine.future)
           .then(
             (b) {
               p.took(w.elapsedMilliseconds);
-              if (!done.isCompleted) done.complete(b);
+              if (b == null && !s.sure) {
+                empty = true; // only who knows it may say that there is nothing
+                return without();
+              }
+              if (done.isCompleted) return;
+              done.complete((b, true));
+              ends(mine);
             },
             onError: (Object e) {
-              final f = AppFailure.of(e);
-              if (!f.stopped && f is! OnlyOffline) p.failed();
-              last = f;
-              left--;
-              if (left == 0 && !done.isCompleted) done.completeError(f);
-              start();
+              last = AppFailure.of(e);
+              if (!last.stopped && last is! OnlyOffline) p.failed();
+              without();
             },
           );
       // Twice as long as usual is long: then the other one is asked too.
-      later = Timer(Duration(milliseconds: ((p.median ?? 300) * 2).clamp(350, 1500)), start);
+      later = Timer(Duration(milliseconds: ((p.median ?? 175) * 2).clamp(350, 1500)), start);
     };
     start();
     try {
       final b = await done.future;
       _judge(clock.elapsedMilliseconds);
       return b;
-    } on Object {
-      if (last is! OnlyOffline && !(last is AppFailure && (last! as AppFailure).stopped)) _judge(null);
+    } on AppFailure catch (e) {
+      if (e is! OnlyOffline && !e.stopped) _judge(null);
       rethrow;
     } finally {
       later?.cancel();
@@ -275,7 +378,11 @@ class OnlinePieces implements FarPieces {
   }
 }
 
-/// One piece on its way, for all who wait for it.
+/// Those who wanted a piece gave it up, and somebody new came at the same moment.
+class _GivenUp implements Exception {}
+
+/// One piece on its way, for all who wait for it. What was asked for already comes in and is kept, also when the map has moved on:
+/// the person often comes back, and to end it would close the line to the server.
 class _Load {
   _Load(this.of, this.at) {
     _done = _run();
@@ -299,21 +406,23 @@ class _Load {
     cancelled.then((_) => leave());
     _done.then(
       (b) => out.isCompleted ? null : out.complete(b),
-      onError: (Object e) => out.isCompleted ? null : out.completeError(e),
+      onError: (Object e) {
+        if (out.isCompleted) return;
+        out.completeError(e is AppFailure && e.stopped && _stop.isCompleted ? _GivenUp() : e);
+      },
     );
     return out.future;
   }
 
   void stop() {
     if (!_stop.isCompleted) _stop.complete();
-    if (of._loads[at] == this) of._loads.remove(at);
   }
 
   Future<Uint8List?> _run() async {
     try {
-      final b = await of._race(at, _stop.future);
+      final (b, sure) = await of._race(at, _stop.future);
       final c = await of.cache;
-      if (c != null) {
+      if (c != null && (b != null || sure)) {
         unawaited(
           c
               .put(z: at.$1, x: at.$2, y: at.$3, bytes: b ?? Uint8List(0), when: Clock.unix)
@@ -338,19 +447,12 @@ final pieceCacheProvider = FutureProvider<YfCache?>((ref) async {
 });
 
 final onlinePiecesProvider = Provider<OnlinePieces>((ref) {
-  var asked = 0;
+  final world = ref.watch(worldNowProvider);
   final o = OnlinePieces(
-    sources: [
-      OwnPieces(() {
-        // A list that could not be had is asked for again while somebody looks at the map.
-        if (ref.read(worldListProvider).hasError && Clock.unix - asked > 30) {
-          asked = Clock.unix;
-          ref.invalidate(worldListProvider);
-        }
-        return ref.read(firstPlanetProvider.future);
-      }),
-      OpenPieces(ref.watch(clientProvider)),
-    ],
+    // OpenFreeMap gives each piece in one answer from a server near the person. Our own files lie on GitHub: a place that this
+    // device has not seen before takes several answers there, one after the other. So they are the second to be asked, and the
+    // first as soon as they turn out to be quicker.
+    sources: [OpenPieces(ref.watch(clientProvider)), OwnPieces(world.planet)],
     cache: ref.watch(pieceCacheProvider.future),
   );
   ref.onDispose(o.close);

@@ -58,9 +58,9 @@ class FarSet {
 
 /// `world.json`: the newest map, routes and places of the world.
 class WorldList {
-  const WorldList({required this.made, required this.map, this.routes, this.places, this.limits});
+  const WorldList({required this.made, required this.map, this.routes, this.places, this.limits, this.text = ''});
 
-  factory WorldList.fromJson(Map<String, Object?> j) {
+  factory WorldList.fromJson(Map<String, Object?> j, {String text = ''}) {
     if ((j['v'] as num?)?.toInt() != 1)
       throw AppFailure('new', w('This map is from a newer yfgo. Update the app first.'));
     final s = (j['sets']! as Map).cast<String, Object?>();
@@ -71,6 +71,7 @@ class WorldList {
       routes: of('routes'),
       places: of('places'),
       limits: of('limits'),
+      text: text,
     );
   }
 
@@ -82,6 +83,9 @@ class WorldList {
   final DateTime made;
   final FarSet map;
   final FarSet? routes, places, limits;
+
+  /// As it came, to keep it for the next start.
+  final String text;
 }
 
 /// The list of the world files, asked for once a day. Without a connection the last one is used.
@@ -91,7 +95,7 @@ final worldListProvider = FutureProvider<WorldList>((ref) async {
   if (own != null && own.isNotEmpty) return readWorldList(await File(own).readAsString());
   final a = await ref.watch(clientProvider).get(worldAddress, why: Why.map, keep: const Duration(days: 1));
   if (a.status != 200) throw AppFailure('far', w('The list of maps cannot be reached now.'));
-  return WorldList.fromJson((a.json! as Map).cast<String, Object?>());
+  return WorldList.fromJson((a.json! as Map).cast<String, Object?>(), text: a.text);
 });
 
 /// Bytes of the parts of a far file. GitHub leads each part to an address that holds for some minutes: it is kept until it
@@ -104,6 +108,9 @@ class FarFile {
 
   /// Ranges less than this apart are asked for together.
   static const near = 48 << 10, most = 4 << 20;
+
+  /// What is smaller comes in whole once it was asked for.
+  static const small = 400 << 10;
 
   /// For one part of the world files: where it is now, and until when. Shared by all who read them.
   static final Map<Uri, (Uri, int)> _now = {};
@@ -177,7 +184,14 @@ class FarFile {
   }) async {
     for (var round = 0; ; round++) {
       final at = await _where(part, limit);
-      final a = await client.get(at, why: why, range: Range(from, to - 1), limit: limit, cancelled: cancelled);
+      final a = await client.get(
+        at,
+        why: why,
+        range: Range(from, to - 1),
+        limit: limit,
+        cancelled: cancelled,
+        finish: to - from < small,
+      );
       if ((a.status == 206 || a.status == 200) && a.bytes.length == to - from) return a.bytes;
       if (short && a.status == 206) return a.bytes;
       // A server that does not know ranges gives everything.
@@ -324,35 +338,91 @@ class FarPlanet {
   }
 }
 
+/// The planet of the newest list, for what is saved and measured. Whoever loads a map to keep waits for that list.
 final farPlanetProvider = FutureProvider<FarPlanet>((ref) async {
   final list = await ref.watch(worldListProvider.future);
-  final p = await FarPlanet.open(ref.watch(clientProvider), list.map);
-  ref.onDispose(p.close);
-  return p;
+  return ref.read(worldNowProvider).open(list.map);
 });
 
-/// The planet that the map on the screen starts with. The list that came with the app is good for two months, so nobody waits for
-/// a slow server before the first piece. As soon as the newest list is there, its planet is taken.
-final firstPlanetProvider = FutureProvider<FarPlanet>((ref) async {
-  final l = ref.watch(worldListProvider);
-  if (l.hasValue) return ref.watch(farPlanetProvider.future);
-  if (!l.hasError) {
-    final late = Completer<WorldList?>(), t = Timer(const Duration(seconds: 2), () => late.complete(null));
-    ref.onDispose(t.cancel);
+/// The world files as far as this device knows them now. Who looks at the map or searches never waits for the newest list.
+final worldNowProvider = Provider<WorldNow>((ref) {
+  final n = WorldNow(ref);
+  ref.onDispose(n.close);
+  return n;
+});
+
+class WorldNow {
+  WorldNow(this._ref) {
+    _ref.listen(worldListProvider, (_, l) => l.hasValue ? _take(l.requireValue) : null);
+    _newest();
+  }
+  final Ref _ref;
+  Future<WorldList>? _list;
+  final Map<String, Future<FarPlanet>> _open = {};
+  final List<FarPlanet> _planets = [];
+  bool _gone = false;
+  int _asked = 0;
+
+  /// World files stay on the server for about two months. A list that is older than this may lead nowhere.
+  static const holds = Duration(days: 45);
+
+  static File get _kept => Folder.file('world/list.json');
+
+  /// The list from last time, or the one that came with the app: what is newer.
+  Future<WorldList> list() => _list ??= _first();
+
+  Future<WorldList> _first() async {
+    var l = readWorldList(await rootBundle.loadString('assets/world.json'));
     try {
-      final v = await Future.any([ref.read(worldListProvider.future), late.future]);
-      if (v != null) return await ref.read(farPlanetProvider.future);
+      if (await _kept.exists()) {
+        final k = readWorldList(await _kept.readAsString());
+        if (!k.made.isBefore(l.made)) l = k;
+      }
     } on Object catch (e) {
-      Log.say('far', '$e');
-    } finally {
-      t.cancel();
+      Log.warn('far', e);
+    }
+    if (Clock.now().difference(l.made) < holds) return l;
+    return _ref
+        .read(worldListProvider.future)
+        .timeout(const Duration(seconds: 4), onTimeout: () => l)
+        .catchError((Object _) => l);
+  }
+
+  void _newest() =>
+      _ref.read(worldListProvider.future).then(_take).catchError((Object e) => Log.say('far', '$e')).ignore();
+
+  void _take(WorldList l) {
+    _list = Future.value(l);
+    final text = l.text;
+    if (text.isNotEmpty) unawaited(Folder.write(_kept, utf8.encode(text)).catchError((Object e) => Log.warn('far', e)));
+  }
+
+  /// The planet that the map on the screen reads.
+  Future<FarPlanet> planet() async {
+    // A list that could not be had is asked for again while somebody looks at the map.
+    if (_ref.read(worldListProvider).hasError && Clock.unix - _asked > 30) {
+      _asked = Clock.unix;
+      _ref.invalidate(worldListProvider);
+      _newest();
+    }
+    return open((await list()).map);
+  }
+
+  /// Whoever asks for the same file gets the same planet, with all the directories that it knows.
+  Future<FarPlanet> open(FarSet set) => _open['${set.id} ${set.size} ${set.parts.firstOrNull}'] ??=
+      FarPlanet.open(_ref.read(clientProvider), set).then((p) {
+        _gone ? p.close() : _planets.add(p);
+        return p;
+      });
+
+  void close() {
+    _gone = true;
+    for (final p in _planets) {
+      p.close();
     }
   }
-  final own = readWorldList(await rootBundle.loadString('assets/world.json'));
-  final p = await FarPlanet.open(ref.read(clientProvider), own.map);
-  ref.onDispose(p.close);
-  return p;
-});
+}
 
 /// For tests and tools: reads a list that is there already.
-WorldList readWorldList(String text) => WorldList.fromJson((jsonDecode(text) as Map).cast<String, Object?>());
+WorldList readWorldList(String text) =>
+    WorldList.fromJson((jsonDecode(text) as Map).cast<String, Object?>(), text: text);

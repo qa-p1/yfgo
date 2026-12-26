@@ -129,6 +129,9 @@ class YfClient {
 
   /// Asks for an address. [keep] is how long the answer may be used again without asking. When there is no connection an
   /// old answer is given, with its date.
+  ///
+  /// [finish] is for small things: what was sent already comes in whole, also when nobody wants it any more. To end it would
+  /// close the line to the server, and opening another one takes longer than the rest of the answer.
   Future<Answer> get(
     Uri uri, {
     required Why why,
@@ -138,9 +141,10 @@ class YfClient {
     Duration limit = const Duration(seconds: 25),
     Future<void>? cancelled,
     bool follow = true,
+    bool finish = false,
   }) {
     // Without [follow] the answer says where it leads in `headers['location']`, and nobody else is asked.
-    if (keep == null || !follow) return _ask('GET', uri, why, range, headers, null, limit, cancelled, follow);
+    if (keep == null || !follow) return _ask('GET', uri, why, range, headers, null, limit, cancelled, follow, finish);
     if (shelf != null && range == null) {
       return shelf!(uri).then((b) {
         if (b == null) return _once(uri, why, range, keep, headers, limit, cancelled);
@@ -276,6 +280,7 @@ class YfClient {
     Duration limit,
     Future<void>? cancelled, [
     bool follow = true,
+    bool finish = false,
   ]) async {
     if (offline()) throw OnlyOffline();
     if (off?.call(why) ?? false) throw SwitchedOff();
@@ -289,6 +294,13 @@ class YfClient {
     }
     await _turn(host, cancelled, limit, first: why == Why.map);
     HttpClientRequest? request;
+    var ended = false, sent = false;
+    // Ends it also when the way to the server is only being opened now.
+    void end() {
+      ended = true;
+      request?.abort();
+    }
+
     try {
       if (offline()) throw OnlyOffline();
       final http = _http ??= _make()
@@ -299,6 +311,11 @@ class YfClient {
         ..maxConnectionsPerHost = 8;
       Future<Answer> run() async {
         final r = request = await http.openUrl(how, uri);
+        if (ended) {
+          r.done.ignore();
+          r.abort();
+          throw AppFailure('stopped', w('Stopped.'));
+        }
         _running.add(r);
         r.followRedirects = follow;
         headers.forEach(r.headers.set);
@@ -307,6 +324,7 @@ class YfClient {
           r.contentLength = body.length;
           r.add(body);
         }
+        sent = true;
         final a = await r.close();
         final b = BytesBuilder(copy: false);
         await for (final part in a) {
@@ -331,14 +349,28 @@ class YfClient {
       }
 
       final gone = cancelled?.then<Answer>((_) {
-        request?.abort();
+        if (finish && sent) return Completer<Answer>().future; // the answer itself ends it
+        end();
         throw AppFailure('stopped', w('Stopped.'));
       });
-      final all = gone == null ? run() : Future.any([run(), gone]);
+      // A server closes a line that was quiet for a while. That is seen only when the next question goes over it: then a new one
+      // is opened at once. Only what asks is said twice, never what sends something.
+      Future<Answer> twice() async {
+        try {
+          return await run();
+        } on HttpException {
+          if (how != 'GET' || ended || !sent) rethrow;
+          _running.remove(request);
+          sent = false;
+          return await run();
+        }
+      }
+
+      final all = gone == null ? twice() : Future.any([twice(), gone]);
       return await all.timeout(
         limit,
         onTimeout: () {
-          request?.abort();
+          end();
           throw TimeoutException('slow');
         },
       );

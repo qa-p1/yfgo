@@ -75,6 +75,8 @@ What changed in yfgo, newest first.
 - The voice of directions is new: the natural voice speaks first and loads by itself on Wi-Fi, each turn is said early and once more right
   before it in few words, exits are counted ("take the second exit"), and nothing is said where the road simply goes on.
 - Villages, postcodes, chargers and the notes of travellers from three more open lists: GeoNames, Open Charge Map, Wikivoyage.
+- The map of a city that this device has never seen comes in about a second and no longer waits for GitHub: the first look at it could stay
+  empty until the map was moved again. OpenFreeMap is asked first, our own files come in when it is slow or away.
 - A piece of the map that could not be loaded is tried again until it is there, and the map goes before all other downloads.
 - The page of the sun opens in the last minutes of a day too.
 - What is on the map is found by any part of its name, in any order, without spaces or with a wrong letter, the closest first.

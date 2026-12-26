@@ -1,10 +1,12 @@
-# How quickly the map comes from our world files on GitHub and from OpenFreeMap. By hand. See tool/speed_far.dart.
+# How quickly the map of a far place comes, with the code of this branch and with an older one. By hand. See tool/far_view.dart and
+# tool/speed_far.dart. The slow line stands for a phone in another part of the world, because the machines of GitHub stand beside
+# the servers.
 name: far
 
 on:
   # A workflow that is not on main yet cannot be started by hand, so a change of the measuring starts it too.
   push:
-    paths: [tool/speed_far.dart, rust/core/src/omt.rs, .github/workflows/far.yml]
+    paths: [tool/speed_far.dart, tool/far_view.dart, tool/slow_line.py, rust/core/src/omt.rs, .github/workflows/far.yml]
   workflow_dispatch:
     inputs:
       release: { description: "World files to measure", default: "world-202612" }
@@ -13,11 +15,48 @@ permissions:
   contents: read
 
 jobs:
-  speed:
+  # The first look at a city, before and now.
+  view:
     strategy:
       fail-fast: false
-      matrix: { os: [ubuntu-24.04] }
-    runs-on: ${{ matrix.os }}
+      matrix:
+        code: [before, now]
+        # Way there and back, what the servers need for what is not near, megabits, and servers that do not answer.
+        line:
+          - { name: good, rtt: 60, think: 'github.com=350,githubusercontent.com=300,openfreemap.org=150', down: 20 }
+          - { name: weak, rtt: 150, think: 'github.com=500,githubusercontent.com=450,openfreemap.org=250', down: 4 }
+          - { name: no OpenFreeMap, rtt: 60, think: 'github.com=350,githubusercontent.com=300', down: 20, block: openfreemap.org }
+          - { name: no GitHub, rtt: 60, think: 'openfreemap.org=150', down: 20, block: 'github.com,githubusercontent.com' }
+    name: ${{ matrix.code }}, ${{ matrix.line.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: now }
+      # The first 1.0.0 that was built.
+      - uses: actions/checkout@v4
+        with: { path: before, ref: 431bbfb6ec37bf8f259a5357f0262862b30b7010 }
+        if: matrix.code == 'before'
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.4', cache: true }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: '${{ matrix.code }}/rust', shared-key: 'bridge-${{ matrix.code }}' }
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: |
+          cp -n now/tool/far_view.dart ${{ matrix.code }}/tool/ || true
+          cd ${{ matrix.code }}
+          cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
+          flutter pub get
+      - run: |
+          python3 now/tool/slow_line.py 9900 ${{ matrix.line.rtt }} '${{ matrix.line.think }}' ${{ matrix.line.down }} line.log &
+          sleep 1
+          cd ${{ matrix.code }}
+          https_proxy=http://127.0.0.1:9900 flutter test tool/far_view.dart | tee out.txt
+          { echo "**${{ matrix.code }}, ${{ matrix.line.name }}**"; echo; echo '```'; grep '^>>' out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        env: { BLOCK: '${{ matrix.line.block }}' }
+
+  speed:
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +64,7 @@ jobs:
         with: { flutter-version: '3.50.4', cache: true }
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: rust, shared-key: bridge }
-      - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - run: cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
       - run: flutter pub get
       - run: flutter test --dart-define=WORLD=${{ inputs.release || 'world-202612' }} tool/speed_far.dart
@@ -35,4 +73,4 @@ jobs:
         env: { YFGO_OMT: '${{ github.workspace }}/build/far' }
       - run: cat build/far/numbers.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        with: { name: 'far-${{ matrix.os }}', path: build/far }
+        with: { name: far, path: build/far }

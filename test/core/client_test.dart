@@ -177,4 +177,43 @@ void main() {
     final a = await net.client(d).get(u, why: Why.link, follow: false);
     expect(a.headers['location'], 'https://x.y/z');
   });
+
+  test('what is given up while the way to the server is still being opened is never sent', () async {
+    final net = FakeNet({'a.b/': 'hello'})..connect = const Duration(milliseconds: 60);
+    final c = net.client(d), gone = Completer<void>();
+    final a = c.get(u, why: Why.map, cancelled: gone.future);
+    a.ignore();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    gone.complete();
+    await expectLater(a, throwsA(predicate((Object e) => e is AppFailure && e.stopped)));
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(net.asked, isEmpty, reason: 'it would take the place of something that is on the screen');
+  });
+
+  test('a small thing that was sent comes in whole, and its line stays open for the next one', () async {
+    final net = FakeNet({'a.b/': 'hello'})..wait = const Duration(milliseconds: 60);
+    final c = net.client(d), gone = Completer<void>();
+    final a = c.get(u, why: Why.map, cancelled: gone.future, finish: true);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    gone.complete();
+    expect((await a).text, 'hello');
+    expect(net.aborted, 0);
+    // Without that word it ends at once: a large file is not loaded for nobody.
+    final stop = Completer<void>(), b = c.get(u, why: Why.map, cancelled: stop.future);
+    b.ignore();
+    net.wait = const Duration(milliseconds: 400); // and this server wants a tenth of a second between two questions
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    stop.complete();
+    await expectLater(b, throwsA(predicate((Object e) => e is AppFailure && e.stopped)));
+    expect(net.aborted, 1);
+  });
+
+  test('a line that the server closed while it was quiet is opened again at once', () async {
+    final net = FakeNet({'a.b/': 'hello'})..stale = 1, c = net.client(d);
+    expect((await c.get(u, why: Why.map)).text, 'hello');
+    // Something that is sent is never sent twice.
+    net.stale = 1;
+    await expectLater(c.send('POST', u, why: Why.fix, body: [1]), throwsA(isA<AppFailure>()));
+    expect(net.asked.length, 1);
+  });
 }

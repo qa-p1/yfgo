@@ -26,7 +26,8 @@ final mapPiecesProvider = Provider<void>((ref) {
   Future<PieceAnswer> read(PieceAnswer a) async =>
       a is Piece && latinReader(Words.language) ? Piece(await yfLatin(piece: a.bytes, language: Words.language)) : a;
   MapTiles.give('map', (z, x, y, cancelled) async {
-    final engine = await ref.read(engineProvider.future);
+    // While the engine is made anew, because places of another town came, the one before still has the map.
+    final Engine engine = ref.read(engineProvider).value ?? await ref.read(engineProvider.future);
     final own = await engine.tiles?.get_(z: z, x: x, y: y);
     if (own != null) return read(Piece(own));
     if (far == null) return const NoPiece();
