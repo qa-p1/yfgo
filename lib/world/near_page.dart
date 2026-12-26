@@ -85,7 +85,7 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
       );
       redraw();
       final near = _found[i]!.take(12).map((x) => x.$1.at).toList();
-      if (near.isNotEmpty && onTop) hands.fit([_at, ...near], most: 16);
+      if (near.isNotEmpty) aim(() => hands.fit([_at, ...near], most: 16).ignore());
     } on Object catch (x) {
       final e = AppFailure.of(x);
       if (mounted && !e.stopped && i == _sort) setState(() => _failure = e);

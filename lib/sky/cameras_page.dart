@@ -43,7 +43,7 @@ class _CamerasPageState extends ConsumerState<CamerasPage> with OnMap {
       if (n.value == null || !mounted) return;
       _all = n.value!;
       redraw();
-      if (_all.isNotEmpty && onTop) hands.fit([_at, for (final c in _all.take(8)) c.at], most: 13);
+      if (_all.isNotEmpty) aim(() => hands.fit([_at, for (final c in _all.take(8)) c.at], most: 13).ignore());
     });
     return MapPage(
       head: PageTop(w('Cameras now')),

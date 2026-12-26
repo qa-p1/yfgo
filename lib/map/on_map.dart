@@ -25,6 +25,14 @@ mixin OnMap<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   bool onMapTap(MapTap tap) => false;
 
   bool get onTop => _owner == this;
+  void Function()? _aim;
+
+  /// Moves the map with [go]: at once while the page is on top, else as soon as it is. Answers may be here before the page is.
+  void aim(void Function() go) {
+    if (!mounted) return;
+    if (onTop) return go();
+    _aim = go;
+  }
 
   void redraw() {
     if (mounted && onTop) drawOnMap();
@@ -36,6 +44,9 @@ mixin OnMap<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     _owner = this;
     hands.onTap = (t) => mounted && onMapTap(t);
     drawOnMap();
+    final go = _aim;
+    _aim = null;
+    go?.call();
   }
 
   void _leave() {

@@ -178,7 +178,7 @@ Future<Forecast> askWeather(YfClient client, Point near) async {
 }
 
 /// How long the first service may take before the second one is asked. Shorter than the pause after "too many asked".
-const _patience = Duration(seconds: 6);
+const _patience = Duration(seconds: 4);
 
 Future<Map<int, double>> _askAir(YfClient client, double lon, double lat) async {
   try {

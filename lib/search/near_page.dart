@@ -122,8 +122,9 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
         _from = from;
       });
       redraw();
-      if (onTop && _all!.isNotEmpty && !_here) {
-        await hands.fit([from, for (final n in _all!.take(8)) (n.place.lon, n.place.lat)], most: 16);
+      if (_all!.isNotEmpty && !_here) {
+        final near = [from, for (final n in _all!.take(8)) (n.place.lon, n.place.lat)];
+        aim(() => hands.fit(near, most: 16).ignore());
       }
     } on Object catch (e) {
       if (turn == _turn && mounted) setState(() => _failure = AppFailure.of(e));

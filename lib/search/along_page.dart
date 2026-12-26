@@ -91,8 +91,9 @@ class _AlongPageState extends ConsumerState<AlongPage> with OnMap {
       if (!mounted) return;
       setState(() => _found = l);
       redraw();
-      if (onTop && l.isNotEmpty) {
-        await hands.fit([widget.ask.line.first, for (final h in l.take(6)) (h.place.lon, h.place.lat)]);
+      if (l.isNotEmpty) {
+        final near = [widget.ask.line.first, for (final h in l.take(6)) (h.place.lon, h.place.lat)];
+        aim(() => hands.fit(near).ignore());
       }
     } on Object catch (x) {
       final e = AppFailure.of(x);

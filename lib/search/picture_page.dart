@@ -115,7 +115,7 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
         _failure = null;
       });
       redraw();
-      if (f.places.isNotEmpty && onTop) await hands.fly(f.places.first.at, zoom: 16);
+      if (f.places.isNotEmpty) aim(() => hands.fly(f.places.first.at, zoom: 16).ignore());
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     }

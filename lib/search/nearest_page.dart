@@ -153,13 +153,12 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
       _failure = null;
     });
     redraw();
-    if (onTop) {
-      await hands.fit([
-        me,
-        for (final h in l)
-          if (h.place != null && h.seconds < 1500) (h.place!.lon, h.place!.lat),
-      ], most: 16);
-    }
+    final near = [
+      me,
+      for (final h in l)
+        if (h.place != null && h.seconds < 1500) (h.place!.lon, h.place!.lat),
+    ];
+    aim(() => hands.fit(near, most: 16).ignore());
   }
 
   @override
