@@ -55,7 +55,8 @@ class _HomeNearState extends ConsumerState<HomeNear> {
     if (_for != null && metresBetween(at, _for!) < 700 && Clock.unix - _when < 900) return;
     _busy = true;
     try {
-      final index = await ref.read(areaOnlineProvider).index(at) ?? (await ref.read(engineProvider.future)).index;
+      final index =
+          await ref.read(areaOnlineProvider).index(at, whole: false) ?? (await ref.read(engineProvider.future)).index;
       if (!mounted) return;
       final l = index == null
           ? const <AroundPart>[]

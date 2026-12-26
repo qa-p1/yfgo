@@ -293,7 +293,7 @@ class OnlinePieces implements FarPieces {
   /// The answer, and whether it is sure when there is nothing.
   Future<(Uint8List?, bool)> _race((int, int, int) at, Future<void> cancelled) async {
     final l = order, done = Completer<(Uint8List?, bool)>(), clock = Stopwatch()..start();
-    final stops = <Completer<void>>[];
+    final stops = <Completer<void>>[], waits = <PieceSource, Stopwatch>{};
     var next = 0, running = 0, empty = false, over = false;
     Timer? later;
     late AppFailure last;
@@ -321,13 +321,14 @@ class OnlinePieces implements FarPieces {
       final s = l[next++], p = pace[s]!, w = Stopwatch()..start();
       final mine = Completer<void>();
       stops.add(mine);
+      waits[s] = w;
       if (over) mine.complete();
       running++;
       s
           .piece(at.$1, at.$2, at.$3, mine.future)
           .then(
             (b) {
-              p.took(w.elapsedMilliseconds);
+              if (waits.remove(s) != null) p.took(w.elapsedMilliseconds);
               if (b == null && !s.sure) {
                 empty = true; // only who knows it may say that there is nothing
                 return without();
@@ -335,15 +336,21 @@ class OnlinePieces implements FarPieces {
               if (done.isCompleted) return;
               done.complete((b, true));
               ends(mine);
+              // Who was asked before and has not answered took at least so long. A server that hangs would never be measured.
+              for (final MapEntry(key: other, value: w) in waits.entries) {
+                pace[other]!.took(w.elapsedMilliseconds);
+              }
+              waits.clear();
             },
             onError: (Object e) {
               last = AppFailure.of(e);
-              if (!last.stopped && last is! OnlyOffline) p.failed();
+              if (waits.remove(s) != null && !last.stopped && last is! OnlyOffline) p.failed();
               without();
             },
           );
-      // Twice as long as usual is long: then the other one is asked too.
-      later = Timer(Duration(milliseconds: ((p.median ?? 175) * 2).clamp(350, 1500)), start);
+      // Twice as long as usual is long: then the other one is asked too. Not sooner, because on a weak line two answers for one piece
+      // take the room of the next one.
+      later = Timer(Duration(milliseconds: ((p.median ?? 400) * 2).clamp(500, 2500)), start);
     };
     start();
     try {

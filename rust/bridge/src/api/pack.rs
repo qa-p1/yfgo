@@ -53,6 +53,20 @@ impl YfPlacesLoad {
             inner: Mutex::new(Load::begin(&PathBuf::from(folder), &world.inner, &shape.inner)?),
         })
     }
+    /// Only the best known places of each square, about `most` bytes of it, for a first look at a large city. A `begin` in the
+    /// same folder goes on from there.
+    pub fn first(folder: String, world: &YfWorldPlaces, shape: &YfShape, most: i64) -> Result<YfPlacesLoad, YfError> {
+        let l = Load::first(&PathBuf::from(folder), &world.inner, &shape.inner, most.max(1) as u64)?;
+        Ok(Self {
+            list: world.inner.clone(),
+            inner: Mutex::new(l),
+        })
+    }
+    /// Whether there are more places than these.
+    #[frb(sync)]
+    pub fn is_cut(&self) -> bool {
+        self.lock().is_cut()
+    }
     fn lock(&self) -> std::sync::MutexGuard<'_, Load> {
         self.inner.lock().unwrap_or_else(|p| p.into_inner())
     }

@@ -248,6 +248,42 @@ void main() {
     expect(b.read(regionsProvider), isEmpty, reason: 'nobody saved a region');
   });
 
+  test('of a large city the best known places come first, and the rest only for who searches', () async {
+    AreaOnline.first = 100000;
+    addTearDown(() => AreaOnline.first = 1 << 20);
+    final net = FakeNet(littleWorld(large: true)), b = box(net), near = b.read(areaOnlineProvider);
+    const at = (77.1, 28.1);
+    int bytes() => net.asked.fold(0, (n, a) {
+      final r = RegExp(r'bytes=(\d+)-(\d+)').firstMatch(a.headers['range'] ?? '');
+      return r == null ? n : n + int.parse(r[2]!) - int.parse(r[1]!) + 1;
+    });
+    Future<int> all(YfIndex? i) async => (await i!.near(
+      lon: at.$1,
+      lat: at.$2,
+      only: const YfFilter(flags: [], open: false, kinds: []),
+      within: 30000,
+      most: 90000,
+      when: 0,
+    )).length;
+
+    final some = await all(await near.index(at, whole: false));
+    expect(some, greaterThan(2000));
+    expect(bytes(), inInclusiveRange(100000, 101000));
+    expect(b.read(nearAreasProvider).single.id, startsWith('h'));
+    net.asked.clear();
+    await near.index(at, whole: false);
+    expect(net.asked, isEmpty);
+
+    // Now somebody searches: the rest comes, and what is here already does not come twice.
+    expect(await all(await near.index(at)), greaterThan(some * 2));
+    expect(bytes(), lessThan(393750 - 99000));
+    expect(b.read(nearAreasProvider).single.id, startsWith('q'));
+    net.asked.clear();
+    await near.index(at);
+    await near.index(at, whole: false);
+    expect(net.asked, isEmpty);
+  });
+
   test('what is typed before the places around are there is found when they come', () async {
     final net = FakeNet(littleWorld())..wait = const Duration(milliseconds: 60), b = box(net);
     final f = Finder(b)..view = (delhi.$1 - 0.01, delhi.$2 - 0.01, delhi.$1 + 0.01, delhi.$2 + 0.01);

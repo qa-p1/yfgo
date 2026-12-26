@@ -69,6 +69,7 @@ flutter:
     - assets/kinds.json
     - assets/sources.json
     - assets/world.json
+    - assets/world.places
     - assets/world.start
     - assets/fares.json
     - assets/features.json

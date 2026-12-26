@@ -2,9 +2,12 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
-/// Not more than this: the map and the screen want a core, too.
+/// All cores but one: the map and the screen want theirs, or it stutters while a city is made ready.
 pub(crate) fn threads() -> usize {
-    std::thread::available_parallelism().map_or(2, |n| n.get()).clamp(1, 6)
+    match std::thread::available_parallelism().map_or(2, |n| n.get()) {
+        n @ 0..=2 => n.max(1),
+        n => (n - 1).min(6),
+    }
 }
 
 pub(crate) fn many<T: Sync, R: Send>(things: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> {

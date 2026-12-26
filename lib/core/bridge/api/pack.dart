@@ -85,8 +85,20 @@ abstract class YfPlacesLoad implements RustOpaqueInterface {
 
   PlatformInt64 done();
 
+  /// Only the best known places of each square, about `most` bytes of it, for a first look at a large city. A `begin` in the
+  /// same folder goes on from there.
+  static Future<YfPlacesLoad> first({
+    required String folder,
+    required YfWorldPlaces world,
+    required YfShape shape,
+    required PlatformInt64 most,
+  }) => RustLib.instance.api.crateApiPackYfPlacesLoadFirst(folder: folder, world: world, shape: shape, most: most);
+
   /// Takes one of the ranges, whole.
   Future<void> give({required PlatformInt64 from, required List<int> bytes});
+
+  /// Whether there are more places than these.
+  bool isCut();
 
   /// What is still missing, as places in the whole file `places` (all its parts one after the other).
   Future<List<YfRange>> left();

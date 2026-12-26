@@ -288,10 +288,31 @@ impl<W: Write> Writer<W> {
 }
 
 /// The loading of the squares of one region. It can stop at any moment: each square that is whole is a file of its own.
+///
+/// A square holds its best known places first, and what was packed can be read from its beginning. So the first megabyte of a large
+/// city is already a list of its best known places: see [`Load::first`].
 pub struct Load {
     folder: PathBuf,
-    /// Square, where it is, and whether it is there.
-    cells: Vec<(u32, Range<u64>, bool)>,
+    cells: Vec<Cell>,
+}
+
+struct Cell {
+    cell: u32,
+    range: Range<u64>,
+    there: bool,
+    /// So many bytes from the beginning are here already.
+    have: u64,
+    /// It ends here, before its last places.
+    cut: bool,
+}
+
+impl Cell {
+    fn whole(&self) -> String {
+        format!("{}.places", self.cell)
+    }
+    fn front(&self) -> String {
+        format!("{}.first", self.cell)
+    }
 }
 
 /// Squares with less than this between them come in one request.
@@ -310,13 +331,22 @@ impl Load {
             }
             std::fs::write(&stamp, made)?;
         }
+        let long = |name: String| std::fs::metadata(folder.join(name)).map_or(0, |m| m.len());
         let cells = list
             .inside(shape)
             .into_iter()
-            .map(|(c, r)| {
-                let n = std::fs::metadata(folder.join(format!("{c}.places"))).map_or(0, |m| m.len());
-                let there = n == r.end - r.start;
-                (c, r, there)
+            .map(|(cell, range)| {
+                let mut c = Cell {
+                    cell,
+                    range,
+                    there: false,
+                    have: 0,
+                    cut: false,
+                };
+                let all = c.range.end - c.range.start;
+                c.there = long(c.whole()) == all;
+                c.have = Some(long(c.front())).filter(|n| *n < all && !c.there).unwrap_or(0);
+                c
             })
             .collect();
         Ok(Self {
@@ -325,23 +355,52 @@ impl Load {
         })
     }
 
+    /// Only the best known places: no more than about `most` bytes of each square. What is loaded this way is not loaded again by
+    /// a [`Load::begin`] in the same folder.
+    pub fn first(folder: &Path, list: &List, shape: &Shape, most: u64) -> Result<Self> {
+        let mut l = Self::begin(folder, list, shape)?;
+        for c in &mut l.cells {
+            // A little more is better than coming twice.
+            if !c.there && c.range.end - c.range.start > most + most / 2 {
+                c.range.end = c.range.start + most.max(1);
+                c.cut = true;
+                c.there = c.have >= most;
+                c.have = 0;
+            }
+        }
+        Ok(l)
+    }
+
+    /// Whether some squares end before their last places.
+    pub fn is_cut(&self) -> bool {
+        self.cells.iter().any(|c| c.cut)
+    }
+
     pub fn bytes(&self) -> u64 {
-        self.cells.iter().map(|c| c.1.end - c.1.start).sum()
+        self.cells.iter().map(|c| c.range.end - c.range.start).sum()
     }
 
     pub fn done(&self) -> u64 {
-        self.cells.iter().filter(|c| c.2).map(|c| c.1.end - c.1.start).sum()
+        self.cells
+            .iter()
+            .map(|c| if c.there { c.range.end - c.range.start } else { c.have })
+            .sum()
     }
 
     /// What must still be loaded.
     pub fn left(&self) -> Vec<Range<u64>> {
         let mut out: Vec<Range<u64>> = vec![];
-        let mut left: Vec<&Range<u64>> = self.cells.iter().filter(|c| !c.2).map(|c| &c.1).collect();
+        let mut left: Vec<Range<u64>> = self
+            .cells
+            .iter()
+            .filter(|c| !c.there)
+            .map(|c| c.range.start + c.have..c.range.end)
+            .collect();
         left.sort_by_key(|r| r.start);
         for r in left {
             match out.last_mut() {
                 Some(l) if r.start - l.end <= GAP && r.end - l.start <= REQUEST => l.end = r.end,
-                _ => out.push(r.clone()),
+                _ => out.push(r),
             }
         }
         out
@@ -350,22 +409,41 @@ impl Load {
     /// Takes one range that was asked for, or any other.
     pub fn give(&mut self, from: u64, bytes: &[u8]) -> Result<()> {
         let end = from.saturating_add(bytes.len() as u64);
-        for (c, r, there) in self.cells.iter_mut().filter(|c| !c.2) {
-            if r.start < from || r.end > end {
+        for c in self.cells.iter_mut().filter(|c| !c.there) {
+            let start = c.range.start + c.have;
+            if start < from || c.range.end > end {
                 continue;
             }
-            let b = &bytes[(r.start - from) as usize..(r.end - from) as usize];
-            // The checksum in the frame finds what came damaged.
-            std::io::copy(
-                &mut zstd::Decoder::new(b).map_err(|e| broken(&e.to_string()))?,
-                &mut std::io::sink(),
-            )
-            .map_err(|e| broken(&format!("a square of places came damaged: {e}")))?;
-            let to = self.folder.join(format!("{c}.places"));
+            let rest = &bytes[(start - from) as usize..(c.range.end - from) as usize];
+            let front = self.folder.join(c.front());
+            let b = if c.have > 0 {
+                let mut b = std::fs::read(&front)?;
+                b.extend_from_slice(rest);
+                std::borrow::Cow::Owned(b)
+            } else {
+                std::borrow::Cow::Borrowed(rest)
+            };
+            // The checksum in the frame finds what came damaged. A beginning has none yet, but it must hold something.
+            let mut d = zstd::Decoder::new(&b[..]).map_err(|e| broken(&e.to_string()))?;
+            if c.cut {
+                let mut some = [0; 1];
+                if d.read(&mut some).unwrap_or(0) == 0 {
+                    return Err(broken("the beginning of a square of places came damaged"));
+                }
+            } else if let Err(e) = std::io::copy(&mut d, &mut std::io::sink()) {
+                // The beginning may be what is damaged: next time all of it comes.
+                let _ = std::fs::remove_file(&front);
+                c.have = 0;
+                return Err(broken(&format!("a square of places came damaged: {e}")));
+            }
+            let to = self.folder.join(if c.cut { c.front() } else { c.whole() });
             let part = to.with_extension("part");
-            std::fs::write(&part, b)?;
+            std::fs::write(&part, &b)?;
             std::fs::rename(&part, &to)?;
-            *there = true;
+            if !c.cut {
+                let _ = std::fs::remove_file(&front);
+            }
+            c.there = true;
         }
         Ok(())
     }
@@ -377,13 +455,22 @@ impl Load {
 
     /// The bytes of every place that is there, for [`List::place`].
     pub fn raw(&self, list: &List, stop: &Stop, on: &mut dyn FnMut(&[u8]) -> Result<()>) -> Result<()> {
-        for (c, _, there) in &self.cells {
+        for c in self.cells.iter().filter(|c| c.there) {
             if stop.stopped() {
                 return Err(Error::Stopped);
             }
-            if *there {
-                let f = std::fs::File::open(self.folder.join(format!("{c}.places")))?;
-                list.raw(std::io::BufReader::new(f), on)?;
+            let f = std::fs::File::open(self.folder.join(if c.cut { c.front() } else { c.whole() }))?;
+            let mut mine = Ok(());
+            let read = list.raw(std::io::BufReader::new(f), &mut |b| {
+                let r = on(b);
+                if r.is_err() {
+                    mine = Err(Error::Stopped);
+                }
+                r
+            });
+            // Where the beginning of a square ends, it ends in the middle of a place.
+            if !c.cut || mine.is_err() {
+                read?;
             }
         }
         Ok(())
@@ -487,6 +574,75 @@ mod tests {
         // Another month begins again.
         let newer = List { made: 5, ..list };
         assert_eq!(Load::begin(&dir.join("p"), &newer, &shape).unwrap().done(), 0);
+    }
+
+    #[test]
+    fn the_beginning_of_a_square_is_its_best_known_places_and_the_rest_follows() {
+        let dir = folder("cells3");
+        let mut places = some_places(20_000, 9);
+        for (i, p) in places.iter_mut().enumerate() {
+            p.at = (77.01 + (i % 97) as f64 / 500.0, 28.01 + (i % 89) as f64 / 500.0);
+        }
+        let (mut file, mut one) = (vec![], places[0].clone());
+        let mut w = Writer::new(&mut file);
+        // A small square beside the large one comes whole.
+        one.at = (77.3, 28.1);
+        one.id = 1;
+        for (c, l) in by_cell(places.iter().cloned().chain([one]).collect()) {
+            w.put(c, &l).unwrap();
+        }
+        let list = w.finish(7).unwrap();
+        // For the test of the app (test/world/region_test.dart).
+        if let Ok(to) = std::env::var("YFGO_KEEP") {
+            std::fs::write(format!("{to}/large.places"), &file).unwrap();
+            std::fs::write(format!("{to}/large.list"), &list).unwrap();
+        }
+        let list = List::read(&list).unwrap();
+        let shape = Shape::square(77.02, 28.02, 77.4, 28.2);
+        let most = file.len() as u64 / 4;
+        let bytes = |r: &Range<u64>| file[r.start as usize..r.end as usize].to_vec();
+        let all = |l: &Load| {
+            let mut out = vec![];
+            l.each(&list, &Stop::new(), &mut |p| {
+                out.push(p);
+                Ok(())
+            })
+            .unwrap();
+            out
+        };
+        let mut l = Load::first(&dir, &list, &shape, most).unwrap();
+        assert!(l.is_cut() && l.bytes() < most * 5 / 4);
+        assert!(l.give(l.left()[0].start, &vec![7; most as usize]).is_err());
+        for r in l.left() {
+            l.give(r.start, &bytes(&r)).unwrap();
+        }
+        let got = all(&l);
+        assert!(got.len() > 2000 && got.len() < 12_000, "{}", got.len());
+        assert!(got.iter().any(|p| p.id == 1));
+        // Nobody that is better known is missing.
+        let least = got.iter().filter(|p| p.id != 1).map(|p| p.known).fold(1.0, f32::min);
+        let better = places.iter().filter(|p| p.known > least + 0.01).count(); // it is kept in small steps
+        assert!(better < got.len(), "{better} of {}", got.len());
+        // The same again needs nothing, and all of it needs only the rest.
+        assert!(Load::first(&dir, &list, &shape, most).unwrap().left().is_empty());
+        let mut l = Load::begin(&dir, &list, &shape).unwrap();
+        assert!(!l.is_cut());
+        let left: u64 = l.left().iter().map(|r| r.end - r.start).sum();
+        assert_eq!(left + l.done(), l.bytes());
+        assert!(left < l.bytes() - most / 2);
+        for r in l.left() {
+            l.give(r.start, &bytes(&r)).unwrap();
+        }
+        assert_eq!(all(&l).len(), 20_001);
+        // What stops in the middle of it stops.
+        let l = Load::first(&folder("cells4"), &list, &shape, most).map(|mut l| {
+            for r in l.left() {
+                l.give(r.start, &bytes(&r)).unwrap();
+            }
+            l
+        });
+        let bad = l.unwrap().each(&list, &Stop::new(), &mut |_| Err(broken("enough")));
+        assert!(bad.is_err());
     }
 
     #[test]

@@ -200,11 +200,20 @@ class NearAreas extends Notifier<List<Region>> {
   }
 
   Future<void> _read() async {
-    final l = await Regions.read([Folder.folder('near')]);
+    final l = await _all();
     if (ref.mounted && l.isNotEmpty) state = l;
   }
 
-  Future<void> again() async => state = await Regions.read([Folder.folder('near')]);
+  Future<void> again() async => state = await _all();
+
+  /// Of a square whose best known places came first, and then all of them, only the second is of use.
+  static Future<List<Region>> _all() async {
+    final l = await Regions.read([Folder.folder('near')]), ids = {for (final r in l) r.id};
+    return [
+      for (final r in l)
+        if (!r.id.startsWith('h') || !ids.contains('q${r.id.substring(1)}')) r,
+    ];
+  }
 }
 
 /// All saved regions as one map, one index and one net of streets. Made new when a region comes or goes.

@@ -1,4 +1,5 @@
-"""Makes assets/world.start: what the app knows of the planet map in assets/world.json before it asks anybody.
+"""Makes assets/world.start: what the app knows of the planet map in assets/world.json before it asks anybody. And assets/world.places,
+the list of the places of the same month, as it is on the server.
 
     python3 tool/world_start.py
 
@@ -104,4 +105,6 @@ for at, end in ends:
     out += struct.pack('<QH', at, (data_at + (before + end) // 2) // size)
     before = max(before, end)
 open(f'{here}/assets/world.start', 'wb').write(out)
+places = json.load(open(f'{here}/assets/world.json'))['sets']['places']['list']
+open(f'{here}/assets/world.places', 'wb').write(curl('-L', places))
 print(len(leaves), 'directories,', len(out), 'bytes', file=sys.stderr)

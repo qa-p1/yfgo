@@ -268,16 +268,27 @@ class RegionMaker {
   /// weak line loses little.
   static const bite = 1 << 20;
 
+  /// Three of them side by side: each waits a while for the server before it begins, and the line is free meanwhile.
   Future<Uint8List> _whole(FarFile far, YfRange r) async {
     const limit = Duration(minutes: 4);
     if (calm == null || r.to - r.from <= bite) return far.read(r.from, r.to, cancelled: _off.future, limit: limit);
-    final out = BytesBuilder(copy: false);
-    for (var a = r.from; a < r.to; a += bite) {
-      await calm!();
-      _check();
-      out.add(await far.read(a, math.min(a + bite, r.to), cancelled: _off.future, limit: limit));
+    final out = Uint8List(r.to - r.from);
+    var next = r.from;
+    Future<void> one() async {
+      while (next < r.to) {
+        final a = next, b = next = math.min(a + bite, r.to);
+        await calm!();
+        _check();
+        out.setAll(a - r.from, await far.read(a, b, cancelled: _off.future, limit: limit));
+      }
     }
-    return out.takeBytes();
+
+    // The first that fails ends it. The others find out at their next bite.
+    await Future.wait([one(), one(), one()], eagerError: true, cleanUp: (_) {}).catchError((Object e) {
+      next = r.to;
+      throw e;
+    });
+    return out;
   }
 
   Future<void> _ranges(FarFile far, List<YfRange> l, Future<void> Function(int from, Uint8List b) give) async {
@@ -448,16 +459,16 @@ class RegionMaker {
     }
   }
 
-  /// Only the places around a point, without a map: for [Wish]es of `area_online.dart`.
-  Future<int> placesAlone(String to, YfShape shape) async {
+  /// Only the places around a point, without a map: for [Wish]es of `area_online.dart`. With [most] only the best known ones of a
+  /// large city, so many bytes of them.
+  Future<int> placesAlone(String to, YfShape shape, {int? most}) async {
     await wish.folder.create(recursive: true);
     final set = world.places;
     if (set?.list == null) return 0;
-    final load = await YfPlacesLoad.begin(
-      folder: _path('places.part'),
-      world: await worldPlaces(client, set!, why: why),
-      shape: shape,
-    );
+    final list = await worldPlaces(client, set!, why: why), folder = _path('places.part');
+    final load = most == null
+        ? await YfPlacesLoad.begin(folder: folder, world: list, shape: shape)
+        : await YfPlacesLoad.first(folder: folder, world: list, shape: shape, most: most);
     await _placesInto(set, load);
     _check();
     return yfMakePlaces(places: load, to: to, made: world.made.millisecondsSinceEpoch ~/ 1000, stop: _stop);
@@ -715,12 +726,21 @@ List<YfPart> routeFiles(Object? json) => [
     YfPart(name: '${(f as List)[0]}', from: (f[1] as num).toInt(), size: (f[2] as num).toInt()),
 ];
 
-/// The list of the world's places.
+/// The list of the world's places. Every search in a new town needs it, so it stays open.
 Future<YfWorldPlaces> worldPlaces(YfClient client, FarSet set, {Why why = Why.offline}) async {
-  final a = await client.get(set.list!, why: why, keep: const Duration(days: 20));
-  if (a.status != 200) throw AppFailure('far', w('The world files cannot be reached now.'));
-  return YfWorldPlaces.read(bytes: a.bytes);
+  if (_list case (final String at, final YfWorldPlaces list) when at == '${set.list} ${set.size}') return list;
+  var bytes = await broughtPlaces(set);
+  if (bytes == null) {
+    final a = await client.get(set.list!, why: why, keep: const Duration(days: 20));
+    if (a.status != 200) throw AppFailure('far', w('The world files cannot be reached now.'));
+    bytes = a.bytes;
+  }
+  final list = await YfWorldPlaces.read(bytes: bytes);
+  _list = ('${set.list} ${set.size}', list);
+  return list;
 }
+
+(String, YfWorldPlaces)? _list;
 
 /// Which pieces of a far map lie in a shape. Loads the directories that are needed first.
 Future<YfPieces> piecesOf(FarPlanet far, YfShape shape, int deepest, {void Function()? check}) async {

@@ -166,6 +166,20 @@ void main() {
     o.close();
   });
 
+  test('a server that never answers is soon the second one', () async {
+    final a = Slow('a', const Duration(minutes: 1)), b = Slow('b', const Duration(milliseconds: 5));
+    final o = OnlinePieces(sources: [a, b], cache: Future.value());
+    final clock = Stopwatch()..start();
+    await Future.wait([for (var i = 0; i < 6; i++) o.piece(6, i, 0, never)]);
+    expect(clock.elapsedMilliseconds, lessThan(1200));
+    a.asked = 0;
+    clock.reset();
+    await Future.wait([for (var i = 0; i < 6; i++) o.piece(7, i, 0, never)]);
+    expect(clock.elapsedMilliseconds, lessThan(200));
+    expect(a.asked, 0);
+    o.close();
+  });
+
   test('"nothing there" is believed only from who knows it, and not kept from others', () async {
     final a = Slow('a', Duration.zero, empty: true, sure: false), b = Slow('b', Duration.zero);
     final c = await YfCache.open(file: '${home.path}/pieces', most: 1 << 20);
@@ -223,7 +237,8 @@ void main() {
     expect(pieces.single, '/map/a/3/1/1.pbf', reason: 'nobody waits for the address');
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(await o.piece(3, 1, 1, never), isNull);
-    expect((pieces.last, about), ('/map/b/3/1/1.pbf', 1));
+    expect(pieces.last, '/map/b/3/1/1.pbf');
+    expect(about, inInclusiveRange(1, 2), reason: 'twice when the old one failed before the newest was there');
     expect(await Folder.file('world/open').readAsString(), contains('/map/b/'));
   });
 

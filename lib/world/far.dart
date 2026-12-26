@@ -154,7 +154,12 @@ class FarFile {
     for (var i = 0; i < l.length;) {
       final group = [l[i]];
       var end = l[i].to;
-      for (i++; i < l.length && l[i].from - end < near && l[i].to - group.first.from < most; i++) {
+      // A large one is for itself: whoever cuts a file into bites wants them side by side.
+      for (
+        i++;
+        end - group.first.from < small && i < l.length && l[i].from - end < near && l[i].to - group.first.from < most;
+        i++
+      ) {
         group.add(l[i]);
         if (l[i].to > end) end = l[i].to;
       }
@@ -392,6 +397,19 @@ final farPlanetProvider = FutureProvider<FarPlanet>((ref) async {
   return ref.read(worldNowProvider).open(list.map);
 });
 
+/// The list of the places in the world files, when it is the one that came with the app: half a megabyte that the first search in a new
+/// town need not wait for.
+Future<Uint8List?> broughtPlaces(FarSet places) async {
+  try {
+    final own = (await WorldNow._brought()).places;
+    if (own?.list != places.list || WorldNow.testList != null) return null;
+    return Uint8List.sublistView(await rootBundle.load('assets/world.places'));
+  } on Object catch (e) {
+    Log.warn('far', e);
+    return null;
+  }
+}
+
 /// The world files as far as this device knows them now. Who looks at the map or searches never waits for the newest list.
 final worldNowProvider = Provider<WorldNow>((ref) {
   final n = WorldNow(ref);
@@ -416,7 +434,10 @@ class WorldNow {
 
   static File get _kept => Folder.file('world/list.json');
 
-  static Future<WorldList> _brought() async => readWorldList(await rootBundle.loadString('assets/world.json'));
+  /// In place of the list that comes with the app, for tests with a world of their own.
+  static String? testList;
+  static Future<WorldList> _brought() async =>
+      readWorldList(testList ?? await rootBundle.loadString('assets/world.json'));
 
   /// The list from last time, or the one that came with the app: what is newer.
   Future<WorldList> list() => _list ??= _first();
@@ -463,7 +484,8 @@ class WorldNow {
     FarStart? start;
     try {
       final own = (await _brought()).map;
-      if (own.id == set.id && own.size == set.size) start = FarStart.read(await rootBundle.load('assets/world.start'));
+      if (testList == null && own.id == set.id && own.size == set.size)
+        start = FarStart.read(await rootBundle.load('assets/world.start'));
     } on Object catch (e) {
       Log.warn('far', e); // the server has it too
     }

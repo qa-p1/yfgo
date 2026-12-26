@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/bridge/api/search.dart';
 import '../core/log.dart';
-import '../core/net/line.dart';
+import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
@@ -56,11 +56,10 @@ final shopsProvider = Provider<void>((ref) {
     if (e <= w) return;
     // Still inside of what is drawn, and as close as then.
     if (was != null && now == step && w >= was.west && e <= was.east && s >= was.south && n <= was.north) return;
-    final index = (await ref.read(engineProvider.future)).covers(c.at)
-        ? (await ref.read(engineProvider.future)).index
-        : ref.read(mayLoadProvider)
-        ? await ref.read(areaOnlineProvider).index(c.at)
-        : null;
+    // The best known places are enough here: a map has room for a few hundred. They are a megabyte at the most, so mobile data will do.
+    final index = await ref
+        .read(areaOnlineProvider)
+        .index(c.at, whole: false, reach: metresBetween((w, s), (e, n)) / 2);
     if (index == null || !ref.mounted) return;
     final dx = (e - w) * 0.25, dy = (n - s) * 0.25;
     final b = YfBounds(west: w - dx, south: s - dy, east: e + dx, north: n + dy);
