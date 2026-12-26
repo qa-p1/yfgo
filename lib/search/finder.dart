@@ -229,8 +229,9 @@ class Finder extends ChangeNotifier {
     return _find(entered: true);
   }
 
-  YfAsk askFor(String text) {
+  YfAsk askFor(String text, {Point? around}) {
     final me = box.read(meProvider).at;
+    final view = around == null ? this.view : (around.$1 - 0.05, around.$2 - 0.05, around.$1 + 0.05, around.$2 + 0.05);
     return YfAsk(
       words: text,
       me: here ? null : me,
@@ -285,6 +286,20 @@ class Finder extends ChangeNotifier {
             bare = true;
             a = b;
           }
+        }
+      }
+      // The map lies in another town, and nothing there has this name: then what is around the person.
+      final me = box.read(meProvider).at;
+      if (index != null && a != null && _nothing(a) && a.look == null && !here && me != null) {
+        if (metresBetween((a.fromLon, a.fromLat), me) > 5000) {
+          final b = await _run(
+            (stop) => index.find(
+              ask: askFor(text, around: me),
+              stop: stop,
+            ),
+          );
+          if (turn != _turn) return;
+          if (!_nothing(b)) a = b;
         }
       }
       answer = a;

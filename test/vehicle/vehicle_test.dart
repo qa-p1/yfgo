@@ -26,13 +26,14 @@ import 'package:yfgo/world/chargers.dart';
 import '../app.dart';
 
 String answer(String n) => File('test/data/answers/$n').readAsStringSync();
-Future<void> write(WidgetTester t, String label, String text) => t.enterText(
-  find.descendant(
+Future<void> write(WidgetTester t, String label, String text) async {
+  final field = find.descendant(
     of: find.byWidgetPredicate((x) => x is NumberRow && x.label == label),
     matching: find.byType(EditableText),
-  ),
-  text,
-);
+  );
+  await until(t, field); // the page may still be on its way
+  await t.enterText(field, text);
+}
 
 void main() {
   test('numbers as people write them', () {

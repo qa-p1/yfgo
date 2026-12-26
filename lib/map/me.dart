@@ -1,11 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/clock.dart';
 import '../core/location.dart';
 import '../core/sheet/covered.dart';
 import 'geo.dart';
 import 'hands.dart';
 import 'steady.dart';
+import 'yf_map.dart' show mapProvider;
 
 /// Draws where you are, and moves the map with you when it follows.
 class MeOnMap extends ConsumerStatefulWidget {
@@ -19,6 +21,7 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
   late final AnimationController _go = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
     ..addListener(_draw);
   Point? _from, _to;
+  bool _opened = false;
   double _bearing = 0;
   (Point, double, double)? _drawn;
   final _steady = Steady();
@@ -53,6 +56,7 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
     final at = me.at;
     if (at == null || byOther) return;
     final moved = _to == null || metresBetween(_to!, at) > 0.5;
+    if (!_opened) _open(me.here!);
     if (moved) {
       final far = _to == null || metresBetween(_to!, at) > 400 || MediaQuery.disableAnimationsOf(context);
       _from = far ? at : _now;
@@ -62,6 +66,23 @@ class _MeOnMapState extends ConsumerState<MeOnMap> with SingleTickerProviderStat
     }
     _draw();
     if (widget.hands.follow.value != Follow.off) _follow();
+  }
+
+  /// The app opens where you are, not where the map was left yesterday. Unless somebody has it in their hands already.
+  /// First with the position of the last time, and once more when the real one is there.
+  void _open(Here here) {
+    final h = widget.hands, at = here.at;
+    _opened = Clock.unix - here.when < 120;
+    if (!identical(h, ref.read(mapProvider)) || h.moved || h.follow.value != Follow.off) {
+      _opened = true;
+      return;
+    }
+    final c = h.cam.value;
+    final (west, south, east, north) = h.seen;
+    final there = at.$1 > west && at.$1 < east && at.$2 > south && at.$2 < north;
+    if (c != null && there && c.zoom >= 11) return;
+    h.fly(at, zoom: 15.2, bearing: 0, pitch: 0, quick: true).ignore();
+    h.moved = false; // by nobody's wish
   }
 
   void _draw() {

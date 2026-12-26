@@ -112,7 +112,10 @@ class MapHands extends ChangeNotifier {
   }
 
   /// It moves because of a finger, and not by itself.
-  final ValueNotifier<bool> byHand = ValueNotifier(false);
+  late final ValueNotifier<bool> byHand = ValueNotifier(false)..addListener(() => moved = true);
+
+  /// Somebody moved it since the app started: a finger, or a page that shows something.
+  bool moved = false;
 
   /// Pictures a second while the map only follows, to spare the battery. Null: as many as the screen shows.
   final ValueNotifier<int?> rate = ValueNotifier(null);
@@ -185,6 +188,7 @@ class MapHands extends ChangeNotifier {
   Future<void> fly(Point to, {double? zoom, double? bearing, double? pitch, bool quick = false}) async {
     final m = _map;
     final now = cam.value;
+    moved = true;
     if ((pitch ?? 0) > 1) _tall(true);
     cam.value = Cam(
       to,
@@ -206,6 +210,7 @@ class MapHands extends ChangeNotifier {
     bool quick = false,
   }) async {
     if (points.isEmpty) return;
+    moved = true;
     if (points.length == 1) return fly(points.first, zoom: math.min(most, 16), pitch: pitch, quick: quick);
     final now = cam.value;
     final update = ml.CameraUpdate.points(

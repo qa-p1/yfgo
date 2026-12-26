@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/net/client.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
+import '../map/kinds.dart';
 import '../world/stories.dart';
 import '../world/wiki.dart';
 
@@ -48,6 +49,17 @@ final storyProvider = FutureProvider.autoDispose.family<AboutWiki, Spot>((ref, s
   return AboutWiki(photo: photo);
 });
 
+/// Whether a photo that was taken right there is one of the place. Around a sight or in a park it is. Around a shop it may be
+/// of anybody who walked by, so its title must have more than half of the words of the name, those of the street aside.
+bool shows(Spot s, String title) {
+  const open = {'sight', 'park', 'nature', 'faith', 'area'};
+  if (s.kind != 'house' && open.contains(Kinds.of(s.kind).group)) return true;
+  Set<String> parts(String t) =>
+      t.toLowerCase().split(RegExp(r'[^\p{L}\p{N}]+', unicode: true)).where((w) => w.length > 2).toSet();
+  final name = parts(s.title).difference(parts(s.area)), has = parts(title);
+  return name.isNotEmpty && name.where(has.contains).length * 2 > name.length;
+}
+
 /// Photos of a place from Commons: the one of its item, those of its category, then those taken right there.
 final photosProvider = FutureProvider.autoDispose.family<List<Photo>, Spot>((ref, spot) async {
   final own = (await ref.read(storiesProvider.future)).photos(spot.about?.wikidata ?? '');
@@ -59,7 +71,10 @@ final photosProvider = FutureProvider.autoDispose.family<List<Photo>, Spot>((ref
   final lists = [
     await wiki.files([?main, if (cat.startsWith('File:')) cat]),
     if (cat.startsWith('Category:')) await wiki.category(cat),
-    await wiki.around(spot.at),
+    [
+      for (final x in await wiki.around(spot.at))
+        if (shows(spot, x.title)) x,
+    ],
   ];
   final seen = <String>{};
   return [
