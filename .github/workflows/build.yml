@@ -12,11 +12,16 @@ on:
       only:
         description: One system, or all
         type: choice
-        options: [all, android, ios, macos, windows, linux]
+        options: [all, android, ios, macos, windows, linux, nothing]
         default: all
+      from:
+        description: With "nothing" and "release", the number of an earlier run whose files go into the draft
+        type: string
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: build-${{ inputs.only }}-${{ inputs.release }}
@@ -181,32 +186,44 @@ jobs:
         with: { name: linux, path: out/, if-no-files-found: error }
 
   release:
-    if: inputs.release && inputs.only == 'all'
+    if: inputs.release && (inputs.only == 'all' && success() || inputs.only == 'nothing' && inputs.from != '' && !cancelled())
     needs: [android, ios, macos, windows, linux]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      FROM: ${{ inputs.from }}
     steps:
-      - if: needs.android.outputs.own_key != 'true'
+      - if: inputs.from == '' && needs.android.outputs.own_key != 'true'
         run: echo "The Android files are signed with a key that was thrown away. No draft is made of them." && exit 1
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { path: files, merge-multiple: true }
+        with: { path: files, merge-multiple: true, run-id: '${{ inputs.from || github.run_id }}', github-token: '${{ github.token }}' }
+      - if: inputs.from != ''
+        run: |
+          # Only files of a whole run of this workflow that were signed with the own key: there the check above was passed by.
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$FROM/jobs?per_page=50" --jq '[.jobs[]|select(.name!="release")|.conclusion]|unique|join(",")')
+          key=$(gh api "repos/$GH_REPO/actions/runs/$FROM/jobs?per_page=50" --jq '[.jobs[]|select(.name=="release")|.steps[]|select(.name|startswith("Run echo"))|.conclusion][0]')
+          test "$jobs" = success && test "$key" = skipped && test "$(ls files | wc -l)" = 9
       - run: |
+          # The commit that the files are made of.
+          SOURCE=$GITHUB_SHA
+          if [ -n "$FROM" ]; then SOURCE=$(gh api "repos/$GH_REPO/actions/runs/$FROM" --jq .head_sha); fi
           v=v$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           (cd files && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
           notes=docs/notes/$v.md; test -f "$notes" || { mkdir -p docs/notes; echo "yfgo $v" > "$notes"; }
-          id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq "[.[]|select(.tag_name==\"$v\")][0].id // empty")
+          # A draft is known by its tag or, when it lost that, by its title.
+          id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq "[.[]|select(.tag_name==\"$v\" or (.draft and .name==\"yfgo ${v#v}\"))][0].id // empty")
           if [ -n "$id" ] && [ "$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)" != true ]; then
             echo "$v is out already. Nothing is changed."; exit 1
           fi
           if [ -z "$id" ]; then
-            gh release create "$v" --draft --title "yfgo ${v#v}" --notes-file "$notes" --target "$GITHUB_SHA" files/*
+            gh release create "$v" --draft --title "yfgo ${v#v}" --notes-file "$notes" --target "$SOURCE" files/*
           else
-            gh api -X PATCH "repos/$GH_REPO/releases/$id" -f body="$(cat "$notes")" -f target_commitish="$GITHUB_SHA" --silent
+            gh api -X PATCH "repos/$GH_REPO/releases/$id" -f tag_name="$v" -f body="$(cat "$notes")" -f target_commitish="$SOURCE" -F draft=true --silent
             gh release upload "$v" files/* --clobber
           fi
           gh api "repos/$GH_REPO/releases?per_page=5" --jq ".[]|select(.tag_name==\"$v\")|.html_url,(.assets[]|\"\(.name) \(.size)\")"
