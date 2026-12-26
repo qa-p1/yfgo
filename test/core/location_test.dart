@@ -91,6 +91,34 @@ void main() {
     expect(sensor.how!.accuracy, LocationAccuracy.high);
   });
 
+  test('a recording for days asks seldom, but the satellites: masts and Wi-Fi do not know a trail', () async {
+    await begin();
+    me.need('record', Need.long);
+    hide();
+    expect(sensor.how!.accuracy, LocationAccuracy.high);
+    expect(sensor.how!.distanceFilter, greaterThanOrEqualTo(20));
+  });
+
+  test('on an iPhone the diary takes over while the app is still in front', () async {
+    MeNow.beginsBefore = true;
+    addTearDown(() => MeNow.beginsBefore = false);
+    await begin();
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    expect(sensor.how!.accuracy, LocationAccuracy.high, reason: 'the switches of the phone lie over the map for a moment');
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    me.need('diary', Need.quiet);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    expect(sensor.how!.accuracy, LocationAccuracy.medium);
+    final asked = sensor.how;
+    binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.hidden)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    expect(identical(sensor.how, asked), isTrue, reason: 'nothing is asked for again from the background');
+    show();
+    await pumpEventQueue();
+    expect(sensor.how!.accuracy, LocationAccuracy.high);
+  });
+
   test('behind another app the sensor sleeps, unless something needs it', () async {
     await begin();
     hide();

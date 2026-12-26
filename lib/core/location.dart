@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,8 +37,19 @@ class Here {
 enum NoHere { none, notAsked, refused, refusedForGood, off, notHere }
 
 /// How often the location is needed. The open map always needs it, and the sensor sleeps when the app is not seen and nobody asked
-/// for more. [quiet] goes on with the screen off and takes the least: the diary and reminders by place.
-enum Need { rest, quiet, map, move, guide }
+/// for more. [quiet] goes on with the screen off and takes the least: the diary and reminders by place. So does [long], for a
+/// recording of days: seldom, but each time from the satellites, because out there nothing else knows the place to a few metres.
+enum Need {
+  rest,
+  quiet,
+  long,
+  map,
+  move,
+  guide;
+
+  /// It goes on while the app is not seen.
+  bool get away => this == quiet || this == long || this == guide;
+}
 
 class Me {
   const Me({this.here, this.no = NoHere.notAsked, this.compass = -1, this.compassOff = -1});
@@ -113,10 +125,14 @@ class MeNow extends Notifier<Me> {
         ? Here(((l[0]! as num).toDouble(), (l[1]! as num).toDouble()), when: (l[2]! as num).toDouble(), off: 50)
         : null;
     final life = AppLifecycleListener(
+      // An iPhone gives places in the background only to what began to ask before it went there. So the diary takes over from the
+      // map in the moment in which the app is left, and not after it.
+      onInactive: () => beginsBefore && _needs.values.any((n) => n.away) ? _show(false) : null,
       onHide: () => _show(false),
       onShow: () => _show(true),
       // Allowed or switched on meanwhile, in the settings of the device.
       onResume: () {
+        _show(true);
         if (state.no != NoHere.none && ref.read(settingsProvider.notifier).get(askedForLocation)) wake();
       },
     );
@@ -124,6 +140,9 @@ class MeNow extends Notifier<Me> {
     if (Settings.early(askedForLocation)) Future.microtask(() => wake());
     return Me(here: old);
   }
+
+  @visibleForTesting
+  static bool beginsBefore = Platform.isIOS;
 
   void _show(bool on) {
     _seen = on;
@@ -143,7 +162,7 @@ class MeNow extends Notifier<Me> {
 
   void _change({bool again = false}) {
     final most = _needs.values.fold(_seen ? Need.map : Need.rest, (a, b) => b.index > a.index ? b : a);
-    final away = _needs.containsValue(Need.quiet) || most == Need.guide;
+    final away = _needs.values.any((n) => n.away);
     if (most == _now && away == _away && !again) return;
     _now = most;
     _away = away;
@@ -198,6 +217,7 @@ class MeNow extends Notifier<Me> {
     if (_now == Need.rest) return;
     final (accuracy, metres, every) = switch (_now) {
       Need.quiet => (LocationAccuracy.medium, 60, 40),
+      Need.long => (LocationAccuracy.high, 25, 60),
       Need.map => (LocationAccuracy.high, 4, 3),
       Need.move => (LocationAccuracy.high, 3, 2),
       _ => (LocationAccuracy.bestForNavigation, 0, 1),

@@ -6,11 +6,11 @@ import 'dart:typed_data';
 import 'package:audio_session/audio_session.dart' as session;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import '../core/bridge/api/guide.dart';
 import '../core/folder.dart';
+import '../core/give_back.dart';
 import '../core/log.dart';
 import '../core/settings.dart';
 import '../core/speak.dart';
@@ -74,7 +74,6 @@ class Voice {
   /// Tests look here instead of listening.
   static List<String>? kept;
 
-  FlutterTts? _tts;
   AudioPlayer? _player;
   NaturalSpeaker? _natural;
   int _run = 0;
@@ -136,28 +135,14 @@ class Voice {
     final l = talkLanguage(ref.read(settingsProvider));
     if (Platform.isLinux) return Speak.say(text, language: l);
     try {
-      final t = _tts ??= await _newTts();
+      final t = await Speak.voice();
       await t.stop();
       await Speak.take(t, l);
+      Speak.now.value = text;
       await t.speak(spoken(text, l), focus: true);
     } on Object catch (e) {
       Log.warn('voice', e);
     }
-  }
-
-  static Future<FlutterTts> _newTts() async {
-    final t = FlutterTts();
-    if (Platform.isIOS) {
-      await t.setSharedInstance(true);
-      await t.setIosAudioCategory(IosTextToSpeechAudioCategory.playback, [
-        IosTextToSpeechAudioCategoryOptions.duckOthers,
-        IosTextToSpeechAudioCategoryOptions.mixWithOthers,
-        IosTextToSpeechAudioCategoryOptions.interruptSpokenAudioAndMixWithOthers,
-      ], IosTextToSpeechAudioMode.voicePrompt);
-      await t.autoStopSharedSession(true);
-    }
-    if (Platform.isAndroid) await t.setAudioAttributesForNavigation();
-    return t;
   }
 
   static final _beside = AudioContext(
@@ -177,10 +162,16 @@ class Voice {
       ? Future.sync(() => kept!.add('tick ${side.toStringAsFixed(1)}'))
       : _play(tones(const [(880, 90)]), 'tick', side: side.clamp(-1, 1).toDouble());
 
+  AudioPlayer _newPlayer() {
+    final p = AudioPlayer();
+    p.onPlayerComplete.listen((_) => giveSoundBack(() => p.state == PlayerState.playing));
+    return p;
+  }
+
   /// Whether it plays.
   Future<bool> _play(Uint8List wav, String name, {double side = 0}) async {
     try {
-      final p = _player ??= AudioPlayer();
+      final p = _player ??= _newPlayer();
       if (Platform.isAndroid || Platform.isIOS) await p.setAudioContext(_beside);
       final f = File('${Folder.folder('voice').path}/$name.wav');
       await p.stop();
@@ -210,15 +201,16 @@ class Voice {
 
   Future<void> stop() async {
     _run++;
-    await _tts?.stop();
-    await _player?.stop();
-    if (Platform.isLinux) await Speak.stop();
+    await Speak.stop();
+    final p = _player;
+    await p?.stop();
+    unawaited(giveSoundBack(() => p?.state == PlayerState.playing));
   }
 
   void close() {
     _natural?.close();
     _player?.dispose();
-    _tts?.stop();
+    Speak.stop().ignore();
   }
 }
 

@@ -10,8 +10,37 @@ import 'words/words.dart';
 
 /// Reads something aloud with the voice of the system, made on the device. Guidance has its own voice.
 abstract final class Speak {
-  static FlutterTts? _tts;
+  static Future<FlutterTts>? _tts;
   static Process? _process;
+
+  /// The voice of the system. There is one for the whole app, because the plugin has one line for its answers: a second voice would
+  /// take them from the first, and that would never hear that its sentence is over.
+  static Future<FlutterTts> voice() => _tts ??= _make().onError((Object e, StackTrace s) {
+    _tts = null; // the next one tries again
+    Error.throwWithStackTrace(e, s);
+  });
+
+  static Future<FlutterTts> _make() async {
+    final t = FlutterTts()
+      ..setCompletionHandler(() => now.value = null)
+      ..setCancelHandler(() => now.value = null)
+      ..setErrorHandler((e) {
+        Log.say('voice', 'failed');
+        now.value = null;
+      });
+    // Heard also when the switch at the side of an iPhone is on silent, and beside the music of other apps, which gets quieter.
+    if (Platform.isIOS) {
+      await t.setSharedInstance(true);
+      await t.setIosAudioCategory(IosTextToSpeechAudioCategory.playback, [
+        IosTextToSpeechAudioCategoryOptions.duckOthers,
+        IosTextToSpeechAudioCategoryOptions.mixWithOthers,
+        IosTextToSpeechAudioCategoryOptions.interruptSpokenAudioAndMixWithOthers,
+      ], IosTextToSpeechAudioMode.voicePrompt);
+      await t.autoStopSharedSession(true);
+    }
+    if (Platform.isAndroid) await t.setAudioAttributesForNavigation();
+    return t;
+  }
 
   /// What is read now, null when it is quiet.
   static final ValueNotifier<String?> now = ValueNotifier(null);
@@ -86,15 +115,10 @@ abstract final class Speak {
         unawaited(run.exitCode.then((_) => now.value == text ? now.value = null : null));
         return;
       }
-      final t = _tts ??= FlutterTts()
-        ..setCompletionHandler(() => now.value = null)
-        ..setCancelHandler(() => now.value = null)
-        ..setErrorHandler((e) {
-          Log.say('voice', 'failed');
-          now.value = null;
-        });
+      final t = await voice();
       await take(t, l);
-      await t.speak(spoken(text, l));
+      if (now.value != text) return; // stopped, or another one meanwhile
+      await t.speak(spoken(text, l), focus: true);
     } on Object catch (e) {
       Log.warn('voice', e);
       now.value = null;
@@ -105,6 +129,6 @@ abstract final class Speak {
     now.value = null;
     _process?.kill();
     _process = null;
-    await _tts?.stop();
+    if (_tts case final t?) await (await t).stop();
   }
 }

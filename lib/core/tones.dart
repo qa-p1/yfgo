@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -5,6 +6,7 @@ import 'dart:typed_data';
 import 'package:audioplayers/audioplayers.dart';
 
 import 'folder.dart';
+import 'give_back.dart';
 import 'log.dart';
 
 /// 16 bit, one channel, as a file that every player knows.
@@ -87,6 +89,7 @@ class Loop {
     try {
       await p?.stop();
       await p?.dispose();
+      if (p != null) unawaited(giveSoundBack(() => _player != null));
     } on Object catch (e) {
       Log.warn('sound', e);
     }

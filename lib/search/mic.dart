@@ -12,6 +12,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:yf_kit/yf_kit.dart';
 
 import '../core/errors.dart';
+import '../core/give_back.dart';
 import '../core/leave.dart';
 import '../core/log.dart';
 import '../core/models.dart';
@@ -160,6 +161,7 @@ class WhisperEar extends Ear {
     } on Object catch (e) {
       Log.warn('mic', e);
     }
+    unawaited(giveSoundBack(() => false));
   }
 }
 

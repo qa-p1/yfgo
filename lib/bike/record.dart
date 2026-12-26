@@ -178,7 +178,7 @@ class Record extends Notifier<RecordView> {
     _stood = null;
     // For days on one charge: a place every now and then instead of one each second.
     final long = ref.read(settingsProvider.notifier).get(longRecord);
-    ref.read(meProvider.notifier).need(this, long ? Need.quiet : Need.guide);
+    ref.read(meProvider.notifier).need(this, long ? Need.long : Need.guide);
     ref.read(sensorsProvider.notifier).join();
     if (_get(recordBy) == 'walk') ref.read(stepLearnerProvider).start();
     _tell();

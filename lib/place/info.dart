@@ -79,12 +79,11 @@ final groundProvider = FutureProvider.autoDispose.family<Ground, Spot>((ref, spo
   final areas = ref.read(areaOnlineProvider);
   await ref.watch(engineProvider.future);
   final address = await addressAt(areas, spot.at);
-  if (spot.name.isEmpty || spot.kind == 'street' || Kinds.of(spot.kind).group == 'area') return Ground(address: address);
+  if (spot.name.isEmpty || spot.kind == 'street' || Kinds.of(spot.kind).group == 'area')
+    return Ground(address: address);
   try {
     final piece = await pieceAt(spot.at);
-    final house = piece == null
-        ? null
-        : await yfBuildingAt(piece: piece, lon: spot.at.$1, lat: spot.at.$2, within: 12);
+    final house = piece == null ? null : await yfBuildingAt(piece: piece, lon: spot.at.$1, lat: spot.at.$2, within: 12);
     return Ground(
       address: address,
       outline: house?.ring ?? const [],
@@ -162,13 +161,7 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
     Log.warn('place', e);
   }
   final door = await _door(ref, e, full, group);
-  return PlaceInfo(
-    spot: full,
-    address: address,
-    door: door,
-    street: street,
-    gone: said?.gone ?? false,
-  );
+  return PlaceInfo(spot: full, address: address, door: door, street: street, gone: said?.gone ?? false);
 });
 
 /// The gate, entrance or metro exit with the shortest whole trip from where the person is.

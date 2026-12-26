@@ -75,7 +75,8 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
 
   @override
   void drawOnMap() {
-    final s = _spot, about = ref.read(placeProvider(widget.spot)).value?.on(ref.read(groundProvider(widget.spot)).value);
+    final s = _spot,
+        about = ref.read(placeProvider(widget.spot)).value?.on(ref.read(groundProvider(widget.spot)).value);
     hands.mark([
       Pin(s.at, icon: s.kind, id: 's0'),
       if (about?.door case final d?) Pin(d.at, icon: 'gate', text: d.title, size: 0.6, id: 's1', spot: d),
@@ -136,9 +137,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
     final title = mine != null && mine.own.isNotEmpty
         ? mine.own
         : point
-        ? (info?.address.street.isNotEmpty ?? false
-              ? info!.address.door
-              : w('A place on the map'))
+        ? (info?.address.street.isNotEmpty ?? false ? info!.address.door : w('A place on the map'))
         : titleOf(s);
     final other = mine != null && mine.own.isNotEmpty ? s.title : localName(s, title);
     final open = place == null ? null : OpenHours.say(place.hours, place.lon, place.lat, a);
