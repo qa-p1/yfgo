@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
@@ -34,8 +35,8 @@ class Here {
 /// Why there is no location, each with its own calm words on screen.
 enum NoHere { none, notAsked, refused, refusedForGood, off, notHere }
 
-/// How often the location is needed. The sensor sleeps when nobody needs it. [quiet] goes on with the screen off and takes the
-/// least: the diary and reminders by place.
+/// How often the location is needed. The open map always needs it, and the sensor sleeps when the app is not seen and nobody asked
+/// for more. [quiet] goes on with the screen off and takes the least: the diary and reminders by place.
 enum Need { rest, quiet, map, move, guide }
 
 class Me {
@@ -74,6 +75,9 @@ class MeNow extends Notifier<Me> {
   Need _now = Need.rest;
   bool _away = false;
 
+  /// Somebody sees the app, and it may know where it is.
+  bool _seen = true, _may = false;
+
   /// `YFGO_AT=lat,lon` stands the app at a place, `YFGO_DRIVE=file.gpx` moves it along a file.
   static String? get _at => Platform.environment['YFGO_AT'];
   static String? get _file => Platform.environment['YFGO_DRIVE'];
@@ -108,8 +112,22 @@ class MeNow extends Notifier<Me> {
     final old = l.length == 3
         ? Here(((l[0]! as num).toDouble(), (l[1]! as num).toDouble()), when: (l[2]! as num).toDouble(), off: 50)
         : null;
+    final life = AppLifecycleListener(
+      onHide: () => _show(false),
+      onShow: () => _show(true),
+      // Allowed or switched on meanwhile, in the settings of the device.
+      onResume: () {
+        if (state.no != NoHere.none && ref.read(settingsProvider.notifier).get(askedForLocation)) wake();
+      },
+    );
+    ref.onDispose(life.dispose);
     if (Settings.early(askedForLocation)) Future.microtask(() => wake());
     return Me(here: old);
+  }
+
+  void _show(bool on) {
+    _seen = on;
+    _change();
   }
 
   /// Somebody needs the location, until [done] with the same [who].
@@ -123,13 +141,13 @@ class MeNow extends Notifier<Me> {
     _change();
   }
 
-  void _change() {
-    final most = _needs.values.fold(Need.rest, (a, b) => b.index > a.index ? b : a);
+  void _change({bool again = false}) {
+    final most = _needs.values.fold(_seen ? Need.map : Need.rest, (a, b) => b.index > a.index ? b : a);
     final away = _needs.containsValue(Need.quiet) || most == Need.guide;
-    if (most == _now && away == _away) return;
+    if (most == _now && away == _away && !again) return;
     _now = most;
     _away = away;
-    if (!played && state.no == NoHere.none) _listen();
+    if (!played && _may) _listen();
   }
 
   /// Asks for the permission when it was not asked yet, and starts. The answer is one of the calm states.
@@ -158,11 +176,10 @@ class MeNow extends Notifier<Me> {
       Log.warn('location', e);
       no = NoHere.notHere; // this computer has none
     }
+    if (!ref.mounted) return no;
     state = state.copy(no: no);
-    if (no == NoHere.none) {
-      if (_now.index < Need.map.index) _now = Need.map;
-      _listen();
-    }
+    _may = no == NoHere.none;
+    if (_may) _change(again: true);
     return no;
   }
 
@@ -173,11 +190,12 @@ class MeNow extends Notifier<Me> {
   void _listen() {
     _positions?.cancel();
     _positions = null;
-    if (_now == Need.rest) {
+    // Which way the phone looks is only worth something while somebody looks at it, or hears the way by it.
+    if (!_seen && _now != Need.guide) {
       _compass?.cancel();
       _compass = null;
-      return;
     }
+    if (_now == Need.rest) return;
     final (accuracy, metres, every) = switch (_now) {
       Need.quiet => (LocationAccuracy.medium, 60, 40),
       Need.map => (LocationAccuracy.high, 4, 3),
@@ -196,7 +214,8 @@ class MeNow extends Notifier<Me> {
         accuracy: accuracy,
         distanceFilter: metres,
         activityType: _now == Need.guide ? ActivityType.automotiveNavigation : ActivityType.other,
-        pauseLocationUpdatesAutomatically: _now == Need.map && !_away,
+        // An iPhone that stopped by itself does not begin again by itself: the point would stand still. We stop when nobody looks.
+        pauseLocationUpdatesAutomatically: false,
         allowBackgroundLocationUpdates: _away && Platform.isIOS,
         showBackgroundLocationIndicator: _now == Need.guide,
       );
@@ -219,7 +238,8 @@ class MeNow extends Notifier<Me> {
         state = state.copy(no: e is LocationServiceDisabledException ? NoHere.off : NoHere.notHere);
       },
     );
-    if (Platform.isAndroid || Platform.isIOS) _compass ??= FlutterCompass.events?.listen(_turn, onError: (_) {});
+    if ((Platform.isAndroid || Platform.isIOS) && (_seen || _now == Need.guide))
+      _compass ??= FlutterCompass.events?.listen(_turn, onError: (_) {});
   }
 
   /// A new place, from the sensor or from a played file.

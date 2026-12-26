@@ -13,6 +13,7 @@ import workmanager_apple
     WorkmanagerPlugin.setPluginRegistrantCallback { registry in
       GeneratedPluginRegistrant.register(with: registry)
     }
+    DispatchQueue.global(qos: .utility).async { Backup.leaveOut() }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

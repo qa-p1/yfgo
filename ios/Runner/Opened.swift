@@ -43,6 +43,28 @@ final class Opened {
   }
 }
 
+/// Maps, voices and pieces of the map can be loaded again. Without this, gigabytes of them would go into the person's iCloud. What is
+/// their own, such as saved places, stays in the backup of the device.
+enum Backup {
+  static let without = ["regions", "near", "world", "kept", "small", "models"]
+
+  static func leaveOut() {
+    let files = FileManager.default
+    guard let root = files.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return }
+    for name in without {
+      var folder = root.appendingPathComponent(name, isDirectory: true)
+      do {
+        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try folder.setResourceValues(values)
+      } catch {
+        NSLog("yfgo backup: a folder could not be left out")
+      }
+    }
+  }
+}
+
 /// What Flutter has no word for: knocks that are felt in a pocket, also with the screen off.
 final class SystemCalls {
   static let shared = SystemCalls()
