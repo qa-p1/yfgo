@@ -3,11 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/awake.dart';
 import '../core/bridge/api/area.dart';
-import '../core/log.dart';
 import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -46,7 +45,7 @@ class _SlowPageState extends ConsumerState<SlowPage> with OnMap {
   void dispose() {
     _timer?.cancel();
     _words.dispose();
-    if (_runs) WakelockPlus.disable().ignore();
+    Awake.keep(this, on: false);
     super.dispose();
   }
 
@@ -97,9 +96,7 @@ class _SlowPageState extends ConsumerState<SlowPage> with OnMap {
 
   void _go() {
     setState(() => _runs = !_runs);
-    (_runs ? WakelockPlus.enable() : WakelockPlus.disable())
-        .catchError((Object e) => Log.say('awake', '${e.runtimeType}'))
-        .ignore();
+    Awake.keep(this, on: _runs);
     _timer?.cancel();
     if (!_runs) return;
     hands.fly(_at(_gone), zoom: 9.5, pitch: 50, bearing: bearingTo(_at(_gone), _at(_gone + 15000)));

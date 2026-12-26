@@ -104,7 +104,11 @@ void main() {
     addTearDown(() => MeNow.beginsBefore = false);
     await begin();
     binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-    expect(sensor.how!.accuracy, LocationAccuracy.high, reason: 'the switches of the phone lie over the map for a moment');
+    expect(
+      sensor.how!.accuracy,
+      LocationAccuracy.high,
+      reason: 'the switches of the phone lie over the map for a moment',
+    );
     binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     me.need('diary', Need.quiet);
     binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);

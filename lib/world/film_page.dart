@@ -4,11 +4,10 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/awake.dart';
 import '../core/folder.dart';
-import '../core/log.dart';
 import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -50,7 +49,7 @@ class _FilmPageState extends ConsumerState<FilmPage> with OnMap {
   @override
   void dispose() {
     _timer?.cancel();
-    WakelockPlus.disable().ignore();
+    Awake.keep(this, on: false);
     super.dispose();
   }
 
@@ -81,13 +80,13 @@ class _FilmPageState extends ConsumerState<FilmPage> with OnMap {
 
   void _play() {
     if (_over) return _begin(0);
-    WakelockPlus.enable().catchError((Object e) => Log.say('awake', '${e.runtimeType}')).ignore();
+    Awake.keep(this);
     setState(() => _timer = Timer.periodic(_tick, (_) => _on()));
   }
 
   void _pause() {
     _timer?.cancel();
-    WakelockPlus.disable().ignore();
+    Awake.keep(this, on: false);
     setState(() => _timer = null);
   }
 

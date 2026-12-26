@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/awake.dart';
 import '../core/bridge/api/codes.dart';
 import '../core/bridge/api/search.dart';
 import '../core/clock.dart';
@@ -90,13 +90,13 @@ class _DriverPageState extends ConsumerState<DriverPage> {
   @override
   void initState() {
     super.initState();
-    WakelockPlus.enable().ignore();
+    Awake.keep(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _where());
   }
 
   @override
   void dispose() {
-    WakelockPlus.disable().ignore();
+    Awake.keep(this, on: false);
     Speak.stop().ignore();
     super.dispose();
   }

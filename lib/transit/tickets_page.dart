@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart' hide Table;
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/awake.dart';
 import '../core/clock.dart';
 import '../core/db/db.dart' show Table, dbProvider;
 import '../core/leave.dart';
@@ -72,20 +72,12 @@ class _TicketPageState extends ConsumerState<TicketPage> with Once {
   @override
   void initState() {
     super.initState();
-    _awake(true);
-  }
-
-  static Future<void> _awake(bool on) async {
-    try {
-      await WakelockPlus.toggle(enable: on);
-    } on Object catch (e) {
-      Log.say('ticket', '${e.runtimeType}');
-    }
+    Awake.keep(this);
   }
 
   @override
   void dispose() {
-    _awake(false);
+    Awake.keep(this, on: false);
     super.dispose();
   }
 

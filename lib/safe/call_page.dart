@@ -4,9 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/awake.dart';
 import '../core/knock.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
@@ -89,7 +89,7 @@ class _RingPageState extends State<RingPage> {
   @override
   void initState() {
     super.initState();
-    WakelockPlus.enable().ignore();
+    Awake.keep(this);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     _start = Timer(Duration(seconds: widget.wait), _ring);
   }
@@ -115,7 +115,7 @@ class _RingPageState extends State<RingPage> {
     _knock?.cancel();
     _count?.cancel();
     _loop.stop();
-    WakelockPlus.disable().ignore();
+    Awake.keep(this, on: false);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }

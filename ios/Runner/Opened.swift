@@ -1,6 +1,7 @@
 import AudioToolbox
 import Flutter
 import Foundation
+import UIKit
 
 /// Files and links that other apps give to yfgo. They wait here until the app is ready to hear them.
 final class Opened {
@@ -65,6 +66,39 @@ enum Backup {
   }
 }
 
+/// While a map is loading, the system lets yfgo go on for about half a minute after another app came to the front. Without asking it
+/// ends within seconds, also for who only answers a message.
+final class Breath {
+  static let shared = Breath()
+  private var task = UIBackgroundTaskIdentifier.invalid
+  private var hears = false
+  var loads = false {
+    didSet {
+      if !loads { end() }
+      guard !hears else { return }
+      hears = true
+      let all = NotificationCenter.default
+      all.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+        self?.begin()
+      }
+      all.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
+        self?.end()
+      }
+    }
+  }
+
+  private func begin() {
+    guard loads, task == .invalid else { return }
+    task = UIApplication.shared.beginBackgroundTask(withName: "maps") { [weak self] in self?.end() }
+  }
+
+  private func end() {
+    guard task != .invalid else { return }
+    UIApplication.shared.endBackgroundTask(task)
+    task = .invalid
+  }
+}
+
 /// What Flutter has no word for: knocks that are felt in a pocket, also with the screen off.
 final class SystemCalls {
   static let shared = SystemCalls()
@@ -73,6 +107,10 @@ final class SystemCalls {
   func attach(_ messenger: FlutterBinaryMessenger) {
     let c = FlutterMethodChannel(name: "yfgo/system", binaryMessenger: messenger)
     c.setMethodCallHandler { call, result in
+      if call.method == "loads" {
+        Breath.shared.loads = call.arguments as? Bool ?? false
+        return result(nil)
+      }
       guard call.method == "knock" else { return result(FlutterMethodNotImplemented) }
       let times = call.arguments as? [Int] ?? []
       // The system knows one length only, so a long knock is two that touch.

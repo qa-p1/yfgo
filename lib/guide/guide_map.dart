@@ -3,9 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
-import '../core/log.dart';
+import '../core/awake.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/me.dart';
@@ -37,7 +36,7 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
   void initState() {
     super.initState();
     hands.byHand.addListener(_touched);
-    unawaited(WakelockPlus.enable().catchError((Object e) => Log.warn('guide', e)));
+    Awake.keep(this);
   }
 
   @override
@@ -46,7 +45,7 @@ mixin GuideMap<T extends ConsumerStatefulWidget> on OnMap<T> {
     hands.byHand.removeListener(_touched);
     drawMeElsewhere(false);
     following.dispose();
-    unawaited(WakelockPlus.disable().catchError((Object e) => Log.warn('guide', e)));
+    Awake.keep(this, on: false);
     super.dispose();
   }
 
