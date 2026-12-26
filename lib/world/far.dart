@@ -204,6 +204,11 @@ class FarFile {
     }
   }
 
+  /// Finds out already now where a part lies, because it will be needed after the bytes that are on their way.
+  void soon(int part) {
+    if (part < set.parts.length) _where(set.parts[part], const Duration(seconds: 25)).ignore();
+  }
+
   Future<Uri> _where(Uri part, Duration limit) async {
     final n = _now[part];
     if (n != null && n.$2 > Clock.unix) return n.$1;
@@ -276,15 +281,50 @@ class _Whole {
   }
 }
 
+/// What the app brings along about the planet map of `assets/world.json`: its first directories, and for each other one in which part
+/// of the world files the pieces are that it lists. Made by `tool/world_start.py`.
+class FarStart {
+  const FarStart(this.id, this.known, this.parts);
+
+  factory FarStart.read(ByteData b) {
+    final n = b.getUint32(0, Endian.little), parts = <int, int>{};
+    for (var i = 4 + n; i + 10 <= b.lengthInBytes; i += 10) {
+      parts[b.getUint32(i, Endian.little) + b.getUint32(i + 4, Endian.little) * 0x100000000] = b.getUint16(
+        i + 8,
+        Endian.little,
+      );
+    }
+    // The name of the planet file comes first, after how long it is.
+    final known = Uint8List.sublistView(b, 4, 4 + n);
+    return FarStart(utf8.decode(Uint8List.sublistView(known, 1, 1 + known[0])), known, parts);
+  }
+
+  /// Which planet file it is of.
+  final String id;
+
+  /// As `YfPlanet.load` takes it.
+  final Uint8List known;
+
+  /// By where the directory begins in the file.
+  final Map<int, int> parts;
+}
+
 /// The planet map as the app knows it: its directories stay on the device for the next start.
 class FarPlanet {
-  FarPlanet(this.file, this.planet, [this.name = 'planet']);
+  FarPlanet(this.file, this.planet, [this.name = 'planet', this._parts = const {}]);
+  final Map<int, int> _parts;
   final String name;
   final FarFile file;
   final YfPlanet planet;
   Timer? _keep;
 
-  static Future<FarPlanet> open(YfClient client, FarSet set, {Why why = Why.map, String name = 'planet'}) async {
+  static Future<FarPlanet> open(
+    YfClient client,
+    FarSet set, {
+    Why why = Why.map,
+    String name = 'planet',
+    FarStart? start,
+  }) async {
     final f = Folder.file('world/$name');
     YfPlanet? p;
     try {
@@ -292,8 +332,12 @@ class FarPlanet {
     } on Object catch (e) {
       Log.warn('far', e);
     }
-    return FarPlanet(FarFile(client, set, why: why), p ?? YfPlanet(), name);
+    if (start != null && !await _begun(p)) p = await YfPlanet.load(id: set.id, saved: start.known);
+    return FarPlanet(FarFile(client, set, why: why), p ?? YfPlanet(), name, start?.parts ?? const {});
   }
+
+  /// Whether it knows its first directories.
+  static Future<bool> _begun(YfPlanet? p) async => p != null && (await p.piece(z: 0, x: 0, y: 0)).done;
 
   final Map<int, Future<void>> _coming = {};
 
@@ -332,6 +376,10 @@ class FarPlanet {
         if (at == null) return null;
         return planet.unpack(bytes: await file.read(at.from, at.to, cancelled: cancelled));
       }
+      // The piece itself comes right after its directory. The way to it is looked up meanwhile.
+      for (final r in s.need) {
+        if (_parts[r.from] case final int part) file.soon(part);
+      }
       await bring(s.need);
     }
     throw AppFailure('far', w('The world files cannot be reached now.'));
@@ -368,11 +416,13 @@ class WorldNow {
 
   static File get _kept => Folder.file('world/list.json');
 
+  static Future<WorldList> _brought() async => readWorldList(await rootBundle.loadString('assets/world.json'));
+
   /// The list from last time, or the one that came with the app: what is newer.
   Future<WorldList> list() => _list ??= _first();
 
   Future<WorldList> _first() async {
-    var l = readWorldList(await rootBundle.loadString('assets/world.json'));
+    var l = await _brought();
     try {
       if (await _kept.exists()) {
         final k = readWorldList(await _kept.readAsString());
@@ -409,11 +459,18 @@ class WorldNow {
   }
 
   /// Whoever asks for the same file gets the same planet, with all the directories that it knows.
-  Future<FarPlanet> open(FarSet set) => _open['${set.id} ${set.size} ${set.parts.firstOrNull}'] ??=
-      FarPlanet.open(_ref.read(clientProvider), set).then((p) {
-        _gone ? p.close() : _planets.add(p);
-        return p;
-      });
+  Future<FarPlanet> open(FarSet set) => _open['${set.id} ${set.size} ${set.parts.firstOrNull}'] ??= () async {
+    FarStart? start;
+    try {
+      final own = (await _brought()).map;
+      if (own.id == set.id && own.size == set.size) start = FarStart.read(await rootBundle.load('assets/world.start'));
+    } on Object catch (e) {
+      Log.warn('far', e); // the server has it too
+    }
+    final p = await FarPlanet.open(_ref.read(clientProvider), set, start: start);
+    _gone ? p.close() : _planets.add(p);
+    return p;
+  }();
 
   void close() {
     _gone = true;

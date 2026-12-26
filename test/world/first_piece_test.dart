@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yfgo/core/bridge/api/tiles.dart';
 import 'package:yfgo/core/clock.dart';
 import 'package:yfgo/core/folder.dart';
 import 'package:yfgo/core/rust.dart';
@@ -78,5 +79,45 @@ void main() {
     final box = ProviderContainer(overrides: [net.override]);
     addTearDown(box.dispose);
     expect((await box.read(worldNowProvider).list()).map.id, '20270524');
+  });
+
+  test('what the app brings along about the planet map is of the list that it brings along', () async {
+    final list = readWorldList(await rootBundle.loadString('assets/world.json')).map;
+    final start = FarStart.read(await rootBundle.load('assets/world.start'));
+    expect(start.id, list.id);
+    expect(start.parts.length, greaterThan(2900));
+    expect(start.parts.values.every((n) => n < list.parts.length), isTrue);
+    final p = await YfPlanet.load(id: list.id, saved: start.known);
+    // Land from far needs nobody, a street needs one directory, and it is known where its pieces are.
+    expect((await p.piece(z: 8, x: 75, y: 96)).done, isTrue);
+    final far = await p.piece(z: 15, x: 9649, y: 12315);
+    expect(far.need.length, 1);
+    expect(start.parts[far.need.single.from], inInclusiveRange(0, 73));
+  });
+
+  test('while a directory comes, the way to the pieces in it is looked up', () async {
+    final asked = <String>[];
+    final net = FakeNet({
+      'github.com/far/': (FakeAsk a) async {
+        asked.add(a.uri.path);
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        return (302, <int>[], {'location': 'https://objects.githubusercontent.com/x?X-Amz-Expires=1800'});
+      },
+      'objects.githubusercontent.com/': 500,
+    });
+    final list = readWorldList(await rootBundle.loadString('assets/world.json')).map;
+    final set = FarSet(
+      part: list.part,
+      size: list.size,
+      id: list.id,
+      parts: [for (var i = 0; i < list.parts.length; i++) Uri.parse('https://github.com/far/$i')],
+    );
+    final start = FarStart.read(await rootBundle.load('assets/world.start'));
+    final p = await FarPlanet.open(net.client(home), set, start: start);
+    await expectLater(p.piece(15, 9649, 12315), throwsA(anything));
+    expect(asked.take(2).toSet(), {
+      '/far/73',
+      '/far/${start.parts[(await p.planet.piece(z: 15, x: 9649, y: 12315)).need.single.from]}',
+    });
   });
 }

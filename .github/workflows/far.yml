@@ -45,15 +45,17 @@ jobs:
       - run: |
           cp -n now/tool/far_view.dart ${{ matrix.code }}/tool/ || true
           cd ${{ matrix.code }}
-          cargo build --manifest-path rust/Cargo.toml -p rust_lib_yfgo
+          cargo build --release --manifest-path rust/Cargo.toml -p rust_lib_yfgo
           flutter pub get
+          # What the packages load from GitHub to be built comes before the slow line.
+          YFGO_CORE=rust/target/release/librust_lib_yfgo.so flutter test test/core/client_test.dart
       - run: |
           python3 now/tool/slow_line.py 9900 ${{ matrix.line.rtt }} '${{ matrix.line.think }}' ${{ matrix.line.down }} line.log &
           sleep 1
           cd ${{ matrix.code }}
           https_proxy=http://127.0.0.1:9900 flutter test tool/far_view.dart | tee out.txt
           { echo "**${{ matrix.code }}, ${{ matrix.line.name }}**"; echo; echo '```'; grep '^>>' out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-        env: { BLOCK: '${{ matrix.line.block }}' }
+        env: { BLOCK: '${{ matrix.line.block }}', YFGO_CORE: rust/target/release/librust_lib_yfgo.so }
 
   speed:
     runs-on: ubuntu-24.04
