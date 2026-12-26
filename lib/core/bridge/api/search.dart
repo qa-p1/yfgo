@@ -146,6 +146,9 @@ class YfAnswer {
   /// A link that must be opened once to see where it leads.
   final String? link;
 
+  /// The words name a town whose places are not here: load those around this point and ask again.
+  final (double, double)? look;
+
   const YfAnswer({
     this.lead,
     required this.kinds,
@@ -160,6 +163,7 @@ class YfAnswer {
     this.target,
     required this.pages,
     this.link,
+    this.look,
   });
 
   @override
@@ -176,7 +180,8 @@ class YfAnswer {
       action.hashCode ^
       target.hashCode ^
       pages.hashCode ^
-      link.hashCode;
+      link.hashCode ^
+      look.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -195,7 +200,8 @@ class YfAnswer {
           action == other.action &&
           target == other.target &&
           pages == other.pages &&
-          link == other.link;
+          link == other.link &&
+          look == other.look;
 }
 
 class YfAsk {

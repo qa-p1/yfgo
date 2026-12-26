@@ -268,6 +268,8 @@ pub struct YfAnswer {
     pub pages: Vec<String>,
     /// A link that must be opened once to see where it leads.
     pub link: Option<String>,
+    /// The words name a town whose places are not here: load those around this point and ask again.
+    pub look: Option<(f64, f64)>,
 }
 
 #[derive(Clone, Debug)]
@@ -402,6 +404,7 @@ impl YfIndex {
             link: a.link,
             target: a.target,
             pages: a.pages,
+            look: a.look,
         }
     }
 

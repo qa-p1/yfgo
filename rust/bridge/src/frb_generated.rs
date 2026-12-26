@@ -12152,6 +12152,7 @@ impl SseDecode for crate::api::search::YfAnswer {
         let mut var_target = <Option<(f64, f64)>>::sse_decode(deserializer);
         let mut var_pages = <Vec<String>>::sse_decode(deserializer);
         let mut var_link = <Option<String>>::sse_decode(deserializer);
+        let mut var_look = <Option<(f64, f64)>>::sse_decode(deserializer);
         return crate::api::search::YfAnswer {
             lead: var_lead,
             kinds: var_kinds,
@@ -12166,6 +12167,7 @@ impl SseDecode for crate::api::search::YfAnswer {
             target: var_target,
             pages: var_pages,
             link: var_link,
+            look: var_look,
         };
     }
 }
@@ -15252,6 +15254,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::search::YfAnswer {
             self.target.into_into_dart().into_dart(),
             self.pages.into_into_dart().into_dart(),
             self.link.into_into_dart().into_dart(),
+            self.look.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -19577,6 +19580,7 @@ impl SseEncode for crate::api::search::YfAnswer {
         <Option<(f64, f64)>>::sse_encode(self.target, serializer);
         <Vec<String>>::sse_encode(self.pages, serializer);
         <Option<String>>::sse_encode(self.link, serializer);
+        <Option<(f64, f64)>>::sse_encode(self.look, serializer);
     }
 }
 

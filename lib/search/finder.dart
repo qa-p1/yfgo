@@ -34,7 +34,7 @@ class Finder extends ChangeNotifier {
   Finder(this.box, {this.pick = false}) {
     // Places that arrive while somebody searches belong to the answer: it is made again with them.
     _engine = box.listen<AsyncValue<Engine>>(engineProvider, (was, now) {
-      if (now.value == null || identical(was?.value, now.value) || was?.value == null) return;
+      if (now.value == null || identical(was?.value, now.value) || was?.value == null || _looking) return;
       if (!empty && along == null && linked == null && !_gone) unawaited(again().catchError((_) {}));
     });
   }
@@ -57,15 +57,21 @@ class Finder extends ChangeNotifier {
     double far(Spot s) => metresBetween(at, s.at);
     final here = _net.where((s) => far(s) <= farFrom).toList()..sort((a, b) => far(a).compareTo(far(b)));
     final fits = here.isNotEmpty || (answer?.near.any((h) => h.why.words >= 0.75) ?? false);
-    return [
-      ...here,
-      if (!fits && !coming)
-        for (final s in _net)
-          if (far(s) > farFrom) s,
-    ];
+    final there = _net.where((s) => far(s) > farFrom);
+    return [...here, if (!fits && !coming) ...there else if (answer?.lead == null) ...there.where(_says).take(2)];
+  }
+
+  /// Whether a place far away has all of the words in its name and town, and not only some: "Gateway of India Mumbai".
+  bool _says(Spot s) {
+    List<String> parts(String t) => t.toLowerCase().split(RegExp(r'[\s,.\-]+')).where((x) => x.isNotEmpty).toList();
+    final asked = parts(words), name = parts(s.title), all = {...name, ...parts(s.area)};
+    return asked.length > 1 && asked.every(all.contains) && asked.where(name.contains).length * 2 > name.length;
   }
 
   List<Spot> _net = const [];
+
+  /// What the internet said to the same words a moment ago: places that arrive make the answer anew, and ask nobody twice.
+  (String, List<Spot>)? _said;
 
   /// What is further away is somewhere else, in metres. The core has the same.
   static const farFrom = 150000.0;
@@ -123,8 +129,42 @@ class Finder extends ChangeNotifier {
     }
   }
 
+  bool _looking = false;
+
+  /// The places of another town are on their way, because the words name it.
+  bool get looking => _looking;
+  String _looked = '';
+
+  /// "Charminar Hyderabad": the places of that town are not here, so they are loaded, its middle first, until it is found.
+  Future<void> _lookThere(Point at) async {
+    final s = box.read(settingsProvider.notifier), text = words;
+    if (_looking || _looked == text || s.get(onlyOffline) || !s.get(searchOnline)) return;
+    _looking = true;
+    _looked = text;
+    _loads++;
+    _tell();
+    try {
+      final areas = box.read(areaOnlineProvider);
+      for (final part in const [
+        [(0.0, 0.0)],
+        [(-0.12, -0.12), (0.12, -0.12), (-0.12, 0.12), (0.12, 0.12)],
+      ]) {
+        await Future.wait([for (final (x, y) in part) areas.index((at.$1 + x, at.$2 + y))]);
+        if (_gone || words != text) return;
+        await _find(entered: true);
+        if (_gone || words != text || answer?.look == null) return;
+      }
+    } finally {
+      _looking = false;
+      _loads--;
+      // What was typed meanwhile may have another town in it.
+      if (!_gone && words != text) unawaited(again().catchError((_) {}));
+      _tell();
+    }
+  }
+
   final _run = Latest(), _wayRun = Latest();
-  Timer? _wait;
+  Timer? _wait, _pause;
   Completer<void>? _online;
   int _turn = 0;
   bool _gone = false;
@@ -136,6 +176,7 @@ class Finder extends ChangeNotifier {
     _run.stop();
     _wayRun.stop();
     _wait?.cancel();
+    _pause?.cancel();
     _hush();
     super.dispose();
   }
@@ -259,6 +300,13 @@ class Finder extends ChangeNotifier {
       if (a?.link case final link?) return await _open(link, turn);
       if (a != null && a.understood.any((c) => c.what == 'along')) return await _along(a, turn);
       _later(turn, entered);
+      if (a?.look case final at? when !_looking) {
+        // Not at every letter: "paris" is typed on the way to "parisian".
+        _pause?.cancel();
+        _pause = Timer(Duration(milliseconds: entered ? 0 : 600), () {
+          if (turn == _turn) _lookThere(at).catchError((Object e) => Log.warn('search', e));
+        });
+      }
     } on Object catch (x) {
       final e = AppFailure.of(x);
       if (e.stopped || turn != _turn) return;
@@ -289,7 +337,9 @@ class Finder extends ChangeNotifier {
     if (a != null && (a.understood.isNotEmpty || a.action.isNotEmpty || a.pages.isNotEmpty)) return false;
     if (a == null) return true;
     final e = await box.read(engineProvider.future);
-    return !e.covers((a.fromLon, a.fromLat)) || a.near.where((h) => h.why.words > 0.75).length < 2;
+    if (!e.covers((a.fromLon, a.fromLat)) || a.near.where((h) => h.why.words > 0.75).length < 2) return true;
+    // Several words, and nothing that anybody knows has them here: it may be the name of something far away.
+    return words.trim().contains(' ') && a.lead == null && !a.near.any((h) => h.why.words > 0.75 && h.why.known >= 0.3);
   }
 
   void _later(int turn, bool entered) {
@@ -305,9 +355,19 @@ class Finder extends ChangeNotifier {
       onlineState = 'asking';
       _tell();
       try {
-        var l = await o.photon(words.trim(), near, Words.language, gone.future);
-        if (l.isEmpty && entered && turn == _turn) l = await o.nominatim(words.trim(), near, Words.language);
-        if (turn != _turn) return;
+        final asked = '${words.trim()} ${rounded(near.$1, near.$2)}';
+        var l = _said?.$1 == asked ? _said!.$2 : const <Spot>[];
+        if (l.isEmpty) {
+          try {
+            l = await o.photon(words.trim(), near, Words.language, gone.future);
+          } on Object catch (x) {
+            final e = AppFailure.of(x);
+            if (!entered || e.stopped || e is OnlyOffline || turn != _turn) rethrow;
+          }
+          if (l.isEmpty && entered && turn == _turn) l = await o.nominatim(words.trim(), near, Words.language);
+          if (turn != _turn) return;
+          _said = (asked, l);
+        }
         final known = [
           for (final p in [...places, ?answer?.lead?.place]) Spot.of(p),
         ];

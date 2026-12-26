@@ -473,7 +473,9 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
       if (bare && (f.coming || f.busy)) ...[
         PlainRow.underText(
           context,
-          w('Loading the places around here. They come up as soon as they are there.'),
+          f.looking
+              ? w('Loading the places of that town. They come up as soon as they are there.')
+              : w('Loading the places around here. They come up as soon as they are there.'),
           lines: 3,
         ),
         const RowsComing(rows: 3),
@@ -497,7 +499,13 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
             PlaceRow(s, fits: typed, metres: metresFrom(f.from, s.at), said: s.area, onTap: () => _take(s)),
         ]),
       ],
-      if (f.coming && a != null && !bare) PlainRow.underText(context, w('More places around here are still loading.')),
+      if (f.coming && a != null && !bare)
+        PlainRow.underText(
+          context,
+          f.looking
+              ? w('More places of that town are still loading.')
+              : w('More places around here are still loading.'),
+        ),
       if (f.onlineState == 'asking') const RowsComing(rows: 1),
       if (f.onlineState == 'offline')
         PlainRow.underText(context, w('"Only offline" is on. This is what is saved on this device.'), lines: 3),

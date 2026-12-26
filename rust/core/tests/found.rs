@@ -239,3 +239,52 @@ fn the_branches_of_a_chain_are_all_there_behind_five_hundred_others() {
     assert!(i.by_ids(&[1, 2]).is_empty());
     let _ = std::fs::remove_file(&to);
 }
+
+/// The places that come inside the app: a name and its town, without a word between them, from Delhi.
+#[test]
+fn a_place_and_its_town() {
+    let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/world-small/world.yfs");
+    let index = Index::open(&[file]).unwrap();
+    let me = (77.2167, 28.6315);
+    let ask = |words: &str| {
+        index.find(
+            &Ask {
+                words: words.into(),
+                me: Some(me),
+                view: yfgo_core::Bounds::around(me, 3_000.0),
+                ..Ask::default()
+            },
+            &yfgo_core::Stop::new(),
+        )
+    };
+    for (words, town) in [
+        ("taj mahal agra", "Agra"),
+        ("eiffel tower paris", "Paris"),
+        ("paris eiffel tower", "Paris"),
+        ("golden temple amritsar", "Amritsar"),
+        ("big ben london", "London"),
+        ("berlin germany", "Germany"),
+    ] {
+        let a = ask(words);
+        let lead = a.lead.unwrap_or_else(|| panic!("{words}: nothing leads"));
+        assert!(
+            lead.place.area.contains(town),
+            "{words}: {} in {}",
+            lead.place.name,
+            lead.place.area
+        );
+        assert!(a.look.is_none(), "{words}: found, so nothing is loaded");
+    }
+    // Not in these files: the app is told where to look.
+    for (words, at) in [
+        ("charminar hyderabad", (78.47, 17.36)),
+        ("gateway of india mumbai", (72.87, 19.05)),
+        ("cafe in agra", (78.01, 27.18)),
+    ] {
+        let look = ask(words).look.unwrap_or_else(|| panic!("{words}: nowhere to look"));
+        assert!(yfgo_core::metres(look, at) < 5_000.0, "{words}: {look:?}");
+    }
+    // A word for a kind is no town, though there is a town called Metro.
+    assert_ne!(ask("karol bagh metro").look.map(|p| p.0 > 100.0), Some(true));
+    assert!(ask("asdf qwer").look.is_none());
+}

@@ -134,6 +134,8 @@ pub struct Answer {
     pub link: Option<String>,
     /// Pages of the app that the words mean, by the names in [`Ask::pages`].
     pub pages: Vec<String>,
+    /// The words name a town, and what they want there is not in these files. With the places around this point it may be.
+    pub look: Option<Point>,
 }
 
 /// Where a point is, in words. What is not known is empty.
@@ -197,6 +199,10 @@ type Spot = (f64, usize, u32);
 /// A row: the one that is shown, and the others of its chain.
 type Row = (Cand, Vec<Spot>);
 
+fn f_known(f: &File, i: u32) -> f32 {
+    f.hot(i).known
+}
+
 /// So many places around are compared letter by letter.
 const AROUND: usize = 40_000;
 /// So many words may begin with what is typed.
@@ -205,6 +211,8 @@ const BEGIN: usize = 1_000;
 const WIDE: usize = 4_000;
 /// From here on the words are in the name and do not only look alike.
 const NAMED: f32 = 0.7;
+/// For several words that are exactly the name.
+const WHOLE: f32 = 0.08;
 /// What a place loses whose words only look or sound like what was typed.
 const LOOSE: f32 = 0.16;
 /// Known enough that its name means it for those who live here.
@@ -417,6 +425,10 @@ impl Index {
         score -= AWAY * (1.0 - (-away / 8_000.0).exp() as f32) * (1.0 - hot.known);
         if unsure && words < 0.9 {
             score -= UNSURE;
+        }
+        // Several words that are the whole name leave no doubt: "Sarojini Nagar Market" is not the quarter without the market.
+        if exact && q.words().count() > 1 {
+            score += WHOLE;
         }
         // However known something is, it comes after what really has these words.
         let loose = asked.is_none() && !q.is_in(key) && !q.name_part().is_some_and(|n| n.is_in(key));
@@ -820,6 +832,37 @@ impl Index {
                 },
             );
         }
+    }
+
+    /// A town, state or country with exactly this name in any language, the most known one. A quarter or a village only when
+    /// it is around, because nobody means one elsewhere without saying more. `name` is plain.
+    pub(crate) fn town(&self, name: &str, me: Point) -> Option<Place> {
+        let word = name.split(' ').max_by_key(|w| w.len())?;
+        let mut best: Option<(f32, usize, u32)> = None;
+        for (n, f) in self.files.iter().enumerate() {
+            let Some(p) = f.word(word) else { continue };
+            let mut steps = 0u32;
+            f.each(p, None, &mut |i| {
+                steps += 1;
+                let h = f.hot(i);
+                let rank = match kinds().about(h.kind).id.as_str() {
+                    "city" | "state" | "country" if h.known >= 0.3 => 0.1 + h.known,
+                    "town" if h.known >= 0.3 || metres(me, h.at) < FAR => h.known,
+                    "suburb" | "village" if metres(me, h.at) < 40_000.0 => h.known - 0.2,
+                    _ => return steps < 400_000,
+                };
+                if best.is_none_or(|b| rank > b.0) && f.key(i).split('\n').any(|l| l == name) {
+                    best = Some((rank, n, i));
+                }
+                steps < 400_000
+            });
+        }
+        best.and_then(|(_, n, i)| {
+            self.files[n].place(i).map(|p| Place {
+                known: f_known(&self.files[n], i),
+                ..p
+            })
+        })
     }
 
     fn id(&self, c: &Cand) -> PlaceId {

@@ -96,10 +96,18 @@ Future<void> hang(File f) async {
   if (!ok) throw AppFailure('wall', w('This device did not take the picture. Save it and choose it in the settings.'));
 }
 
+/// Runs from the start of the app to its end.
+final wallClockProvider = Provider<WallClock>((ref) {
+  final clock = WallClock(ref);
+  ref.onDispose(() => clock._timer?.cancel());
+  ref.listen(setting(wallSetting), (_, _) => clock.look());
+  return clock..look();
+});
+
 /// Changes the wallpaper every hour as long as yfgo runs.
 class WallClock {
   WallClock(this._ref);
-  final WidgetRef _ref;
+  final Ref _ref;
   Timer? _timer;
   Drawing? _d;
   String _of = '';

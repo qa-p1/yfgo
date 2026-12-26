@@ -786,7 +786,11 @@ pub(crate) fn find(index: &Index, ask: &Ask, stop: &Stop) -> Answer {
         .filter(|p| !p.is_empty())
         .collect();
     // A sentence that finds nothing may have been a name after all: "haat mahila" is no market for women.
+    let mut look = None;
     let read = sentence(index, ask, &short.join(" "), me, stop).filter(|a| {
+        if a.understood.iter().any(|c| c.what == "in") {
+            look = unknown_there(a, me);
+        }
         !(a.near.is_empty() && ask.without.is_empty() && a.target.is_none() && !stop.stopped()) || {
             let named = index.names(raw, ask, me, stop);
             !named.near.iter().any(|h| h.why.words >= 0.75)
@@ -799,6 +803,10 @@ pub(crate) fn find(index: &Index, ask: &Ask, stop: &Stop) -> Answer {
         }
         a
     });
+    answer.look = answer.look.or(look);
+    if answer.understood.is_empty() && answer.look.is_none() && !stop.stopped() {
+        in_town(index, ask, &text, me, stop, &mut answer);
+    }
     answer.action = action(&text);
     let q = Query::new(raw);
     let mut pages: Vec<(f32, &str)> = ask
@@ -815,6 +823,193 @@ pub(crate) fn find(index: &Index, ask: &Ask, stop: &Stop) -> Answer {
     pages.sort_by(|a, b| b.0.total_cmp(&a.0));
     answer.pages = pages.into_iter().take(3).map(|p| p.1.to_owned()).collect();
     answer
+}
+
+/// So far away the places around the person do not have what is there.
+const ELSEWHERE: f64 = 20_000.0;
+
+/// Where to look when an answer about another town has nothing close to the middle of it: the places there are not in the files.
+fn unknown_there(a: &Answer, me: Point) -> Option<Point> {
+    let close = a.near.iter().any(|h| metres(h.place.at, a.from) < 3_000.0);
+    (!close && metres(me, a.from) > 5_000.0).then_some(a.from)
+}
+
+/// "Taj Mahal Agra", "Paris Eiffel Tower", "petrol pump Noida": a name or a kind, and the town it is in, without a word such
+/// as "in". What is found there comes first, unless something here has exactly these words and is as known.
+fn in_town(index: &Index, ask: &Ask, text: &str, me: Point, stop: &Stop, a: &mut Answer) {
+    // What is known here by these words is meant: "Karol Bagh Metro".
+    let first = a.near.first().map_or((0.0, 0.0), |h| (h.why.words, h.why.known));
+    // So is a famous place far away. One that nobody knows may be a copy in the wrong street.
+    let led = a.lead.as_ref().is_some_and(|h| h.why.known >= 0.3);
+    if led || !ask.without.is_empty() || first.0 >= 0.95 && first.1 >= 0.3 {
+        return;
+    }
+    let words: Vec<&str> = text.split(' ').filter(|w| !w.is_empty()).collect();
+    if !(2..=9).contains(&words.len()) {
+        return;
+    }
+    let mut parts = vec![];
+    for behind in [true, false] {
+        for k in (1..=3.min(words.len() - 1)).rev() {
+            let cut = if behind { words.len() - k } else { k };
+            let (l, r) = (words[..cut].join(" "), words[cut..].join(" "));
+            parts.push(if behind { (l, r, behind) } else { (r, l, behind) });
+        }
+    }
+    let mut languages: Vec<&str> = vec![ask.language.split(['-', '_']).next().unwrap_or("en"), "en", "hi"];
+    languages.extend(languages_at(me));
+    let found = parts
+        .iter()
+        .filter(|(head, town, _)| town.chars().count() > 2 && head.chars().count() > 1)
+        .filter(|(_, town, _)| kinds().by_word(town, &languages).is_none())
+        .find_map(|(head, town, behind)| index.town(town, me).map(|t| (head.clone(), town.as_str(), t, *behind)));
+    let Some((head, said, town, behind)) = found else {
+        if first.0 < 0.75 {
+            in_street(index, ask, &parts, me, stop, a);
+        }
+        return;
+    };
+    let whole = Query::new(text);
+    // Something here that is called exactly like all of it.
+    let here = a
+        .near
+        .iter()
+        .filter(|h| h.why.words >= 0.99 && whole.is_name(&plain(&h.place.name)))
+        .map(|h| h.why.known)
+        .fold(-1.0, f32::max);
+    let id = kinds().about(town.kind).id.as_str();
+    let wide = matches!(id, "state" | "country");
+    let reach = match id {
+        "city" => 45_000.0,
+        "town" => 20_000.0,
+        _ => 6_000.0,
+    };
+    let away = metres(me, town.at);
+    let kind = kinds().by_word(&head, &languages);
+    if let Some(k) = kind.filter(|_| !behind && first.0 >= 0.9) {
+        // "New York Pizza" is a name that is here, and "Agra Fort" a sight that is there, whatever else has its name.
+        if !matches!(kinds().about(k).group.as_str(), "sight" | "faith" | "nature" | "park") {
+            return;
+        }
+    }
+    if kind.is_some() && here < 0.0 && id != "country" {
+        // A kind: the same as "petrol pump in Noida".
+        let said = format!("{head} in {said}");
+        if let Some(b) = sentence(index, ask, &said, me, stop) {
+            let look = unknown_there(&b, me);
+            if !b.near.is_empty() {
+                *a = b;
+            }
+            a.look = look;
+            return;
+        }
+    }
+    let there = Ask { most: 8, ..ask.clone() };
+    let names: Vec<String> = std::iter::once(&town.name)
+        .chain(town.names.iter().map(|n| &n.1))
+        .map(|n| plain(n))
+        .chain([said.to_owned()])
+        .filter(|n| n.chars().count() > 2)
+        .collect();
+    let from = if wide || away < ELSEWHERE { me } else { town.at };
+    let mut found: Vec<Hit> = vec![];
+    for name in [text, head.as_str()] {
+        let b = index.names(name, &there, from, stop);
+        let l = b.lead.into_iter().chain(b.near).chain(b.far).filter(|h| {
+            h.why.words >= if name == text { 0.95 } else { 0.9 }
+                && h.place.id != town.id
+                && if wide {
+                    let area = plain(&h.place.area);
+                    names.iter().any(|n| area.contains(n.as_str()))
+                } else {
+                    metres(h.place.at, town.at) <= reach
+                }
+        });
+        for mut h in l {
+            if !found.iter().any(|f| f.place.id == h.place.id) {
+                h.metres = metres(me, h.place.at);
+                found.push(h);
+            }
+        }
+    }
+    // The one that everybody means first; the others as they came.
+    let known = |h: &Hit| h.why.known;
+    if let Some(i) = (0..found.len()).max_by(|x, y| known(&found[*x]).total_cmp(&known(&found[*y]))) {
+        if known(&found[i]) >= known(&found[0]) + 0.15 {
+            let h = found.remove(i);
+            found.insert(0, h);
+        }
+    }
+    let sure = found.first().is_some_and(|h| known(h) >= 0.3);
+    if !sure && !wide && away > ELSEWHERE && here < 0.3 {
+        a.look = Some(town.at);
+    }
+    let after = here >= 0.0 && found.first().is_some_and(|h| known(h) < here + 0.15);
+    if found.is_empty() || after && away > ELSEWHERE {
+        return;
+    }
+    let ids: Vec<_> = found.iter().map(|h| h.place.id).collect();
+    a.near.retain(|h| !ids.contains(&h.place.id));
+    a.far.retain(|h| !ids.contains(&h.place.id));
+    if away < ELSEWHERE {
+        found.truncate(3);
+        // Something is called exactly like all of the words: it stays first.
+        let to = usize::from(after && !a.near.is_empty());
+        a.near.splice(to..to, found);
+        a.near.truncate(ask.most);
+    } else {
+        let was = a.lead.replace(found.remove(0)).filter(|h| !ids.contains(&h.place.id));
+        a.far.splice(0..0, found.into_iter().chain(was));
+        a.far.truncate(ask.most);
+    }
+}
+
+/// "Burger King Janpath", "Karim's Jama Masjid": a name and the street, station or sight around here that it is next to.
+fn in_street(index: &Index, ask: &Ask, parts: &[(String, String, bool)], me: Point, stop: &Stop, a: &mut Answer) {
+    for (head, beside, _) in parts
+        .iter()
+        .filter(|p| p.2 && p.0.chars().count() > 2 && p.1.chars().count() > 3)
+    {
+        let quick = Ask {
+            only: Filter::default(),
+            most: 6,
+            when: 0,
+            ..ask.clone()
+        };
+        let b = index.names(beside, &quick, me, stop);
+        let there: Vec<Point> = b
+            .near
+            .iter()
+            .filter(|h| h.why.words >= 0.95 && h.metres < 40_000.0)
+            .map(|h| h.place.at)
+            .take(4)
+            .collect();
+        let mut found: Vec<Hit> = vec![];
+        for at in there {
+            if stop.stopped() {
+                return;
+            }
+            let l = index.names(head, &Ask { most: 6, ..ask.clone() }, at, stop).near;
+            for mut h in l {
+                if h.why.words >= 0.8
+                    && metres(at, h.place.at) < 1_500.0
+                    && !found.iter().any(|f| f.place.id == h.place.id)
+                {
+                    h.metres = metres(me, h.place.at);
+                    h.more.clear();
+                    found.push(h);
+                }
+            }
+        }
+        if !found.is_empty() {
+            let ids: Vec<_> = found.iter().map(|h| h.place.id).collect();
+            a.near.retain(|h| !ids.contains(&h.place.id));
+            a.near.splice(0..0, found);
+            a.near.truncate(ask.most);
+            a.meant = None;
+            return;
+        }
+    }
 }
 
 /// Reads the words as a sentence. `None` when they are a name, or say something that cannot be found.

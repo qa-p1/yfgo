@@ -2,7 +2,6 @@ import 'package:yf_kit/yf_kit.dart';
 
 import '../core/entries.dart';
 import '../core/page.dart';
-import '../core/settings.dart';
 import '../core/spot.dart';
 import 'city_page.dart';
 import 'own_look_page.dart';
@@ -91,8 +90,5 @@ final makePart = PartOfApp(
       features: ['make-7'],
     ),
   ],
-  start: (ref) {
-    final clock = WallClock(ref)..look();
-    ref.listenManual(setting(wallSetting), (_, _) => clock.look());
-  },
+  start: (ref) => ref.read(wallClockProvider),
 );

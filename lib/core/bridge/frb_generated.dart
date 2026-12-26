@@ -9229,7 +9229,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   YfAnswer dco_decode_yf_answer(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 13) throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    if (arr.length != 14) throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
     return YfAnswer(
       lead: dco_decode_opt_box_autoadd_yf_hit(arr[0]),
       kinds: dco_decode_list_yf_kind(arr[1]),
@@ -9244,6 +9244,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       target: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[10]),
       pages: dco_decode_list_String(arr[11]),
       link: dco_decode_opt_String(arr[12]),
+      look: dco_decode_opt_box_autoadd_record_f_64_f_64(arr[13]),
     );
   }
 
@@ -13243,6 +13244,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_target = sse_decode_opt_box_autoadd_record_f_64_f_64(deserializer);
     var var_pages = sse_decode_list_String(deserializer);
     var var_link = sse_decode_opt_String(deserializer);
+    var var_look = sse_decode_opt_box_autoadd_record_f_64_f_64(deserializer);
     return YfAnswer(
       lead: var_lead,
       kinds: var_kinds,
@@ -13257,6 +13259,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       target: var_target,
       pages: var_pages,
       link: var_link,
+      look: var_look,
     );
   }
 
@@ -17218,6 +17221,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_record_f_64_f_64(self.target, serializer);
     sse_encode_list_String(self.pages, serializer);
     sse_encode_opt_String(self.link, serializer);
+    sse_encode_opt_box_autoadd_record_f_64_f_64(self.look, serializer);
   }
 
   @protected

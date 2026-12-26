@@ -42,6 +42,8 @@ What changed in yfgo, newest first.
 - Your own marker in guidance is clear to see on light and dark maps, and at a red light the map rests and spares the battery.
 - The weather comes at once also when its first service is busy, and says how the air is.
 - The map always moves to what was found, also when the answer is there before the page is.
+- Search understands a place and its town without a word between them: "taj mahal agra", "eiffel tower paris", "petrol pump noida", "burger king janpath".
+  The places of a town far away are loaded by themselves when you name it.
 - Messages such as "Saved. Undo" go away by themselves. All branches of a chain open. A place whose hours are only a note is no longer called
   open all day. Search says when places are still loading or could not be loaded, and shows the nearest first.
 - Read a sign, a menu or a timetable with the camera and see it in your language, on the phone itself.
