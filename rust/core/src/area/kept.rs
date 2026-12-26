@@ -93,10 +93,15 @@ struct Leaf {
     raw: Vec<u8>,
     /// Bytes of the pieces that come here for the first time in the file, and those that repeat an earlier one.
     sum: Option<(u64, Vec<(u64, u32)>)>,
+    /// When it was of use last.
+    used: u64,
 }
 
 /// How many entries of directories stay unpacked: 24 bytes each.
 const OPEN: usize = 1_500_000;
+/// How many directories are kept on disk, those that were of use last: 130 KB each. Who has measured a whole country once should not
+/// read it again at every start.
+const SAVED: usize = 64;
 
 #[derive(Default)]
 pub struct Kept {
@@ -148,7 +153,8 @@ impl Kept {
             let raw = bytes[at..at + n as usize].to_vec();
             // A broken one is found now, while it can still be asked for again.
             directory(&raw, self.head.as_ref().map_or(Pack::Gzip, |h| h.pack))?;
-            self.leaves.insert(a, Leaf { raw, sum: None });
+            let used = self.now;
+            self.leaves.insert(a, Leaf { raw, sum: None, used });
             self.wanted.remove(&a);
         }
         Ok(())
@@ -323,12 +329,20 @@ impl Kept {
     /// Unpacks a directory, or gives the one that still is.
     fn open(&mut self, at: u64) -> Result<Option<Arc<Vec<Entry>>>> {
         self.now += 1;
+        let Some(l) = self.leaves.get_mut(&at) else {
+            return Ok(None);
+        };
+        l.used = self.now;
         if let Some(o) = self.open.get_mut(&at) {
             o.0 = self.now;
             return Ok(Some(o.1.clone()));
         }
-        let Some(l) = self.leaves.get(&at) else { return Ok(None) };
-        let d = Arc::new(directory(&l.raw, self.head.as_ref().map_or(Pack::Gzip, |h| h.pack))?);
+        let Ok(d) = directory(&l.raw, self.head.as_ref().map_or(Pack::Gzip, |h| h.pack)) else {
+            // It was damaged on the disk: it is asked for again.
+            self.leaves.remove(&at);
+            return Ok(None);
+        };
+        let d = Arc::new(d);
         self.count += d.len();
         while self.count > OPEN {
             let Some(old) = self.open.iter().min_by_key(|o| o.1 .0).map(|o| *o.0) else {
@@ -366,7 +380,11 @@ impl Kept {
         };
         put(id.as_bytes());
         put(&self.front);
-        for (at, l) in &self.leaves {
+        let mut l: Vec<_> = self.leaves.iter().collect();
+        l.sort_unstable_by_key(|(_, l)| std::cmp::Reverse(l.used));
+        l.truncate(SAVED);
+        // The one of use last comes last, so that the order is the same after the next start.
+        for (at, l) in l.into_iter().rev() {
             put(&at.to_le_bytes());
             put(&l.raw);
         }
@@ -389,15 +407,11 @@ impl Kept {
         k.give(0, take()?).ok()?;
         while let Some(p) = take() {
             let from = u64::from_le_bytes(p.try_into().ok()?);
-            let raw = take()?;
-            directory(raw, k.head()?.pack).ok()?;
-            k.leaves.insert(
-                from,
-                Leaf {
-                    raw: raw.to_vec(),
-                    sum: None,
-                },
-            );
+            let raw = take()?.to_vec();
+            k.now += 1;
+            let used = k.now;
+            // It is unpacked when it is needed, and not all of them at every start.
+            k.leaves.insert(from, Leaf { raw, sum: None, used });
         }
         Some(k)
     }
@@ -569,6 +583,41 @@ pub(crate) mod tests {
         let a = until(&mut k, &mut s, &mut |k: &mut Kept| k.size(&shape, 15)).unwrap();
         let b = until(&mut again, &mut s, &mut |k: &mut Kept| k.size(&shape, 15)).unwrap();
         assert!((a as f64 / b as f64 - 1.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn only_what_was_of_use_last_is_kept_and_a_damaged_directory_comes_again() {
+        let p = large("last");
+        let (mut s, mut k) = (Counting(File::open(&p).unwrap(), 0), Kept::new());
+        let all = Shape::square(76.6, 28.2, 77.8, 29.0);
+        until(&mut k, &mut s, &mut |k: &mut Kept| k.size(&all, 15)).unwrap();
+        // As if a country had been measured.
+        let one = k.leaves.values().next().unwrap().raw.clone();
+        for i in 0..500u64 {
+            let (raw, used) = (one.clone(), 0);
+            k.leaves.insert(1 << 40 | i, Leaf { raw, sum: None, used });
+        }
+        let (z, x, y) = (15, 23412, 13661);
+        let there = until(&mut k, &mut s, &mut |k: &mut Kept| k.piece(z, x, y)).unwrap();
+        assert!(there.is_some());
+        let saved = k.save("planet 1");
+        let mut again = Kept::load("planet 1", &saved).unwrap();
+        assert_eq!(again.leaves.len(), SAVED.min(k.leaves.len()));
+        let before = s.1;
+        let found = until(&mut again, &mut s, &mut |k: &mut Kept| k.piece(z, x, y)).unwrap();
+        assert_eq!(
+            (found, s.1),
+            (there.clone(), before),
+            "the last one is there without a question"
+        );
+
+        for l in again.leaves.values_mut() {
+            l.raw.fill(0xff);
+        }
+        again.open.clear();
+        let found = until(&mut again, &mut s, &mut |k: &mut Kept| k.piece(z, x, y)).unwrap();
+        assert_eq!(found, there);
+        assert!(s.1 > before);
     }
 
     #[test]
