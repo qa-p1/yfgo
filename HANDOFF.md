@@ -32,7 +32,8 @@ The list is at the end of `AGENTS.md`. On GitHub:
 
 - **`test.yml`:** all checks and tests, and six rounds of random presses on every page, each in another world, such as one without internet.
 - **`build.yml`:** by hand. `only` picks one system. With `release` it makes or updates a draft, and never publishes it. From main that is the
-  draft of the version in `pubspec.yaml` with `docs/notes/<version>.md`. From another branch it is one of its own with `docs/notes/try.md`. The key that signs the Android files lies in the secrets of the repository.
+  draft of the version in `pubspec.yaml` with `docs/notes/<version>.md`. From another branch it is one of its own with `docs/notes/try.md`. When GitHub has no free Mac, `mac` takes another
+  kind. The key that signs the Android files lies in the secrets of the repository.
 - **`hosts.yml`:** by hand. Asks every open service one question with the code of the app, because the answers in the tests are recorded.
 - **`world.yml`:** see below. **`pages.yml`:** the page that opens links to places in a browser. It needs Settings, Pages, source "GitHub Actions" once.
 
