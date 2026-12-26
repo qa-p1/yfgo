@@ -332,6 +332,7 @@ class YfClient {
         }
         final bytes = b.takeBytes();
         _note(host, why, bytes.length, false);
+        _heard = (host, _now);
         if (a.statusCode == 429 || a.statusCode == 503) {
           // It asks us to be slower.
           final wait = int.tryParse(a.headers.value('retry-after') ?? '') ?? 10;
@@ -378,12 +379,19 @@ class YfClient {
       rethrow;
     } on Object catch (e) {
       Log.warn('net', '$host ${e.runtimeType}');
+      // Another one has just answered, so there is a connection, and it is this one that fails.
+      if (e is IOException && _heard.$1 != host && _heard.$1.isNotEmpty && _now - _heard.$2 < 15000) {
+        throw AppFailure('net', w('This service does not answer now. Try again in a moment.'));
+      }
       throw AppFailure.of(e);
     } finally {
       _running.remove(request);
       _done(host);
     }
   }
+
+  /// Who answered last, and when.
+  (String, int) _heard = ('', 0);
 
   /// How a line that stays open is opened. Tests give their own.
   Future<WebSocket> Function(Uri uri)? line;

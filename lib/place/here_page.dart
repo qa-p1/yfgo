@@ -51,9 +51,8 @@ class _HerePageState extends ConsumerState<HerePage> {
   }
 
   Spot get _now {
-    final at = ref.read(meProvider).at ?? _spot!.at, a = ref.read(placeProvider(_spot!)).value?.address;
-    final street = [a?.street ?? '', a?.house ?? ''].where((x) => x.isNotEmpty).join(' ');
-    return Spot(at: at, name: street, source: 'you');
+    final at = ref.read(meProvider).at ?? _spot!.at, a = ref.read(groundProvider(_spot!)).value?.address;
+    return Spot(at: at, name: a?.door ?? '', source: 'you');
   }
 
   Future<void> _role(String role, String said) async {
@@ -88,8 +87,7 @@ class _HerePageState extends ConsumerState<HerePage> {
       );
     }
     _move(here.at);
-    final info = ref.watch(placeProvider(_spot!)).value, address = info?.address;
-    final street = [address?.street ?? '', address?.house ?? ''].where((x) => x.isNotEmpty).join(' ');
+    final address = ref.watch(groundProvider(_spot!)).value?.address, street = address?.door ?? '';
     final area = [address?.area ?? '', address?.city ?? ''].where((x) => x.isNotEmpty).toSet().join(', ');
     final car = ref.watch(parkedProvider);
     final roles = {for (final y in ref.watch(yourPlacesProvider)) y.role: y};

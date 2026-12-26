@@ -24,7 +24,7 @@ class Spot {
     id: p.id,
     names: {for (final (l, n) in p.names) l: n},
     about: p,
-    street: [p.street, p.house].where((s) => s.isNotEmpty).join(' '),
+    street: p.house.isEmpty ? p.street : yfDoor(house: p.house, street: p.street, lon: p.lon, lat: p.lat),
     area: p.area,
     source: p.source,
   );

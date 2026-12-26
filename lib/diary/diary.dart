@@ -299,8 +299,7 @@ Future<Spot> spotOfVisit(Ref ref, YfVisit v) async {
       final best = likeliest([for (final n in near) (Spot.of(n.place), n.metres, n.place.known)], (v.to - v.from) / 60);
       if (best != null) return best;
       final a = await addressOn(index, at);
-      final street = [a.house, a.street].where((s) => s.isNotEmpty).join(' ');
-      return Spot(at: at, name: street.isNotEmpty ? street : a.area, area: a.area, source: 'you');
+      return Spot(at: at, name: a.door.isNotEmpty ? a.door : a.area, area: a.area, source: 'you');
     }
   } on Object catch (e) {
     Log.warn('diary', e);

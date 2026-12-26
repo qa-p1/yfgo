@@ -208,6 +208,27 @@ void main() {
     expect(net.aborted, 1);
   });
 
+  test('one service that is down is not called "no connection" while others answer', () async {
+    final net = FakeNet({'maps.example/': 'here'}), c = net.client(d);
+    addTearDown(c.close);
+    Future<String> say(String host) async {
+      try {
+        await c.get(Uri.parse('https://$host/x'), why: Why.map);
+        return '';
+      } on AppFailure catch (e) {
+        expect(e.code, 'net');
+        return e.say;
+      }
+    }
+
+    net.answers['weather.example/'] = (FakeAsk _) => throw const SocketException('refused');
+    expect(await say('weather.example'), startsWith('No connection.'), reason: 'nobody has answered yet');
+    expect(await say('maps.example'), '');
+    expect(await say('weather.example'), startsWith('This service does not answer now.'));
+    net.dead = true;
+    expect(await say('maps.example'), startsWith('No connection.'), reason: 'the one that answered is gone too');
+  });
+
   test('a line that the server closed while it was quiet is opened again at once', () async {
     final net = FakeNet({'a.b/': 'hello'})..stale = 1, c = net.client(d);
     expect((await c.get(u, why: Why.map)).text, 'hello');

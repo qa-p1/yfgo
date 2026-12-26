@@ -510,7 +510,7 @@ class _SearchPageState extends ConsumerState<SearchPage> with OnMap {
       if (f.onlineState == 'offline')
         PlainRow.underText(context, w('"Only offline" is on. This is what is saved on this device.'), lines: 3),
       if (f.onlineState == 'failed' && !f.coming && !f.busy)
-        PlainRow.underText(context, w('No connection. This is what is saved on this device.'), lines: 3),
+        PlainRow.underText(context, w('No answer from the internet now. This is what is on this device.'), lines: 3),
       if (a != null && !nothing && !f.busy)
         PlainRow.underText(context, w('Found in {n} ms, on this device.', {'n': f.took < 1 ? 1 : f.took})),
     ];

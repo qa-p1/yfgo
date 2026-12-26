@@ -9,6 +9,7 @@ import 'package:yfgo/core/bridge/api/search.dart';
 import 'package:yfgo/core/clock.dart';
 import 'package:yfgo/core/hours.dart';
 import 'package:yfgo/core/location.dart';
+import 'package:yfgo/core/rust.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/weather.dart';
 import 'package:yfgo/core/words/amounts.dart';
@@ -150,6 +151,9 @@ final answers = <String, Object>{
 };
 
 void main() {
+  // How an address is written is known by the core.
+  setUpAll(() => Core.open(library: coreLibrary));
+
   tearDown(() => Clock.now = DateTime.now);
 
   testWidgets('place-1, 2, 4, 6, 7, 14, private-4: the card has everything with its source', (t) async {

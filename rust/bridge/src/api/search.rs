@@ -283,6 +283,7 @@ pub struct YfKind {
 
 fn address(a: search::Address) -> YfAddress {
     YfAddress {
+        door: a.door(),
         line: a.line(),
         house: a.house,
         street: a.street,
@@ -327,6 +328,19 @@ pub fn yf_flags() -> Vec<YfFlag> {
         .collect()
 }
 
+/// The house and the street of a place in the order of its country: "1535 Broadway", "Hauptstraße 5".
+#[frb(sync)]
+pub fn yf_door(house: String, street: String, lon: f64, lat: f64) -> String {
+    let country = yfgo_core::zones::country((lon, lat)).into();
+    search::Address {
+        house,
+        street,
+        country,
+        ..Default::default()
+    }
+    .door()
+}
+
 #[derive(Clone, Debug)]
 pub struct YfAddress {
     pub house: String,
@@ -335,7 +349,9 @@ pub struct YfAddress {
     pub city: String,
     /// Two letters.
     pub country: String,
-    /// All of it in one line, as people there write it.
+    /// The house and the street, as people there write them.
+    pub door: String,
+    /// All of it in one line.
     pub line: String,
 }
 

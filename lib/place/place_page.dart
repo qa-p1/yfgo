@@ -75,7 +75,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
 
   @override
   void drawOnMap() {
-    final s = _spot, about = ref.read(placeProvider(widget.spot)).value;
+    final s = _spot, about = ref.read(placeProvider(widget.spot)).value?.on(ref.read(groundProvider(widget.spot)).value);
     hands.mark([
       Pin(s.at, icon: s.kind, id: 's0'),
       if (about?.door case final d?) Pin(d.at, icon: 'gate', text: d.title, size: 0.6, id: 's1', spot: d),
@@ -124,8 +124,11 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(placeProvider(widget.spot), (_, n) => n.hasValue ? redraw() : null);
-    final info = ref.watch(placeProvider(widget.spot)).value, s = info?.spot ?? widget.spot;
+    ref
+      ..listen(placeProvider(widget.spot), (_, n) => n.hasValue ? redraw() : null)
+      ..listen(groundProvider(widget.spot), (_, n) => n.hasValue ? redraw() : null);
+    final ground = ref.watch(groundProvider(widget.spot)).value;
+    final info = ref.watch(placeProvider(widget.spot)).value?.on(ground), s = info?.spot ?? widget.spot;
     final mine = ref.watch(yourPlaceProvider(s)), saved = mine?.saved ?? false;
     final place = s.about, a = ref.watch(amountsProvider), me = ref.watch(meProvider.select((m) => m.at));
     final kind = Kinds.of(s.kind), point = s.name.isEmpty && s.kind == 'place';
@@ -134,7 +137,7 @@ class _PlacePageState extends ConsumerState<PlacePage> with OnMap {
         ? mine.own
         : point
         ? (info?.address.street.isNotEmpty ?? false
-              ? [info!.address.street, info.address.house].where((x) => x.isNotEmpty).join(' ')
+              ? info!.address.door
               : w('A place on the map'))
         : titleOf(s);
     final other = mine != null && mine.own.isNotEmpty ? s.title : localName(s, title);

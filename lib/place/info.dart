@@ -50,9 +50,53 @@ class PlaceInfo {
 
   /// The person said that it does not exist any more.
   final bool gone;
+
+  /// The same with what the map says.
+  PlaceInfo on(Ground? g) => g == null
+      ? this
+      : PlaceInfo(
+          spot: spot,
+          address: g.address ?? address,
+          outline: g.outline,
+          tall: g.tall,
+          lines: lines,
+          door: door,
+          street: street,
+          gone: gone,
+        );
 }
 
-const _nowhere = YfAddress(house: '', street: '', area: '', city: '', country: '', line: '');
+/// What the map itself says of a place: its address, and the house that it is in.
+class Ground {
+  const Ground({this.address, this.outline = const [], this.tall});
+  final YfAddress? address;
+  final List<Point> outline;
+  final double? tall;
+}
+
+/// It comes alone, because far away a piece of the map has to be loaded for it, and nobody waits for that to see the hours.
+final groundProvider = FutureProvider.autoDispose.family<Ground, Spot>((ref, spot) async {
+  final areas = ref.read(areaOnlineProvider);
+  await ref.watch(engineProvider.future);
+  final address = await addressAt(areas, spot.at);
+  if (spot.name.isEmpty || spot.kind == 'street' || Kinds.of(spot.kind).group == 'area') return Ground(address: address);
+  try {
+    final piece = await pieceAt(spot.at);
+    final house = piece == null
+        ? null
+        : await yfBuildingAt(piece: piece, lon: spot.at.$1, lat: spot.at.$2, within: 12);
+    return Ground(
+      address: address,
+      outline: house?.ring ?? const [],
+      tall: house == null || house.height == 3.2 ? null : house.height,
+    );
+  } on Object catch (e) {
+    Log.warn('place', e);
+    return Ground(address: address);
+  }
+});
+
+const _nowhere = YfAddress(door: '', house: '', street: '', area: '', city: '', country: '', line: '');
 
 /// All facts of a place: from the index by its number, or by its name right there.
 final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, spot) async {
@@ -90,14 +134,14 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
           id: about.id,
           names: {...spot.names, for (final (l, n) in about.names) l: n},
           about: about,
-          street: [about.street, about.house].where((s) => s.isNotEmpty).join(' '),
+          street: yfDoor(house: about.house, street: about.street, lon: about.lon, lat: about.lat),
           area: about.area.isNotEmpty ? about.area : spot.area,
           note: spot.note,
           source: about.source,
         );
   // What the person corrected is right on their map at once.
   final full = said == null ? known : fixedSpot(known, said.tags);
-  final address = await addressOn(index, full.at);
+  final address = await index.at(lon: full.at.$1, lat: full.at.$2);
   final group = Kinds.of(full.kind).group;
   if (full.kind == 'street') {
     final lines = full.id == null
@@ -107,11 +151,8 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
   }
   if (group == 'area') return PlaceInfo(spot: full, address: address);
 
-  YfBuilding? house;
   YfOn? street;
   try {
-    final piece = full.name.isEmpty ? null : await pieceAt(full.at);
-    if (piece != null) house = await yfBuildingAt(piece: piece, lon: full.at.$1, lat: full.at.$2, within: 12);
     final m = await e.roads?.matched(
       track: [YfFix(lon: full.at.$1, lat: full.at.$2, when: 0, off: 25, speed: -1, heading: -1)],
       by: YfBy.walk,
@@ -124,8 +165,6 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
   return PlaceInfo(
     spot: full,
     address: address,
-    outline: house?.ring ?? const [],
-    tall: house == null || house.height == 3.2 ? null : house.height,
     door: door,
     street: street,
     gone: said?.gone ?? false,

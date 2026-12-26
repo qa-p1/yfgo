@@ -19,6 +19,10 @@ List<YfKind> yfKinds({required String language}) => RustLib.instance.api.crateAp
 /// All filters: `vegetarian`, `halal`, `wheelchair` and so on.
 List<YfFlag> yfFlags() => RustLib.instance.api.crateApiSearchYfFlags();
 
+/// The house and the street of a place in the order of its country: "1535 Broadway", "Hauptstraße 5".
+String yfDoor({required String house, required String street, required double lon, required double lat}) =>
+    RustLib.instance.api.crateApiSearchYfDoor(house: house, street: street, lon: lon, lat: lat);
+
 /// Reads every place once, for an index from somebody else.
 Future<void> yfCheckIndex({required String file}) => RustLib.instance.api.crateApiSearchYfCheckIndex(file: file);
 
@@ -89,7 +93,10 @@ class YfAddress {
   /// Two letters.
   final String country;
 
-  /// All of it in one line, as people there write it.
+  /// The house and the street, as people there write them.
+  final String door;
+
+  /// All of it in one line.
   final String line;
 
   const YfAddress({
@@ -98,12 +105,19 @@ class YfAddress {
     required this.area,
     required this.city,
     required this.country,
+    required this.door,
     required this.line,
   });
 
   @override
   int get hashCode =>
-      house.hashCode ^ street.hashCode ^ area.hashCode ^ city.hashCode ^ country.hashCode ^ line.hashCode;
+      house.hashCode ^
+      street.hashCode ^
+      area.hashCode ^
+      city.hashCode ^
+      country.hashCode ^
+      door.hashCode ^
+      line.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -115,6 +129,7 @@ class YfAddress {
           area == other.area &&
           city == other.city &&
           country == other.country &&
+          door == other.door &&
           line == other.line;
 }
 

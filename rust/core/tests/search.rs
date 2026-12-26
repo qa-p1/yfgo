@@ -2,7 +2,7 @@
 mod delhi;
 use delhi::{index, view, ME};
 use yfgo_core::search::words::plain;
-use yfgo_core::search::{kinds, Answer, Ask, Filter, Place, Yours};
+use yfgo_core::search::{kinds, Address, Answer, Ask, Filter, Place, Yours};
 use yfgo_core::{metres, Point, Stop};
 
 /// 24 December 2026, 15:00 in Delhi.
@@ -372,6 +372,16 @@ fn an_address_in_words_and_back() {
         ("12", "Janpath", "IN")
     );
     assert_eq!(a.line(), "12 Janpath, Connaught Place, New Delhi");
+    let there = Address {
+        house: "5".into(),
+        street: "Hauptstraße".into(),
+        country: "DE".into(),
+        ..Address::default()
+    };
+    assert_eq!(
+        (a.door().as_str(), there.door().as_str()),
+        ("12 Janpath", "Hauptstraße 5")
+    );
     let p = index().house("janpath", "14 a", ME).unwrap();
     assert!((p.at.0 - 77.2189).abs() < 1e-5 && p.name == "14A Janpath");
     assert!(index().house("janpath", "99", ME).is_none());

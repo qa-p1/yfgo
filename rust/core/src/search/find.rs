@@ -153,18 +153,23 @@ pub struct Address {
 }
 
 impl Address {
-    /// In one line, as people there write it: "12 Janpath, Connaught Place, New Delhi", "Hauptstraße 5, Berlin".
-    pub fn line(&self) -> String {
+    /// The house and the street as people there write them: "12 Janpath", "Hauptstraße 5".
+    pub fn door(&self) -> String {
         const NUMBER_AFTER: [&str; 33] = [
             "DE", "AT", "CH", "NL", "BE", "IT", "ES", "PT", "PL", "CZ", "SK", "HU", "SI", "HR", "RS", "BA", "ME", "MK",
             "BG", "RO", "GR", "TR", "RU", "UA", "BY", "SE", "NO", "DK", "FI", "IS", "BR", "AR", "ID",
         ];
-        let street = match (self.house.is_empty(), self.street.is_empty()) {
+        match (self.house.is_empty(), self.street.is_empty()) {
             (true, _) => self.street.clone(),
             (_, true) => self.house.clone(),
             _ if NUMBER_AFTER.contains(&self.country.as_str()) => format!("{} {}", self.street, self.house),
             _ => format!("{} {}", self.house, self.street),
-        };
+        }
+    }
+
+    /// In one line: "12 Janpath, Connaught Place, New Delhi", "Hauptstraße 5, Berlin".
+    pub fn line(&self) -> String {
+        let street = self.door();
         let mut l: Vec<&str> = vec![];
         for p in [street.as_str(), &self.area, &self.city] {
             if !p.is_empty() && !l.contains(&p) {

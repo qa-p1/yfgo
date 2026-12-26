@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yf_kit/yf_kit.dart';
 
+import '../core/bridge/api/search.dart';
 import '../core/bridge/api/codes.dart';
 import '../core/bridge/api/route.dart';
 import '../core/open.dart';
@@ -52,7 +53,7 @@ List<Fact> factsOf(Spot s, PlaceInfo? info, Amounts a, {double? height}) {
 
   final line = p != null && (p.street.isNotEmpty || p.house.isNotEmpty)
       ? [
-          [p.house, p.street].where((x) => x.isNotEmpty).join(' '),
+          yfDoor(house: p.house, street: p.street, lon: p.lon, lat: p.lat),
           [p.area, p.postcode].where((x) => x.isNotEmpty).join(' '),
         ].where((x) => x.isNotEmpty).join(', ')
       : info?.address.line ?? '';
