@@ -61,6 +61,11 @@ What was tried, what answered and what did not. Tested on 24 December 2026. Add 
 
 - Transitous, `https://api.transitous.org/api/v1/plan`, answers for London, New York, Tokyo, Toronto and Bengaluru, some with live
   times. Delhi and Mumbai gave nothing. Use the city's own GTFS files there, from the Mobility Database and otd.delhi.gov.in.
+- OpenStreetMap has the lines of nearly every metro with all stations in order. 3,535 lines and 45,290 stations of the world are 1.3 MB as a
+  timetable of our own, `assets/metro/world.yft`. To make it anew: ask an Overpass server for boxes of about 15 to 30 degrees (the question is in
+  `rust/world/src/metro.rs`), put the answers into one folder as `*.json`, then `yfgo-world metro --from FOLDER --into assets/metro/world.yft`.
+  overpass.private.coffee refuses large boxes at busy times, maps.mail.ru answered all but one.
+- Its rides take 40 seconds for a stop and 52 km/h between, faster where stations are far apart: about 33 km/h over a line.
 
 ## Services that answered without a key
 

@@ -369,7 +369,14 @@ class _DirectionsPageState extends ConsumerState<DirectionsPage> with OnMap {
           ),
         SideBySide(trip: v, onTap: (t) => _trip.travel(t)),
         TaxiCard(trip: v, from: _trip.start),
-        if (_credit(v) case final String c)
+        if (v.ride?.guessed ?? false)
+          Text(
+            w(
+              'Nobody publishes a timetable here. Lines and stations are from OpenStreetMap, and the minutes are worked out. Look up the first and the last train.',
+            ),
+            style: YfType.caption.copyWith(color: p.inkSoft),
+          )
+        else if (_credit(v) case final String c)
           Text(w('This way is from {name}.', {'name': c}), style: YfType.caption.copyWith(color: p.inkSoft)),
         if (v.way != null)
           Text(

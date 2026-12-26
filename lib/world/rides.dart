@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,7 @@ import '../core/bridge/api/search.dart';
 import '../core/bridge/api/transit.dart';
 import '../core/clock.dart';
 import '../core/errors.dart';
+import '../core/folder.dart';
 import '../core/lines.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
@@ -194,7 +197,8 @@ class Ride {
     this.from = '',
   });
 
-  factory Ride.of(YfRide r) => Ride(
+  factory Ride.of(YfRide r, {String from = ''}) => Ride(
+    from: from,
     leave: r.leave,
     arrive: r.arrive,
     changes: r.changes,
@@ -271,6 +275,9 @@ class Ride {
   double get metres => parts.fold(0, (s, p) => s + p.metres);
   bool get live => rides.any((p) => p.live);
   bool get cancelled => rides.any((p) => p.cancelled);
+
+  /// Only the lines are known here, and no timetable: its minutes are worked out.
+  bool get guessed => from == RideFinder.byLines;
 
   /// It comes only every so often, so its minutes are not real.
   bool get rough => rides.any((p) => p.about > 0);
@@ -361,6 +368,22 @@ final timesProvider = FutureProvider<YfTimes?>((ref) async {
   }
 });
 
+/// The metro lines of the world by the open map, which comes inside the app (`assets/metro/world.yft`, made by `yfgo-world
+/// metro`). For cities that publish no timetable: the stations are right, the minutes are worked out.
+final linesProvider = FutureProvider<YfTimes?>((ref) async {
+  try {
+    final data = await rootBundle.load('assets/metro/world.yft');
+    final f = File('${Folder.folder('small').path}/metro.yft');
+    if (!await f.exists() || await f.length() != data.lengthInBytes) {
+      await Folder.write(f, Uint8List.sublistView(data));
+    }
+    return await YfTimes.open(files: [f.path]);
+  } on Object catch (e) {
+    Log.warn('times', e);
+    return null;
+  }
+});
+
 final rideFinderProvider = Provider<RideFinder>(RideFinder.new);
 
 /// Finds rides: Transitous with live times when there is internet, and saved timetables when not or when it knows nothing.
@@ -369,6 +392,9 @@ class RideFinder {
   final Ref ref;
 
   static const transitous = 'Transitous';
+
+  /// Who said it when only the lines of the map are known, and no timetable.
+  static const byLines = 'OpenStreetMap';
 
   RideAsk ask(Point from, Point to, {int? when, bool arriveBy = false, bool wheels = false}) {
     final s = ref.read(settingsProvider.notifier);
@@ -400,20 +426,22 @@ class RideFinder {
       why = e;
     }
     if (offline) {
-      if (own.isNotEmpty) return own;
+      final l = await _withLines(own, a, stop);
+      if (l.isNotEmpty) return l;
       throw _none(offline: true);
     }
     try {
       final far = this.far(a);
       final l = own.isEmpty ? await far : await far.timeout(const Duration(seconds: 3), onTimeout: () => const []);
       if (stop.stopped()) throw AppFailure.of(const YfError(code: 'stopped', text: ''));
-      if (l.isNotEmpty) return l;
+      if (l.isNotEmpty) return await _withLines(l, a, stop);
     } on AppFailure catch (e) {
       if (e.stopped) rethrow;
       why = e;
     } on Object catch (e) {
       Log.warn('transit', e.runtimeType); // an answer of another kind than the documented one
     }
+    own = await _withLines(own, a, stop);
     if (own.isNotEmpty) return own;
     if (why is AppFailure && (why.code == 'net' || why.code == 'slow')) throw why;
     throw _none(offline: false);
@@ -423,8 +451,29 @@ class RideFinder {
       ? AppFailure('no-times', w('No timetable is saved here, and "Only offline" is on.'))
       : AppFailure('no-times', w('Nobody publishes a timetable for this way that yfgo can read.'));
 
-  Future<List<Ride>> _saved(RideAsk a, YfStop stop) async {
-    final times = await ref.read(timesProvider.future);
+  /// Adds the ways by metro that no timetable has, when nobody who has one goes by metro here and they are worth it.
+  Future<List<Ride>> _withLines(List<Ride> known, RideAsk a, YfStop stop) async {
+    if (known.any((r) => r.rides.any((p) => p.vehicle!.class_ == YfClass.metro))) return known;
+    final List<Ride> l;
+    try {
+      l = await _plan(await ref.read(linesProvider.future), a, stop, from: byLines);
+    } on Object catch (x) {
+      final e = AppFailure.of(x);
+      if (e.stopped) rethrow;
+      return known;
+    }
+    final best = known.isEmpty ? null : known.map((r) => r.seconds).reduce(math.min);
+    // Nobody walks an hour to a train that somebody else has a bus for.
+    final good = [
+      for (final r in l)
+        if (r.rides.isNotEmpty && r.walkMetres < 6000 && (best == null || r.seconds < best * 1.1)) r,
+    ];
+    return good.isEmpty ? known : sorted([...known, ...good.take(3)], a.care);
+  }
+
+  Future<List<Ride>> _saved(RideAsk a, YfStop stop) async => _plan(await ref.read(timesProvider.future), a, stop);
+
+  Future<List<Ride>> _plan(YfTimes? times, RideAsk a, YfStop stop, {String from = ''}) async {
     if (times == null) return const [];
     final q = YfRideAsk(
       from: a.from,
@@ -441,7 +490,7 @@ class RideFinder {
     try {
       final l = roads == null ? await times.plan(ask: q) : await times.planOn(ask: q, roads: roads, stop: stop);
       final fares = await Fares.open();
-      return [for (final r in l) await doors(fares.price(Ride.of(r)), a.from, a.to)];
+      return [for (final r in l) await doors(fares.price(Ride.of(r, from: from)), a.from, a.to)];
     } on YfError catch (e) {
       throw AppFailure.of(e);
     }

@@ -42,7 +42,8 @@ Each has a limit, a time to keep answers, and a second choice.
 - **Ways without a saved region:** Valhalla of FOSSGIS, 1 request a second, a name in the user agent, and its name beside the way. Only the
   stops and the kind of travel are sent.
 - **Metro, bus, train:** Transitous, 1 request a second. Then GTFS files of the city from the Mobility Database, each with its own
-  licence, saved with a region.
+  licence, saved with a region. Where neither has one, such as in Delhi and Mumbai: the metro lines of OpenStreetMap, inside the app as
+  `assets/metro/world.yft`. The app says then that the minutes are worked out.
 - **Shared bikes:** GBFS files listed by MobilityData.
 - **Warnings:** GDACS and USGS (public). Fires: NASA GIBS pictures. Storms: NOAA.
 - **Northern lights:** NOAA. **Darkness of the sky:** a small picture made once from VIIRS, in the app.

@@ -42,6 +42,8 @@ What changed in yfgo, newest first.
 - Your own marker in guidance is clear to see on light and dark maps, and at a red light the map rests and spares the battery.
 - The weather comes at once also when its first service is busy, and says how the air is.
 - The map always moves to what was found, also when the answer is there before the page is.
+- Metro in every city: directions, the metro map and the wake-up before your stop work also where nobody publishes a timetable, such as Delhi, Mumbai and
+  Bengaluru, and without internet. 3,535 lines of the world are inside the app. The minutes are worked out there, and it says so.
 - Search understands a place and its town without a word between them: "taj mahal agra", "eiffel tower paris", "petrol pump noida", "burger king janpath".
   The places of a town far away are loaded by themselves when you name it.
 - Messages such as "Saved. Undo" go away by themselves. All branches of a chain open. A place whose hours are only a note is no longer called

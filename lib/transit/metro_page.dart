@@ -49,7 +49,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
   List<Ride>? _rides;
   AppFailure? _failure;
   (int, int)? _day;
-  bool _ready = false;
+  bool _ready = false, _guessed = false;
 
   @override
   void initState() {
@@ -73,6 +73,15 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
       lines = await t.network(classes: const [YfClass.metro, YfClass.tram]);
       // A town without a metro has a map of its trains.
       if (lines.isEmpty) lines = await t.network(classes: const [YfClass.train]);
+    }
+    if (!mounted) return;
+    if (lines.isEmpty) {
+      // The lines of the map, which are inside the app, also for cities without a timetable.
+      final l = await (await ref.read(linesProvider.future))?.network(classes: const [YfClass.metro, YfClass.tram]);
+      // Of the whole world: only the town here.
+      bool here(YfNetLine x) => x.stops.any((s) => metresBetween(at, (s.lon, s.lat)) < 30000);
+      lines = [...?l?.where(here)];
+      _guessed = lines.isNotEmpty;
     }
     if (!mounted) return;
     final all = <String, Station>{
@@ -269,7 +278,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
                     [
                       if (r!.price case final x?) w('About {price}', {'price': Money(r.currency).say(x, m)}),
                       if (_day case final d?) w('First train {a}, last {b}', {'a': m.hour(d.$1), 'b': m.hour(d.$2)}),
-                      if (r.rough) w('No exact minutes are known'),
+                      if (r.rough || r.guessed) w('No exact minutes are known'),
                     ].join('. '),
                     style: YfType.caption.copyWith(color: p.inkSoft),
                   ),
@@ -288,6 +297,11 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
             onPage: true,
             onTap: () => context.push('/departures', extra: a?.spot),
           ),
+          if (_guessed)
+            Text(
+              w('The lines are from OpenStreetMap. Nobody publishes a timetable here that yfgo can read.'),
+              style: YfType.caption.copyWith(color: p.inkSoft),
+            ),
           if (_lines.isEmpty)
             Text(
               w('No timetable is saved here. The stations are those of the map, and the times come from the internet.'),

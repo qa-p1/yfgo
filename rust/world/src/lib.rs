@@ -3,6 +3,7 @@ pub mod copy;
 pub mod foursquare;
 pub mod limits;
 pub mod list;
+pub mod metro;
 pub mod more;
 pub mod overture;
 pub mod pbf;

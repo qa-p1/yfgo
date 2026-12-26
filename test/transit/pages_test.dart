@@ -119,6 +119,32 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets(
+    'a city without a timetable: the lines of the map lead by metro, offline, and say that nobody knows the minutes',
+    (tester) async {
+      morning();
+      final box = await pumpApp(tester, region: false);
+      box.read(settingsProvider.notifier).put(onlyOffline, true);
+      final f = box.read(rideFinderProvider);
+      await tester.runAsync(() async {
+        for (final (from, to, line, few, many) in const [
+          // Rajiv Chowk to Hauz Khas, MG Road to Majestic, Ghatkopar to Andheri.
+          ((77.2197, 28.6328), (77.2066, 28.5433), 'Yellow Line', 12, 40),
+          ((77.6068, 12.9755), (77.5729, 12.9757), 'Purple Line', 4, 25),
+          ((72.9080, 19.0866), (72.8464, 19.1206), 'Line 1', 10, 40),
+        ]) {
+          final l = await f.find(f.ask(from, to), YfStop()), r = l.first;
+          final said = r.rides.map((p) => '${p.vehicle!.line} ${p.vehicle!.long}').join(' ');
+          expect(said.toLowerCase(), contains(line.toLowerCase()));
+          expect(r.guessed, isTrue);
+          expect(r.rides.fold(0, (s, p) => s + p.arrive - p.leave) / 60, inInclusiveRange(few, many), reason: said);
+        }
+      });
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 30));
+    },
+  );
+
   testWidgets('the metro map: two taps give the way, offline', (tester) async {
     morning();
     final box = await pumpApp(tester);

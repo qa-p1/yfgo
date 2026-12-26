@@ -69,7 +69,11 @@ void main() {
     }
     await g.up();
     await until(t, find.textContaining('inside your line'));
-    await untilTrue(t, () => box.read(mapProvider).drawn.containsKey('pins'));
+    // The page before may have left an empty list there.
+    await untilTrue(
+      t,
+      () => ((box.read(mapProvider).drawn['pins'] as Map?)?['features'] as List?)?.isNotEmpty ?? false,
+    );
     final ring =
         ((((box.read(mapProvider).drawn['area']! as Map)['features'] as List).first as Map)['geometry'] as Map);
     final edge = ((ring['coordinates'] as List).first as List).cast<List<Object?>>();

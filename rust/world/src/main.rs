@@ -5,7 +5,8 @@ use yfgo_world::places::{Heap, Views};
 use yfgo_world::release::To;
 use yfgo_world::source::Far;
 use yfgo_world::{
-    copy, date, fail, foursquare, limits, list, more, now, overture, places, plan, planet, routes, shops, small, Result,
+    copy, date, fail, foursquare, limits, list, metro, more, now, overture, places, plan, planet, routes, shops, small,
+    Result,
 };
 
 const HELP: &str = "\
@@ -17,6 +18,7 @@ yfgo-world makes the monthly world files.
   places  --work FOLDER  all places, joined, and the small world of the app
   limits  --work FOLDER  lanes, towns on signs, and limits of height, width, length and weight
   shrink  --from FILE --into FILE --many N   a small world with fewer places. Needs no --to
+  metro   --from FOLDER --into FILE   the metro lines of the world from answers of Overpass, *.json. Needs no --to
   list                   world.json, when everything else is there
 
 All take --to owner/repo@tag, with a token in GITHUB_TOKEN, or --to FOLDER.
@@ -58,6 +60,19 @@ fn run() -> Result<()> {
         let many = a.number("many", small::MANY as u64)? as usize;
         let n = small::shrink(a.get("from", "").as_ref(), a.get("into", "").as_ref(), many, now())?;
         println!("{n} places");
+        return Ok(());
+    }
+    if what == "metro" {
+        let mut l = vec![];
+        for f in std::fs::read_dir(a.get("from", ""))? {
+            let f = f?.path();
+            if f.extension().is_some_and(|e| e == "json") {
+                let v = serde_json::from_slice::<serde_json::Value>(&std::fs::read(&f)?);
+                l.push(v.map_err(|e| fail(format!("{}: {e}", f.display())))?);
+            }
+        }
+        let (lines, stations) = metro::metro(&l, a.get("into", "").as_ref())?;
+        println!("{lines} lines, {stations} stations");
         return Ok(());
     }
     let to = To::open(a.0.get("to").ok_or_else(|| fail("--to is missing"))?)?;

@@ -168,7 +168,9 @@ class _RidePageState extends ConsumerState<RidePage> with OnMap {
                   if (!on && next != null) ...[
                     lineName(next.vehicle!),
                     if (next.sign.isNotEmpty) w('direction {sign}', {'sign': next.sign}),
-                    if (next.about > 0)
+                    if (v.ride?.guessed ?? false)
+                      w('every few minutes')
+                    else if (next.about > 0)
                       w('about every {n} min', {'n': next.about})
                     else
                       minutes > 0 ? w('leaves in {n} min', {'n': minutes}) : w('leaves now'),

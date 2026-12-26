@@ -280,7 +280,9 @@ class RideCard extends ConsumerWidget {
         spacing: 4,
         children: [
           Text(
-            r.rough
+            r.guessed
+                ? w('Every few minutes')
+                : r.rough
                 ? w('About every {n} min', {'n': first?.about ?? 0})
                 : '${m.hour(r.leave)} ${w('to')} ${m.hour(r.arrive)}',
             style: YfType.strong.copyWith(color: p.ink),

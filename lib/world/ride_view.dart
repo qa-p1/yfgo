@@ -117,7 +117,9 @@ class RideSteps extends ConsumerWidget {
         if (from != null && from.platform.isNotEmpty) lines.add(w('Platform {n}', {'n': from.platform}));
         if (x.stops.length > 1) lines.add(wn(x.stops.length - 1, '{n} stop', '{n} stops'));
         lines.add(
-          x.about > 0
+          ride.guessed
+              ? w('about {time}', {'time': m.time((x.arrive - x.leave).toDouble())})
+              : x.about > 0
               ? w('comes about every {n} min', {'n': x.about})
               : w('{from} to {to}', {'from': m.hour(x.leave), 'to': m.hour(x.arrive)}),
         );
