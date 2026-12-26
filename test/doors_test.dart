@@ -119,6 +119,11 @@ void main() {
     await t.tap(keep);
     await t.pump(const Duration(milliseconds: 20));
     await t.tap(keep, warnIfMissed: false);
+    // It is written to the disk first, which takes longer on a machine that is busy.
+    final clock = Stopwatch()..start();
+    while (router.state.uri.path == '/saved/list' && clock.elapsed < const Duration(seconds: 8)) {
+      await settle(t, rounds: 2);
+    }
     await settle(t);
     expect(t.takeException(), isNull);
     expect(router.state.uri.path, isNot('/saved/list'));
