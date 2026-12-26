@@ -14,6 +14,7 @@ import '../core/location.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/on_map.dart';
@@ -101,7 +102,7 @@ class _FogPageState extends ConsumerState<FogPage> with OnMap {
     final run = ++_draws, cam = hands.cam.value;
     final (west, south, east, north) = hands.seen;
     if (cam == null) return;
-    final fog = await ref.read(fogProvider.future);
+    final fog = await ref.sure(fogProvider.future);
     // Some more than is seen, so that a small push shows no edge.
     final w = east - west, h = north - south;
     final b = YfBounds(west: west - w, south: south - h, east: east + w, north: north + h);
@@ -121,7 +122,7 @@ class _FogPageState extends ConsumerState<FogPage> with OnMap {
   /// How much of the streets around here is known.
   Future<void> _count() async {
     try {
-      final fog = await ref.read(fogProvider.future);
+      final fog = await ref.sure(fogProvider.future);
       if (!mounted) return;
       final km2 = await fog.km2();
       if (!mounted) return;

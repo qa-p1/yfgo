@@ -77,8 +77,14 @@ What changed in yfgo, newest first.
 - Villages, postcodes, chargers and the notes of travellers from three more open lists: GeoNames, Open Charge Map, Wikivoyage.
 - The map of a city that this device has never seen comes in about a second and no longer waits for GitHub: the first look at it could stay
   empty until the map was moved again. OpenFreeMap is asked first, our own files come in when it is slow or away.
-- Shops and restaurants of a big city that is not saved are on the map after a second or two, also on mobile data: its best known places come
+- Shops and restaurants of a big city that is not saved are on the map within a few seconds, also on mobile data: its best known places come
   first, and the other hundreds of thousands only when you search there.
+- Lists, place pages and "Nearest help" in such a city have their first answers just as soon, and fill up while you look. Ways by public transport no
+  longer wait for the places of the whole city.
+- A point anywhere on earth has its street and house number, not only where a map is saved.
+- The point that shows where you are no longer stands still after a guidance, a drive or a page such as the compass was over. It is exact again while
+  the diary runs, it comes back by itself when you allow the location in the settings of the device, and the sensors rest while yfgo is not seen.
+- Saved maps and voices no longer go into the iCloud backup of an iPhone. Your own places still do.
 - A piece of the map that could not be loaded is tried again until it is there, and the map goes before all other downloads.
 - The page of the sun opens in the last minutes of a day too.
 - What is on the map is found by any part of its name, in any order, without spaces or with a wrong letter, the closest first.

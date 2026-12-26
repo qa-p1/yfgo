@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/net/client.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import '../map/kinds.dart';
 import '../world/stories.dart';
@@ -30,7 +31,7 @@ final storyProvider = FutureProvider.autoDispose.family<AboutWiki, Spot>((ref, s
   final q = spot.about?.wikidata ?? '', own = _wikipedia(spot);
   if (q.isEmpty && own == null) return const AboutWiki();
   // A story that was saved with a region is there at once and without internet.
-  final kept = await ref.read(storiesProvider.future).then((s) => s.of(q, Words.language));
+  final kept = await ref.sure(storiesProvider.future).then((s) => s.of(q, Words.language));
   if (kept != null) return AboutWiki(story: Story.fromJson(kept));
   final wiki = Wiki(ref.watch(clientProvider));
   var links = <String, String>{?own?.$1: ?own?.$2};
@@ -62,7 +63,7 @@ bool shows(Spot s, String title) {
 
 /// Photos of a place from Commons: the one of its item, those of its category, then those taken right there.
 final photosProvider = FutureProvider.autoDispose.family<List<Photo>, Spot>((ref, spot) async {
-  final own = (await ref.read(storiesProvider.future)).photos(spot.about?.wikidata ?? '');
+  final own = (await ref.sure(storiesProvider.future)).photos(spot.about?.wikidata ?? '');
   if (own.isNotEmpty) return own;
   final wiki = Wiki(ref.watch(clientProvider));
   final more = {for (final (k, v) in spot.about?.more ?? const <(String, String)>[]) k: v};

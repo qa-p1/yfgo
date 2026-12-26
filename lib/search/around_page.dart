@@ -212,28 +212,31 @@ class _AroundPageState extends ConsumerState<AroundPage> with OnMap {
     _when = Clock.unix;
     try {
       // Where nothing is saved, the places around come from the world files.
-      final index = await ref.read(areaOnlineProvider).index(at) ?? (await ref.read(engineProvider.future)).index;
-      if (!mounted) return;
-      final now = ref.read(weatherProvider(weatherAt(at))).value?.now;
-      final usual = ref.read(setting(learnSetting)) ? ref.read(recentsProvider) : const <Recent>[];
-      final amounts = ref.read(amountsProvider);
-      final l = index == null
-          ? const <AroundPart>[]
-          : await aroundParts(
-              index,
-              at,
-              _when,
-              rain: now?.wet ?? false,
-              hot: (now?.feels ?? 0) > 37,
-              usual: usual,
-              amounts: amounts,
-            );
-      if (!mounted || turn != _turn) return;
-      setState(() {
-        _parts = l;
-        _failure = null;
-      });
-      redraw();
+      await for (final i in ref.read(areaOnlineProvider).growing(at)) {
+        if (!mounted) return;
+        final index = i ?? (await ref.read(engineProvider.future)).index;
+        if (!mounted) return;
+        final now = ref.read(weatherProvider(weatherAt(at))).value?.now;
+        final usual = ref.read(setting(learnSetting)) ? ref.read(recentsProvider) : const <Recent>[];
+        final amounts = ref.read(amountsProvider);
+        final l = index == null
+            ? const <AroundPart>[]
+            : await aroundParts(
+                index,
+                at,
+                _when,
+                rain: now?.wet ?? false,
+                hot: (now?.feels ?? 0) > 37,
+                usual: usual,
+                amounts: amounts,
+              );
+        if (!mounted || turn != _turn) return;
+        setState(() {
+          _parts = l;
+          _failure = null;
+        });
+        redraw();
+      }
     } on Object catch (e) {
       if (mounted && turn == _turn) setState(() => _failure = AppFailure.of(e));
     }

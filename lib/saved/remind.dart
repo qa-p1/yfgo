@@ -112,7 +112,7 @@ class RemindWatch {
       for (final r in _on)
         if (r.spot == null) r.kind,
     };
-    final index = kinds.isEmpty ? null : await _ref.read(areaOnlineProvider).best(me);
+    final index = kinds.isEmpty ? null : await _ref.read(areaOnlineProvider).best(me, whole: true);
     final near = <String, List<Spot>>{};
     for (final k in kinds) {
       final l = await index?.near(

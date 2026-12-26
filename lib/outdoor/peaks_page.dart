@@ -14,6 +14,7 @@ import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/amounts.dart';
 import '../core/words/winds.dart';
 import '../core/words/words.dart';
@@ -84,7 +85,7 @@ class _PeaksPageState extends ConsumerState<PeaksPage> with OnMap {
     });
     try {
       final client = ref.read(clientProvider);
-      final h = await ref.read(heightsProvider.future);
+      final h = await ref.sure(heightsProvider.future);
       if (!mounted) return;
       final near = placesAt(ref, _at, kinds: const ['peak'], within: _far, most: 1500);
       // The pieces of the ground all around, in the order in which they lie.

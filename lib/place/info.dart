@@ -11,9 +11,10 @@ import '../core/log.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
 import '../map/kinds.dart';
+import '../world/address.dart';
 import '../world/area_online.dart';
+import '../world/buildings.dart';
 import '../world/regions.dart';
-import '../world/tile_at.dart';
 
 /// What is found out about a place after it was opened.
 class PlaceInfo {
@@ -56,6 +57,7 @@ const _nowhere = YfAddress(house: '', street: '', area: '', city: '', country: '
 /// All facts of a place: from the index by its number, or by its name right there.
 final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, spot) async {
   final online = ref.read(areaOnlineProvider), engine = ref.watch(engineProvider.future);
+  // In a large city far away these are the best known places. What is not among them comes later, and makes this anew.
   final index = await online.best(spot.at), e = await engine;
   if (index == null) return PlaceInfo(spot: spot, address: _nowhere);
   final (lon, lat) = spot.at;
@@ -76,6 +78,8 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
         .where((p) => names.contains(p.name.toLowerCase()) || p.names.any((n) => names.contains(n.$2.toLowerCase())))
         .firstOrNull;
   }
+  final named = spot.name.isNotEmpty || (spot.id ?? 0) != 0;
+  if (about == null && named && !e.covers(spot.at)) online.index(spot.at).ignore();
   final said = saidOf(ref.watch(fixesProvider), about == null ? spot : Spot.of(about));
   final known = about == null
       ? spot
@@ -93,7 +97,7 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
         );
   // What the person corrected is right on their map at once.
   final full = said == null ? known : fixedSpot(known, said.tags);
-  final address = await index.at(lon: full.at.$1, lat: full.at.$2);
+  final address = await addressOn(index, full.at);
   final group = Kinds.of(full.kind).group;
   if (full.kind == 'street') {
     final lines = full.id == null
@@ -106,16 +110,8 @@ final placeProvider = FutureProvider.autoDispose.family<PlaceInfo, Spot>((ref, s
   YfBuilding? house;
   YfOn? street;
   try {
-    final (x, y) = tileOf(full.at, 15);
-    final piece = await e.tiles?.get_(z: 15, x: x, y: y);
-    if (piece != null && full.name.isNotEmpty) {
-      house = await yfBuildingAt(
-        piece: YfPieceAt(z: 15, x: x, y: y, bytes: piece),
-        lon: full.at.$1,
-        lat: full.at.$2,
-        within: 12,
-      );
-    }
+    final piece = full.name.isEmpty ? null : await pieceAt(full.at);
+    if (piece != null) house = await yfBuildingAt(piece: piece, lon: full.at.$1, lat: full.at.$2, within: 12);
     final m = await e.roads?.matched(
       track: [YfFix(lon: full.at.$1, lat: full.at.$2, when: 0, off: 25, speed: -1, heading: -1)],
       by: YfBy.walk,

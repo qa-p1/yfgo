@@ -35,8 +35,9 @@ Future<List<YfNear>> placesAt(
   List<String> flags = const [],
   double within = 2500,
   int most = 200,
+  bool whole = true,
 }) async {
-  final index = await ref.read(areaOnlineProvider).index(at);
+  final index = await ref.read(areaOnlineProvider).index(at, whole: whole);
   return await index?.near(
         lon: at.$1,
         lat: at.$2,
@@ -46,6 +47,22 @@ Future<List<YfNear>> placesAt(
         when: Clock.unix,
       ) ??
       const [];
+}
+
+/// The same as it comes: in a large city the best known ones first, and then all.
+Stream<List<YfNear>> placesComing(
+  WidgetRef ref,
+  Point at, {
+  List<String> kinds = const [],
+  List<String> flags = const [],
+  double within = 2500,
+  int most = 200,
+}) async* {
+  final only = YfFilter(flags: flags, open: false, kinds: kinds);
+  await for (final index in ref.read(areaOnlineProvider).growing(at)) {
+    yield await index?.near(lon: at.$1, lat: at.$2, only: only, within: within, most: most, when: Clock.unix) ??
+        const [];
+  }
 }
 
 const _nature = {

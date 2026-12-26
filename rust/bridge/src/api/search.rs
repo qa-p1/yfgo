@@ -1,5 +1,6 @@
 //! Search over the saved regions and the small world of the app.
 use crate::api::area::read_shape;
+use crate::api::sky::YfPieceAt;
 use crate::api::stop::{YfError, YfStop};
 use flutter_rust_bridge::frb;
 use std::path::PathBuf;
@@ -280,6 +281,17 @@ pub struct YfKind {
     pub group: String,
 }
 
+fn address(a: search::Address) -> YfAddress {
+    YfAddress {
+        line: a.line(),
+        house: a.house,
+        street: a.street,
+        area: a.area,
+        city: a.city,
+        country: a.country,
+    }
+}
+
 fn kind(k: search::Kind, language: &str) -> YfKind {
     let a = kinds().about(k);
     YfKind {
@@ -463,15 +475,19 @@ impl YfIndex {
 
     /// Where a point is, in words.
     pub fn at(&self, lon: f64, lat: f64) -> YfAddress {
-        let a = self.inner.at((lon, lat));
-        YfAddress {
-            line: a.line(),
-            house: a.house,
-            street: a.street,
-            area: a.area,
-            city: a.city,
-            country: a.country,
+        address(self.inner.at((lon, lat)))
+    }
+
+    /// The same where no streets are saved: the street and the house come from the piece of the map that the point lies in.
+    pub fn at_on(&self, lon: f64, lat: f64, piece: YfPieceAt) -> YfAddress {
+        let mut a = self.inner.at((lon, lat));
+        if a.street.is_empty() {
+            let found = yfgo_core::pack::pieces::street_at(&piece.bytes, piece.z, piece.x, piece.y, (lon, lat));
+            if let Ok(Some((street, house, metres))) = found {
+                (a.street, a.house, a.metres) = (street, house, metres);
+            }
         }
+        address(a)
     }
 
     /// The lines of a street (`kind` is `street`) by its number, to draw it.

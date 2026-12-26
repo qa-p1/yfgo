@@ -18,6 +18,7 @@ import '../core/sheet/map_page.dart';
 import '../core/tones.dart';
 import '../core/words/words.dart';
 import '../map/yf_map.dart';
+import '../world/address.dart';
 import '../world/area_online.dart';
 import '../world/heights.dart';
 import 'person.dart';
@@ -78,7 +79,7 @@ class _SosPageState extends ConsumerState<SosPage> {
   Future<void> _where() async {
     final at = _at;
     try {
-      final i = await ref.read(areaOnlineProvider).index(at), a = await i?.at(lon: at.$1, lat: at.$2);
+      final a = await addressAt(ref.read(areaOnlineProvider), at);
       if (mounted) setState(() => _address = a);
     } on Object {
       // The numbers are what counts.

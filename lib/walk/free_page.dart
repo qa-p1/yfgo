@@ -56,15 +56,16 @@ class _FreePageState extends ConsumerState<FreePage> with OnMap {
       most: 400,
       when: Clock.unix,
     );
-    final index = await ref.read(areaOnlineProvider).index(at);
-    final free = index == null ? const <YfNear>[] : await near(index, const ['wheelchair']);
-    final all = index == null ? 0 : (await near(index, const [])).length;
-    if (!mounted || kind != _kind) return;
-    setState(() {
-      _free = [for (final n in free) (Spot.of(n.place), n.metres)];
-      _all = all;
-    });
-    redraw();
+    await for (final index in ref.read(areaOnlineProvider).growing(at)) {
+      final free = index == null ? const <YfNear>[] : await near(index, const ['wheelchair']);
+      final all = index == null ? 0 : (await near(index, const [])).length;
+      if (!mounted || kind != _kind) return;
+      setState(() {
+        _free = [for (final n in free) (Spot.of(n.place), n.metres)];
+        _all = all;
+      });
+      redraw();
+    }
   }
 
   @override

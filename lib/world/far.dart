@@ -13,6 +13,7 @@ import '../core/errors.dart';
 import '../core/folder.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 
 /// Where the app finds out which world files are the newest. This address never changes.
@@ -454,13 +455,13 @@ class WorldNow {
     }
     if (Clock.now().difference(l.made) < holds) return l;
     return _ref
-        .read(worldListProvider.future)
+        .sure(worldListProvider.future)
         .timeout(const Duration(seconds: 4), onTimeout: () => l)
         .catchError((Object _) => l);
   }
 
   void _newest() =>
-      _ref.read(worldListProvider.future).then(_take).catchError((Object e) => Log.say('far', '$e')).ignore();
+      _ref.sure(worldListProvider.future).then(_take).catchError((Object e) => Log.say('far', '$e')).ignore();
 
   void _take(WorldList l) {
     _list = Future.value(l);

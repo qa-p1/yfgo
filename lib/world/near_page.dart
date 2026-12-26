@@ -74,18 +74,21 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
     if (_found.containsKey(i)) return;
     setState(() => _failure = null);
     try {
-      final l = await placesAt(ref, _at, kinds: s.kinds, flags: s.flags, within: s.within, most: 120);
-      if (!mounted) return;
-      setState(
-        () => _found[i] = [
-          for (final n in l)
-            if (realNature(n.place))
-              if (Spot.of(n.place) case final Spot x when s.keep?.call(x) ?? true) (x, n.metres),
-        ],
-      );
-      redraw();
-      final near = _found[i]!.take(12).map((x) => x.$1.at).toList();
-      if (near.isNotEmpty) aim(() => hands.fit([_at, ...near], most: 16).ignore());
+      await for (final l in placesComing(ref, _at, kinds: s.kinds, flags: s.flags, within: s.within, most: 120)) {
+        if (!mounted) return;
+        final first = _found[i]?.isEmpty ?? true;
+        setState(
+          () => _found[i] = [
+            for (final n in l)
+              if (realNature(n.place))
+                if (Spot.of(n.place) case final Spot x when s.keep?.call(x) ?? true) (x, n.metres),
+          ],
+        );
+        redraw();
+        // What comes later does not move the map again.
+        final near = _found[i]!.take(12).map((x) => x.$1.at).toList();
+        if (near.isNotEmpty && first) aim(() => hands.fit([_at, ...near], most: 16).ignore());
+      }
     } on Object catch (x) {
       final e = AppFailure.of(x);
       if (mounted && !e.stopped && i == _sort) setState(() => _failure = e);

@@ -11,6 +11,7 @@ import '../core/bridge/api/transit.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../map/geo.dart';
 import '../map/kinds.dart';
 import '../map/layers/layer.dart';
@@ -239,7 +240,7 @@ final _contours = MapLayer(
   ],
   start: (ref, hands) {
     MapTiles.give('contours', (z, x, y, _) async {
-      final h = await ref.read(heightsProvider.future), client = ref.read(clientProvider);
+      final h = await ref.sure(heightsProvider.future), client = ref.read(clientProvider);
       try {
         // A piece of 12 has the heights for its smaller ones.
         final d = z > 12 ? z - 12 : 0, a = (z - d, x >> d, y >> d);
@@ -279,7 +280,7 @@ final _slopes = MapLayer(
   ],
   start: (ref, hands) {
     MapTiles.give('slopes', (z, x, y, _) async {
-      final h = await ref.read(heightsProvider.future), client = ref.read(clientProvider);
+      final h = await ref.sure(heightsProvider.future), client = ref.read(clientProvider);
       try {
         final d = z > 12 ? z - 12 : 0, a = (z - d, x >> d, y >> d);
         final p = await h.missing(line: [middleOf(z, x, y)]);
@@ -355,18 +356,20 @@ MapLayer _dots({
       if (last != null && metresBetween(last!, cam.at) < 200) return;
       last = cam.at;
       try {
-        final index = await ref.read(areaOnlineProvider).index(cam.at) ?? (await ref.read(engineProvider.future)).index;
-        final l = await index?.near(lon: cam.at.$1, lat: cam.at.$2, only: only, within: 4000, most: 300, when: 0);
-        if (gone || l == null) return;
-        hands
-          ..put(
-            id,
-            collection([
-              for (final (i, n) in l.indexed)
-                pointAt((n.place.lon, n.place.lat), {'id': 'd$id$i', 't': titleOf(Spot.of(n.place))}),
-            ]),
-          )
-          ..knowAlso({for (final (i, n) in l.indexed) 'd$id$i': Spot.of(n.place)}, id);
+        await for (final i in ref.read(areaOnlineProvider).growing(cam.at)) {
+          final index = i ?? (await ref.read(engineProvider.future)).index;
+          final l = await index?.near(lon: cam.at.$1, lat: cam.at.$2, only: only, within: 4000, most: 300, when: 0);
+          if (gone || l == null || last != cam.at) return;
+          hands
+            ..put(
+              id,
+              collection([
+                for (final (i, n) in l.indexed)
+                  pointAt((n.place.lon, n.place.lat), {'id': 'd$id$i', 't': titleOf(Spot.of(n.place))}),
+              ]),
+            )
+            ..knowAlso({for (final (i, n) in l.indexed) 'd$id$i': Spot.of(n.place)}, id);
+        }
       } on Object catch (e) {
         Log.warn(id, e);
       }

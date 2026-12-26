@@ -216,8 +216,7 @@ class Trips {
   Future<YfPlace?> _facts(Spot s) async {
     if (s.id == null) return null;
     try {
-      final index = await _ref.read(areaOnlineProvider).best(s.at);
-      return await index?.place(id: s.id!, lon: s.at.$1, lat: s.at.$2);
+      return await _ref.read(areaOnlineProvider).place(s.id!, s.at);
     } on Object {
       return null; // the plan says then that the hours are not known
     }

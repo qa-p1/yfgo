@@ -6,6 +6,7 @@ import '../core/clock.dart';
 import '../core/log.dart';
 import '../core/net/line.dart';
 import '../core/settings.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import 'download.dart';
 import 'far.dart';
@@ -63,7 +64,7 @@ class Updates {
     ];
     if (regions.isEmpty) return 0;
     try {
-      final world = await _ref.read(worldListProvider.future);
+      final world = await _ref.sure(worldListProvider.future);
       var n = 0;
       for (final r in regions) {
         if (!isNewer(world, r) || _ref.read(downloadsProvider).any((l) => l.wish.id == r.id)) continue;

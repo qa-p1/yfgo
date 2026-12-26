@@ -12,10 +12,12 @@ import 'package:yfgo/core/net/line.dart';
 import 'package:yfgo/core/rust.dart';
 import 'package:yfgo/core/settings.dart';
 import 'package:yfgo/search/finder.dart';
+import 'package:yfgo/world/address.dart';
 import 'package:yfgo/world/area_online.dart';
 import 'package:yfgo/world/download.dart';
 import 'package:yfgo/world/far.dart';
 import 'package:yfgo/world/night.dart';
+import 'package:yfgo/world/pieces.dart';
 import 'package:yfgo/world/regions.dart';
 import 'package:yfgo/world/tile_at.dart';
 
@@ -282,6 +284,49 @@ void main() {
     await near.index(at);
     await near.index(at, whole: false);
     expect(net.asked, isEmpty);
+  });
+
+  test('a list in a large city has something in a moment, and all of it after that', () async {
+    AreaOnline.first = 100000;
+    addTearDown(() => AreaOnline.first = 1 << 20);
+    final net = FakeNet(littleWorld(large: true)), b = box(net), near = b.read(areaOnlineProvider);
+    const at = (77.1, 28.1), only = YfFilter(flags: [], open: false, kinds: []);
+    Future<List<YfNear>> all(YfIndex i) =>
+        i.near(lon: at.$1, lat: at.$2, only: only, within: 30000, most: 90000, when: 0);
+
+    // Whoever asks for a whole map is not told that one is here.
+    final sizes = <int>[], known = <int>{};
+    await for (final i in near.growing(at)) {
+      final l = await all(i!);
+      expect((await b.read(engineProvider.future)).covers(at), sizes.isNotEmpty);
+      if (sizes.isEmpty) known.addAll(l.map((n) => n.place.id));
+      sizes.add(l.length);
+    }
+    expect(sizes, hasLength(2));
+    expect(sizes.last, greaterThan(sizes.first * 2));
+    // All of it is here now, so there is one answer.
+    expect(await near.growing(at).length, 1);
+
+    // A place that few know is found by its number too, on a device that has only the beginning.
+    final last = (await all((await near.index(at))!)).firstWhere((n) => !known.contains(n.place.id)).place;
+    await near.clear();
+    net.asked.clear();
+    final first = await near.place(known.first, at);
+    expect(first!.id, known.first);
+    expect(b.read(nearAreasProvider).single.id, startsWith('h'));
+    expect((await near.place(last.id, at))!.name, last.name);
+    expect(b.read(nearAreasProvider).single.id, startsWith('q'));
+  });
+
+  test('where no map is saved a point still has its street, out of the piece of the map there', () async {
+    final net = FakeNet(littleWorld()), b = box(net);
+    b.listen(mapPiecesProvider, (_, _) {});
+    final areas = b.read(areaOnlineProvider);
+    const janpath = (77.2191, 28.62752);
+    expect((await (await areas.best(janpath))!.at(lon: janpath.$1, lat: janpath.$2)).street, isEmpty);
+    final a = await addressAt(areas, janpath);
+    expect((a!.house, a.street), ('77', 'Janpath'));
+    expect(a.line, '77 Janpath, New Delhi');
   });
 
   test('what is typed before the places around are there is found when they come', () async {

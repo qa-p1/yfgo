@@ -9,6 +9,7 @@ import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import '../search/search.dart';
 import '../world/rides.dart';
@@ -42,7 +43,7 @@ class _WakePageState extends ConsumerState<WakePage> {
 
   /// Stations that may be meant: those of the saved timetable that are neither here nor far away.
   Future<void> _stations() async {
-    final at = ref.read(meProvider).at, t = await ref.read(timesProvider.future);
+    final at = ref.read(meProvider).at, t = await ref.sure(timesProvider.future);
     if (at == null || t == null) return;
     final l = await t.around(at: at, metres: 12000);
     if (!mounted) return;

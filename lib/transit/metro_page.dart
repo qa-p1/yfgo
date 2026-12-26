@@ -14,6 +14,7 @@ import '../core/rust.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/money.dart';
 import '../core/words/words.dart';
 import '../directions/directions.dart';
@@ -67,7 +68,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
   }
 
   Future<void> _open() async {
-    final at = ref.read(meProvider).at ?? hands.middle, t = await ref.read(timesProvider.future);
+    final at = ref.read(meProvider).at ?? hands.middle, t = await ref.sure(timesProvider.future);
     var lines = const <YfNetLine>[];
     if (t != null) {
       lines = await t.network(classes: const [YfClass.metro, YfClass.tram]);
@@ -77,7 +78,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
     if (!mounted) return;
     if (lines.isEmpty) {
       // The lines of the map, which are inside the app, also for cities without a timetable.
-      final l = await (await ref.read(linesProvider.future))?.network(classes: const [YfClass.metro, YfClass.tram]);
+      final l = await (await ref.sure(linesProvider.future))?.network(classes: const [YfClass.metro, YfClass.tram]);
       // Of the whole world: only the town here.
       bool here(YfNetLine x) => x.stops.any((s) => metresBetween(at, (s.lon, s.lat)) < 30000);
       lines = [...?l?.where(here)];
@@ -181,7 +182,7 @@ class _MetroPageState extends ConsumerState<MetroPage> with OnMap {
     try {
       final l = await _latest((stop) => f.find(f.ask(a.at, b.at), stop));
       if (!mounted) return;
-      final t = await ref.read(timesProvider.future);
+      final t = await ref.sure(timesProvider.future);
       final d = a.id.isEmpty || t == null ? null : await t.firstLast(stop: a.id, when: Clock.unix);
       if (!mounted) return;
       setState(() {

@@ -112,7 +112,7 @@ class _AnywherePageState extends ConsumerState<AnywherePage> with OnMap {
     });
     try {
       final from = _from;
-      final l = await placesAt(ref, from, kinds: _worth.keys.toList(), within: _far, most: 1200);
+      final l = await placesAt(ref, from, kinds: _worth.keys.toList(), within: _far, most: 1200, whole: false);
       if (!mounted) return;
       final been = [
         for (final y in ref.read(yourPlacesProvider))

@@ -7,9 +7,10 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'sky.dart';
 import 'stop.dart';
 
-// These functions are ignored because they are not marked as `pub`: `core`, `hit`, `kind`, `place`
+// These functions are ignored because they are not marked as `pub`: `address`, `core`, `hit`, `kind`, `place`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
 
 /// All kinds of places with their words in a language.
@@ -25,6 +26,9 @@ Future<void> yfCheckIndex({required String file}) => RustLib.instance.api.crateA
 abstract class YfIndex implements RustOpaqueInterface {
   /// Where a point is, in words.
   Future<YfAddress> at({required double lon, required double lat});
+
+  /// The same where no streets are saved: the street and the house come from the piece of the map that the point lies in.
+  Future<YfAddress> atOn({required double lon, required double lat, required YfPieceAt piece});
 
   PlatformInt64 count();
 

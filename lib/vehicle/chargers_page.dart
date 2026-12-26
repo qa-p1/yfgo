@@ -71,13 +71,17 @@ class _ChargersPageState extends ConsumerState<ChargersPage> with OnMap {
     final at = ref.read(meProvider).at;
     if (at == null) return;
     try {
-      final l = await ref.read(chargersProvider).near(at, within: 25000);
-      if (!mounted) return;
-      setState(() {
-        _all = l;
-        _failure = null;
-      });
-      redraw();
+      // In a large city the known ones first, and then all.
+      for (final whole in const [false, true]) {
+        final l = await ref.read(chargersProvider).near(at, within: 25000, whole: whole);
+        if (!mounted) return;
+        if (l.isEmpty && !whole) continue;
+        setState(() {
+          _all = l;
+          _failure = null;
+        });
+        redraw();
+      }
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     }

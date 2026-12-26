@@ -11,6 +11,7 @@ import '../core/log.dart';
 import '../core/net/client.dart';
 import '../core/point.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import 'area_online.dart';
 import 'buildings.dart';
 import 'heights.dart';
@@ -47,7 +48,9 @@ double _wide(double metres, double size) => (math.atan2(size, metres) * 180 / ma
 /// What lies in one direction from here, the first thing that you see first: a house or what is in it, named places, known
 /// things far away, hills that nothing hides, and the next street.
 Future<List<Looked>> lookAlong(WidgetRef ref, Point at, double heading) async {
-  final index = await ref.read(areaOnlineProvider).index(at);
+  final areas = ref.read(areaOnlineProvider), index = await areas.best(at);
+  // The small things are there for the next look.
+  areas.index(at).ignore();
   final out = <Looked>[], had = <int>{};
   void add(Looked l) {
     if (had.add(l.spot.id ?? l.spot.name.hashCode) && !out.any((o) => o.spot.same(l.spot))) out.add(l);
@@ -147,7 +150,7 @@ Future<List<Looked>> _hills(WidgetRef ref, Point at, double heading, List<YfNear
   ];
   if (there.isEmpty) return const [];
   try {
-    final h = await ref.read(heightsProvider.future), client = ref.read(clientProvider);
+    final h = await ref.sure(heightsProvider.future), client = ref.read(clientProvider);
     final far = there.map((p) => p.metres).reduce(math.max);
     for (final p in await h.missing(line: [at, goFrom(at, heading, math.min(far, 60000))])) {
       final b = await loadHeight(client, p.z, p.x, p.y);

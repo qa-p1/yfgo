@@ -133,12 +133,28 @@ class _NearestPageState extends ConsumerState<NearestPage> with OnMap {
         final e = await ref.read(engineProvider.future);
         if (e.covers(me)) await _show(e, me);
       }
+      // Nobody in need waits for all of it: what is known is shown at once, and again with each thing that comes.
+      Future<void> show() async {
+        if (!mounted) return;
+        try {
+          await _show(await ref.read(engineProvider.future), me);
+        } on Object catch (x) {
+          if (!AppFailure.of(x).stopped) rethrow;
+        }
+      }
+
       await Future.wait([
-        online.best(me),
-        online.roads([me]).timeout(const Duration(seconds: 15), onTimeout: () => false),
+        () async {
+          await for (final i in online.growing(me)) {
+            if (i != null) await show();
+          }
+        }().catchError((Object e) => Log.warn('nearest', e)),
+        online
+            .roads([me])
+            .timeout(const Duration(seconds: 15), onTimeout: () => false)
+            .then((came) => came && _all != null ? show() : null),
       ]);
-      if (!mounted) return;
-      await _show(await ref.read(engineProvider.future), me);
+      await show();
     } on Object catch (x) {
       final e = AppFailure.of(x);
       if (mounted && !e.stopped) setState(() => _failure = e);

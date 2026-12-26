@@ -145,11 +145,12 @@ class Finder extends ChangeNotifier {
     _tell();
     try {
       final areas = box.read(areaOnlineProvider);
-      for (final part in const [
-        [(0.0, 0.0)],
-        [(-0.12, -0.12), (0.12, -0.12), (-0.12, 0.12), (0.12, 0.12)],
+      for (final (part, whole) in const [
+        ([(0.0, 0.0)], false),
+        ([(0.0, 0.0)], true),
+        ([(-0.12, -0.12), (0.12, -0.12), (-0.12, 0.12), (0.12, 0.12)], true),
       ]) {
-        await Future.wait([for (final (x, y) in part) areas.index((at.$1 + x, at.$2 + y))]);
+        await Future.wait([for (final (x, y) in part) areas.index((at.$1 + x, at.$2 + y), whole: whole)]);
         if (_gone || words != text) return;
         await _find(entered: true);
         if (_gone || words != text || answer?.look == null) return;

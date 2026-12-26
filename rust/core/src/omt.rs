@@ -493,6 +493,27 @@ mod tests {
     }
 
     #[test]
+    fn a_house_far_away_has_its_street_and_number() {
+        let mut m = Maker::new();
+        let (near, far) = ([vec![p(0.1, 0.2), p(0.9, 0.2)]], [vec![p(0.1, 0.8), p(0.9, 0.8)]]);
+        for (l, name) in [(&near, "Broadway"), (&far, "7th Avenue")] {
+            let named = [text("name", name), text("class", "minor")];
+            m.put("transportation_name", 0, Kind::Line, l, &named, AT);
+        }
+        let number = [text("housenumber", "1535")];
+        m.put("housenumber", 11, Kind::Point, &[vec![p(0.2, 0.21)]], &number, AT);
+        let piece = convert(&m.finish(), 15, AT.1 * 2, AT.2 * 2).unwrap();
+        let at = |x, y| crate::pack::pieces::street_at(&piece, 15, AT.1 * 2, AT.2 * 2, p(x, y)).unwrap();
+        let (street, house, metres) = at(0.2, 0.212).unwrap();
+        assert_eq!((street.as_str(), house.as_str()), ("Broadway", "1535"));
+        assert!(metres < 40.0, "{metres}");
+        // Along the street, but not at the house.
+        let (street, house, _) = at(0.4, 0.21).unwrap();
+        assert_eq!((street.as_str(), house.as_str()), ("Broadway", ""));
+        assert!(at(0.2, 0.45).is_none(), "nothing is near");
+    }
+
+    #[test]
     fn streets_names_and_places_get_our_words() {
         let mut m = Maker::new();
         let line = [vec![p(0.1, 0.1), p(0.4, 0.1)]];

@@ -13,6 +13,7 @@ import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
 import '../map/yf_map.dart';
+import '../world/address.dart';
 import '../world/area_online.dart';
 
 /// The person moves the map under a pin, and takes what is there.
@@ -47,8 +48,8 @@ class _PickMapPageState extends ConsumerState<PickMapPage> {
     _wait?.cancel();
     _wait = Timer(const Duration(milliseconds: 180), () async {
       final p = _hands.middle;
-      final a = await (await ref.read(areaOnlineProvider).best(p))?.at(lon: p.$1, lat: p.$2);
-      if (mounted) {
+      final a = await addressAt(ref.read(areaOnlineProvider), p).onError((_, _) => null);
+      if (mounted && p == _hands.middle) {
         setState(() {
           _at = a;
           _for = p;

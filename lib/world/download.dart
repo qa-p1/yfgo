@@ -14,6 +14,7 @@ import '../core/log.dart';
 import '../core/net/client.dart';
 import '../core/net/line.dart';
 import '../core/settings.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import 'far.dart';
 import 'maker.dart';
@@ -234,12 +235,12 @@ class Downloads extends Notifier<List<Loading>> {
     final beat = Timer.periodic(const Duration(seconds: 25), (_) => _say());
     try {
       final client = ref.read(clientProvider);
-      final world = await ref.read(worldListProvider.future);
+      final world = await ref.sure(worldListProvider.future);
       final maker = _now = RegionMaker(
         client: client,
         wish: wish,
         world: world,
-        planet: () => ref.read(farPlanetProvider.future),
+        planet: () => ref.sure(farPlanetProvider.future),
         others: ref.read(regionsProvider),
         calm: () => _calm(wish.auto),
         tell: (part, done, all) {

@@ -93,6 +93,11 @@ class Region {
   final List<String> uses;
 
   int get size => parts.values.fold(0, (a, b) => a + b);
+
+  /// Only the best known places of a square of the world files, not all of them: the beginning of a large city, see
+  /// `area_online.dart`.
+  bool get begun => auto && _begun.hasMatch(id);
+  static final _begun = RegExp(r'^h\d+_\d+$');
   String file(Part p) => '${folder.path}/${names[p] ?? usualName(p)}';
 
   static String usualName(Part p) => switch (p) {
@@ -211,7 +216,7 @@ class NearAreas extends Notifier<List<Region>> {
     final l = await Regions.read([Folder.folder('near')]), ids = {for (final r in l) r.id};
     return [
       for (final r in l)
-        if (!r.id.startsWith('h') || !ids.contains('q${r.id.substring(1)}')) r,
+        if (!r.begun || !ids.contains('q${r.id.substring(1)}')) r,
     ];
   }
 }
@@ -228,9 +233,9 @@ class Engine {
 
   static final Map<String, YfShape?> _shapes = {};
 
-  /// Whether a saved region has this point, with this part of it.
+  /// Whether a saved region has this point, with all of this part of it.
   bool covers(Point at, [Part part = Part.places]) => regions.any((r) {
-    if (!r.parts.containsKey(part)) return false;
+    if (!r.parts.containsKey(part) || part == Part.places && r.begun) return false;
     final s = _shapes.putIfAbsent(r.shape, () {
       try {
         return YfShape.fromJson(text: r.shape);

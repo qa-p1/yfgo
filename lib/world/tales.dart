@@ -13,6 +13,7 @@ import '../core/running.dart';
 import '../core/settings.dart';
 import '../core/speak.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import 'area_online.dart';
 import 'stories.dart';
@@ -100,7 +101,7 @@ class TaleBook {
 
   /// Around a point, the best known first. Articles come after what the index knows.
   Future<List<TalePlace>> around(Point at, {double within = 1200, int most = 60}) async {
-    final index = await ref.read(areaOnlineProvider).index(at);
+    final index = await ref.read(areaOnlineProvider).index(at, whole: false);
     final l = index == null ? const <YfPlace>[] : await knownPlaces(index, at, within: within, most: most, worth: true);
     final out = [for (final p in l) TalePlace(Spot.of(p))];
     // A place with an article is mostly in both.
@@ -147,7 +148,7 @@ class TaleBook {
   Future<Tale?> _ask(TalePlace t) async {
     final l = Words.language, q = t.wikidata, client = ref.read(clientProvider);
     if (q.isNotEmpty) {
-      final kept = (await ref.read(storiesProvider.future)).of(q, l);
+      final kept = (await ref.sure(storiesProvider.future)).of(q, l);
       if (kept != null) return Tale(t.spot, Story.fromJson(kept).short, from: 'Wikipedia');
     }
     try {

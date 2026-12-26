@@ -64,22 +64,25 @@ class _DrawSearchPageState extends ConsumerState<DrawSearchPage> with OnMap {
       final shape = YfShape.line(points: _line), b = shape.bounds();
       if (b == null) return;
       final mid = ((b.west + b.east) / 2, (b.south + b.north) / 2);
-      final index = await ref.read(areaOnlineProvider).best(mid);
-      final kind = _kind;
-      final l = await index?.near(
-        lon: mid.$1,
-        lat: mid.$2,
-        only: YfFilter(flags: const [], open: false, kinds: _all(kind), shape: shape.toJson()),
-        within: metresBetween(mid, (b.west, b.south)) + 50,
-        most: 80,
-        when: Clock.unix,
-      );
-      if (!mounted || kind != _kind) return;
-      setState(() {
-        _found = l ?? const [];
-        _failure = null;
-      });
-      redraw();
+      final kind = _kind, line = _line;
+      for (final whole in const [false, true]) {
+        final index = await ref.read(areaOnlineProvider).best(mid, whole: whole);
+        final l = await index?.near(
+          lon: mid.$1,
+          lat: mid.$2,
+          only: YfFilter(flags: const [], open: false, kinds: _all(kind), shape: shape.toJson()),
+          within: metresBetween(mid, (b.west, b.south)) + 50,
+          most: 80,
+          when: Clock.unix,
+        );
+        if (!mounted || kind != _kind || !identical(line, _line)) return;
+        if (!whole && (l ?? const []).isEmpty) continue;
+        setState(() {
+          _found = l ?? const [];
+          _failure = null;
+        });
+        redraw();
+      }
     } on Object catch (e) {
       if (mounted) setState(() => _failure = AppFailure.of(e));
     }

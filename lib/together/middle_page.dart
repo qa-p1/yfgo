@@ -116,7 +116,14 @@ class _MiddlePageState extends ConsumerState<MiddlePage> with OnMap {
       final from = [..._all], middle = middleOf([for (final c in from) c.spot.at]);
       final far = from.map((c) => metresBetween(c.spot.at, middle)).reduce(math.max);
       if (far > 60000) throw AppFailure('far', w('You are too far apart for this. It works within one region.'));
-      final near = await placesAt(ref, middle, kinds: _kinds[_what]!.$3, within: math.max(1500, far * 0.6), most: 220);
+      final near = await placesAt(
+        ref,
+        middle,
+        kinds: _kinds[_what]!.$3,
+        within: math.max(1500, far * 0.6),
+        most: 220,
+        whole: false,
+      );
       if (!mounted) return;
       final some = near.where((n) => n.place.name.isNotEmpty).toList();
       if (some.isEmpty) throw AppFailure('none', w('Nothing like it is known in the middle.'));

@@ -12,6 +12,7 @@ import '../core/log.dart';
 import '../core/net/line.dart';
 import '../core/point.dart';
 import '../core/settings.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import 'download.dart';
 import 'far.dart';
@@ -114,7 +115,7 @@ class Auto {
   Future<void> _load(Point at) async {
     // To about a kilometre: the shape says enough about where somebody lives.
     final middle = ((at.$1 * 100).round() / 100, (at.$2 * 100).round() / 100);
-    final planet = await _ref.read(farPlanetProvider.future);
+    final planet = await _ref.sure(farPlanetProvider.future);
     late YfShape shape;
     for (final km in const [25, 18, 12, 8]) {
       shape = YfShape.circle(lon: middle.$1, lat: middle.$2, metres: km * 1000);

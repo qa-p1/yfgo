@@ -422,7 +422,6 @@ class TripNow extends Notifier<TripView> {
 }
 
 /// All facts of the target, from the index when they did not come along.
-final targetProvider = FutureProvider.autoDispose.family<YfPlace?, (int, Point)>((ref, k) async {
-  final index = await ref.read(areaOnlineProvider).best(k.$2);
-  return index?.place(id: k.$1, lon: k.$2.$1, lat: k.$2.$2);
-});
+final targetProvider = FutureProvider.autoDispose.family<YfPlace?, (int, Point)>(
+  (ref, k) => ref.read(areaOnlineProvider).place(k.$1, k.$2),
+);

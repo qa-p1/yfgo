@@ -104,12 +104,14 @@ class _PicturePageState extends ConsumerState<PicturePage> with OnMap {
     setState(() => _busy = true);
     try {
       final near = ref.read(meProvider).at ?? hands.middle;
-      final index = await ref.read(areaOnlineProvider).best(near);
-      if (!mounted) return;
-      final f = index == null
-          ? const FoundInText([])
-          : await findInText(_text.text, index, near, (words) => _finder.askFor(words));
-      if (!mounted) return;
+      var f = const FoundInText([]);
+      for (final whole in const [false, true]) {
+        final index = await ref.read(areaOnlineProvider).best(near, whole: whole);
+        if (!mounted) return;
+        if (index != null) f = await findInText(_text.text, index, near, (words) => _finder.askFor(words));
+        if (!mounted) return;
+        if (f.places.isNotEmpty) break;
+      }
       setState(() {
         _found = f;
         _failure = null;

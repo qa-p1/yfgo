@@ -15,6 +15,7 @@ import '../core/net/client.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/tell.dart';
 import '../core/weather.dart';
 import '../core/words/winds.dart';
@@ -98,9 +99,10 @@ class _SunsetPageState extends ConsumerState<SunsetPage> with OnMap {
         kinds: const ['viewpoint', 'peak', 'beach', 'lake', 'water', 'fort', 'park', 'monument'],
         within: 25000,
         most: 160,
+        whole: false,
       );
       if (!mounted || run != _run) return;
-      final h = await ref.read(heightsProvider.future);
+      final h = await ref.sure(heightsProvider.future);
       if (!mounted) return;
       final client = ref.read(clientProvider), best = <SunSpot>[];
       // A list of shops calls a travel agency "Beach". Only the map and the encyclopedia know real hills and beaches.

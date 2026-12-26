@@ -12,6 +12,7 @@ import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import '../map/hands.dart';
 import '../map/on_map.dart';
@@ -85,7 +86,7 @@ class _DeparturesPageState extends ConsumerState<DeparturesPage> with OnMap {
       final l = await ref.read(rideFinderProvider).boards(at);
       if (!mounted) return;
       // The first and the last of the day, where the timetable is saved.
-      final times = await ref.read(timesProvider.future), day = <String, (int, int)>{};
+      final times = await ref.sure(timesProvider.future), day = <String, (int, int)>{};
       if (times != null) {
         for (final b in l) {
           // Live departures come from afar, and the saved timetable still knows the day of the same station.

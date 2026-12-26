@@ -95,7 +95,7 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
         kinds: wideKinds[widget.kind] ?? [widget.kind],
         shape: widget.shape,
       );
-      var l = await e.index?.near(
+      List<YfNear>? l = await e.index?.near(
         lon: from.$1,
         lat: from.$2,
         only: filter,
@@ -104,30 +104,38 @@ class _NearPageState extends ConsumerState<NearPage> with OnMap {
         when: Clock.unix,
       );
       if (turn != _turn || !mounted) return;
-      if ((l == null || l.isEmpty) && !e.covers(from)) {
-        final far = await nearOnline(ref, from, filter);
+      if (e.covers(from)) return _show(l ?? const [], from);
+      // What is here already is shown at once, and more comes.
+      if (l != null && l.isNotEmpty) _show(l, from);
+      await for (final far in nearOnline(ref, from, filter)) {
         if (turn != _turn || !mounted) return;
-        if (far != null) l = far;
+        if (far != null && far.isNotEmpty) _show(l = far, from);
       }
-      setState(() {
-        // A place that two sources have a little differently is shown once.
-        final seen = <(String, int, int)>{};
-        _all = [
-          for (final n in l ?? const <YfNear>[])
-            if (n.place.name.isEmpty ||
-                seen.add((n.place.name.toLowerCase(), (n.place.lon * 700).round(), (n.place.lat * 700).round())))
-              n,
-        ];
-        _failure = null;
-        _from = from;
-      });
-      redraw();
-      if (_all!.isNotEmpty && !_here) {
-        final near = [from, for (final n in _all!.take(8)) (n.place.lon, n.place.lat)];
-        aim(() => hands.fit(near, most: 16).ignore());
-      }
+      if (l == null || l.isEmpty) _show(const [], from);
     } on Object catch (e) {
       if (turn == _turn && mounted) setState(() => _failure = AppFailure.of(e));
+    }
+  }
+
+  void _show(List<YfNear> l, Point from) {
+    final first = _all == null || _all!.isEmpty || _from != from;
+    setState(() {
+      // A place that two sources have a little differently is shown once.
+      final seen = <(String, int, int)>{};
+      _all = [
+        for (final n in l)
+          if (n.place.name.isEmpty ||
+              seen.add((n.place.name.toLowerCase(), (n.place.lon * 700).round(), (n.place.lat * 700).round())))
+            n,
+      ];
+      _failure = null;
+      _from = from;
+    });
+    redraw();
+    // What comes later does not move the map again.
+    if (_all!.isNotEmpty && !_here && first) {
+      final near = [from, for (final n in _all!.take(8)) (n.place.lon, n.place.lat)];
+      aim(() => hands.fit(near, most: 16).ignore());
     }
   }
 

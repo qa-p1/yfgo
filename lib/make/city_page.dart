@@ -13,6 +13,7 @@ import '../core/point.dart';
 import '../core/settings.dart';
 import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import '../map/geo.dart';
 import '../map/hands.dart';
@@ -75,7 +76,7 @@ class _CityPageState extends ConsumerState<CityPage> with OnMap {
   }
 
   Future<void> _make({required bool plain}) async {
-    final b = boxAround(_at, _metres, 1), client = ref.read(clientProvider), heights = ref.read(heightsProvider.future);
+    final b = boxAround(_at, _metres, 1), client = ref.read(clientProvider), heights = ref.sure(heightsProvider.future);
     final name = (widget.spot?.title ?? 'yfgo city').replaceAll(RegExp(r'[^\w\- ]', unicode: true), '');
     setState(() => _busy = w('Loading the buildings …'));
     try {

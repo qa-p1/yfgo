@@ -14,6 +14,9 @@ use std::sync::Mutex;
 const FINE: f64 = 2.5;
 /// A house belongs to a street that is not further away.
 const HOUSE: f64 = 150.0;
+/// A point is on a street, or at a house, that is not further away. The index has the same.
+const STREET: f64 = 200.0;
+const DOOR: f64 = 40.0;
 /// Pieces that are read at once.
 const ROUND: usize = 512;
 /// Streets are written when the reading leaves a square of this zoom, about 40 km.
@@ -297,9 +300,44 @@ fn place(l: &Layer, f: &Feature, at: Point) -> Option<Place> {
 
 fn read_one(file: &File, e: Entry, raw: &[u8]) -> Result<One> {
     let (z, x, y) = piece_of(e.id);
-    let plain = unpack(raw, file.head.tiles, 64 << 20)?;
+    one_of(&unpack(raw, file.head.tiles, 64 << 20)?, z, x, y)
+}
+
+/// The street and the number of the house at a point, and the metres to the street, out of the one piece of the map that the
+/// point lies in. For where no map is saved: the lists of places of the whole world have no streets.
+pub fn street_at(plain: &[u8], z: u8, x: u32, y: u32, at: Point) -> Result<Option<(String, String, f64)>> {
+    let one = one_of(plain, z, x, y)?;
+    let mut best: Option<(f64, usize)> = None;
+    for (i, r) in one.roads.iter().enumerate() {
+        for w in r.lines.iter().flat_map(|l| l.windows(2)) {
+            let d = geo::beside(at, w[0], w[1]);
+            if d < STREET && best.is_none_or(|b| d < b.0) {
+                best = Some((d, i));
+            }
+        }
+    }
+    let mut house: Option<(f64, usize)> = None;
+    for (i, h) in one.houses.iter().enumerate() {
+        let d = metres(h.1, at);
+        if d < DOOR && house.is_none_or(|b| d < b.0) {
+            house = Some((d, i));
+        }
+    }
+    // The street of the house, which at a corner is not always the nearest one.
+    Ok(match (house, best) {
+        (Some((_, h)), _) => {
+            let (number, _, road) = &one.houses[h];
+            let far = best.map_or(0.0, |b| b.0);
+            Some((one.roads[*road].name.clone(), number.clone(), far))
+        }
+        (None, Some((d, i))) => Some((one.roads[i].name.clone(), String::new(), d)),
+        (None, None) => None,
+    })
+}
+
+fn one_of(plain: &[u8], z: u8, x: u32, y: u32) -> Result<One> {
     let only = ["pois", "places", "roads", "buildings", "landuse", "water"];
-    let layers = mvt::read(&plain, z, x, y, &only)?;
+    let layers = mvt::read(plain, z, x, y, &only)?;
     let b = box_of(z, x, y);
     // What lies on the edge between two pieces is in both, and taken from one.
     let mine = |p: Point| p.0 >= b.west && p.0 < b.east && p.1 > b.south && p.1 <= b.north;

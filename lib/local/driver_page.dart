@@ -10,6 +10,7 @@ import '../core/clock.dart';
 import '../core/speak.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
+import '../world/address.dart';
 import '../world/area_online.dart';
 
 /// The languages of a country in which a driver reads, the most usual first. Where a country is missing the local name is shown.
@@ -102,8 +103,7 @@ class _DriverPageState extends ConsumerState<DriverPage> {
 
   Future<void> _where() async {
     try {
-      final i = await ref.read(areaOnlineProvider).index(widget.spot.at);
-      final a = await i?.at(lon: widget.spot.at.$1, lat: widget.spot.at.$2);
+      final a = await addressAt(ref.read(areaOnlineProvider), widget.spot.at);
       if (mounted) setState(() => _address = a);
     } on Object {
       // The name alone is enough.

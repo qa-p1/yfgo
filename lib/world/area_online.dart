@@ -79,10 +79,30 @@ class AreaOnline {
   /// Whether the world files have nothing there, such as in the sea.
   bool isBare(Point at) => _bare.contains(_idOf(_square(at)));
 
-  /// The same, or what is known at all when nothing can be loaded now.
-  Future<YfIndex?> best(Point at) async {
-    final i = await index(at).timeout(const Duration(seconds: 25), onTimeout: () => null).catchError((_) => null);
+  /// The best known places there, or what is known at all when nothing can be loaded now. They answer most questions, such as
+  /// what is around, and are there in a moment. Who has to know every small thing asks for the [whole], and for so long as it is
+  /// worth to [wait].
+  Future<YfIndex?> best(Point at, {bool whole = false, Duration wait = const Duration(seconds: 25)}) async {
+    final i = await index(at, whole: whole).timeout(wait, onTimeout: () => null).catchError((_) => null);
     return i ?? (await _ref.read(engineProvider.future)).index;
+  }
+
+  /// What is there as it comes: the best known places of a large city first, and then all of them. Null when they cannot be had.
+  Stream<YfIndex?> growing(Point at) async* {
+    final first = await index(at, whole: false);
+    yield first;
+    if (first == null) return;
+    final all = await index(at);
+    if (all != null && !identical(all, first)) yield all;
+  }
+
+  /// A place by its number. All of a large city are only loaded when the best known ones do not have it.
+  Future<YfPlace?> place(int id, Point at) async {
+    for (final whole in const [false, true]) {
+      final p = await (await best(at, whole: whole))?.place(id: id, lon: at.$1, lat: at.$2);
+      if (p != null) return p;
+    }
+    return null;
   }
 
   static (int, int) _square(Point at) =>

@@ -18,6 +18,7 @@ import '../core/settings.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
+import '../world/address.dart';
 import '../world/area_online.dart';
 
 /// Off until the person switches it on.
@@ -297,7 +298,7 @@ Future<Spot> spotOfVisit(Ref ref, YfVisit v) async {
       );
       final best = likeliest([for (final n in near) (Spot.of(n.place), n.metres, n.place.known)], (v.to - v.from) / 60);
       if (best != null) return best;
-      final a = await index.at(lon: at.$1, lat: at.$2);
+      final a = await addressOn(index, at);
       final street = [a.house, a.street].where((s) => s.isNotEmpty).join(' ');
       return Spot(at: at, name: street.isNotEmpty ? street : a.area, area: a.area, source: 'you');
     }

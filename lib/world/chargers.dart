@@ -97,8 +97,8 @@ class Chargers {
   static const chargeMap = 'Open Charge Map';
 
   /// The nearest ones: from the saved map, and from Open Charge Map when the person has a key.
-  Future<List<Charger>> near(Point at, {double within = 10000, int most = 40}) async {
-    final index = await ref.read(areaOnlineProvider).best(at);
+  Future<List<Charger>> near(Point at, {double within = 10000, int most = 40, bool whole = true}) async {
+    final index = await ref.read(areaOnlineProvider).best(at, whole: whole);
     final own = [
       for (final n
           in await index?.near(

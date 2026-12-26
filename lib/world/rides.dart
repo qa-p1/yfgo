@@ -17,6 +17,7 @@ import '../core/net/client.dart';
 import '../core/point.dart';
 import '../core/rust.dart';
 import '../core/settings.dart';
+import '../core/sure.dart';
 import '../core/words/words.dart';
 import 'area_online.dart';
 import 'regions.dart';
@@ -456,7 +457,7 @@ class RideFinder {
     if (known.any((r) => r.rides.any((p) => p.vehicle!.class_ == YfClass.metro))) return known;
     final List<Ride> l;
     try {
-      l = await _plan(await ref.read(linesProvider.future), a, stop, from: byLines);
+      l = await _plan(await ref.sure(linesProvider.future), a, stop, from: byLines);
     } on Object catch (x) {
       final e = AppFailure.of(x);
       if (e.stopped) rethrow;
@@ -471,7 +472,7 @@ class RideFinder {
     return good.isEmpty ? known : sorted([...known, ...good.take(3)], a.care);
   }
 
-  Future<List<Ride>> _saved(RideAsk a, YfStop stop) async => _plan(await ref.read(timesProvider.future), a, stop);
+  Future<List<Ride>> _saved(RideAsk a, YfStop stop) async => _plan(await ref.sure(timesProvider.future), a, stop);
 
   Future<List<Ride>> _plan(YfTimes? times, RideAsk a, YfStop stop, {String from = ''}) async {
     if (times == null) return const [];
@@ -548,8 +549,10 @@ class RideFinder {
   /// The entrance and the exit that are nearest to where the person comes from and goes to, by the gates of the saved map. A
   /// gate that somebody named already stays.
   Future<Ride> doors(Ride r, Point from, Point to) async {
-    final index = await ref.read(areaOnlineProvider).best(from);
-    if (index == null || r.rides.isEmpty) return r;
+    if (r.rides.isEmpty) return r;
+    // Nobody waits for the names of the gates: where they are not here yet, the next question has them.
+    final index = await ref.read(areaOnlineProvider).best(from, whole: true, wait: const Duration(milliseconds: 1500));
+    if (index == null) return r;
     final parts = [...r.parts];
     Future<void> door(int i, RideStop at, Point toward) async {
       if (i < 0 || i >= parts.length || parts[i].rides || parts[i].door.isNotEmpty) return;
@@ -743,7 +746,7 @@ class RideFinder {
   /// Stations around a place with what leaves there next, the nearest first.
   Future<List<Board>> boards(Point at, {int? when, double within = 1200, int most = 5}) async {
     final t = when ?? Clock.unix;
-    final times = await ref.read(timesProvider.future);
+    final times = await ref.sure(timesProvider.future);
     final own = <Board>[];
     if (times != null) {
       for (final s in (await times.around(at: at, metres: within)).take(most)) {

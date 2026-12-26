@@ -34,6 +34,14 @@ Future<List<YfPieceAt>> bringPieces(List<(int, int)> which, int z) async => [
     if (a is Piece) YfPieceAt(z: z, x: which[i].$1, y: which[i].$2, bytes: a.bytes),
 ];
 
+/// The piece with the streets and houses at a point, when it is there soon.
+Future<YfPieceAt?> pieceAt(Point at) async {
+  final l = await bringPieces([
+    tileOf(at, buildingsZoom),
+  ], buildingsZoom).timeout(const Duration(seconds: 6), onTimeout: () => const []);
+  return l.firstOrNull;
+}
+
 /// The buildings in a box, for their shade.
 Future<YfBuildings?> buildingsIn((double, double, double, double) box, {int most = 30}) async {
   final l = await bringPieces(piecesIn(box, buildingsZoom, most: most), buildingsZoom);

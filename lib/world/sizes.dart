@@ -13,6 +13,7 @@ import '../core/folder.dart';
 import '../core/words/words.dart';
 import '../core/log.dart';
 import '../core/net/client.dart';
+import '../core/sure.dart';
 import 'far.dart';
 import 'feeds.dart';
 import 'maker.dart';
@@ -87,7 +88,7 @@ class Sizes {
   }
 
   Future<int> map(YfShape shape, int deepest) async {
-    final p = await _ref.read(farPlanetProvider.future);
+    final p = await _ref.sure(farPlanetProvider.future);
     _planet = p;
     return mapBytes(p, shape, deepest);
   }
@@ -118,7 +119,7 @@ class Sizes {
     final wide = _wider(shape);
     await Future.wait([
       put(Part.places, () async {
-        final set = (await _ref.read(worldListProvider.future)).places;
+        final set = (await _ref.sure(worldListProvider.future)).places;
         if (set?.list == null) return PartSize(map ~/ 7, about: true);
         final l = _places ??= await worldPlaces(client, set!);
         // The squares of the world files are a quarter of a degree, larger than a small shape: then the map says more. Measured with
