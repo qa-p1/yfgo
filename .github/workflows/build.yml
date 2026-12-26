@@ -223,7 +223,11 @@ jobs:
           if [ -z "$id" ]; then
             gh release create "$v" --draft --title "yfgo ${v#v}" --notes-file "$notes" --target "$SOURCE" files/*
           else
-            gh api -X PATCH "repos/$GH_REPO/releases/$id" -f tag_name="$v" -f body="$(cat "$notes")" -f target_commitish="$SOURCE" -F draft=true --silent
+            # Without its tag in the call a draft loses it. The commit is only sent when it is another one.
+            at=(); test "$(gh api "repos/$GH_REPO/releases/$id" --jq .target_commitish)" = "$SOURCE" || at=(-f target_commitish="$SOURCE")
+            echo "Updating the draft $id, ${#at[@]} words about the commit"
+            gh api -X PATCH "repos/$GH_REPO/releases/$id" -f tag_name="$v" -f body="$(cat "$notes")" -F draft=true "${at[@]}" --silent
+            echo "Sending the files"
             gh release upload "$v" files/* --clobber
           fi
           gh api "repos/$GH_REPO/releases?per_page=5" --jq ".[]|select(.tag_name==\"$v\")|.html_url,(.assets[]|\"\(.name) \(.size)\")"
