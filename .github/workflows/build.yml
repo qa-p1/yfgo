@@ -198,7 +198,6 @@ jobs:
     permissions:
       contents: write
       actions: read
-      checks: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -211,16 +210,10 @@ jobs:
         with: { path: files, merge-multiple: true, run-id: '${{ inputs.from || github.run_id }}', github-token: '${{ github.token }}' }
       - if: inputs.from != ''
         run: |
-          # Files of an earlier run of this workflow that were signed with the own key: without it the job for Android warns. From main they
-          # have to be all nine of a whole run. A draft to try may begin with those that are ready.
-          jobs() { gh api "repos/$GH_REPO/actions/runs/$FROM/jobs?per_page=50" --jq "$1"; }
-          android=$(jobs '.jobs[]|select(.name=="android" and .conclusion=="success")|.id')
-          test -n "$android"
-          test "$(gh api "repos/$GH_REPO/check-runs/$android/annotations" --jq '[.[]|select(.message|contains("YFGO_KEYSTORE_B64"))]|length')" = 0
-          ls -la files
-          if [ "$GITHUB_REF_NAME" = main ]; then
-            test "$(jobs '[.jobs[]|select(.name!="release")|.conclusion]|unique|join(",")')" = success && test "$(ls files | wc -l)" = 9
-          fi
+          # Only files of a whole run of this workflow that were signed with the own key: there the check above was passed by.
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$FROM/jobs?per_page=50" --jq '[.jobs[]|select(.name!="release")|.conclusion]|unique|join(",")')
+          key=$(gh api "repos/$GH_REPO/actions/runs/$FROM/jobs?per_page=50" --jq '[.jobs[]|select(.name=="release")|.steps[]|select(.name|startswith("Run echo"))|.conclusion][0]')
+          test "$jobs" = success && test "$key" = skipped && test "$(ls files | wc -l)" = 9
       - run: |
           # The commit that the files are made of.
           SOURCE=$GITHUB_SHA
