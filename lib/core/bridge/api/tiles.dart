@@ -18,9 +18,15 @@ YfPieceName yfOmtFrom({required int z, required int x, required int y}) =>
 Future<Uint8List> yfOmt({required List<int> bytes, required int z, required int x, required int y}) =>
     RustLib.instance.api.crateApiTilesYfOmt(bytes: bytes, z: z, x: x, y: y);
 
-/// Adds `name:yf` to what has a name in letters that a reader of `language` cannot read: the name, letter by letter.
-Future<Uint8List> yfLatin({required List<int> piece, required String language}) =>
-    RustLib.instance.api.crateApiTilesYfLatin(piece: piece, language: language);
+/// Adds `name:yf` to what has a name in letters that a reader of `language` cannot read: the name, letter by letter. It is
+/// the piece `z/x/y`.
+Future<Uint8List> yfLatin({
+  required List<int> piece,
+  required String language,
+  required int z,
+  required int x,
+  required int y,
+}) => RustLib.instance.api.crateApiTilesYfLatin(piece: piece, language: language, z: z, x: x, y: y);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YfCache>>
 abstract class YfCache implements RustOpaqueInterface {

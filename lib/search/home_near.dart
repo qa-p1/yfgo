@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yf_kit/yf_kit.dart';
@@ -12,6 +14,7 @@ import '../core/sheet/map_page.dart';
 import '../core/spot.dart';
 import '../core/words/words.dart';
 import '../core/yours.dart';
+import '../map/hands.dart';
 import '../map/ui/place_row.dart';
 import '../map/yf_map.dart';
 import '../place/place.dart';
@@ -32,18 +35,29 @@ class _HomeNearState extends ConsumerState<HomeNear> {
   Point? _for;
   int _when = 0;
   bool _busy = false;
+  Timer? _soon;
+  late final MapHands _map = ref.read(mapProvider);
 
   @override
   void initState() {
     super.initState();
     Covered.rest.addListener(_look);
+    _map.resting.addListener(_moved);
     WidgetsBinding.instance.addPostFrameCallback((_) => _look());
   }
 
   @override
   void dispose() {
     Covered.rest.removeListener(_look);
+    _map.resting.removeListener(_moved);
+    _soon?.cancel();
     super.dispose();
+  }
+
+  /// The map shows another part of the world now. In a wide window the list is always beside it. Who only passes by loads nothing.
+  void _moved() {
+    _soon?.cancel();
+    _soon = Timer(const Duration(milliseconds: 900), _look);
   }
 
   Future<void> _look() async {
@@ -51,8 +65,10 @@ class _HomeNearState extends ConsumerState<HomeNear> {
     final size = MediaQuery.sizeOf(context);
     // Low on a phone: nobody sees it.
     if (!MapPage.atSide(size) && Covered.rest.value.bottom < size.height * 0.42) return;
-    final map = ref.read(mapProvider), at = map.middle;
+    final at = _map.middle;
     if (_for != null && metresBetween(at, _for!) < 700 && Clock.unix - _when < 900) return;
+    // From far "around here" is a country.
+    if (_parts != null && (_map.cam.value?.zoom ?? 15) < 11) return;
     _busy = true;
     try {
       final index =
@@ -72,6 +88,7 @@ class _HomeNearState extends ConsumerState<HomeNear> {
       if (mounted) setState(() => _parts ??= const []);
     } finally {
       _busy = false;
+      if (mounted && metresBetween(at, _map.middle) > 700) _moved(); // it went on meanwhile
     }
   }
 
@@ -105,7 +122,12 @@ class _HomeNearState extends ConsumerState<HomeNear> {
               for (final n in p.places)
                 PlaceRow(
                   Spot.of(n.place),
-                  metres: n.metres,
+                  // As in the rows above: from where the person is. For who looks at another city it says nothing.
+                  metres: me == null
+                      ? n.metres
+                      : metresBetween(me, _for ?? me) > 100000
+                      ? null
+                      : metresFrom(me, Spot.of(n.place).at),
                   said: p.why[n.place.id],
                   onTap: () {
                     ref.read(recents).add(spot: Spot.of(n.place));

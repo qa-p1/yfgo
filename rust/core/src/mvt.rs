@@ -440,15 +440,15 @@ fn bytes(b: &mut Vec<u8>, field: u64, what: &[u8]) {
 }
 
 /// Adds `name:yf` to everything whose name nobody has written in Latin letters: the name, letter by letter. The rest of the
-/// piece stays byte for byte as it was. `language`: names in it count as written already.
-pub fn with_latin(plain: &[u8], language: &str) -> Result<Vec<u8>> {
-    let own = format!("name:{language}");
+/// piece stays byte for byte as it was. `language`: names in it count as written already. `at`: which piece it is.
+pub fn with_latin(plain: &[u8], language: &str, at: (u8, u32, u32)) -> Result<Vec<u8>> {
+    let (own, japan) = (format!("name:{language}"), in_japan(at));
     let mut out = Vec::with_capacity(plain.len() + plain.len() / 16);
     let mut fields = Fields::new(plain);
     let mut some = false;
     while let Some(f) = fields.next()? {
         match f {
-            (3, Field::Bytes(b)) => match latin_layer(b, &own)? {
+            (3, Field::Bytes(b)) => match latin_layer(b, &own, japan)? {
                 Some(l) => {
                     some = true;
                     bytes(&mut out, 3, &l);
@@ -465,7 +465,20 @@ pub fn with_latin(plain: &[u8], language: &str) -> Result<Vec<u8>> {
     Ok(if some { out } else { plain.to_vec() })
 }
 
-fn latin_layer(b: &[u8], own: &str) -> Result<Option<Vec<u8>>> {
+/// Whether a piece lies in Japan. There the signs that came from China have other sounds, several each, and only who knows the name
+/// knows which. The box leaves China and Russia out. Korea is partly in it, where names have
+/// letters of their own. Shown from far, a piece is in many countries.
+fn in_japan((z, x, y): (u8, u32, u32)) -> bool {
+    let n = 2f64.powi(z as i32);
+    let (lon, lat) = unworld(((x as f64 + 0.5) / n, (y as f64 + 0.5) / n));
+    z >= 6
+        && (123.0..154.0).contains(&lon)
+        && (24.0..46.0).contains(&lat)
+        && (lat < 41.6 || lon > 137.0)
+        && (lon > 129.0 || lat < 35.0)
+}
+
+fn latin_layer(b: &[u8], own: &str, japan: bool) -> Result<Option<Vec<u8>>> {
     let (mut keys, mut values, mut fields) = (vec![], vec![], Fields::new(b));
     while let Some(f) = fields.next()? {
         match f {
@@ -502,7 +515,7 @@ fn latin_layer(b: &[u8], own: &str) -> Result<Option<Vec<u8>>> {
                             if let (Some(v), false) = (value, has) {
                                 let made = made.entry(v).or_insert_with(|| {
                                     let text = crate::search::words::plain(&value_of(values.get(v as usize)?)?);
-                                    if !crate::search::words::is_foreign(&text) {
+                                    if !crate::search::words::is_foreign(&text) || japan && text.chars().any(is_han) {
                                         return None;
                                     }
                                     new.push(titled(&crate::search::words::latin(&text)));
@@ -542,6 +555,10 @@ fn latin_layer(b: &[u8], own: &str) -> Result<Option<Vec<u8>>> {
         bytes(&mut out, 4, &v);
     }
     Ok(Some(out))
+}
+
+fn is_han(c: char) -> bool {
+    matches!(c as u32, 0x3400..=0x9fff | 0xf900..=0xfaff | 0x20000..=0x323af)
 }
 
 fn value_of(b: &[u8]) -> Option<String> {
@@ -644,22 +661,55 @@ mod tests {
         m.put("pois", 3, Kind::Point, &p, &[("name", text("Janpath"))], at);
         m.put("water", 4, Kind::Point, &p, &[("name", text("Yamuna"))], at);
         let plain = m.finish();
-        let made = with_latin(&plain, "de").unwrap();
+        let made = with_latin(&plain, "de", at).unwrap();
         let l = read(&made, at.0, at.1, at.2, &[]).unwrap();
         let f = |i: usize| l[0].text(&l[0].features[i], "name:yf").map(String::from);
         assert_eq!(f(0).unwrap().to_lowercase().chars().next(), Some('j'), "{:?}", f(0));
         assert!(f(0).unwrap().chars().next().unwrap().is_uppercase());
         assert_eq!((f(1), f(2)), (None, None));
         assert_eq!(l[0].text(&l[0].features[0], "name"), Some("जनपथ"));
+        // The signs of China have one sound there. In Japan nobody can say it without knowing the name, so it stays as it is written.
+        let signs = |at: Point, name: &str| {
+            let (x, y) = piece(14, at);
+            let mut m = Maker::new();
+            let tags = [("name", Value::Text(name.into()))];
+            m.put("pois", 1, Kind::Point, &[vec![at]], &tags, (14, x, y));
+            let made = with_latin(&m.finish(), "en", (14, x, y)).unwrap();
+            let l = read(&made, 14, x, y, &[]).unwrap();
+            l[0].text(&l[0].features[0], "name:yf").map(String::from)
+        };
+        for city in [
+            (139.7005, 35.6595),
+            (130.40, 33.59),
+            (127.68, 26.21),
+            (141.35, 43.06),
+            (129.29, 34.20),
+        ] {
+            assert_eq!(signs(city, "稲荷橋広場"), None, "{city:?}");
+            assert_eq!(
+                signs(city, "スターバックス").as_deref(),
+                Some("Sutabakkusu"),
+                "{city:?}"
+            );
+        }
+        for city in [
+            (121.47, 31.23),
+            (121.56, 25.04),
+            (116.40, 39.90),
+            (124.39, 40.12),
+            (131.89, 43.12),
+        ] {
+            assert_eq!(signs(city, "人民广场").as_deref(), Some("Renminguangchang"), "{city:?}");
+        }
         // A real piece where every name can be read stays as it was.
         let mut m = Maker::new();
         m.put("pois", 3, Kind::Point, &p, &[("name", text("Janpath"))], at);
         let b = m.finish();
-        assert_eq!(with_latin(&b, "en").unwrap(), b);
+        assert_eq!(with_latin(&b, "en", at).unwrap(), b);
         let t = Tiles::open(&[file("cp.pmtiles")]).unwrap();
         let b = t.get(14, 11706, 6831).unwrap();
         let start = std::time::Instant::now();
-        let made = with_latin(&b, "en").unwrap();
+        let made = with_latin(&b, "en", (14, 11706, 6831)).unwrap();
         assert!(start.elapsed().as_millis() < 300);
         let (a, c) = (
             read(&b, 14, 11706, 6831, &[]).unwrap(),

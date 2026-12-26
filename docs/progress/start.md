@@ -22,6 +22,8 @@ For whoever writes the next page. `docs/architecture.md` has the plan, this page
 - `core/db/db.dart`: rows of JSON per `Table`, with undo for 30 days. `rowsProvider(Table.x)`, `Db.put`, `Db.remove`, `Db.undo`.
 - `Spot` (`core/spot.dart`) is a place as pages hand it on. `engineProvider` gives `Engine{tiles, index, roads}`: regions first.
 - `meProvider` is where the person is. `ref.read(meProvider.notifier).need(this, Need.guide)` keeps the sensor awake, see the file.
+- Outside of `build`, wait for a provider with `ref.sure(p.future)` and not `ref.read(p.future)`, which can wait for ever (`core/sure.dart`).
+- `Awake.keep(this)` keeps the screen on and `Running.on(this, …)` keeps yfgo alive in the back. Both know who else needs it.
 - `Latest` runs one question at a time and stops the one before. Errors are `AppFailure`. `Clock.now()` instead of `DateTime.now()`.
 - Internet only through `YfClient` (`core/net/client.dart`) with a `Why`. A new host is a line in `assets/sources.json`.
 - `w('English words {n}', {'n': 3})` and `wn(n, 'one', 'many')` for every word on screen. English is the key. `Amounts` for distances,
@@ -65,7 +67,8 @@ circle, and the answer was not made again with them. And what the internet gave 
 
 - `rust/core/src/search/find.rs`: all that is drawn is searched by any of its words. What only sounds like the words comes after
   what has them. A place that few people know loses with the distance.
-- `lib/world/area_online.dart`: the places come in whole squares of a quarter of a degree, each loaded once.
+- `lib/world/area_online.dart`: the places come in squares of a quarter of a degree, the best known of each first. A search has the whole
+  square, a list and a page begin with the first.
 - `lib/search/finder.dart`: the search is made again when places arrive, `coming` says that they are on their way.
 
 `rust/core/tests/found.rs` types the names of real places in four cities in six ways and asks for nearly all of them among the

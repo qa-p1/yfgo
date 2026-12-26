@@ -85,6 +85,15 @@ What changed in yfgo, newest first.
 - The point that shows where you are no longer stands still after a guidance, a drive or a page such as the compass was over. It is exact again while
   the diary runs, it comes back by itself when you allow the location in the settings of the device, and the sensors rest while yfgo is not seen.
 - Saved maps and voices no longer go into the iCloud backup of an iPhone. Your own places still do.
+- An address stands as people of its country write it, such as "350 5th Avenue" in New York and "Unter den Linden 77" in Berlin.
+- Names in Japan that nobody has written in Latin letters stay in Japanese. Before, they were read as if they were Chinese.
+- When one service does not answer, yfgo says so. "No connection" is only said when there is none.
+- Music is as loud as before after each spoken turn on an iPhone, and what is read aloud is also heard when the phone is switched to silent.
+- A recording of a whole day keeps its way. With the sparing setting most places were thrown away before.
+- A drive that begins while a map is loading keeps its place with the screen off, and the screen stays on in guidance after a ticket was shown.
+- An iPhone keeps the screen on while a map that you asked for is loading, and goes on for half a minute while you look at another app.
+- On a computer or a tablet, what is good around here follows the map to another city. It stayed with the city that was open at the start.
+- "About yfgo" says which build it is.
 - A piece of the map that could not be loaded is tried again until it is there, and the map goes before all other downloads.
 - The page of the sun opens in the last minutes of a day too.
 - What is on the map is found by any part of its name, in any order, without spaces or with a wrong letter, the closest first.

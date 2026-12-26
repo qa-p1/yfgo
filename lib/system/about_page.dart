@@ -16,11 +16,14 @@ import '../map/ui/place_row.dart';
 class AboutPage extends ConsumerWidget {
   const AboutPage({super.key});
 
+  /// The code that this file was made of, so that two builds of one version can be told apart. Empty when it was built by hand.
+  static const _build = String.fromEnvironment('YFGO_BUILD');
   static const _home = 'https://github.com/qa-p1/yfgo';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = context.yf, version = ref.watch(clientProvider).version;
+    final p = context.yf, short = _build.length > 7 ? _build.substring(0, 7) : _build;
+    final version = [ref.watch(clientProvider).version, if (short.isNotEmpty) short].join(', ');
     void out(String to) => openOut(context, to);
     Widget row(IconData icon, String title, String? under, VoidCallback then) => PlainRow(
       lead: YfBadge(icon),

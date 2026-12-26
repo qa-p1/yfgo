@@ -3,15 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yfgo/core/bridge/api/route.dart';
 import 'package:yfgo/core/bridge/api/search.dart';
 import 'package:yfgo/core/clock.dart';
+import 'package:yfgo/core/point.dart';
 import 'package:yfgo/core/rust.dart';
 import 'package:yfgo/core/spot.dart';
 import 'package:yfgo/core/words/amounts.dart';
 import 'package:yfgo/core/yours.dart';
 import 'package:yfgo/map/finger.dart';
+import 'package:yfgo/map/ui/place_row.dart';
 import 'package:yfgo/map/yf_map.dart';
 import 'package:yfgo/router.dart';
 import 'package:yfgo/search/along.dart';
 import 'package:yfgo/search/around_page.dart';
+import 'package:yfgo/search/home_near.dart';
 import 'package:yfgo/search/nearest_page.dart';
 import 'package:yfgo/search/picture.dart';
 import 'package:yfgo/search/search.dart';
@@ -40,6 +43,23 @@ void main() {
     box.read(routerProvider).pop();
     await settle(t);
     expect(box.read(mapProvider).drawn.containsKey('pins'), isFalse);
+  });
+
+  testWidgets('beside the map stands what is good where the map is now, not where it was', (t) async {
+    final box = await pumpApp(t, size: const Size(1280, 1600));
+    final map = box.read(mapProvider);
+    List<double> far() => [
+      for (final r in t.widgetList<PlaceRow>(
+        find.descendant(of: find.byType(HomeNear), matching: find.byType(PlaceRow)),
+      ))
+        metresBetween(r.spot.at, map.middle),
+    ];
+    await untilTrue(t, () => far().isNotEmpty);
+    final there = (map.middle.$1 + 0.012, map.middle.$2 + 0.004);
+    await map.fly(there, zoom: 16);
+    expect(metresBetween(map.middle, there), lessThan(50));
+    expect(far().reduce((a, b) => a < b ? a : b), greaterThan(300), reason: 'the places of before');
+    await untilTrue(t, () => far().isNotEmpty && far().first < 700);
   });
 
   testWidgets('find-7: the nearest help by real walking time, without internet', (t) async {

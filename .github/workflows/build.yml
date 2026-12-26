@@ -1,4 +1,5 @@
-# The files of all five systems. With "release" they also go into the draft release of the version in pubspec.yaml.
+# The files of all five systems. With "release" they also go into a draft release. From main that is the draft of the version in
+# pubspec.yaml. From any other branch it is one of its own, "a new build to try", so that it never writes over that of the version.
 # A draft is only seen by the owner. This workflow never publishes it.
 name: build
 
@@ -80,7 +81,7 @@ jobs:
             echo "YFGO_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
       - run: flutter pub get
-      - run: flutter build apk --release --split-per-abi
+      - run: flutter build apk --release --split-per-abi --dart-define=YFGO_BUILD=${{ github.sha }}
       - run: |
           mkdir out
           v=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
@@ -107,7 +108,7 @@ jobs:
           sudo xcode-select -s "$x" && xcodebuild -version
       - run: rustup target add aarch64-apple-ios
       - run: flutter pub get
-      - run: flutter build ios --release --no-codesign
+      - run: flutter build ios --release --no-codesign --dart-define=YFGO_BUILD=${{ github.sha }}
       - run: |
           mkdir -p out Payload
           v=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
@@ -131,7 +132,7 @@ jobs:
           sudo xcode-select -s "$x" && xcodebuild -version
       - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - run: flutter pub get
-      - run: flutter build macos --release
+      - run: flutter build macos --release --dart-define=YFGO_BUILD=${{ github.sha }}
       - run: |
           mkdir -p out dmg
           v=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
@@ -154,7 +155,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
       - run: flutter pub get
-      - run: flutter build windows --release
+      - run: flutter build windows --release --dart-define=YFGO_BUILD=${{ github.sha }}
       - shell: pwsh
         run: |
           $dir = "build/windows/x64/runner/Release"
@@ -180,7 +181,7 @@ jobs:
         with: { flutter-version: '${{ env.FLUTTER }}', cache: true }
       - run: sudo apt-get update && sudo apt-get install -y libunwind-dev libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev ninja-build clang cmake pkg-config liblzma-dev libvulkan-dev libfuse2
       - run: flutter pub get
-      - run: flutter build linux --release
+      - run: flutter build linux --release --dart-define=YFGO_BUILD=${{ github.sha }}
       - run: sh linux/pack.sh
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: out/, if-no-files-found: error }
@@ -214,14 +215,19 @@ jobs:
           if [ -n "$FROM" ]; then SOURCE=$(gh api "repos/$GH_REPO/actions/runs/$FROM" --jq .head_sha); fi
           v=v$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           (cd files && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          notes=docs/notes/$v.md; test -f "$notes" || { mkdir -p docs/notes; echo "yfgo $v" > "$notes"; }
+          title="yfgo ${v#v}" notes=docs/notes/$v.md kind=()
+          if [ "$GITHUB_REF_NAME" != main ]; then
+            word=$(printf %s "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9' '-')
+            title="$title, a new build to try ($word)" v="$v-try-$word" notes=docs/notes/try.md kind=(--prerelease)
+          fi
+          test -f "$notes" || { mkdir -p docs/notes; echo "$title" > "$notes"; }
           # A draft is known by its tag or, when it lost that, by its title.
-          id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq "[.[]|select(.tag_name==\"$v\" or (.draft and .name==\"yfgo ${v#v}\"))][0].id // empty")
+          id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq "[.[]|select(.tag_name==\"$v\" or (.draft and .name==\"$title\"))][0].id // empty")
           if [ -n "$id" ] && [ "$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)" != true ]; then
             echo "$v is out already. Nothing is changed."; exit 1
           fi
           if [ -z "$id" ]; then
-            gh release create "$v" --draft --title "yfgo ${v#v}" --notes-file "$notes" --target "$SOURCE" files/*
+            gh release create "$v" --draft "${kind[@]}" --title "$title" --notes-file "$notes" --target "$SOURCE" files/*
           else
             # Without its tag in the call a draft loses it. The commit is only sent when it is another one.
             at=(); test "$(gh api "repos/$GH_REPO/releases/$id" --jq .target_commitish)" = "$SOURCE" || at=(-f target_commitish="$SOURCE")

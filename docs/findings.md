@@ -254,3 +254,41 @@ Measured with `tool/smooth.sh` on a machine that draws without a graphics card, 
 
 - `break_test` with `BREAK=21` pressed the time picker of Flutter with two fingers while it was built and got "setState() called during build" from
   `_TimePicker`. Nothing of yfgo stands in the trace, and a release build does not check this.
+
+## The first look at a far city, 26 December 2026
+
+It could take 30 seconds and more, and sometimes it never came until the map was touched. The area around the person was quick, because yfgo
+saves that. Three causes, found with a trace in the running app:
+
+- **Pieces of the way were never taken back.** Whoever zooms from the world into a city passes ten zooms. All their pieces went on loading:
+  66 to 87 questions and 13 to 28 MB for the 2 to 6 pieces of the city, which came last.
+- **The first own piece could wait for ever.** In Riverpod 3 a provider that nobody listens to sleeps. When something that it watches changes
+  while its future is not done, `ref.read(p.future)` never ends. `ref.sure(p.future)` (`core/sure.dart`) keeps it awake until it has its value.
+  `test/core/sure_test.dart` shows both.
+- **Up to seven answers in a row from GitHub** before the first own piece: the list of the world, the front of the map, two directories, and an
+  address for each part. The first of them come with the app now (`tool/world_start.py`), and the address of a part is asked for ahead.
+
+Measured by `tool/far_view.dart` in `far.yml` (run 51961830784, commits 431bbfb and eb6b94c) with the code of the app on a machine of GitHub, behind a
+line that `tool/slow_line.py` makes slow. It is no phone in India, so only compare the numbers with each other. Until all pieces of the view are
+there, after a zoom from the world into New York, San Francisco, London and Tokyo:
+
+- **Weak line, 4 Mbit and 150 ms:** before 27.7, 18.1, never within 30 and 28.4 s. Now 2.6, 2.2, 2.5 and 4.2 s.
+- **Good line, 20 Mbit and 60 ms:** before 4.8, 3.4, 6.5 and 4.8 s. Now 0.8, 0.8, 0.8 and 1.1 s.
+- **A jump there by search, weak line:** before 4.0, 3.6, 3.9 and 5.5 s. Now 3.8, 3.0, 3.5 and 5.0 s. Good line: 1.7 to 2.0 s before, 1.2 to 1.5 s now.
+- **OpenFreeMap away:** a jump never became whole before, now 2.9 to 3.1 s. **GitHub away:** a zoom took 2.8 to 6.1 s, now 0.8 to 1.1 s.
+
+In the whole app on Linux, with only GitHub to be reached and the good line: the map of New York never came within 45 s before, now in 2.8 to 3.1 s. Its
+first shops came after 25.6 s, now after 5.3 s, because the best known places of a square come first.
+
+## What only a phone shows, 26 December 2026
+
+Found by reading the code of the packages, because the tests stand in for them. `docs/device-tests.md` says how to see each.
+
+- **geolocator** stops the location of an iPhone when it thinks that the person rests (`pauseLocationUpdatesAutomatically`), and does not begin
+  again. An iPhone also lets nobody begin with the location from the back. So the diary asks for it before yfgo goes there.
+- **audioplayers** leaves the sound of an iPhone taken after a sound. Music of other apps stays low until it is given back
+  (`core/give_back.dart`).
+- **flutter_tts** has one line for "it has ended", whoever speaks. Two of them in the app take it from each other, so there is one (`core/speak.dart`).
+- **flutter_foreground_task** has one service, with the rights that it was started with. The one of a download may not use the location
+  (`core/running.dart`).
+- **wakelock_plus** is one switch for all. `core/awake.dart` counts who needs it.

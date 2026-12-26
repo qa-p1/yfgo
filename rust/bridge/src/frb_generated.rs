@@ -9222,10 +9222,13 @@ fn wire__crate__api__tiles__yf_latin_impl(
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_piece = <Vec<u8>>::sse_decode(&mut deserializer);
             let api_language = <String>::sse_decode(&mut deserializer);
+            let api_z = <u8>::sse_decode(&mut deserializer);
+            let api_x = <u32>::sse_decode(&mut deserializer);
+            let api_y = <u32>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, crate::api::stop::YfError>((move || {
-                    let output_ok = crate::api::tiles::yf_latin(api_piece, api_language)?;
+                    let output_ok = crate::api::tiles::yf_latin(api_piece, api_language, api_z, api_x, api_y)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }

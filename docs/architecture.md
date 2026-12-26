@@ -68,9 +68,19 @@ writes `world.json`, a small list that the app reads. Files are cut into parts o
 {"v":1,"made":"2026-12-24","sets":{"map":{"part":1900000000,"size":134000000000,"parts":["https://…/map.000"]},"routes":{},"places":{}}}
 ```
 
-**When the release cannot be reached** the app reads the same data at its source, slowly and little: OpenFreeMap for the online
-map, Overture's bucket for places (`reference/places` shows the byte ranges), brouter.de for one route file. Each of them is a
-`WorldSource`, tried in order.
+**The map of a place that is not on the device** comes from two sources, and the first answer counts. OpenFreeMap is asked first,
+because one question is one piece there. Our own file on GitHub is asked beside it when it is late, away or already known to be
+quicker: there a piece costs up to three questions, for the address of the part, the directory and the piece.
+`docs/findings.md` has the numbers.
+
+- `assets/world.start` has the front of `world.json` and the first directories of the planet map, so the first own piece needs no question before
+  it. `assets/world.places` has where each cell of the places begins. `tool/world_start.py` makes both. When a newer world is out, the
+  list of the net replaces them while the app runs.
+- A piece that nobody looks at any more is taken back at once if it is not coming in yet (`_Load` in `world/online.dart`). So the line is free
+  for what is on the screen.
+- The places of a large city are hundreds of thousands. The best known of each square come first, as a region `h<x>_<y>`, the whole square
+  `q<x>_<y>` only for a search in it or for a place that is not among them (`world/area_online.dart`). `best` gives the first, `growing` both.
+- `placeProvider` gives a page at once. `groundProvider` brings what needs the map piece, such as address, outline and height, alone.
 
 ## A region on the device
 

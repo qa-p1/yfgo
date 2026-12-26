@@ -38,7 +38,8 @@
 ## O1 to O5 in the app, streaming, last commit b9c46fd
 
 - `world/online.dart`: pieces come from the regions, then from the 512 MB store, then from the quicker one of our own world files (by byte ranges)
-  and OpenFreeMap, whose pieces `core/src/omt.rs` turns into ours. The second source is asked too when the first one is late.
+  and OpenFreeMap, whose pieces `core/src/omt.rs` turns into ours. The second source is asked too when the first one is late. What nobody looks at
+  any more is taken back. See "The first look at a far city" in `docs/findings.md`.
 - `world/auto.dart`: when streaming is slow (docs/findings.md says when), the connection costs nothing and the location is known, an area of 25 km
   around the person is loaded quietly. One line with a switch and its size in Offline maps.
 - `world/maker.dart` makes a region in the order map, places, routes, times, heights, stories, photos, satellite, and goes on after a stop.

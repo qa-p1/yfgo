@@ -898,7 +898,13 @@ abstract class RustLibApi extends BaseApi {
 
   List<YfKind> crateApiSearchYfKinds({required String language});
 
-  Future<Uint8List> crateApiTilesYfLatin({required List<int> piece, required String language});
+  Future<Uint8List> crateApiTilesYfLatin({
+    required List<int> piece,
+    required String language,
+    required int z,
+    required int x,
+    required int y,
+  });
 
   List<(double, double)> crateApiSkyYfLineTo({
     required double lon,
@@ -6693,25 +6699,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "yf_kinds", argNames: ["language"]);
 
   @override
-  Future<Uint8List> crateApiTilesYfLatin({required List<int> piece, required String language}) {
+  Future<Uint8List> crateApiTilesYfLatin({
+    required List<int> piece,
+    required String language,
+    required int z,
+    required int x,
+    required int y,
+  }) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_list_prim_u_8_loose(piece, serializer);
           sse_encode_String(language, serializer);
+          sse_encode_u_8(z, serializer);
+          sse_encode_u_32(x, serializer);
+          sse_encode_u_32(y, serializer);
           pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 231, port: port_);
         },
         codec: SseCodec(decodeSuccessData: sse_decode_list_prim_u_8_strict, decodeErrorData: sse_decode_yf_error),
         constMeta: kCrateApiTilesYfLatinConstMeta,
-        argValues: [piece, language],
+        argValues: [piece, language, z, x, y],
         apiImpl: this,
       ),
     );
   }
 
   TaskConstMeta get kCrateApiTilesYfLatinConstMeta =>
-      const TaskConstMeta(debugName: "yf_latin", argNames: ["piece", "language"]);
+      const TaskConstMeta(debugName: "yf_latin", argNames: ["piece", "language", "z", "x", "y"]);
 
   @override
   List<(double, double)> crateApiSkyYfLineTo({

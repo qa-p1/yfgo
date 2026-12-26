@@ -132,7 +132,7 @@
   "hosts": [
    "tiles.openfreemap.org"
   ],
-  "what": "The online map when our own files cannot be reached",
+  "what": "The online map where none is saved, together with our own files",
   "licence": "ODbL 1.0 (data)",
   "link": "https://openfreemap.org",
   "credit": "OpenFreeMap © OpenMapTiles",

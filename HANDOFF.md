@@ -31,8 +31,8 @@ opened on a phone, a Mac or a Windows computer by its makers, so `docs/device-te
 The list is at the end of `AGENTS.md`. On GitHub:
 
 - **`test.yml`:** all checks and tests, and six rounds of random presses on every page, each in another world, such as one without internet.
-- **`build.yml`:** by hand. `only` picks one system. With `release` it makes or updates the draft of the version in `pubspec.yaml` from
-  `docs/notes/<version>.md`, and never publishes it. The key that signs the Android files lies in the secrets of the repository.
+- **`build.yml`:** by hand. `only` picks one system. With `release` it makes or updates a draft, and never publishes it. From main that is the
+  draft of the version in `pubspec.yaml` with `docs/notes/<version>.md`. From another branch it is one of its own with `docs/notes/try.md`. The key that signs the Android files lies in the secrets of the repository.
 - **`hosts.yml`:** by hand. Asks every open service one question with the code of the app, because the answers in the tests are recorded.
 - **`world.yml`:** see below. **`pages.yml`:** the page that opens links to places in a browser. It needs Settings, Pages, source "GitHub Actions" once.
 
@@ -57,4 +57,7 @@ The list is at the end of `AGENTS.md`. On GitHub:
   or switch the workflow off on GitHub.
 - A run that stopped goes on with what is in the release already: start it by hand with the `tag`.
 - The small world in the app (`assets/world-small`, 25.6 MB) is made by `yfgo-world shrink`.
-- Speed from GitHub against OpenFreeMap was measured on machines in the US, see `docs/findings.md`. Not from India.
+- `assets/world.start` and `assets/world.places` belong to the newest world files: `python3 tool/world_start.py` makes them again. With old ones
+  the app works, only the first piece takes longer.
+- Speed from GitHub against OpenFreeMap was measured on machines in the US, see `docs/findings.md`. Not from India. `far.yml` compares the first
+  look at far cities with that of an older commit, over a line that is made slow.

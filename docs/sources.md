@@ -25,7 +25,7 @@ Every request has the user agent `yfgo/<version> (+https://github.com/qa-p1/yfgo
 
 Each has a limit, a time to keep answers, and a second choice.
 
-- **Online map:** our own world files, then OpenFreeMap.
+- **Online map:** OpenFreeMap and our own world files. Whichever was quicker lately is asked first, the other one when that is late.
 - **Floors inside buildings:** Overpass, first the server of private.coffee, then two others of the list in the OpenStreetMap wiki. One
   question for one building that somebody opened, never more than one at a time, kept for 30 days.
 - **Heights:** Mapterhorn (its planet file by ranges for a region), then the terrarium tiles on AWS. Keep 90 days.
