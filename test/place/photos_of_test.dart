@@ -1,13 +1,13 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:yfgo/core/rust.dart';
-import 'package:yfgo/core/spot.dart';
-import 'package:yfgo/place/wiki.dart';
+import 'dart:io';
 
-import '../app.dart' show coreLibrary;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yfgo/core/spot.dart';
+import 'package:yfgo/map/kinds.dart';
+import 'package:yfgo/place/wiki.dart';
 
 void main() {
   test('a photo of somebody in the street is none of the burger shop there', () async {
-    await Core.open(library: coreLibrary);
+    Kinds.read(File('assets/kinds.json').readAsStringSync());
     const at = (77.22, 28.63);
     const burger = Spot(
       at: at,
