@@ -28,11 +28,11 @@ Free. Android, iOS, Windows, macOS and Linux.
 
 Open [Releases](https://github.com/qa-p1/yfgo/releases) and take the file for your system.
 
-- **iPhone and iPad:** `yfgo-<version>-ios.ipa`. It is not signed, so it goes on with LiveContainer, SideStore, AltStore or Sideloadly.
-- **Android:** `android-arm64.apk` for nearly every phone, `arm32` for old ones, `x64` for emulators and Chromebooks.
-- **Windows:** the installer, or the ZIP that needs no installing.
-- **macOS:** the DMG. The first time, allow it under System Settings, Privacy and Security.
-- **Linux:** the AppImage, the DEB or the archive.
+- **iPhone and iPad:** `yfgo-<version>-ios-unsigned.ipa`. It is not signed, so it goes on with LiveContainer, SideStore, AltStore or Sideloadly.
+- **Android:** `android-arm64.apk` for nearly every phone, `arm32` for old ones, `x64` for Chromebooks.
+- **Windows:** `windows-setup.exe`, or `windows-portable.zip` that needs no installing.
+- **macOS:** the `dmg`. The first time, allow it under System Settings, Privacy and Security.
+- **Linux:** the `AppImage` or the `deb`.
 
 ## How it works
 
